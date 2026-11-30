@@ -703,7 +703,9 @@ describe("Localized book 1John (zho)", () => {
 		expect(p.parse("约翰一书 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("约翰壹书 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("若望一書 1:1").osis()).toEqual("1John.1.1");
+		expect(p.parse("約一 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("約壹 1:1").osis()).toEqual("1John.1.1");
+		expect(p.parse("约一 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("约壹 1:1").osis()).toEqual("1John.1.1");
 	});
 });
@@ -721,8 +723,10 @@ describe("Localized book 2John (zho)", () => {
 		expect(p.parse("约翰二书 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("约翰贰书 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("若望二書 1:1").osis()).toEqual("2John.1.1");
+		expect(p.parse("約二 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("約貳 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("約贰 1:1").osis()).toEqual("2John.1.1");
+		expect(p.parse("约二 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("约贰 1:1").osis()).toEqual("2John.1.1");
 	});
 });
