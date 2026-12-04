@@ -10,22 +10,27 @@ books:
   - osis: Lev
     texts:
       - เลวี​อ​ไฌ่
+      - เลวีอไฌ่
       - ลวฌ.
   - osis: Num
     texts:
       - เกล้​ท​ซ้ะวี่ง
+      - เกล้ทซ้ะวี่ง
       - กทซ.
   - osis: Lam
     texts:
       - ท​ฌางล้างย้าล้าง
+      - ทฌางล้างย้าล้าง
       - ทฌล.
   - osis: Rev
     texts:
       - ท​เน​โพล​ทาง
+      - ทเนโพลทาง
       - ทนท.
   - osis: Deut
     texts:
       - โล้​ล้างที๊ง​ทอางแม้เลา
+      - โล้ล้างที๊งทอางแม้เลา
       - ลทอ.
   - osis: Josh
     texts:
@@ -38,6 +43,7 @@ books:
   - osis: Ruth
     texts:
       - น่าง​รุ้
+      - น่างรุ้
       - นร.
   - osis: Isa
     texts:
@@ -50,18 +56,22 @@ books:
   - osis: 2Sam
     texts:
       - 2​ซามูเอง
+      - 2ซามูเอง
       - 2ซมอ.
   - osis: 1Kgs
     texts:
       - 1​กจุ้แฆว้
+      - 1กจุ้แฆว้
       - 1กจฆ.
   - osis: 2Kgs
     texts:
       - 2​กจุ้แฆว้
+      - 2กจุ้แฆว้
       - 2กจฆ.
   - osis: 1Chr
     texts:
       - 1​ทกวิ้ไน
+      - 1ทกวิ้ไน
       - 1ทกน.
   - osis: 2Chr
     texts:
@@ -174,14 +184,17 @@ books:
   - osis: 1John
     texts:
       - 1​โยฮาง
+      - 1โยฮาง
       - 1ยฮ.
   - osis: 2John
     texts:
       - 2​โยฮาง
+      - 2โยฮาง
       - 2ยฮ.
   - osis: 3John
     texts:
       - 3​โยฮาง
+      - 3โยฮาง
       - 3ยฮ.
   - osis: John
     texts:
@@ -190,6 +203,7 @@ books:
   - osis: Acts
     texts:
       - ท​แม้
+      - ทแม้
       - ทม.
   - osis: Rom
     texts:
@@ -198,10 +212,12 @@ books:
   - osis: 1Cor
     texts:
       - 1​โคเรง
+      - 1โคเรง
       - 1คร.
   - osis: 2Cor
     texts:
       - 2​โคเรง
+      - 2โคเรง
       - 2คร.
   - osis: Col
     texts:
@@ -222,18 +238,22 @@ books:
   - osis: 1Thess
     texts:
       - 1​เทซาโลนีเก
+      - 1เทซาโลนีเก
       - 1ทซล.
   - osis: 2Thess
     texts:
       - 2​เทซาโลนีเก
+      - 2เทซาโลนีเก
       - 2ทซล.
   - osis: 1Tim
     texts:
       - 1​ทีโมเท
+      - 1ทีโมเท
       - 1ทมท.
   - osis: 2Tim
     texts:
       - 2​ทีโมเท
+      - 2ทีโมเท
       - 2ทมท.
   - osis: Titus
     texts:
@@ -258,6 +278,7 @@ books:
   - osis: 2Pet
     texts:
       - 2​เปโต
+      - 2เปโต
       - 2ปต.
   - osis: Jude
     texts:

@@ -9,7 +9,7 @@ default:
     long: 1 Pyɛ̂
     short: 1Py
   1Thess:
-    long: 1 Tɛsɑlɔník
+    long: 1 Tɛsɑlɔník
     short: 1Ts
   1Tim:
     long: 1 Timɔtɛ́ɛ
@@ -24,7 +24,7 @@ default:
     long: 2 Pyɛ̂
     short: 2Py
   2Thess:
-    long: 2 Tɛsɑlɔník
+    long: 2 Tɛsɑlɔník
     short: 2Ts
   2Tim:
     long: 2 Timɔtɛ́ɛ
@@ -33,10 +33,10 @@ default:
     long: 3 Jɑ̂ŋ
     short: 3Jŋ
   Acts:
-    long: ŊwɑꞋnɛ-Gɑŋntúu Yɛ́su Kɛlístɔ
+    long: ŊwɑꞋnɛ-Gɑŋntúu Yɛ́su Kɛlístɔ
     short: Gɑŋ
   Col:
-    long: Kɔlɔsíyɛ̂ŋ
+    long: Kɔlɔsíyɛ̂ŋ
     short: Kɔl
   Eph:
     long: Ɛ́fɛ̂zɛ
@@ -57,10 +57,10 @@ default:
     long: Jẅidɛ
     short: Jẅd
   Luke:
-    long: Lúkɑ́shi
+    long: Lúkɑ́shi
     short: Luk
   Mark:
-    long: Mɑ́lɛ́kúshi
+    long: Mɑ́lɛ́kúshi
     short: Mɑ́l
   Matt:
     long: Mɑtʉ̈ɔ
@@ -72,11 +72,11 @@ default:
     long: Filɛmɔ̂ŋ
     short: Flm
   Rev:
-    long: Mɛnu ɛ́ ńdɑ́Ꞌ ńcẅɛt
+    long: Mɛnu ɛ́ ńdɑ́Ꞌ ńcẅɛt
     short: Mdc
   Rom:
     long: Pʉɔ-Lɔ́mɑ
     short: Lɔ́m
   Titus:
-    long: Tîtɛ
-    short: Tît
+    long: Tîtɛ
+    short: Tît

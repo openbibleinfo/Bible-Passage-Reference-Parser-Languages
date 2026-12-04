@@ -1,10 +1,8 @@
 variables:
   first: &first
     - "1"
-    - Men
   second: &second
     - "2"
-    - Men
 books:
   - osis: Gen
     texts:
@@ -211,19 +209,18 @@ books:
     texts:
       - Men Rom
       - Rom
+  - osis: 1Cor
+    texts:
+      - Men Korint I
+  - osis: 2Cor
+    texts:
+      - Men Korint II
   - osis:
       - osis: 1Cor
         before: *first
-    texts:
-      - Korint I
-      - Korint
-      - Kor.
-      - Kor
-  - osis:
       - osis: 2Cor
         before: *second
     texts:
-      - Korint II
       - Korint
       - Kor.
       - Kor
@@ -254,19 +251,18 @@ books:
   - osis:
       - osis: 1Thess
         before: *first
-    texts:
-      - Tesalonik I
-      - Deselonika
-      - Des.
-      - Tes
-  - osis:
       - osis: 2Thess
         before: *second
     texts:
-      - Tesalonik II
       - Deselonika
       - Des.
       - Tes
+  - osis: 1Thess
+    texts:
+      - Men Tesalonik I
+  - osis: 2Thess
+    texts:
+      - Men Tesalonik II
   - osis:
       - osis: 1Tim
         before: *first

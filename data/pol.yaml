@@ -1170,3 +1170,9 @@ tests:
   - it: should parse `next` correctly when followed by a word
     text: za Jan 7:36, 7:44, 21:25 nebo za Luk 21:38
     osis: John.7.36,John.7.44,John.21.25,Luke.21.38
+  - it: should not read a verse number as the start of the next book's name
+    text: Rdz 1:1 Ezd 2:2
+    osis: Gen.1.1,Ezra.2.2
+  - it: should not read a verse number as the start of the next book's name
+    text: Am 1:1m
+    osis: Amos.1.1

@@ -1,10 +1,8 @@
 variables:
   first: &first
     - "1"
-    - Tutu
   second: &second
     - "2"
-    - Tutu
 books:
   - osis: Rev
     texts:
@@ -22,6 +20,12 @@ books:
     texts:
       - Tutu Luka
       - Lc.
+  - osis: 1John
+    texts:
+      - Tutu Xuva Nunuu
+  - osis: 2John
+    texts:
+      - Tutu Xuva Uvi
   - osis: 3John
     texts:
       - Tutu Xuva Uni
@@ -29,14 +33,9 @@ books:
   - osis:
       - osis: 1John
         before: *first
-    texts:
-      - Xuva Nunuu
-      - Jn.
-  - osis:
       - osis: 2John
         before: *second
     texts:
-      - Xuva Uvi
       - Jn.
   - osis: John
     texts:
@@ -53,15 +52,16 @@ books:
   - osis:
       - osis: 1Cor
         before: *first
-    texts:
-      - Corintu Nunuu
-      - Co.
-  - osis:
       - osis: 2Cor
         before: *second
     texts:
-      - Corintu Uvi
       - Co.
+  - osis: 1Cor
+    texts:
+      - Tutu Corintu Nunuu
+  - osis: 2Cor
+    texts:
+      - Tutu Corintu Uvi
   - osis: Col
     texts:
       - Tutu Colosa
@@ -81,27 +81,29 @@ books:
   - osis:
       - osis: 1Thess
         before: *first
-    texts:
-      - Tesalónica Nunuu
-      - Ts.
-  - osis:
       - osis: 2Thess
         before: *second
     texts:
-      - Tesalónica Uvi
       - Ts.
+  - osis: 1Thess
+    texts:
+      - Tutu Tesalónica Nunuu
+  - osis: 2Thess
+    texts:
+      - Tutu Tesalónica Uvi
   - osis:
       - osis: 1Tim
         before: *first
-    texts:
-      - Timoteu Nunuu
-      - Ti.
-  - osis:
       - osis: 2Tim
         before: *second
     texts:
-      - Timoteu Uvi
       - Ti.
+  - osis: 1Tim
+    texts:
+      - Tutu Timoteu Nunuu
+  - osis: 2Tim
+    texts:
+      - Tutu Timoteu Uvi
   - osis: Titus
     texts:
       - Tutu Titu
@@ -121,15 +123,16 @@ books:
   - osis:
       - osis: 1Pet
         before: *first
-    texts:
-      - Petuꞌ Nunuu
-      - P.
-  - osis:
       - osis: 2Pet
         before: *second
     texts:
-      - Petuꞌ Uvi
       - P.
+  - osis: 1Pet
+    texts:
+      - Tutu Petuꞌ Nunuu
+  - osis: 2Pet
+    texts:
+      - Tutu Petuꞌ Uvi
   - osis: Jude
     texts:
       - Tutu Juda

@@ -1,10 +1,8 @@
 variables:
   first: &first
     - "1"
-    - رِسَالَةْ
   second: &second
     - "2"
-    - رِسَالَةْ
 books:
   - osis: Rev
     texts:
@@ -109,41 +107,35 @@ books:
   - osis:
       - osis: 1Thess
         before: *first
-    texts:
-      - تْسَالُونِيكِي اللّْوّْلَى
-      - تس
-  - osis: 1Thess
-    texts:
-      - تسالونيكي الأولى
-      - 1تسالونيكي
-  - osis:
       - osis: 2Thess
         before: *second
     texts:
-      - تْسَالُونِيكِي التَّانِيَّة
       - تس
+  - osis: 1Thess
+    texts:
+      - رِسَالَةْ تْسَالُونِيكِي اللّْوّْلَى
+      - تسالونيكي الأولى
+      - 1تسالونيكي
   - osis: 2Thess
     texts:
+      - رِسَالَةْ تْسَالُونِيكِي التَّانِيَّة
       - تسالونيكي التانية
       - 2تسالونيكي
   - osis:
       - osis: 1Tim
         before: *first
-    texts:
-      - تِيمُوتَاوُسْ اللّْوّْلَى
-      - تي
-  - osis: 1Tim
-    texts:
-      - تيموثاوس الأولى
-      - 1تيموتاوس
-  - osis:
       - osis: 2Tim
         before: *second
     texts:
-      - تِيمُوتَاوُسْ التَّانِيَّة
       - تي
+  - osis: 1Tim
+    texts:
+      - رِسَالَةْ تِيمُوتَاوُسْ اللّْوّْلَى
+      - تيموثاوس الأولى
+      - 1تيموتاوس
   - osis: 2Tim
     texts:
+      - رِسَالَةْ تِيمُوتَاوُسْ التَّانِيَّة
       - تيموثاوس التانية
       - 2تيموتاوس
   - osis: Titus

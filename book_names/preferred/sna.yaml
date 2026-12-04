@@ -73,7 +73,7 @@ default:
     short: Dhan
   DanGr:
     long: Dhanieri g
-    short: Dhang
+    short: Dhag
   Deut:
     long: Dhuteronomi
     short: Kut
@@ -188,9 +188,6 @@ default:
   Phlm:
     long: Firimoni
     short: Fir
-  PrAzar:
-    long: Dhanierig
-    short: Dhag
   Prov:
     long: Tsumo
     short: Tsu

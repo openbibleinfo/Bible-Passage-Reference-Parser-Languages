@@ -5,6 +5,7 @@ import YAML from "yaml";
 import { fileURLToPath } from "url";
 import { bcv_parser } from "bible-passage-reference-parser/esm/bcv_parser.js";
 import { fileBaseToLangCode, langCodeToFileBase } from "./lang_code_utils";
+import { applyLanguageOverridesFile } from "./overrides";
 
 type UnknownRecord = Record<string, unknown>;
 type Lines = string[];
@@ -16,6 +17,8 @@ type CustomTest = {
   text: string;
   osis: string;
   it?: string;
+  // Optional [start, end] position of each reference found in `text`.
+  indices?: number[][];
 };
 
 type TranslationRow = {
@@ -106,6 +109,20 @@ function addExpectationMethod(lines: Lines, sample: string, method: string, expe
   lines.push(`\t\texpect(p.parse(${JSON.stringify(sample)}).${method}()).toEqual(${expectedLiteral});`);
 }
 
+// A name matched short (say, without its leading article or closing mark) still gives the right OSIS, so only a position check catches it: the reported range has to cover the whole reference.
+function addPositionSpec(lines: Lines, title: string, samples: string[]): void {
+  lines.push(`\tit(${JSON.stringify(title)}, () => {`);
+  lines.push("\t\tconst samples = [");
+  for (const sample of samples) {
+    lines.push(`\t\t\t${JSON.stringify(sample)},`);
+  }
+  lines.push("\t\t];");
+  lines.push("\t\tfor (const text of samples) {");
+  lines.push("\t\t\texpect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);");
+  lines.push("\t\t}");
+  lines.push("\t});");
+}
+
 function buildBookBlock(
   langCode: string,
   osisList: string[],
@@ -115,7 +132,7 @@ function buildBookBlock(
   const label = osisList.join(",");
   const expected = `${osisList[0]}.1.1`;
   const lines: Lines = [];
-  let assertionCount = 0;
+  const samples: string[] = [];
   lines.push(`describe("Localized book ${label} (${langCode})", () => {`);
   addParserBoilerplate(lines);
   lines.push(`\tit("should handle book: ${label} (${langCode})", () => {`);
@@ -135,15 +152,16 @@ function buildBookBlock(
       if (seen.has(key)) continue;
       seen.add(key);
       addExpectation(lines, sample, expected);
-      assertionCount += 1;
+      samples.push(sample);
     }
   }
 
-  if (assertionCount === 0) {
+  if (samples.length === 0) {
     return [];
   }
 
   lines.push("\t});");
+  addPositionSpec(lines, `should report the position of the whole reference: ${label} (${langCode})`, samples);
   lines.push("});");
   return lines;
 }
@@ -161,6 +179,9 @@ function toCustomTests(value: unknown): CustomTest[] {
     if (typeof row.it === "string") {
       item.it = row.it;
     }
+    if (Array.isArray(row.indices) && row.indices.every((pair) => Array.isArray(pair) && pair.length === 2 && pair.every((n) => typeof n === "number"))) {
+      item.indices = row.indices as number[][];
+    }
     out.push(item);
   }
   return out;
@@ -168,29 +189,30 @@ function toCustomTests(value: unknown): CustomTest[] {
 
 function addCustomTests(lines: Lines, langCode: string, customTests: CustomTest[]): void {
   if (!customTests || customTests.length === 0) return;
-  const grouped: CustomTest[] = [];
+  // One suite for all custom tests, with one spec per distinct `it` name (Jasmine rejects duplicate suite and spec names).
+  const testsByName = new Map<string, CustomTest[]>();
   for (const test of customTests) {
-    if (test.it && typeof test.it === "string") {
-      lines.push(`describe("Custom tests (${langCode})", () => {`);
-      addParserBoilerplate(lines);
-      lines.push(`\tit(${JSON.stringify(test.it)}, () => {`);
-      addExpectation(lines, test.text, test.osis);
-      lines.push("\t});");
-      lines.push("});");
+    const name = test.it && typeof test.it === "string" ? test.it : "should handle custom tests";
+    const existing = testsByName.get(name);
+    if (existing) {
+      existing.push(test);
     } else {
-      grouped.push(test);
+      testsByName.set(name, [test]);
     }
   }
-  if (grouped.length > 0) {
-    lines.push(`describe("Custom tests (${langCode})", () => {`);
-    addParserBoilerplate(lines);
-    lines.push("\tit(\"should handle custom tests\", () => {");
-    for (const test of grouped) {
+  lines.push(`describe("Custom tests (${langCode})", () => {`);
+  addParserBoilerplate(lines);
+  for (const [name, tests] of testsByName) {
+    lines.push(`\tit(${JSON.stringify(name)}, () => {`);
+    for (const test of tests) {
       addExpectation(lines, test.text, test.osis);
+      if (test.indices) {
+        lines.push(`\t\texpect(p.parse(${JSON.stringify(test.text)}).osis_and_indices().map((found) => found.indices)).toEqual(${JSON.stringify(test.indices)});`);
+      }
     }
     lines.push("\t});");
-    lines.push("});");
   }
+  lines.push("});");
 }
 
 function getVariableTexts(value: unknown): string[] {
@@ -247,7 +269,8 @@ function addMiscTests(
   langCode: string,
   mergedData: MergedData,
   namesData: unknown,
-  supports: SupportsCandidate
+  supports: SupportsCandidate,
+  declaredVariables: Set<string>
 ): void {
   const vars = mergedData.variables ?? {};
   const to = getVariableTexts(vars.to).slice(0, 6);
@@ -259,16 +282,40 @@ function addMiscTests(
   const next = getVariableTexts(vars.next).slice(0, 6);
   const translations = parseTranslationRows(mergedData.translations ?? []).slice(0, 20);
 
-  const addSection = (label: string, candidates: Candidate[]): void => {
+  // The sample sentences use these OSIS abbreviations as book names; a language that doesn't accept them can't run the sample at all.
+  const sampleBookPattern = /\b(?:Titus|Matt|Phlm|Exod|Ps|Rev|Jude|Gen|Lev)\b/g;
+  const knowsSampleBooks = (candidate: Candidate): boolean => {
+    const sampleBooks = [...new Set(candidate.sample.match(sampleBookPattern) ?? [])];
+    return sampleBooks.every((book) => supports({ sample: `${book} 1:1`, expected: `${book}.1.1` }));
+  };
+  // A sample the built language doesn't pass is normally left out: the tokens inherited from the shared defaults are English and don't suit every language. But when the language's own data declares the token (`variable`), the test is required, so a build that breaks the token fails its spec instead of quietly losing the test.
+  const addSection = (label: string, candidates: Candidate[], variable?: string): void => {
     if (!candidates || candidates.length === 0) return;
-    const valid = candidates.filter((candidate) => supports(candidate));
+    const required = variable !== undefined && declaredVariables.has(variable);
+    const valid: Candidate[] = [];
+    for (const candidate of candidates) {
+      if (supports(candidate)) {
+        valid.push(candidate);
+        continue;
+      }
+      if (!required || !knowsSampleBooks(candidate)) continue;
+      // A token can double as a book abbreviation in another case (Italian "ecc" and "Ecc"). Such a token is only expected to work when book names are case-sensitive, so test it that way; anything else is tested as is, and fails.
+      const caseSensitive = { ...candidate, setup: { ...(candidate.setup ?? {}), case_sensitive: "books" } } as Candidate;
+      valid.push(supports(caseSensitive) ? caseSensitive : candidate);
+    }
     if (valid.length === 0) return;
     lines.push(`describe(${JSON.stringify(`Parser helper ${label}`)}, () => {`);
     addParserBoilerplate(lines);
     lines.push(`\tit(${JSON.stringify(label)}, () => {`);
+    let hasCustomOptions = false;
     for (const candidate of valid) {
       if (candidate.setup) {
         lines.push(`\t\tp.set_options(${JSON.stringify({ ...BASE_PARSER_OPTIONS, ...candidate.setup })});`);
+        hasCustomOptions = true;
+      } else if (hasCustomOptions) {
+        // Don't let one sample's options leak into the next.
+        lines.push(`\t\tp.set_options(${JSON.stringify(BASE_PARSER_OPTIONS)});`);
+        hasCustomOptions = false;
       }
       if (candidate.method === "osis_and_translations") {
         addExpectationMethod(lines, candidate.sample, "osis_and_translations", candidate.expectedLiteral);
@@ -284,36 +331,36 @@ function addMiscTests(
     { sample: `Titus 1:1 ${token} 2`, expected: "Titus.1.1-Titus.1.2" },
     { sample: `Matt 1${token}2`, expected: "Matt.1-Matt.2" },
     { sample: `Phlm 2 ${token} 3`, expected: "Phlm.1.2-Phlm.1.3" }
-  ])));
+  ])), "to");
 
   addSection(`should handle chapters (${langCode})`, chapter.flatMap((token): StandardCandidate[] => ([
     { sample: `Titus 1:1, ${token} 2`, expected: "Titus.1.1,Titus.2" },
     { sample: `Matt 3:4 ${token} 6`, expected: "Matt.3.4,Matt.6" }
-  ])));
+  ])), "chapter");
 
   addSection(`should handle verses (${langCode})`, verse.flatMap((token): StandardCandidate[] => ([
     { sample: `Exod 1:1 ${token} 3`, expected: "Exod.1.1,Exod.1.3" },
     { sample: `Phlm ${token} 6`, expected: "Phlm.1.6" }
-  ])));
+  ])), "verse");
 
   addSection(`should handle 'and' (${langCode})`, and.flatMap((token): StandardCandidate[] => ([
     { sample: `Exod 1:1 ${token} 3`, expected: "Exod.1.1,Exod.1.3" },
     { sample: `Phlm 2 ${token} 6`, expected: "Phlm.1.2,Phlm.1.6" }
-  ])));
+  ])), "and");
 
   addSection(`should handle titles (${langCode})`, title.flatMap((token): StandardCandidate[] => ([
     { sample: `Ps 3 ${token}, 4:2, 5:${token}`, expected: "Ps.3.1,Ps.4.2,Ps.5.1" }
-  ])));
+  ])), "title");
 
   addSection(`should handle 'ff' (${langCode})`, ff.flatMap((token): StandardCandidate[] => ([
     { sample: `Rev 3${token}, 4:2${token}`, expected: "Rev.3-Rev.22,Rev.4.2-Rev.4.11" }
-  ])));
+  ])), "ff");
 
   addSection(`should handle 'next' (${langCode})`, next.flatMap((token): StandardCandidate[] => ([
     { sample: `Rev 3:1${token}, 4:2${token}`, expected: "Rev.3.1-Rev.3.2,Rev.4.2-Rev.4.3" },
     { sample: `Jude 1${token}, 2${token}`, expected: "Jude.1.1-Jude.1.2,Jude.1.2-Jude.1.3" },
     { sample: `Gen 1:31${token}`, expected: "Gen.1.31-Gen.2.1" }
-  ])));
+  ])), "next");
 
   addSection(`should handle translations (${langCode})`, translations.map((tr): TranslationCandidate => ({
     sample: `Lev 1 (${tr.text})`,
@@ -379,9 +426,10 @@ function addPreferredTests(
   const entries: Array<{ osis: string; name: string }> = [];
   for (const [osis, names] of preferredNames.entries()) {
     if (!allowedOsis.has(osis)) continue;
-    const existing = existingNamesByOsis.get(osis) ?? new Set<string>();
+    // Compare in NFC: the generated name lists are composed, but preferred names may not be.
+    const existing = new Set<string>([...(existingNamesByOsis.get(osis) ?? [])].map((value) => value.normalize("NFC")));
     for (const name of names) {
-      if (!existing.has(name)) {
+      if (!existing.has(name.normalize("NFC"))) {
         entries.push({ osis, name });
       }
     }
@@ -395,6 +443,7 @@ function addPreferredTests(
     addExpectation(lines, `${entry.name} 1:1`, `${entry.osis}.1.1`);
   }
   lines.push("\t});");
+  addPositionSpec(lines, `should report the position of the whole reference for preferred book names (${langCode})`, entries.map((entry) => `${entry.name} 1:1`));
   lines.push("});");
 }
 
@@ -446,6 +495,12 @@ async function loadLangYaml(dataPath: string): Promise<{ dataFileExists: boolean
     const dataRaw = await fs.readFile(dataPath, "utf8");
     const parsed = YAML.parse(dataRaw) as unknown;
     const langYaml = isRecord(parsed) ? parsed : {};
+    // Same hand-maintained overrides the build applies, so their tests and options are seen here too. Errors in the file are reported by the build.
+    try {
+      await applyLanguageOverridesFile(langYaml, path.dirname(dataPath), path.basename(dataPath, ".yaml"));
+    } catch (error) {
+      console.warn(String(error));
+    }
     return {
       dataFileExists: true,
       customTests: toCustomTests(langYaml.tests),
@@ -558,6 +613,8 @@ async function main(): Promise<void> {
     lines.push("");
 
     if (Array.isArray(data)) {
+      // The same OSIS list can appear in several entries; merge them so each book gets one suite (Jasmine rejects duplicate suite names).
+      const textsByLabel = new Map<string, { osisList: string[]; texts: unknown[] }>();
       for (const entry of data) {
         if (!isBookNameEntry(entry)) continue;
         const osisList = Array.isArray(entry.osis) ? entry.osis.map(String) : [String(entry.osis)];
@@ -565,6 +622,15 @@ async function main(): Promise<void> {
           continue;
         }
         const texts = Array.isArray(entry.texts) ? entry.texts : [];
+        const label = osisList.join(",");
+        const existing = textsByLabel.get(label);
+        if (existing) {
+          existing.texts.push(...texts);
+        } else {
+          textsByLabel.set(label, { osisList, texts: [...texts] });
+        }
+      }
+      for (const { osisList, texts } of textsByLabel.values()) {
         const block = buildBookBlock(langCode, osisList, texts, shouldIncludeSample);
         lines.push(...block);
       }
@@ -574,7 +640,7 @@ async function main(): Promise<void> {
     addPreferredTests(lines, langCode, preferredNames, existingNamesByOsis, allowedOsis);
 
     if (!isCrossLike && langModule) {
-      addMiscTests(lines, langCode, mergedData, data, makeSupportCheck(langModule));
+      addMiscTests(lines, langCode, mergedData, data, makeSupportCheck(langModule), new Set(Object.keys(isRecord(langYaml.variables) ? langYaml.variables : {})));
     }
 
     addCustomTests(lines, langCode, customTests);

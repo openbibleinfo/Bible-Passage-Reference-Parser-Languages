@@ -1,72 +1,72 @@
 default:
   1Cor:
-    long: 1 Ɓakɔlítɔ
+    long: 1 Ɓakɔlítɔ
     short: 1 Ɓkt
   1John:
-    long: 1 Yoáni
-    short: 1 Yoá
+    long: 1 Yoáni
+    short: 1 Yoá
   1Pet:
     long: 1 Pɛ́tɛɛ
     short: 1 Pɛ́t
   1Thess:
-    long: 1 Ɓatɛsalɔníka
+    long: 1 Ɓatɛsalɔníka
     short: 1 Ɓts
   1Tim:
     long: 1 Timɔtɛ́ɔ
     short: 1 Tim
   2Cor:
-    long: 2 Ɓakɔlítɔ
+    long: 2 Ɓakɔlítɔ
     short: 2 Ɓkt
   2John:
-    long: 2 Yoáni
-    short: 2 Yoá
+    long: 2 Yoáni
+    short: 2 Yoá
   2Pet:
     long: 2 Pɛ́tɛɛ
     short: 2 Pɛ́t
   2Thess:
-    long: 2 Ɓatɛsalɔníka
+    long: 2 Ɓatɛsalɔníka
     short: 2 Ɓts
   2Tim:
     long: 2 Timɔtɛ́ɔ
     short: 2 Tim
   3John:
-    long: 3 Yoáni
-    short: 3 Yoá
+    long: 3 Yoáni
+    short: 3 Yoá
   Acts:
-    long: Ekuma á ɓateki
+    long: Ekuma á ɓateki
     short: Eku
   Col:
-    long: Ɓakɔlɔsái
+    long: Ɓakɔlɔsái
     short: Ɓks
   Eph:
     long: Ɓaɛphɛ́sɔ
     short: Ɓɛph
   Gal:
-    long: Ɓagalatía
+    long: Ɓagalatía
     short: Ɓgt
   Heb:
-    long: Ɓaɛbulanía
+    long: Ɓaɛbulanía
     short: Ɓɛb
   Jas:
     long: Yakɔ́ɓɔ
     short: Yak
   John:
-    long: Yoáni
-    short: Yoá
+    long: Yoáni
+    short: Yoá
   Jude:
-    long: Yúda
-    short: Yúd
+    long: Yúda
+    short: Yúd
   Luke:
-    long: Lóka
-    short: Lók
+    long: Lóka
+    short: Lók
   Mark:
-    long: Málikɔ
+    long: Málikɔ
     short: Mkɔ
   Matt:
-    long: Matáyɔ
+    long: Matáyɔ
     short: Mat
   Phil:
-    long: Ɓaphilípi
+    long: Ɓaphilípi
     short: Ɓph
   Phlm:
     long: Philɛmɔ́nɔ
@@ -78,5 +78,5 @@ default:
     long: Ɓalɔ́ma
     short: Ɓlm
   Titus:
-    long: Títɔ
+    long: Títɔ
     short: Tit

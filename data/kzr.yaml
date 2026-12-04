@@ -1,8 +1,3 @@
-variables:
-  first: &first
-    - Mbete
-  second: &second
-    - Mbete
 books:
   - osis: Rev
     texts:
@@ -44,21 +39,13 @@ books:
     texts:
       - Mbete Rɔmri
       - Rɔm
-  - osis:
-      - osis: 1Cor
-        before: *first
-    texts:
-      - 1 Kɔrenteri
   - osis: 1Cor
     texts:
+      - Mbete 1 Kɔrenteri
       - 1Kɔ
-  - osis:
-      - osis: 2Cor
-        before: *second
-    texts:
-      - 2 Kɔrenteri
   - osis: 2Cor
     texts:
+      - Mbete 2 Kɔrenteri
       - 2Kɔ
   - osis: Col
     texts:
@@ -76,37 +63,21 @@ books:
     texts:
       - Mbete Filipiri
       - Fil
-  - osis:
-      - osis: 1Thess
-        before: *first
-    texts:
-      - 1 Tesaloniri
   - osis: 1Thess
     texts:
+      - Mbete 1 Tesaloniri
       - 1Ts
-  - osis:
-      - osis: 2Thess
-        before: *second
-    texts:
-      - 2 Tesaloniri
   - osis: 2Thess
     texts:
+      - Mbete 2 Tesaloniri
       - 2Ts
-  - osis:
-      - osis: 1Tim
-        before: *first
-    texts:
-      - 1 Timote
   - osis: 1Tim
     texts:
+      - Mbete 1 Timote
       - 1Ti
-  - osis:
-      - osis: 2Tim
-        before: *second
-    texts:
-      - 2 Timote
   - osis: 2Tim
     texts:
+      - Mbete 2 Timote
       - 2Ti
   - osis: Titus
     texts:
@@ -124,21 +95,13 @@ books:
     texts:
       - Mbete Zak
       - Zak
-  - osis:
-      - osis: 1Pet
-        before: *first
-    texts:
-      - 1 Piyer
   - osis: 1Pet
     texts:
+      - Mbete 1 Piyer
       - 1Pr
-  - osis:
-      - osis: 2Pet
-        before: *second
-    texts:
-      - 2 Piyer
   - osis: 2Pet
     texts:
+      - Mbete 2 Piyer
       - 2Pr
   - osis: Jude
     texts:

@@ -37,16 +37,12 @@
     - 1. John
     - I John
     - I. John
-    - Munra John
-    - Munra. John
 - osis: 2John
   texts:
     - 2 John
     - 2. John
     - II John
     - II. John
-    - Munra John
-    - Munra. John
 - osis: John
   texts:
     - John
@@ -60,32 +56,22 @@
     - Rom
 - osis: 1Cor
   texts:
-    - 1 ta Korinth I
     - 1 Kor
-    - 1. ta Korinth I
     - 1. Kor
-    - I ta Korinth I
     - I Kor
-    - I. ta Korinth I
     - I. Kor
-    - Munra ta Korinth I
-    - Munra Kor
-    - Munra. ta Korinth I
-    - Munra. Kor
 - osis: 2Cor
   texts:
-    - 2 ta Korinth II
     - 2 Kor
-    - 2. ta Korinth II
     - 2. Kor
-    - II ta Korinth II
     - II Kor
-    - II. ta Korinth II
     - II. Kor
+- osis: 1Cor
+  texts:
+    - Munra ta Korinth I
+- osis: 2Cor
+  texts:
     - Munra ta Korinth II
-    - Munra Kor
-    - Munra. ta Korinth II
-    - Munra. Kor
 - osis: Col
   texts:
     - Munra ta Kolose
@@ -104,48 +90,34 @@
     - Philip
 - osis: 1Thess
   texts:
-    - 1 ta Thesalonika I
     - 1 Thess
-    - 1. ta Thesalonika I
     - 1. Thess
-    - I ta Thesalonika I
     - I Thess
-    - I. ta Thesalonika I
     - I. Thess
-    - Munra ta Thesalonika I
-    - Munra Thess
-    - Munra. ta Thesalonika I
-    - Munra. Thess
 - osis: 2Thess
   texts:
-    - 2 ta Thesalonika II
     - 2 Thess
-    - 2. ta Thesalonika II
     - 2. Thess
-    - II ta Thesalonika II
     - II Thess
-    - II. ta Thesalonika II
     - II. Thess
+- osis: 1Thess
+  texts:
+    - Munra ta Thesalonika I
+- osis: 2Thess
+  texts:
     - Munra ta Thesalonika II
-    - Munra Thess
-    - Munra. ta Thesalonika II
-    - Munra. Thess
 - osis: 1Tim
   texts:
     - 1 Tim
     - 1. Tim
     - I Tim
     - I. Tim
-    - Munra Tim
-    - Munra. Tim
 - osis: 2Tim
   texts:
     - 2 Tim
     - 2. Tim
     - II Tim
     - II. Tim
-    - Munra Tim
-    - Munra. Tim
 - osis: 1Tim
   texts:
     - Mun i Timothe I
@@ -173,16 +145,12 @@
     - 1. Peter
     - I Peter
     - I. Peter
-    - Munra Peter
-    - Munra. Peter
 - osis: 2Pet
   texts:
     - 2 Peter
     - 2. Peter
     - II Peter
     - II. Peter
-    - Munra Peter
-    - Munra. Peter
 - osis: Jude
   texts:
     - Juda

@@ -1,36 +1,36 @@
 default:
   1Cor:
-    long: Korɛ̃ntitaamba sɛbɛdĩɛlãŋo.
+    long: Korɛ̃ntitaamba sɛbɛdĩɛlãŋo.
     short: 1Ko.
   1John:
-    long: Nsãa dĩɛ.
+    long: Nsãa dĩɛ.
     short: 1Ns.
   1Pet:
-    long: Piɛr dĩɛ.
+    long: Piɛr dĩɛ.
     short: 1Pi.
   1Thess:
-    long: Tesaloniketaamba sɛbɛdĩɛlãŋo
+    long: Tesaloniketaamba sɛbɛdĩɛlãŋo
     short: 1Te.
   1Tim:
-    long: Timote sɛbɛdĩɛlãŋo
+    long: Timote sɛbɛdĩɛlãŋo
     short: 1Ti.
   2Cor:
-    long: Korɛ̃ntitaamba sɛbɛhãalĩŋo
+    long: Korɛ̃ntitaamba sɛbɛhãalĩŋo
     short: 2Ko.
   2John:
-    long: Nsãa hãa.
+    long: Nsãa hãa.
     short: 2Ns.
   2Pet:
-    long: Piɛr hãa.
+    long: Piɛr hãa.
     short: 2Pi.
   2Thess:
-    long: Tesaloniketaamba sɛbɛhãalĩŋo
+    long: Tesaloniketaamba sɛbɛhãalĩŋo
     short: 2Te.
   2Tim:
-    long: Timote sɛbɛhãalĩŋo
+    long: Timote sɛbɛhãalĩŋo
     short: 2Ti.
   3John:
-    long: Nsãa siɛ.
+    long: Nsãa siɛ.
     short: 3Ns.
   Acts:
     long: Pɔpuɔr.
@@ -51,7 +51,7 @@ default:
     long: Sake
     short: Sak.
   John:
-    long: Nsãa
+    long: Nsãa
     short: Nsa.
   Jude:
     long: Yuda
@@ -72,7 +72,7 @@ default:
     long: Filemɔ sɛbɛ
     short: Fil.
   Rev:
-    long: Ãmpigãama
+    long: Ãmpigãama
     short: Amp.
   Rom:
     long: Ɔrɔmutaamba sɛbɛ

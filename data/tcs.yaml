@@ -1,10 +1,3 @@
-variables:
-  first: &first
-    - Leta
-    - Namba
-  second: &second
-    - Leta
-    - Namba
 books:
   - osis: Gen
     texts:
@@ -32,16 +25,12 @@ books:
     texts:
       - Luk tokbaut Zizas
       - Luk
-  - osis:
-      - osis: 1John
-        before: *first
+  - osis: 1John
     texts:
-      - 1 leta prom Zon
-  - osis:
-      - osis: 2John
-        before: *second
+      - Namba 1 leta prom Zon
+  - osis: 2John
     texts:
-      - 2 leta prom Zon
+      - Namba 2 leta prom Zon
   - osis: 3John
     texts:
       - Namba 3 leta prom Zon
@@ -56,18 +45,14 @@ books:
   - osis: Rom
     texts:
       - Leta po Sos blo Rom
-  - osis:
-      - osis: 1Cor
-        before: *first
+  - osis: 1Cor
     texts:
-      - 1 leta po Sos blo Korint
-      - 1 po Korint
-  - osis:
-      - osis: 2Cor
-        before: *second
+      - Namba 1 leta po Sos blo Korint
+      - Leta 1 po Korint
+  - osis: 2Cor
     texts:
-      - 2 leta po Sos blo Korint
-      - 2 po Korint
+      - Namba 2 leta po Sos blo Korint
+      - Leta 2 po Korint
   - osis: Col
     texts:
       - Leta po Sos blo Kolosi
@@ -81,26 +66,18 @@ books:
   - osis: Phil
     texts:
       - Leta po Sos blo Pilipi
-  - osis:
-      - osis: 1Thess
-        before: *first
+  - osis: 1Thess
     texts:
-      - 1 leta po Sos blo Tesalonika
-  - osis:
-      - osis: 2Thess
-        before: *second
+      - Namba 1 leta po Sos blo Tesalonika
+  - osis: 2Thess
     texts:
-      - 2 leta po Sos blo Tesalonika
-  - osis:
-      - osis: 1Tim
-        before: *first
+      - Namba 2 leta po Sos blo Tesalonika
+  - osis: 1Tim
     texts:
-      - 1 leta po Timoti
-  - osis:
-      - osis: 2Tim
-        before: *second
+      - Namba 1 leta po Timoti
+  - osis: 2Tim
     texts:
-      - 2 leta po Timoti
+      - Namba 2 leta po Timoti
   - osis: Titus
     texts:
       - Leta po Taitas
@@ -113,18 +90,14 @@ books:
   - osis: Jas
     texts:
       - Leta prom Zemes
-  - osis:
-      - osis: 1Pet
-        before: *first
+  - osis: 1Pet
     texts:
-      - 1 leta prom Pita
-      - 1 prom Pita
-  - osis:
-      - osis: 2Pet
-        before: *second
+      - Namba 1 leta prom Pita
+      - Leta 1 prom Pita
+  - osis: 2Pet
     texts:
-      - 2 leta prom Pita
-      - 2 prom Pita
+      - Namba 2 leta prom Pita
+      - Leta 2 prom Pita
   - osis: Jude
     texts:
       - Leta prom Zud

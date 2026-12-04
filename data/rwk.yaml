@@ -1,10 +1,8 @@
 variables:
   first: &first
     - "1"
-    - Barua
   second: &second
     - "2"
-    - Barua
 books:
   - osis: Rev
     texts:
@@ -22,6 +20,12 @@ books:
     texts:
       - Luka
       - Luk
+  - osis: 1John
+    texts:
+      - Barua ya Yohane ya mbele
+  - osis: 2John
+    texts:
+      - Barua ya Yohane ya kavili
   - osis: 3John
     texts:
       - Barua ya Yohane ya kararu
@@ -29,14 +33,9 @@ books:
   - osis:
       - osis: 1John
         before: *first
-    texts:
-      - ya Yohane ya mbele
-      - Yoh
-  - osis:
       - osis: 2John
         before: *second
     texts:
-      - ya Yohane ya kavili
       - Yoh
   - osis: John
     texts:
@@ -53,15 +52,16 @@ books:
   - osis:
       - osis: 1Cor
         before: *first
-    texts:
-      - ya Vakorinto ya mbele
-      - Vakor
-  - osis:
       - osis: 2Cor
         before: *second
     texts:
-      - ya Vakorinto ya kavili
       - Vakor
+  - osis: 1Cor
+    texts:
+      - Barua ya Vakorinto ya mbele
+  - osis: 2Cor
+    texts:
+      - Barua ya Vakorinto ya kavili
   - osis: Col
     texts:
       - Barua ya Vakolosai
@@ -81,29 +81,28 @@ books:
   - osis:
       - osis: 1Thess
         before: *first
-    texts:
-      - ya Vatesalonike ya mbele
-      - Vat
-  - osis:
       - osis: 2Thess
         before: *second
     texts:
-      - ya Vatesalonike ya kavili
       - Vat
-  - osis:
-      - osis: 1Tim
-        before: *first
+  - osis: 1Thess
     texts:
-      - ya Timoteo ya mbele
+      - Barua ya Vatesalonike ya mbele
+  - osis: 2Thess
+    texts:
+      - Barua ya Vatesalonike ya kavili
   - osis: 1Tim
     texts:
+      - Barua ya Timoteo ya mbele
       - 1Tim
   - osis:
       - osis: 2Tim
         before: *second
     texts:
-      - ya Timoteo ya kavili
       - Tim
+  - osis: 2Tim
+    texts:
+      - Barua ya Timoteo ya kavili
   - osis: Titus
     texts:
       - Barua ya Tito
@@ -120,20 +119,18 @@ books:
     texts:
       - Barua ya Yakobo
       - Yak
-  - osis:
-      - osis: 1Pet
-        before: *first
-    texts:
-      - ya Petiro ya mbele
   - osis: 1Pet
     texts:
+      - Barua ya Petiro ya mbele
       - 1Pet
   - osis:
       - osis: 2Pet
         before: *second
     texts:
-      - ya Petiro ya kavili
       - Pet
+  - osis: 2Pet
+    texts:
+      - Barua ya Petiro ya kavili
   - osis: Jude
     texts:
       - Barua ya Yuda

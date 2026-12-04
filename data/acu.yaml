@@ -60,7 +60,6 @@ books:
       - osis: 1Kgs
         before: *first
     texts:
-      - y 2 Reyes; 1 y 2 Crónicas
       - Rey
   - osis: Ezra
     texts:

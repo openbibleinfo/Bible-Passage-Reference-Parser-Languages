@@ -21,8 +21,10 @@ default:
     long: 1 Tesalonaika
     short: 1 Te
   1Tim:
-    long: 2 Timoti
     short: 1 Ti
+  2Tim:
+    long: 2 Timoti
+    short: 2 Ti
   2Chr:
     long: Tuni Bidi Dabego Po Elalubo Buku Si
     short: 2 Sto
@@ -44,14 +46,10 @@ default:
   2Thess:
     long: 2 Tesalonaika
     short: 2 Te
-  2Tim:
-    long: 2 Timoti
-    short: 2 Ti
   3John:
-    long: 2 Jon
     short: 3 Jn
   Acts:
-    long: Godigo Sęba Tagala Palai Bidigo Po
+    long: Godigo Sęba Tagala Palai Bidigo Po
     short: Tpi
   Amos:
     long: Amos
@@ -135,7 +133,7 @@ default:
     long: Te We Bidi Dabego Jerusalem Hagede Gela Wali
     short: Gel
   Lev:
-    long: Pris Sę Ebo Bomai Po
+    long: Pris Sę Ebo Bomai Po
     short: Prs
   Luke:
     long: Luk
@@ -171,13 +169,13 @@ default:
     long: Filemon
     short: Flm
   Prov:
-    long: Bugagia Bidibo Kolesagade Po Asęai Buku
+    long: Bugagia Bidibo Kolesagade Po Asęai Buku
     short: Pro
   Ps:
-    long: Godigo Nogi Ugwaba Sabo Tęąbi Po Wabo Buku Dabe
+    long: Godigo Nogi Ugwaba Sabo Tęąbi Po Wabo Buku Dabe
     short: Tib
   Rev:
-    long: Kraisgo Geme Dualali Sę Pedelabo Po Jonbolo Ola Mani
+    long: Kraisgo Geme Dualali Sę Pedelabo Po Jonbolo Ola Mani
     short: Ped
   Rom:
     long: Rom

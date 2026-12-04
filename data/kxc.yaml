@@ -1,8 +1,3 @@
-variables:
-  first: &first
-    - Mataafa
-  second: &second
-    - Mataafa
 books:
   - osis: Gen
     texts:
@@ -48,53 +43,29 @@ books:
     texts:
       - Xuuma Issayyaasi
       - Issa
-  - osis:
-      - osis: 1Sam
-        before: *first
-    texts:
-      - Saamu'eeli a paayyota
   - osis: 1Sam
     texts:
+      - Mataafa Saamu'eeli a paayyota
       - Saamu a 1ta
-  - osis:
-      - osis: 2Sam
-        before: *second
-    texts:
-      - Saamu'eeli a lammatta
   - osis: 2Sam
     texts:
+      - Mataafa Saamu'eeli a lammatta
       - Saamu a 2ta
-  - osis:
-      - osis: 1Kgs
-        before: *first
-    texts:
-      - a Nuqussa a paayyota
   - osis: 1Kgs
     texts:
+      - Mataafa a Nuqussa a paayyota
       - nuqu a 1ta
-  - osis:
-      - osis: 2Kgs
-        before: *second
-    texts:
-      - a Nuqussa a lammatta
   - osis: 2Kgs
     texts:
+      - Mataafa a Nuqussa a lammatta
       - nuqu a 2ta
-  - osis:
-      - osis: 1Chr
-        before: *first
-    texts:
-      - Otoowwa a paayyota
   - osis: 1Chr
     texts:
+      - Mataafa Otoowwa a paayyota
       - otoo a 1ta
-  - osis:
-      - osis: 2Chr
-        before: *second
-    texts:
-      - Otoowwa a lammatta
   - osis: 2Chr
     texts:
+      - Mataafa Otoowwa a lammatta
       - otoo a 2ta
   - osis: Ezra
     texts:

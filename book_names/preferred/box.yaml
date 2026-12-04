@@ -1,39 +1,34 @@
 default:
   1Cor:
-    long: Korɛntesa nín-yání
+    long: Korɛntesa nín-yání
     short: 1Kor.
   1John:
-    long: Zãn nín-yání
-    short: Zã.
+    long: Zãn nín-yání
   1Pet:
-    long: Piɛre nín-yání
-    short: Piɛ.
+    long: Piɛre nín-yání
   1Thess:
-    long: Tesaloniikisa nín-yání
+    long: Tesaloniikisa nín-yání
     short: 1Tes.
   1Tim:
-    long: Timɔtee nín-yání
+    long: Timɔtee nín-yání
     short: 1Tim.
   2Cor:
-    long: Korɛntesa ɲun níi
+    long: Korɛntesa ɲun níi
     short: 2Kor.
   2John:
-    long: Zãn ɲun níi
-    short: Zã.
+    long: Zãn ɲun níi
   2Pet:
-    long: Piɛre ɲun níi
-    short: Piɛ.
+    long: Piɛre ɲun níi
   2Thess:
-    long: Tesaloniikisa ɲun níi
+    long: Tesaloniikisa ɲun níi
     short: 2Tes.
   2Tim:
-    long: Timɔtee ɲun níi
+    long: Timɔtee ɲun níi
     short: 2Tim.
   3John:
-    long: Zãn tĩn níi
-    short: Zã.
+    long: Zãn tĩn níi
   Acts:
-    long: Bè-wénia
+    long: Bè-wénia
     short: Bwn.
   Col:
     long: Koloosisa
@@ -51,8 +46,8 @@ default:
     long: Zaaki
     short: Zaa.
   John:
-    long: Zãn
-    short: Zãn.
+    long: Zãn
+    short: Zãn.
   Jude:
     long: Zude
     short: Zud.
@@ -72,8 +67,8 @@ default:
     long: Filemɔn
     short: Fil.
   Rev:
-    long: Bè-sànkanii
-    short: Bè.
+    long: Bè-sànkanii
+    short: Bè.
   Rom:
     long: Oroomusa
     short: Oro.

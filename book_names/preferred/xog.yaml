@@ -190,6 +190,7 @@ default:
     short: Filem
   PrAzar:
     long: Okusaba kwa Azaria
+  SgThree:
     short: Kus 3 Bais
   Prov:
     long: Ensambo

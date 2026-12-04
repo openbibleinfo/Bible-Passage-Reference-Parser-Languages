@@ -1,11 +1,9 @@
 variables:
   first: &first
     - "1"
-    - Ko
   second: &second
     - "2"
     - II
-    - Ko
 books:
   - osis: Gen
     texts:
@@ -65,30 +63,30 @@ books:
   - osis:
       - osis: 1Sam
         before: *first
-    texts:
-      - 1 Sāmiuela
-      - Samuela
-      - Sām
-  - osis:
       - osis: 2Sam
         before: *second
     texts:
-      - 2 Sāmiuela
       - Samuela
       - Sām
+  - osis: 1Sam
+    texts:
+      - Ko 1 Sāmiuela
+  - osis: 2Sam
+    texts:
+      - Ko 2 Sāmiuela
+  - osis: 1Kgs
+    texts:
+      - Ko 1 Tu‘i
+  - osis: 2Kgs
+    texts:
+      - Ko 2 Tu‘i
   - osis:
       - osis: 1Kgs
         before: *first
-    texts:
-      - Koe Gaahi Tu‘i
-      - 1 Tu‘i
-      - Tu‘i
-  - osis:
       - osis: 2Kgs
         before: *second
     texts:
       - Koe Gaahi Tu‘i
-      - 2 Tu‘i
       - Tu‘i
   - osis:
       - osis: 1Chr

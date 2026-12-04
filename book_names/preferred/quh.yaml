@@ -188,8 +188,10 @@ default:
   Phlm:
     long: Filemón
     short: Flm
-  PrAzar:
+  SgThree:
     long: Canto de los tres jóvenes
+  DanGr:
+    long: Daniel Gr
     short: Da
   Prov:
     long: Proverbios
@@ -339,8 +341,6 @@ translations:
       short: Abd.
     Phil:
       short: Fil
-    PrAzar:
-      long: DANIEL Gr
     Prov:
       short: Pr.
     Ps:

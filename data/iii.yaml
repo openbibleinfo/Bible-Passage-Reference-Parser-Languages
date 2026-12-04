@@ -1,8 +1,3 @@
-variables:
-  first: &first
-    - Ţǁ
-  second: &second
-    - Ţǁ
 books:
   - osis: Rev
     texts:
@@ -34,16 +29,12 @@ books:
   - osis: Rom
     texts:
       - Ţǁ Ŭů Ůŧǒ Ŭů ŭǃ Ŷǁ Ŵħǁ Ť̕ Ťŕĺ ųǒ
-  - osis:
-      - osis: 1Cor
-        before: *first
+  - osis: 1Cor
     texts:
-      - Ŭůůŧǒ ŧ̥ Ŭũ Ůť̥ Ŷǁ Ŵħǁ Ť̕ Ťŕĺ Ṳ̙̄ ųǒ
-  - osis:
-      - osis: 2Cor
-        before: *second
+      - Ţǁ Ŭůůŧǒ ŧ̥ Ŭũ Ůť̥ Ŷǁ Ŵħǁ Ť̕ Ťŕĺ Ṳ̙̄ ųǒ
+  - osis: 2Cor
     texts:
-      - Ŭů Ůūǒ ŧ̥ Ŭũ Ůť̥ Ŷǁ Ŵħǁ Ť̕ Ťŕĺ Ț̌ ųǒ
+      - Ţǁ Ŭů Ůūǒ ŧ̥ Ŭũ Ůť̥ Ŷǁ Ŵħǁ Ť̕ Ťŕĺ Ț̌ ųǒ
   - osis: Col
     texts:
       - Ţǁ Ŭů Ůūǒ ŧ̥ Ŭů Ÿ̤ Ŷǁ Ŵħǁ Ť̕ Ťŕĺ ųǒ
@@ -56,26 +47,18 @@ books:
   - osis: Phil
     texts:
       - Ţǁ Ŭů Ůūǒ Ŧǆ Ŭǐ Ţǐ Ŷǁ Ŵħǁ Ť̕ Ťŕĺ ųǒ
-  - osis:
-      - osis: 1Thess
-        before: *first
+  - osis: 1Thess
     texts:
-      - Ŭů Ůūǒ Ťŕũŏ ųŋ Ŭů Ůũ Ū̐ Ŷǁ Ŵħǁ Ť̕ Ťŕĺ Ṳ̙̄ ųǒ
-  - osis:
-      - osis: 2Thess
-        before: *second
+      - Ţǁ Ŭů Ůūǒ Ťŕũŏ ųŋ Ŭů Ůũ Ū̐ Ŷǁ Ŵħǁ Ť̕ Ťŕĺ Ṳ̙̄ ųǒ
+  - osis: 2Thess
     texts:
-      - Ŭů Ůūƪ Ťŕũŏ ųŋ Ŭũ Ůũ Ū̐ Ŷǁ Ŵħǁ Ť̕ Ťŕĺ Ț̌ ųǒ
-  - osis:
-      - osis: 1Tim
-        before: *first
+      - Ţǁ Ŭů Ůūƪ Ťŕũŏ ųŋ Ŭũ Ůũ Ū̐ Ŷǁ Ŵħǁ Ť̕ Ťŕĺ Ț̌ ųǒ
+  - osis: 1Tim
     texts:
-      - Ŭůůūǒ Ťŕũ ŭǑ Ťħǌ Ť̕ Ťŕĺ Ṳ̙̄ ųǒ
-  - osis:
-      - osis: 2Tim
-        before: *second
+      - Ţǁ Ŭůůūǒ Ťŕũ ŭǑ Ťħǌ Ť̕ Ťŕĺ Ṳ̙̄ ųǒ
+  - osis: 2Tim
     texts:
-      - Ŭůůūǒ Ťŕũ ŭǑ Ťħǌ Ť̕ Ťŕĺ Ț̌ ųǒ
+      - Ţǁ Ŭůůūǒ Ťŕũ ŭǑ Ťħǌ Ť̕ Ťŕĺ Ț̌ ųǒ
   - osis: Titus
     texts:
       - Ţǁ Ŭů ŮūǑ Ťŕũ Ť̥Ť̕ Ťŕĺ ųǒ

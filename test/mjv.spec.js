@@ -6,51 +6,87 @@ describe("Localized book Rev (mjv)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Rev (mjv)", () => {
 		expect(p.parse("വെളിപ്പാട് 1:1").osis()).toEqual("Rev.1.1");
 		expect(p.parse("വെളി. 1:1").osis()).toEqual("Rev.1.1");
+	});
+	it("should report the position of the whole reference: Rev (mjv)", () => {
+		const samples = [
+			"വെളിപ്പാട് 1:1",
+			"വെളി. 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
 	});
 });
 describe("Localized book Matt (mjv)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Matt (mjv)", () => {
 		expect(p.parse("മത്തായി 1:1").osis()).toEqual("Matt.1.1");
 		expect(p.parse("മത്താ. 1:1").osis()).toEqual("Matt.1.1");
+	});
+	it("should report the position of the whole reference: Matt (mjv)", () => {
+		const samples = [
+			"മത്തായി 1:1",
+			"മത്താ. 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
 	});
 });
 describe("Localized book Mark (mjv)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Mark (mjv)", () => {
 		expect(p.parse("മരുക്കോശ് 1:1").osis()).toEqual("Mark.1.1");
 		expect(p.parse("മരു. 1:1").osis()).toEqual("Mark.1.1");
+	});
+	it("should report the position of the whole reference: Mark (mjv)", () => {
+		const samples = [
+			"മരുക്കോശ് 1:1",
+			"മരു. 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
 	});
 });
 describe("Localized book Luke (mjv)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Luke (mjv)", () => {
 		expect(p.parse("ലൂക്കോശ് 1:1").osis()).toEqual("Luke.1.1");
 		expect(p.parse("ലൂക്കോ. 1:1").osis()).toEqual("Luke.1.1");
+	});
+	it("should report the position of the whole reference: Luke (mjv)", () => {
+		const samples = [
+			"ലൂക്കോശ് 1:1",
+			"ലൂക്കോ. 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
 	});
 });
 describe("Localized book 1John (mjv)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: 1John (mjv)", () => {
 		expect(p.parse("1 ഓകന്നാന് 1:1").osis()).toEqual("1John.1.1");
@@ -58,12 +94,23 @@ describe("Localized book 1John (mjv)", () => {
 		expect(p.parse("1. ഓകന്നാന് 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("1. ഓക. 1:1").osis()).toEqual("1John.1.1");
 	});
+	it("should report the position of the whole reference: 1John (mjv)", () => {
+		const samples = [
+			"1 ഓകന്നാന് 1:1",
+			"1 ഓക. 1:1",
+			"1. ഓകന്നാന് 1:1",
+			"1. ഓക. 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book 2John (mjv)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: 2John (mjv)", () => {
 		expect(p.parse("2 ഓകന്നാന് 1:1").osis()).toEqual("2John.1.1");
@@ -71,12 +118,23 @@ describe("Localized book 2John (mjv)", () => {
 		expect(p.parse("2. ഓകന്നാന് 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("2. ഓക. 1:1").osis()).toEqual("2John.1.1");
 	});
+	it("should report the position of the whole reference: 2John (mjv)", () => {
+		const samples = [
+			"2 ഓകന്നാന് 1:1",
+			"2 ഓക. 1:1",
+			"2. ഓകന്നാന് 1:1",
+			"2. ഓക. 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book 3John (mjv)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: 3John (mjv)", () => {
 		expect(p.parse("3 ഓകന്നാന് 1:1").osis()).toEqual("3John.1.1");
@@ -84,45 +142,83 @@ describe("Localized book 3John (mjv)", () => {
 		expect(p.parse("3. ഓകന്നാന് 1:1").osis()).toEqual("3John.1.1");
 		expect(p.parse("3. ഓക. 1:1").osis()).toEqual("3John.1.1");
 	});
+	it("should report the position of the whole reference: 3John (mjv)", () => {
+		const samples = [
+			"3 ഓകന്നാന് 1:1",
+			"3 ഓക. 1:1",
+			"3. ഓകന്നാന് 1:1",
+			"3. ഓക. 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book John (mjv)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: John (mjv)", () => {
 		expect(p.parse("ഓകന്നാൻ 1:1").osis()).toEqual("John.1.1");
 		expect(p.parse("ഓക. 1:1").osis()).toEqual("John.1.1");
+	});
+	it("should report the position of the whole reference: John (mjv)", () => {
+		const samples = [
+			"ഓകന്നാൻ 1:1",
+			"ഓക. 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
 	});
 });
 describe("Localized book Acts (mjv)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Acts (mjv)", () => {
 		expect(p.parse("അപ്പോശ്‌ത്തലര് തെയ്‌വ വേലെ 1:1").osis()).toEqual("Acts.1.1");
 		expect(p.parse("അപ്പോ. 1:1").osis()).toEqual("Acts.1.1");
+	});
+	it("should report the position of the whole reference: Acts (mjv)", () => {
+		const samples = [
+			"അപ്പോശ്‌ത്തലര് തെയ്‌വ വേലെ 1:1",
+			"അപ്പോ. 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
 	});
 });
 describe("Localized book Rom (mjv)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Rom (mjv)", () => {
 		expect(p.parse("റോമര് 1:1").osis()).toEqual("Rom.1.1");
 		expect(p.parse("റോമ. 1:1").osis()).toEqual("Rom.1.1");
+	});
+	it("should report the position of the whole reference: Rom (mjv)", () => {
+		const samples = [
+			"റോമര് 1:1",
+			"റോമ. 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
 	});
 });
 describe("Localized book 1Cor (mjv)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: 1Cor (mjv)", () => {
 		expect(p.parse("1 കൊരിന്തിയര് 1:1").osis()).toEqual("1Cor.1.1");
@@ -130,12 +226,23 @@ describe("Localized book 1Cor (mjv)", () => {
 		expect(p.parse("1. കൊരിന്തിയര് 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("1. കൊരി. 1:1").osis()).toEqual("1Cor.1.1");
 	});
+	it("should report the position of the whole reference: 1Cor (mjv)", () => {
+		const samples = [
+			"1 കൊരിന്തിയര് 1:1",
+			"1 കൊരി. 1:1",
+			"1. കൊരിന്തിയര് 1:1",
+			"1. കൊരി. 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book 2Cor (mjv)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: 2Cor (mjv)", () => {
 		expect(p.parse("2 കൊരിന്തിയര് 1:1").osis()).toEqual("2Cor.1.1");
@@ -143,56 +250,103 @@ describe("Localized book 2Cor (mjv)", () => {
 		expect(p.parse("2. കൊരിന്തിയര് 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("2. കൊരി. 1:1").osis()).toEqual("2Cor.1.1");
 	});
+	it("should report the position of the whole reference: 2Cor (mjv)", () => {
+		const samples = [
+			"2 കൊരിന്തിയര് 1:1",
+			"2 കൊരി. 1:1",
+			"2. കൊരിന്തിയര് 1:1",
+			"2. കൊരി. 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Col (mjv)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Col (mjv)", () => {
 		expect(p.parse("കൊലോശിയര് 1:1").osis()).toEqual("Col.1.1");
 		expect(p.parse("കൊലോ. 1:1").osis()).toEqual("Col.1.1");
+	});
+	it("should report the position of the whole reference: Col (mjv)", () => {
+		const samples = [
+			"കൊലോശിയര് 1:1",
+			"കൊലോ. 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
 	});
 });
 describe("Localized book Gal (mjv)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Gal (mjv)", () => {
 		expect(p.parse("കെലാത്തിയര് 1:1").osis()).toEqual("Gal.1.1");
 		expect(p.parse("കെലാ. 1:1").osis()).toEqual("Gal.1.1");
+	});
+	it("should report the position of the whole reference: Gal (mjv)", () => {
+		const samples = [
+			"കെലാത്തിയര് 1:1",
+			"കെലാ. 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
 	});
 });
 describe("Localized book Eph (mjv)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Eph (mjv)", () => {
 		expect(p.parse("എപേശിയര് 1:1").osis()).toEqual("Eph.1.1");
 		expect(p.parse("എപേ. 1:1").osis()).toEqual("Eph.1.1");
+	});
+	it("should report the position of the whole reference: Eph (mjv)", () => {
+		const samples = [
+			"എപേശിയര് 1:1",
+			"എപേ. 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
 	});
 });
 describe("Localized book Phil (mjv)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Phil (mjv)", () => {
 		expect(p.parse("പിലിപ്പിയര് 1:1").osis()).toEqual("Phil.1.1");
 		expect(p.parse("പിലി. 1:1").osis()).toEqual("Phil.1.1");
+	});
+	it("should report the position of the whole reference: Phil (mjv)", () => {
+		const samples = [
+			"പിലിപ്പിയര് 1:1",
+			"പിലി. 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
 	});
 });
 describe("Localized book 1Thess (mjv)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: 1Thess (mjv)", () => {
 		expect(p.parse("1 തെശലോനിയര് 1:1").osis()).toEqual("1Thess.1.1");
@@ -200,12 +354,23 @@ describe("Localized book 1Thess (mjv)", () => {
 		expect(p.parse("1. തെശലോനിയര് 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("1. തെശലോ. 1:1").osis()).toEqual("1Thess.1.1");
 	});
+	it("should report the position of the whole reference: 1Thess (mjv)", () => {
+		const samples = [
+			"1 തെശലോനിയര് 1:1",
+			"1 തെശലോ. 1:1",
+			"1. തെശലോനിയര് 1:1",
+			"1. തെശലോ. 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book 2Thess (mjv)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: 2Thess (mjv)", () => {
 		expect(p.parse("2 തെശലോനിയര് 1:1").osis()).toEqual("2Thess.1.1");
@@ -213,12 +378,23 @@ describe("Localized book 2Thess (mjv)", () => {
 		expect(p.parse("2. തെശലോനിയര് 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("2. തെശലോ. 1:1").osis()).toEqual("2Thess.1.1");
 	});
+	it("should report the position of the whole reference: 2Thess (mjv)", () => {
+		const samples = [
+			"2 തെശലോനിയര് 1:1",
+			"2 തെശലോ. 1:1",
+			"2. തെശലോനിയര് 1:1",
+			"2. തെശലോ. 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book 1Tim (mjv)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: 1Tim (mjv)", () => {
 		expect(p.parse("1 തിമോത്തിയോശ് 1:1").osis()).toEqual("1Tim.1.1");
@@ -226,12 +402,23 @@ describe("Localized book 1Tim (mjv)", () => {
 		expect(p.parse("1. തിമോത്തിയോശ് 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("1. തിമോ. 1:1").osis()).toEqual("1Tim.1.1");
 	});
+	it("should report the position of the whole reference: 1Tim (mjv)", () => {
+		const samples = [
+			"1 തിമോത്തിയോശ് 1:1",
+			"1 തിമോ. 1:1",
+			"1. തിമോത്തിയോശ് 1:1",
+			"1. തിമോ. 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book 2Tim (mjv)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: 2Tim (mjv)", () => {
 		expect(p.parse("2 തിമോത്തിയോശ് 1:1").osis()).toEqual("2Tim.1.1");
@@ -239,56 +426,103 @@ describe("Localized book 2Tim (mjv)", () => {
 		expect(p.parse("2. തിമോത്തിയോശ് 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("2. തിമോ. 1:1").osis()).toEqual("2Tim.1.1");
 	});
+	it("should report the position of the whole reference: 2Tim (mjv)", () => {
+		const samples = [
+			"2 തിമോത്തിയോശ് 1:1",
+			"2 തിമോ. 1:1",
+			"2. തിമോത്തിയോശ് 1:1",
+			"2. തിമോ. 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Titus (mjv)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Titus (mjv)", () => {
 		expect(p.parse("തീത്തോശ് 1:1").osis()).toEqual("Titus.1.1");
 		expect(p.parse("തീത്തോ. 1:1").osis()).toEqual("Titus.1.1");
+	});
+	it("should report the position of the whole reference: Titus (mjv)", () => {
+		const samples = [
+			"തീത്തോശ് 1:1",
+			"തീത്തോ. 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
 	});
 });
 describe("Localized book Phlm (mjv)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Phlm (mjv)", () => {
 		expect(p.parse("പിലേമോന് 1:1").osis()).toEqual("Phlm.1.1");
 		expect(p.parse("പിലേ. 1:1").osis()).toEqual("Phlm.1.1");
+	});
+	it("should report the position of the whole reference: Phlm (mjv)", () => {
+		const samples = [
+			"പിലേമോന് 1:1",
+			"പിലേ. 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
 	});
 });
 describe("Localized book Heb (mjv)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Heb (mjv)", () => {
 		expect(p.parse("എബുറായര് 1:1").osis()).toEqual("Heb.1.1");
 		expect(p.parse("എബു. 1:1").osis()).toEqual("Heb.1.1");
+	});
+	it("should report the position of the whole reference: Heb (mjv)", () => {
+		const samples = [
+			"എബുറായര് 1:1",
+			"എബു. 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
 	});
 });
 describe("Localized book Jas (mjv)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Jas (mjv)", () => {
 		expect(p.parse("ആക്കോവ് 1:1").osis()).toEqual("Jas.1.1");
 		expect(p.parse("ആക്കോ. 1:1").osis()).toEqual("Jas.1.1");
+	});
+	it("should report the position of the whole reference: Jas (mjv)", () => {
+		const samples = [
+			"ആക്കോവ് 1:1",
+			"ആക്കോ. 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
 	});
 });
 describe("Localized book 1Pet (mjv)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: 1Pet (mjv)", () => {
 		expect(p.parse("1 പത്തിരോശ് 1:1").osis()).toEqual("1Pet.1.1");
@@ -296,12 +530,23 @@ describe("Localized book 1Pet (mjv)", () => {
 		expect(p.parse("1. പത്തിരോശ് 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("1. പത്തി. 1:1").osis()).toEqual("1Pet.1.1");
 	});
+	it("should report the position of the whole reference: 1Pet (mjv)", () => {
+		const samples = [
+			"1 പത്തിരോശ് 1:1",
+			"1 പത്തി. 1:1",
+			"1. പത്തിരോശ് 1:1",
+			"1. പത്തി. 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book 2Pet (mjv)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: 2Pet (mjv)", () => {
 		expect(p.parse("2 പത്തിരോശ് 1:1").osis()).toEqual("2Pet.1.1");
@@ -309,23 +554,43 @@ describe("Localized book 2Pet (mjv)", () => {
 		expect(p.parse("2. പത്തിരോശ് 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("2. പത്തി. 1:1").osis()).toEqual("2Pet.1.1");
 	});
+	it("should report the position of the whole reference: 2Pet (mjv)", () => {
+		const samples = [
+			"2 പത്തിരോശ് 1:1",
+			"2 പത്തി. 1:1",
+			"2. പത്തിരോശ് 1:1",
+			"2. പത്തി. 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Jude (mjv)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Jude (mjv)", () => {
 		expect(p.parse("ഊതാ. 1:1").osis()).toEqual("Jude.1.1");
 		expect(p.parse("ഊതാ 1:1").osis()).toEqual("Jude.1.1");
+	});
+	it("should report the position of the whole reference: Jude (mjv)", () => {
+		const samples = [
+			"ഊതാ. 1:1",
+			"ഊതാ 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
 	});
 });
 describe("Parser helper should handle book ranges (mjv)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book ranges (mjv)", () => {
 		p.set_options({"book_alone_strategy":"full","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona","book_range_strategy":"include"});

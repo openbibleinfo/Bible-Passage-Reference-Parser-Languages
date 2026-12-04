@@ -184,8 +184,8 @@ default:
   Phlm:
     long: Filemón
     short: Flm
-  PrAzar:
-    long: DANIEL (DC)
+  DanGr:
+    long: Daniel (dc)
     short: Dan (DC)
   Prov:
     long: Proverbios

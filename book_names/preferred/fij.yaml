@@ -66,7 +66,6 @@ default:
     long: Baruki
     short: Br
   Bel:
-    long: 3. O BELE KEI NA DRAKONI DAUKATA
     short: 3. Tn
   Col:
     long: Kolosa
@@ -189,7 +188,6 @@ default:
     long: Filimoni
     short: Fmoni
   PrAzar:
-    long: 1. NA MASU I ASARIA KEI NA NODRATOU SERE NA TOLU NA CAURAVOU ????
     short: 1. Tn
   Prov:
     long: Vosa Vakaibalebale
@@ -213,7 +211,6 @@ default:
     long: Sere i Solomoni
     short: Sere
   Sus:
-    long: 2. NA IVOLA I SUSANA
     short: 2. Tn
   Titus:
     long: Taito

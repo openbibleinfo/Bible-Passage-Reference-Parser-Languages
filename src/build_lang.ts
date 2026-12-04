@@ -1,9 +1,9 @@
 import { getLanguageArgs } from "./args";
 import { getYamlData } from "./yaml_files";
-import { mergeBooks } from "./books";
+import { combineAmbiguousNames, mergeBooks } from "./books";
 import { buildBookRegexps } from "./book_regexps";
 import { buildRecursive, buildTranslationPattern, buildVariablePattern, buildVariablePatternsForRegexp } from "./regexps";
-import { parseTranslationRows, parseTranslationSystemsYaml } from "./translations";
+import { parseTranslationRows, parseTranslationSystemsLiteral, parseTranslationSystemsYaml } from "./translations";
 import { langCodeToFileBase } from "./lang_code_utils";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
@@ -33,6 +33,16 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 }
 
 const rawOptions = isRecord(yamlData.options) ? yamlData.options : {};
+// Languages can allow extra chapter-verse separators (e.g., the full-width colon in CJK text). They have to be valid both in the grammar and in the characters allowed after a book, so add them to the latter here, before anything reads it.
+const extraCvSeparatorsClass = (typeof rawOptions.extra_chapter_verse_separators === "string" ? rawOptions.extra_chapter_verse_separators : "")
+	.replace(/[\\\]\[^-]/g, "\\$&");
+if (extraCvSeparatorsClass) {
+	const afterBook = rawOptions.after_book_allowed_characters;
+	if (!isRecord(afterBook) || typeof afterBook.regexp !== "string" || !/^\[(?!\^)/.test(afterBook.regexp)) {
+		throw new Error("extra_chapter_verse_separators requires after_book_allowed_characters to be a non-negated character class");
+	}
+	afterBook.regexp = `[${extraCvSeparatorsClass}${afterBook.regexp.slice(1)}`;
+}
 const rawVariables = isRecord(yamlData.variables) ? yamlData.variables : {};
 const translationRows: TranslationInputRow[] = Array.isArray(yamlData.translations)
 	? (yamlData.translations as TranslationInputRow[])
@@ -91,15 +101,29 @@ function buildPreNumberBook(beforeChars: string): RegExp {
 	return new RegExp(`(?:^|(?<=${expanded})${lookbehind})`, "gu");
 }
 
+// A pattern that uses a Unicode property escape (`\p{L}`, usually from a language's `regexp_after`) only means that under the `u` flag; without it, JavaScript reads `\p{L}` as the literal text "p{L}" and the check silently does nothing. Add the flag whenever the pattern needs it.
+function unicodeAwareRegExp(source: string, flags = ""): RegExp {
+	const needsUnicode = /\\[pP]\{/.test(source) && !/[uv]/.test(flags);
+	return new RegExp(source, needsUnicode ? `${flags}u` : flags);
+}
+
 function buildPostBook(afterChars: string): RegExp {
 	return new RegExp(`(?:(?=${afterChars})|$)`, "gu");
+}
+
+// Removing marks from a decomposed string, or from one character of a sequence, can leave a decomposed result (Hangul jamo; "o" + combining tilde from "ọ" + combining tilde). The parser only matches NFC text, so put such a result back into NFC. A string containing a character that NFC itself replaces (the Greek numeral sign, which language data lists on purpose as a look-alike) is left as written.
+function recompose(str: string): string {
+	for (const ch of str) {
+		if (ch.normalize("NFC") !== ch) return str;
+	}
+	return str.normalize("NFC");
 }
 
 function expandAccentVariants(str: string, maxVariants = 256): string[] {
 	const choices: string[][] = [];
 	for (const ch of str) {
 		const nfd = ch.normalize("NFD");
-		const base = nfd.replace(/\p{M}+/gu, "");
+		const base = recompose(nfd.replace(/\p{M}+/gu, ""));
 		if (base !== ch) {
 			choices.push([ch, base]);
 		} else {
@@ -129,10 +153,10 @@ function expandNormalizedStringsForYaml(strings: string[], normalize: NormalizeM
 		out.add(str);
 		const nfd = str.normalize("NFD");
 		const stripped = nfd.replace(/\p{M}+/gu, "");
-		out.add(stripped);
+		out.add(recompose(stripped));
 		out.add(nfd.normalize("NFC"));
 		for (const variant of expandAccentVariants(str)) {
-			out.add(variant);
+			out.add(recompose(variant));
 		}
 	}
 	return [...out];
@@ -349,7 +373,30 @@ function collapseCrossLanguageBooks(books: ProcessedBook[]): ProcessedBook[] {
 const mergedBooks = mergeBooks(yamlData) as ProcessedBook[];
 const processedBooks = buildArgs.cross && buildArgs.mergeMode === "smart"
 	? collapseCrossLanguageBooks(mergedBooks)
-	: mergedBooks;
+	: buildArgs.cross ? mergedBooks : (combineAmbiguousNames(mergedBooks as any) as ProcessedBook[]);
+// Some scripts have combining marks that never compose away under NFC (Indic vowel signs, Arabic vowel points, Thai tone marks, some Latin-script tone marks). There a mark belongs to the word before it, so a book name can't start right after one. Only languages whose own book names contain such marks get this, so every other language's output stays the same.
+const beforeBookOption = rawOptions.before_book_allowed_characters;
+if (
+	!buildArgs.cross
+	&& isRecord(beforeBookOption)
+	&& typeof beforeBookOption.regexp === "string"
+	&& /^\[\^[^\]]*\\p\{L\}[^\]]*\]$/.test(beforeBookOption.regexp)
+	&& !beforeBookOption.regexp.includes("\\p{M}")
+	&& processedBooks.some((book) => book.texts.some((spec) => /\p{M}/u.test(spec.text.normalize("NFC"))))
+) {
+	beforeBookOption.regexp = `${beforeBookOption.regexp.slice(0, -1)}\\p{M}]`;
+}
+// Zero-width joiners and non-joiners (U+200D, U+200C) sit inside a word in scripts like Persian, Sinhala, and Devanagari, so a book name can't start right after one either. Again, only languages whose book names use them are affected.
+if (
+	!buildArgs.cross
+	&& isRecord(beforeBookOption)
+	&& typeof beforeBookOption.regexp === "string"
+	&& /^\[\^[^\]]*\\p\{L\}[^\]]*\]$/.test(beforeBookOption.regexp)
+	&& !beforeBookOption.regexp.includes("\\u200c")
+	&& processedBooks.some((book) => book.texts.some((spec) => /[\u200c\u200d]/u.test(spec.text)))
+) {
+	beforeBookOption.regexp = `${beforeBookOption.regexp.slice(0, -1)}\\u200c\\u200d]`;
+}
 const bookRegexps = buildBookRegexps(
 	processedBooks,
 	rawOptions,
@@ -360,7 +407,7 @@ const bookRegexps = buildBookRegexps(
 
 const { texts: translationTexts } = parseTranslationRows(translationRows);
 const translationPattern = buildTranslationPattern(translationTexts, normalizeMode, replaceSpacesWith);
-const translationsRegexps = translationPattern ? [new RegExp(`${translationPattern}\\b`, "gi")] : [];
+const translationsRegexps = translationPattern ? [unicodeAwareRegExp(`${translationPattern}\\b`, "gi")] : [];
 
 async function loadTranslationSystems(): Promise<Record<string, any>> {
 	const systems: Record<string, any> = {};
@@ -386,8 +433,21 @@ async function loadTranslationSystems(): Promise<Record<string, any>> {
 		}
 	}
 
+	// Optional per-language systems: generated ones first, then hand-curated ones, which win.
+	const languageSystems: Record<string, any> = {};
+	const languageSystemsDir = resolve(__dirname, "../translations");
+	for (const lang of langs) {
+		for (const path of [resolve(languageSystemsDir, "gen", `${lang}.js`), resolve(languageSystemsDir, `${lang}.js`)]) {
+			try {
+				Object.assign(languageSystems, parseTranslationSystemsLiteral(await readFile(path, "utf8")));
+			} catch {
+				// Each source is optional.
+			}
+		}
+	}
 	for (const system of neededSystems) {
 		if (system === "default" || system === "current") continue;
+		if (system in languageSystems) continue;
 		const systemPath = resolve(translationsDir, `${system}.yaml`);
 		try {
 			const systemSource = await readFile(systemPath, "utf8");
@@ -404,6 +464,7 @@ async function loadTranslationSystems(): Promise<Record<string, any>> {
 		}
 	}
 
+	Object.assign(systems, languageSystems);
 	return systems;
 }
 
@@ -605,7 +666,7 @@ function buildPassageComponentsPattern() {
 }
 
 function buildEscapedPassagePattern() {
-	const prePassageAllowed = "[^\\x1e\\x1f\\p{L}\\p{N}]";
+	const prePassageAllowed = getOptionRegexp("before_passage_allowed_characters");
 	const validCharacters = getOptionRegexp("after_book_allowed_characters");
 	const title = buildVariablePattern(
 		expandVariableCharacters(getVariable("title")),
@@ -684,18 +745,18 @@ const toPatternRegexp = decodeAsciiHex(buildVariablePattern(
 const regexClass = {
 	languages: langs,
 	translations: translationsRegexps,
-	first: new RegExp(`${firstPattern}`),
-	second: new RegExp(`${secondPattern}`),
-	third: new RegExp(`${thirdPattern}`),
-	range_and: new RegExp(
+	first: unicodeAwareRegExp(`${firstPattern}`),
+	second: unicodeAwareRegExp(`${secondPattern}`),
+	third: unicodeAwareRegExp(`${thirdPattern}`),
+	range_and: unicodeAwareRegExp(
 		`(?:[&\\u2013\\u2014-]|${andPattern}|${toPatternRegexp})`
 	),
-	range_only: new RegExp(
+	range_only: unicodeAwareRegExp(
 		`(?:[\\u2013\\u2014-]|${toPatternRegexp})`
 	),
-	match_end_split: new RegExp(decodeAsciiHex(buildMatchEndSplitPattern()), 'gi'),
+	match_end_split: unicodeAwareRegExp(decodeAsciiHex(buildMatchEndSplitPattern()), 'gi'),
 	control: /[\x1e\x1f]/g,
-	escaped_passage: new RegExp(buildEscapedPassagePattern(), 'giu'),
+	escaped_passage: unicodeAwareRegExp(buildEscapedPassagePattern(), 'giu'),
 	pre_book: buildPreBook(getOptionRegexp("before_book_allowed_characters")),
 	pre_number_book: buildPreNumberBook(getOptionRegexp("before_book_allowed_characters")),
 	post_book: buildPostBook(getOptionRegexp("after_book_allowed_characters")),
@@ -823,30 +884,32 @@ const abPatternRaw = decodeAsciiHex(
 );
 
 const grammarOptions = {
-	ab: new RegExp(`^(?:${abPatternRaw})(?!\\p{L})`, "iu"),
-	and: new RegExp(`^(?:${andPatternWithAmp})`, "i"),
-	c_explicit: new RegExp(`^[\\s*]*(?:${chapterPattern})[\\s*]*`, "i"),
+	ab: unicodeAwareRegExp(`^(?:${abPatternRaw})(?!\\p{L})`, "iu"),
+	and: unicodeAwareRegExp(`^(?:${andPatternWithAmp})`, "i"),
+	c_explicit: unicodeAwareRegExp(`^[\\s*]*(?:${chapterPattern})[\\s*]*`, "i"),
 	c_sep_eu: /^\x1f\x1f\x1f/i,
 	c_sep_us: /^\x1f\x1f\x1f/i,
 	cv_sep_weak: /^(?:[\s*]*["'][\s*]*|[\s*])+/i,
 	cv_sep_eu: /^[\s*]*,+[\s*]*/i,
-	cv_sep_us: /^[\s*]*(?::+|\.(?!\s*\.\s*\.))[\s*]*/i,
-	ff: new RegExp(`^[\\s*]*(?:${ffPattern})(?![\\p{L}\\p{N}])(?:\\.(?!\\s*\\.))?`, "iu"),
+	cv_sep_us: extraCvSeparatorsClass
+		? unicodeAwareRegExp(`^[\\s*]*(?:[:${extraCvSeparatorsClass}]+|\\.(?!\\s*\\.\\s*\\.))[\\s*]*`, "i")
+		: /^[\s*]*(?::+|\.(?!\s*\.\s*\.))[\s*]*/i,
+	ff: unicodeAwareRegExp(`^[\\s*]*(?:${ffPattern})(?![\\p{L}\\p{N}])(?:\\.(?!\\s*\\.))?`, "iu"),
 	in_book_of: /^[\s*]*(?:from|of|in)[\s*]*(?:the[\s*]*book[\s*]*of[\s*]*)?/i,
-	next: new RegExp(`^(?:${nextPatternGrammar})`, "i"),
+	next: unicodeAwareRegExp(`^(?:${nextPatternGrammar})`, "i"),
 	ordinal: /^(?:th|st|nd|rd)/i,
-	range: new RegExp(`^[\\s*]*(?:[\\-–—]|${toPattern})+[\\s*]*`, "i"),
-	sequence_eu: new RegExp(
+	range: unicodeAwareRegExp(`^[\\s*]*(?:[\\-–—]|${toPattern})+[\\s*]*`, "i"),
+	sequence_eu: unicodeAwareRegExp(
 		`^(?:[;/:&\\-–—~\\s*]|\\.(?!\\s*\\.\\s*\\.)${andPatternBase ? `|${andPatternBase}` : ""})+`,
 		"i"
 	),
-	sequence_us: new RegExp(
+	sequence_us: unicodeAwareRegExp(
 		`^(?:[,;/:&\\-–—~\\s*]|\\.(?!\\s*\\.\\s*\\.)${andPatternBase ? `|${andPatternBase}` : ""})+`,
 		"i"
 	),
 	space: /^[\s*]+/,
-	title: new RegExp(`^[\\s*]*(?:${titlePattern})(?!\\p{L})[\\s*]*`, "iu"),
-	v_explicit: new RegExp(`^[\\s*]*(?:${versePattern})[\\s*]*(?!\\p{L})`, "iu")
+	title: unicodeAwareRegExp(`^[\\s*]*(?:${titlePattern})(?!\\p{L})[\\s*]*`, "iu"),
+	v_explicit: unicodeAwareRegExp(`^[\\s*]*(?:${versePattern})[\\s*]*(?!\\p{L})`, "iu")
 };
 
 //console.log("processedBooks", processedBooks);

@@ -1,18 +1,18 @@
 default:
   1Cor:
-    long: Enšimmäini kirjani korinfilaisilla
+    long: Enšimmäini kirjani korinfilaisilla
     short: 1. Kor.
   1John:
-    long: Iivanan enšimmäini kirjani
+    long: Iivanan enšimmäini kirjani
     short: 1. Iiv.
   1Pet:
-    long: Petrin enšimmäini kirjani
+    long: Petrin enšimmäini kirjani
     short: 1. Petr.
   1Thess:
-    long: Enšimmäini kirjani fessalonikkalaisilla
+    long: Enšimmäini kirjani fessalonikkalaisilla
     short: 1. Fess.
   1Tim:
-    long: Enšimmäini kirjani Timofeilla
+    long: Enšimmäini kirjani Timofeilla
     short: 1. Tim.
   2Cor:
     long: Toini kirjani korinfilaisilla
@@ -30,7 +30,7 @@ default:
     long: Toini kirjani Timofeilla
     short: 2. Tim.
   3John:
-    long: Iivanan kolmaš kirjani
+    long: Iivanan kolmaš kirjani
     short: 3. Iiv.
   Acts:
     long: Apostolien kirja
@@ -45,7 +45,7 @@ default:
     long: Kirjani galatalaisilla
     short: Gal.
   Heb:
-    long: Kirjani jevreilöillä
+    long: Kirjani jevreilöillä
     short: Jevr.
   Jas:
     long: Juakon kirjani
@@ -66,14 +66,14 @@ default:
     long: Matvein jevanheli
     short: Matv.
   Phil:
-    long: Kirjani hilippiläisillä
+    long: Kirjani hilippiläisillä
     short: Hil.
   Phlm:
     long: Kirjani Filimonilla
     short: Fil.
   Rev:
-    long: Jiävintä Iivanalla
-    short: Jiäv.
+    long: Jiävintä Iivanalla
+    short: Jiäv.
   Rom:
     long: Kirjani riimalaisilla
     short: Riim.

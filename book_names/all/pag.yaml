@@ -36,7 +36,6 @@
   texts:
     - Say Sulat ni Jeremias
     - Sul. nen Jer.
-    - Jeremias
     - Jere.
 - osis: Rev
   texts:
@@ -89,12 +88,6 @@
     - 2 Ar.
     - 2. Saray Arari
     - 2. Ar.
-- osis: 1Kgs
-  texts:
-    - Saray Arari
-- osis: 2Kgs
-  texts:
-    - Saray Arari
 - osis: 1Chr
   texts:
     - 1 Saray Awaran
@@ -286,7 +279,6 @@
   texts:
     - Saray Taga Filipos
     - Filipos
-    - Fil.
     - Fi.
 - osis: 1Thess
   texts:
@@ -323,7 +315,6 @@
   texts:
     - Filemon
     - Filem.
-    - Fil.
 - osis: Heb
   texts:
     - Saray Hebreo
@@ -353,7 +344,6 @@
 - osis: Jude
   texts:
     - Judas
-    - Jud.
     - Ju.
 - osis: Tob
   texts:
@@ -362,7 +352,6 @@
 - osis: Jdt
   texts:
     - Judit
-    - Jud.
 - osis: Bar
   texts:
     - Baruc
@@ -393,9 +382,22 @@
   texts:
     - Ester (Grigo)
     - Est. (Gr.)
-    - Ester
     - Es.
 - osis: Esth
   texts:
-    - Ester
     - Est.
+- osis:
+    - Phil
+    - Phlm
+  texts:
+    - Fil.
+- osis:
+    - Jude
+    - Jdt
+  texts:
+    - Jud.
+- osis:
+    - EsthGr
+    - Esth
+  texts:
+    - Ester

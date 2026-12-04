@@ -21,7 +21,7 @@ default:
     long: 1 ಥೆಸಲೋನಿಕದವರಿಗೆ
     short: 1 ಥಸ್ಸಾ
   1Tim:
-    long: 1 ತಿಮೊಥೆಯನಿಗೆ
+    long: 1 ತಿಮೊಥೆಯನಿಗೆ
     short: 1 ತಿಮೊಥೆ
   2Chr:
     long: 2 ಪೂರ್ವಕಾಲವೃತ್ತಾಂತ
@@ -45,13 +45,13 @@ default:
     long: 2 ಥೆಸಲೋನಿಕದವರಿಗೆ
     short: 2 ಥೆಸ
   2Tim:
-    long: 2 ತಿಮೊಥೆಯನಿಗೆ
+    long: 2 ತಿಮೊಥೆಯನಿಗೆ
     short: 2 ತಿಮೊಥೆ
   3John:
     long: 3 ಯೋಹಾನನು
     short: 3 ಯೋಹಾನ
   Acts:
-    long: ಅ. ಕೃ.
+    long: ಅಪೊಸ್ತಲರ ಕೃತ್ಯಗಳು
     short: ಅ. ಕೃ.
   Amos:
     long: ಆಮೋಸ
@@ -78,7 +78,7 @@ default:
     long: ವಿಮೋಚನಕಾಂಡ
     short: ವಿಮೋ
   Ezek:
-    long: ಯೆಜೆಕಿಯೇಲನು
+    long: ಯೆಹೆಜ್ಕೇಲ
     short: ಯೆಹೆ
   Ezra:
     long: ಎಜ್ರ
@@ -115,7 +115,7 @@ default:
     short: ಯೋಬ
   Joel:
     long: ಯೋವೇಲ
-    short: ಯೋವೇ.
+    short: ಯೋವೇ.
   John:
     long: ಯೋಹಾನ
     short: ಯೋಹಾನ
@@ -175,7 +175,7 @@ default:
     short: ಜ್ಞಾ.
   Ps:
     long: ಕೀರ್ತನೆಗಳು
-    short: ಕೀರ್ತನೆ
+    short: ಕೀರ್ತ.
   Rev:
     long: ಪ್ರಕಟನೆ
     short: ಪ್ರಕ
@@ -250,6 +250,8 @@ translations:
     3John:
       long: 3 ಯೋಹಾ
       short: 3ಯೋಹಾ
+    Acts:
+      long: ಅ. ಕೃ.
     Amos:
       long: ಆಮೋ
     Col:
@@ -367,8 +369,6 @@ translations:
       short: 1 ಸಮು
     1Thess:
       short: 1 ಥೆಸ
-    1Tim:
-      long: 1 ತಿಮೊಥೆಯನಿಗೆ
     2Chr:
       long: 2 ಪೂರ್ವಕಾಲ ವೃತ್ತಾಂತ
       short: 2 ಪೂರ್ವ
@@ -377,10 +377,7 @@ translations:
     2Sam:
       long: 2 ಸಮುಯೇಲ
       short: 2 ಸಮು
-    2Tim:
-      long: 2 ತಿಮೊಥೆಯನಿಗೆ
     Acts:
-      long: ಅಪೊಸ್ತಲರ ಕೃತ್ಯಗಳು
       short: ಅ. ಕೃ
     Col:
       short: ಕೊಲೊಸ್ಸೆ
@@ -417,6 +414,8 @@ translations:
       long: ಫಿಲಿಪ್ಪಿಯವರಿಗೆ
     Prov:
       short: ಜ್ಞಾನೋಕ್ತಿ
+    Ps:
+      short: ಕೀರ್ತನೆ
     Ruth:
       short: ರೂತಳು
     Song:
@@ -436,7 +435,7 @@ translations:
     1Kgs:
       short: ೧ ಅರಸು.
     1Pet:
-      short: ೧ ಪೇತ್ರ.
+      short: ೧ ಪೇತ್ರ.
     1Sam:
       short: ೧ ಸಮು.
     1Thess:
@@ -444,7 +443,7 @@ translations:
       short: ೧ ಥೆಸ.
     1Tim:
       long: 1 ತಿಮೊಥೇಯನಿಗೆ
-      short: ೧ ತಿಮೊ.
+      short: ೧ ತಿಮೊ.
     2Chr:
       long: 2 ಪೂರ್ವಕಾಲದ ಇತಿಹಾಸ
       short: ೨ ಪೂರ್ವ.
@@ -457,7 +456,7 @@ translations:
     2Kgs:
       short: ೨ ಅರಸು.
     2Pet:
-      short: ೨ ಪೇತ್ರ.
+      short: ೨ ಪೇತ್ರ.
     2Sam:
       short: ೨ ಸಮು.
     2Thess:
@@ -465,7 +464,7 @@ translations:
       short: ೨ ಥೆಸ.
     2Tim:
       long: 2 ತಿಮೊಥೇಯನಿಗೆ
-      short: ೨ ತಿಮೊ.
+      short: ೨ ತಿಮೊ.
     3John:
       long: 3 ಯೊವಾನ್ನನು
       short: ೩ ಯೊವಾ.
@@ -486,10 +485,11 @@ translations:
       long: ಎಫೆಸಿಯರಿಗೆ
       short: ಎಫೆ.
     Esth:
-      short: ಎಸ್ತೇರ.
+      short: ಎಸ್ತೇರ.
     Exod:
       short: ವಿಮೋ.
     Ezek:
+      long: ಯೆಜೆಕಿಯೇಲನು
       short: ಯೆಜೆ.
     Ezra:
       long: ಎಜ್ರನು
@@ -505,7 +505,7 @@ translations:
       long: ಹಿಬ್ರಿಯರಿಗೆ
       short: ಹಿಬ್ರಿ.
     Hos:
-      short: ಹೋಶೇ.
+      short: ಹೋಶೇ.
     Jas:
       long: ಯಕೋಬನು
       short: ಯಾಕೋಬ.
@@ -544,8 +544,6 @@ translations:
       short: ಫಿಲಿ.
     Phlm:
       short: ಫಿಲೆ.
-    Ps:
-      short: ಕೀರ್ತ.
     Rev:
       short: ಪ್ರಕ.
     Rom:
@@ -566,14 +564,11 @@ translations:
     1Kgs:
       short: 1 ಅರಸು.
     1Pet:
-      long: 1 ಪೇತ್ರನು
-      short: 1 ಪೇತ್ರ.
-    1Sam:
-      long: 1 ಸಮುವೇಲನು
+      short: 1 ಪೇತ್ರ.
     1Thess:
       short: 1 ಥೆಸಲೋನಿಕದ.
     1Tim:
-      short: 1 ತಿಮೊಥೆ.
+      short: 1 ತಿಮೊಥೆ.
     2Chr:
       short: 2 ಪೂರ್ವ.
     2John:
@@ -581,36 +576,28 @@ translations:
     2Kgs:
       short: 2 ಅರಸು.
     2Pet:
-      long: 2 ಪೇತ್ರನು
-      short: 2 ಪೇತ್ರ.
-    2Sam:
-      long: 2 ಸಮುವೇಲನು
+      short: 2 ಪೇತ್ರ.
     2Thess:
       short: 2 ಥೆಸಲೋನಿಕದ.
     2Tim:
-      short: 2 ತಿಮೊಥೆ.
+      short: 2 ತಿಮೊಥೆ.
     3John:
       short: 3 ಯೋಹಾ.
-    Acts:
-      long: ಅಪೊಸ್ತಲರ ಕೃತ್ಯಗಳು
     Amos:
       short: ಆಮೋ.
     Dan:
       long: ದಾನಿಯೇಲನು
     Deut:
-      long: ಧರ್ಮೋಪದೇಶಕಾಂಡ
-      short: ಧರ್ಮೋ.
+      short: ಧರ್ಮೋ.
     Eccl:
       short: ಪ್ರಸಂಗಿ.
     Eph:
       short: ಎಫೆಸ.
     Esth:
-      long: ಎಸ್ತೇರಳು
-      short: ಎಸ್ತೇ,
+      short: ಎಸ್ತೇ,
     Exod:
       short: ವಿಮೋ.
     Ezek:
-      long: ಯೆಹೆಜ್ಕೇಲ
       short: ಯೆಹೆ.
     Ezra:
       long: ಎಜ್ರನು
@@ -624,15 +611,12 @@ translations:
     Heb:
       short: ಇಬ್ರಿ.
     Hos:
-      long: ಹೋಶೇಯ
-      short: ಹೋಶೇ.
+      short: ಹೋಶೇ.
     Jas:
       short: ಯಾಕೋ.
     Job:
       long: ಯೋಬನು
       short: ಯೋಬ.
-    Joel:
-      long: ಯೋವೇಲ
     John:
       short: ಯೋಹಾ.
     Jonah:
@@ -660,9 +644,6 @@ translations:
       short: ಫಿಲಿಪ್ಪಿ.
     Phlm:
       short: ಫಿಲೆಮೋ.
-    Ps:
-      long: ಕೀರ್ತನೆಗಳು
-      short: ಕೀರ್ತ.
     Rev:
       short: ಪ್ರಕ.
     Rom:
@@ -670,11 +651,10 @@ translations:
     Ruth:
       short: ರೂತ.
     Song:
-      long: ಪರಮಗೀತ
+      long: ಪರಮಗೀತ
       short: ಪರಮ.
     Titus:
-      long: ತೀತನಿಗೆ
-      short: ತೀತ.
+      short: ತೀತ.
     Zeph:
       short: ಚೆಫ.
   ntsii24:
@@ -801,7 +781,6 @@ translations:
     Exod:
       short: ವಿಮೋಚನ.
     Ezek:
-      long: ಯೆಹೆಜ್ಕೇಲ
       short: ಯೆಹೆ.
     Gal:
       long: ಗಲಾತ್ಯದವರಿಗೆ ಬರೆದ ಪತ್ರ
@@ -853,6 +832,8 @@ translations:
       short: ಫಿಲೆಮೋನ
     Prov:
       short: ಜ್ಞಾನೋಕ್ತಿ
+    Ps:
+      short: ಕೀರ್ತನೆ
     Rev:
       long: ಯೋಹಾನನು ಬರೆದ ಪ್ರಕಟನೆ
       short: ಪ್ರಕಟನೆ

@@ -3,8 +3,8 @@ default:
     long: 1 Iphe e meru l'oge ndu Eze
     short: 1 Iphe
   1Cor:
-    long: 1 Kọ́rintu
-    short: 1 Kọ́r
+    long: 1 Kọ́rintu
+    short: 1 Kọ́r
   1John:
     long: 1 Jọnu
     short: 1 Jọn
@@ -27,8 +27,8 @@ default:
     long: 2 Iphe e meru l'oge ndu Eze
     short: 2 Iphe
   2Cor:
-    long: 2 Kọ́rintu
-    short: 2 Kọ́r
+    long: 2 Kọ́rintu
+    short: 2 Kọ́r
   2John:
     long: 2 Jọnu
     short: 2 Jọn
@@ -72,8 +72,8 @@ default:
     long: Éfesọsu
     short: Éfe
   Esth:
-    long: Ẹ́suta
-    short: Ẹ́su
+    long: Ẹ́suta
+    short: Ẹ́su
   Exod:
     long: Awụfu
     short: Awụ
@@ -81,8 +81,8 @@ default:
     long: Ezekẹlu
     short: Ezek
   Ezra:
-    long: Ẹ́zura
-    short: Ẹ́zu
+    long: Ẹ́zura
+    short: Ẹ́zu
   Gal:
     long: Galéshiya
     short: Gal
@@ -159,8 +159,8 @@ default:
     long: Nehemáya
     short: Neh
   Num:
-    long: Ọ́gú
-    short: Ọ́gú
+    long: Ọ́gú
+    short: Ọ́gú
   Obad:
     long: Obedáya
     short: Obe
@@ -177,7 +177,7 @@ default:
     long: Egvu-Ọma
     short: Egvu
   Rev:
-    long: Àphụ̀
+    long: Àphụ̀
     short: Àph
   Rom:
     long: Rómu

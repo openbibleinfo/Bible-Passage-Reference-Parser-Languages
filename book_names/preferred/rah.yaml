@@ -18,7 +18,7 @@ default:
     long: ১ শমুৱেল
     short: ১ শমু
   1Thess:
-    long: ১ থিষলনীকীয়া
+    long: ১ থিষলনীকীয়া
     short: ১ থিষ
   1Tim:
     long: ১ তীমথি
@@ -42,7 +42,7 @@ default:
     long: ২ শমুৱেল
     short: ২ শমু
   2Thess:
-    long: ২ থিষলনীকীয়া
+    long: ২ থিষলনীকীয়া
     short: ২ থিষ
   2Tim:
     long: ২ তীমথি
@@ -57,19 +57,19 @@ default:
     long: আমোষ
     short: আমো
   Col:
-    long: কলসীয়া
+    long: কলসীয়া
     short: কল
   Dan:
-    long: দানিয়েল
+    long: দানিয়েল
     short: দানি
   Deut:
-    long: লাবনিং তাওৰায়
+    long: লাবনিং তাওৰায়
     short: লাব
   Eccl:
     long: দেপ্রেংগিৰ
     short: দেপ্রেং
   Eph:
-    long: ইফিষীয়া
+    long: ইফিষীয়া
     short: ইফি
   Esth:
     long: ইষ্টেৰ
@@ -84,7 +84,7 @@ default:
     long: ইজ্রা
     short: ইজ্রা
   Gal:
-    long: গালাতীয়া
+    long: গালাতীয়া
     short: গালা
   Gen:
     long: চঙি
@@ -93,26 +93,26 @@ default:
     long: হবক্কুক
     short: হব
   Hag:
-    long: হগয়
-    short: হগয়
+    long: হগয়
+    short: হগয়
   Heb:
     long: ইব্রী
     short: ইব্রী
   Hos:
-    long: হোচেয়
+    long: হোচেয়
     short: হোচে
   Isa:
-    long: যিশয়া
+    long: যিশয়া
     short: যি
   Jas:
     long: যাকোব
     short: যাকো
   Jer:
-    long: যিৰিমিয়া
+    long: যিৰিমিয়া
     short: যিৰি
   Job:
-    long: ইয়োব
-    short: ইয়ো
+    long: ইয়োব
+    short: ইয়ো
   Joel:
     long: যোৱেল
     short: যোৱে
@@ -156,16 +156,16 @@ default:
     long: নহুম
     short: নহুম
   Neh:
-    long: নহিমিয়া
+    long: নহিমিয়া
     short: নহি
   Num:
     long: লেকেনি
     short: লেকে
   Obad:
-    long: ওবদিয়
+    long: ওবদিয়
     short: ওব
   Phil:
-    long: ফিলিপীয়া
+    long: ফিলিপীয়া
     short: ফিলি
   Phlm:
     long: ফিলীমন
@@ -174,13 +174,13 @@ default:
     long: আদত ক্রৌ
     short: আদত
   Ps:
-    long: চায়পৗৰি
-    short: চায়
+    long: চায়পৗৰি
+    short: চায়
   Rev:
     long: তৗনৗকতানি
     short: তৗনৗ
   Rom:
-    long: ৰোমীয়
+    long: ৰোমীয়
     short: ৰো
   Ruth:
     long: ৰূথ
@@ -192,8 +192,8 @@ default:
     long: তীত
     short: তীত
   Zech:
-    long: জখৰিয়
+    long: জখৰিয়
     short: জখ
   Zeph:
-    long: সফনিয়
+    long: সফনিয়
     short: সফ

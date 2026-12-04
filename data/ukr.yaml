@@ -929,3 +929,7 @@ books:
       - Сус
 translations:
   - ERV
+tests:
+  - it: should not read a verse number as the start of the next book's name
+    text: Ам 1:1м
+    osis: Amos.1.1

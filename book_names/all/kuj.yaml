@@ -357,7 +357,6 @@
   texts:
     - Yuuta
     - Yuta
-    - Yut
 - osis: Tob
   texts:
     - Tobhiti
@@ -365,7 +364,6 @@
 - osis: Jdt
   texts:
     - Yutiti
-    - Yut
 - osis: Bar
   texts:
     - Bharuku
@@ -390,3 +388,8 @@
   texts:
     - Esita
     - Est
+- osis:
+    - Jude
+    - Jdt
+  texts:
+    - Yut

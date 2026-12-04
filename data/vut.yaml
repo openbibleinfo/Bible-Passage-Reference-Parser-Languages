@@ -52,19 +52,15 @@ books:
   - osis: Col
     texts:
       - Nùb Kòlóòs
-      - Nù
   - osis: Gal
     texts:
       - Nùb Gàlàtíì
-      - Nù
   - osis: Eph
     texts:
       - Nùb Èféès
-      - Nù
   - osis: Phil
     texts:
       - Nùb Fìlíìb
-      - Nù
   - osis:
       - osis: 1Thess
         before: *first

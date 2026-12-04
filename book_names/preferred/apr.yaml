@@ -3,7 +3,7 @@ default:
     long: 1 Korin
     short: 1Ko
   1John:
-    long: 1 Yowan (1 Jon)
+    long: 1 Yowan
     short: 1Yn
   1Pet:
     long: 1 Pita
@@ -18,7 +18,7 @@ default:
     long: 2 Korin
     short: 2Ko
   2John:
-    long: 2 Yowan (2 Jon)
+    long: 2 Yowan
     short: 2Yn
   2Pet:
     long: 2 Pita
@@ -30,53 +30,53 @@ default:
     long: 2 Timoti
     short: 2Ti
   3John:
-    long: 3 Yowan (3 Jon)
+    long: 3 Yowan
     short: 3Yn
   Acts:
-    long: Aposol (Aposel)
+    long: Aposol
     short: Apo
   Col:
     long: Kolosi
     short: Kol
   Eph:
-    long: Epeses (Efesus)
+    long: Epeses
     short: Epe
   Gal:
     long: Galesia
     short: Gal
   Heb:
-    long: Ibru (Hibru)
+    long: Ibru
     short: Ibr
   Jas:
-    long: Yemis (Jems)
+    long: Yemis
     short: Yem
   John:
-    long: Yowan (Jon)
+    long: Yowan
     short: Ywn
   Jude:
-    long: Yut (Jut)
+    long: Yut
     short: Yut
   Luke:
-    long: Luka (Luk)
+    long: Luka
     short: Luk
   Mark:
-    long: Maka (Mak)
+    long: Maka
     short: Mrk
   Matt:
-    long: Matiu (Matyu)
+    long: Matiu
     short: Mat
   Phil:
-    long: Pilipai (Filipai)
+    long: Pilipai
     short: Plp
   Phlm:
-    long: Pilimon (Filemon)
+    long: Pilimon
     short: Plm
   Rev:
-    long: Paposingi Betanga (Kamapim Tok Hait)
+    long: Paposingi Betanga
     short: Pb
   Rom:
     long: Rom
     short: Rom
   Titus:
-    long: Titi (Taitus)
+    long: Titi
     short: Tit

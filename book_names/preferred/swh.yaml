@@ -196,6 +196,9 @@ default:
   PrAzar:
     long: Sala ya Azaria
     short: SaAza
+  SgThree:
+    long: Wimbo wa Vijana
+    short: WimVij
   Prov:
     long: Mithali
     short: Mit
@@ -462,9 +465,6 @@ translations:
       short: Fil
     Phlm:
       short: File
-    PrAzar:
-      long: Wimbo wa Vijana
-      short: WimVij
     Prov:
       long: Methali
       short: Meth

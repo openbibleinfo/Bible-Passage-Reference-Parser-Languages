@@ -9,7 +9,6 @@
     - Sasěbang
     - Sasuwang
     - Sasu.
-    - Sas.
 - osis: Lev
   texts:
     - Manga Imang
@@ -127,7 +126,6 @@
     - Baweran Salomo
     - Sasasa
     - Baw.
-    - Sas.
 - osis: Eccl
   texts:
     - Měnanasẹ̌
@@ -339,3 +337,8 @@
   texts:
     - Yudas
     - Yud.
+- osis:
+    - Exod
+    - Prov
+  texts:
+    - Sas.

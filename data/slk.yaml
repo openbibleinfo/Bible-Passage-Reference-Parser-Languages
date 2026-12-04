@@ -303,6 +303,8 @@ books:
       - Grécke časti knihy Ester
       - Ester (gr.)
       - Ester (gr)
+      - Ester gr.
+      - Ester gr
       - GkEsth
   - osis: Esth
     texts:
@@ -739,3 +741,7 @@ books:
       - 1Macc
 translations:
   - SEB
+tests:
+  - it: should not read a verse number as the start of the next book's name
+    text: Am 1:1m
+    osis: Amos.1.1

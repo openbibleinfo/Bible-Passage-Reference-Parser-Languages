@@ -14,7 +14,7 @@ default:
   2John:
     long: 2 Jon
   2Pet:
-    long: 2 PITÀ
+    long: 2 Pità
   2Thess:
     long: 2 Tètàlonikà
   2Tim:
@@ -22,11 +22,11 @@ default:
   3John:
     long: 3 Jon
   Acts:
-    long: Ŋgàa Ntum Jisòs
+    long: Ŋgàa Ntum Jisòs
   Col:
-    long: Kòlosì
+    long: Kòlosì
   Eph:
-    long: Efesò
+    long: Efesò
   Gal:
     long: Gàlesiyà
   Heb:
@@ -42,7 +42,7 @@ default:
   Mark:
     long: Mak
   Matt:
-    long: Màtiyò
+    long: Màtiyò
   Phil:
     long: Fìlipiyà
   Phlm:
@@ -52,4 +52,4 @@ default:
   Rom:
     long: Rumà
   Titus:
-    long: TAITÒS
+    long: Taitòs

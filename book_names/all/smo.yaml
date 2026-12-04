@@ -161,7 +161,6 @@
   texts:
     - Esera,
     - Esera
-    - Ese
 - osis: Neh
   texts:
     - Neemia,
@@ -549,4 +548,8 @@
 - osis: EsthGr
   texts:
     - Esther Greek
+- osis:
+    - Ezra
+    - EsthGr
+  texts:
     - Ese

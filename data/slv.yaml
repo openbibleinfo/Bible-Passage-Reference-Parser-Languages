@@ -4,15 +4,11 @@ variables:
     - "1."
     - I
     - I.
-    - K
-    - S.
   second: &second
     - "2"
     - "2."
     - II
     - II.
-    - K
-    - S.
 books:
   - osis: Gen
     texts:
@@ -314,6 +310,12 @@ books:
       - Luka
       - Lük
       - Lk
+  - osis: 1John
+    texts:
+      - S. Ioannesa I. Lyst.
+  - osis: 2John
+    texts:
+      - S. Ioannesa II. Lyst.
   - osis: 3John
     texts:
       - S. Ioannesa III. Lyst.
@@ -336,18 +338,9 @@ books:
   - osis:
       - osis: 1John
         before: *first
-    texts:
-      - Ioannesa I. Lyst.
-      - Ioan.
-      - Janez
-      - Jánoš
-      - Jan
-      - Jn
-  - osis:
       - osis: 2John
         before: *second
     texts:
-      - Ioannesa II. Lyst.
       - Ioan.
       - Janez
       - Jánoš
@@ -372,21 +365,20 @@ books:
   - osis:
       - osis: 1Cor
         before: *first
-    texts:
-      - Pavla I. Lyst Na Korinterie.
-      - Korintušáncom I
-      - Korinčanom
-      - Cor.
-      - Kor
-  - osis:
       - osis: 2Cor
         before: *second
     texts:
-      - Pavla II. Lyst Na Korinterie.
-      - Korintušáncom II
       - Korinčanom
       - Cor.
       - Kor
+  - osis: 1Cor
+    texts:
+      - S. Pavla I. Lyst Na Korinterie.
+      - K Korintušáncom I
+  - osis: 2Cor
+    texts:
+      - S. Pavla II. Lyst Na Korinterie.
+      - K Korintušáncom II
   - osis: Col
     texts:
       - S. Pavla Lyst Na Kolosserie.
@@ -420,39 +412,37 @@ books:
   - osis:
       - osis: 1Thess
         before: *first
-    texts:
-      - Pavla I. Lyst Na Tessaloniherie.
-      - Tessaloničáncom I
-      - Tesaloničanom
-      - Theß.
-      - Tes
-  - osis:
       - osis: 2Thess
         before: *second
     texts:
-      - Pavla II. Lyst Na Tessaloniherie.
-      - Tessaloničáncom II
       - Tesaloničanom
       - Theß.
       - Tes
+  - osis: 1Thess
+    texts:
+      - S. Pavla I. Lyst Na Tessaloniherie.
+      - K Tessaloničáncom I
+  - osis: 2Thess
+    texts:
+      - S. Pavla II. Lyst Na Tessaloniherie.
+      - K Tessaloničáncom II
   - osis:
       - osis: 1Tim
         before: *first
-    texts:
-      - Pavla I. Lyst Na Timotea.
-      - Timoteuši I
-      - Timoteju
-      - Timoth.
-      - Tim
-  - osis:
       - osis: 2Tim
         before: *second
     texts:
-      - Pavla II. Lyst Na Timotea.
-      - Timoteuši II
       - Timoteju
       - Timoth.
       - Tim
+  - osis: 1Tim
+    texts:
+      - S. Pavla I. Lyst Na Timotea.
+      - K Timoteuši I
+  - osis: 2Tim
+    texts:
+      - S. Pavla II. Lyst Na Timotea.
+      - K Timoteuši II
   - osis: Titus
     texts:
       - S. Pavla Lyst Na Tita.
@@ -486,21 +476,19 @@ books:
   - osis:
       - osis: 1Pet
         before: *first
-    texts:
-      - Petra I. Lyst.
-      - Peter
-      - Pet.
-      - Pet
-      - Pt
-  - osis:
       - osis: 2Pet
         before: *second
     texts:
-      - Petra II. Lyst.
       - Peter
       - Pet.
       - Pet
       - Pt
+  - osis: 1Pet
+    texts:
+      - S. Petra I. Lyst.
+  - osis: 2Pet
+    texts:
+      - S. Petra II. Lyst.
   - osis: Jude
     texts:
       - S. Ivdesha Lyst.

@@ -89,8 +89,8 @@ default:
   Esth:
     long: Ester
     short: Est.
-  EsthGr:
-    long: TAMB. ESTER
+  AddEsth:
+    long: Tamb. Ester
     short: T. Est
   Exod:
     long: 2 Musa
@@ -191,8 +191,8 @@ default:
   Phlm:
     long: Pilemon
     short: Plm.
-  PrAzar:
-    long: TAMB. DANIEL
+  AddDan:
+    long: Tamb. Daniel
     short: T. Dan.
   Prov:
     long: Peddah

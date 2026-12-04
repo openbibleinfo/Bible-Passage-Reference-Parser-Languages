@@ -1,10 +1,8 @@
 variables:
   first: &first
     - "1"
-    - Павелонь
   second: &second
     - "2"
-    - Павелонь
 books:
   - osis: Rev
     texts:
@@ -52,15 +50,16 @@ books:
   - osis:
       - osis: 1Cor
         before: *first
-    texts:
-      - васенце сёрмац Коринфу
-      - Кор.
-  - osis:
       - osis: 2Cor
         before: *second
     texts:
-      - омбоце сёрмац Коринфу
       - Кор.
+  - osis: 1Cor
+    texts:
+      - Павелонь васенце сёрмац Коринфу
+  - osis: 2Cor
+    texts:
+      - Павелонь омбоце сёрмац Коринфу
   - osis: Col
     texts:
       - Павелонь сёрмац Колоссав
@@ -80,27 +79,29 @@ books:
   - osis:
       - osis: 1Thess
         before: *first
-    texts:
-      - васенце сёрмац Фессалоникав
-      - Фесс.
-  - osis:
       - osis: 2Thess
         before: *second
     texts:
-      - омбоце сёрмац Фессалоникав
       - Фесс.
+  - osis: 1Thess
+    texts:
+      - Павелонь васенце сёрмац Фессалоникав
+  - osis: 2Thess
+    texts:
+      - Павелонь омбоце сёрмац Фессалоникав
   - osis:
       - osis: 1Tim
         before: *first
-    texts:
-      - васенце сёрмац Тимофеенди
-      - Тим.
-  - osis:
       - osis: 2Tim
         before: *second
     texts:
-      - омбоце сёрмац Тимофеенди
       - Тим.
+  - osis: 1Tim
+    texts:
+      - Павелонь васенце сёрмац Тимофеенди
+  - osis: 2Tim
+    texts:
+      - Павелонь омбоце сёрмац Тимофеенди
   - osis: Titus
     texts:
       - Павелонь сёрмац Титонди

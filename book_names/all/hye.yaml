@@ -99,10 +99,6 @@
   texts:
     - Նեեմիա
     - Նեմ.
-- osis: Esth
-  texts:
-    - Եսթեր
-    - Եսթ.
 - osis: Job
   texts:
     - Հոբ
@@ -130,10 +126,6 @@
   texts:
     - Եզեկիել
     - Եզկ.
-- osis: Dan
-  texts:
-    - Դանիել
-    - Դան.
 - osis: Hos
   texts:
     - Ովսեե
@@ -342,11 +334,15 @@
     - Գ Մկբ.
     - Գ. Մակաբայեցիներ
     - Գ. Մկբ.
-- osis: DanGr
-  texts:
-    - Դանիել
-    - Դան.
-- osis: EsthGr
+- osis:
+    - Esth
+    - EsthGr
   texts:
     - Եսթեր
     - Եսթ.
+- osis:
+    - Dan
+    - DanGr
+  texts:
+    - Դանիել
+    - Դան.

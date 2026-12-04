@@ -93,13 +93,13 @@ default:
     long: Aɓakuke
     short: Aɓk
   Hag:
-    long: Azé
-    short: Azé
+    long: Azé
+    short: Azé
   Heb:
     long: Eɓulu
     short: Eɓu
   Hos:
-    long: Wozé
+    long: Wozé
     short: Woz
   Isa:
     long: Ezayi
@@ -150,7 +150,7 @@ default:
     long: Matiyo
     short: Mat
   Mic:
-    long: Misé
+    long: Misé
     short: Mis
   Nah:
     long: Naɠuume

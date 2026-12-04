@@ -1,10 +1,8 @@
 variables:
   first: &first
     - "1"
-    - Xu̱ju̱n
   second: &second
     - "2"
-    - Xu̱ju̱n
 books:
   - osis: Rev
     texts:
@@ -22,6 +20,12 @@ books:
     texts:
       - Xu̱ju̱n xi y'ét'a Luca̱
       - Lc.
+  - osis: 1John
+    texts:
+      - Xu̱ju̱n xi tjun kits'ínntu nda̱ postru̱ Jua
+  - osis: 2John
+    texts:
+      - Xu̱ju̱n xi ma joho xi kits'ínntu nda̱ postru̱ Jua
   - osis: 3John
     texts:
       - Xu̱ju̱n xi ma jahan xi kits'ínntu nda̱ postru̱ Jua
@@ -29,14 +33,9 @@ books:
   - osis:
       - osis: 1John
         before: *first
-    texts:
-      - xi tjun kits'ínntu nda̱ postru̱ Jua
-      - Jn.
-  - osis:
       - osis: 2John
         before: *second
     texts:
-      - xi ma joho xi kits'ínntu nda̱ postru̱ Jua
       - Jn.
   - osis: John
     texts:
@@ -53,15 +52,16 @@ books:
   - osis:
       - osis: 1Cor
         before: *first
-    texts:
-      - xi tjun kin'ekjíhi̱ xu̱ta̱ ni̱nku̱ Corinto̱
-      - Co.
-  - osis:
       - osis: 2Cor
         before: *second
     texts:
-      - xi ma joho xi kin'ekjíhi̱ xu̱ta̱ ni̱nku̱ Corinto̱
       - Co.
+  - osis: 1Cor
+    texts:
+      - Xu̱ju̱n xi tjun kin'ekjíhi̱ xu̱ta̱ ni̱nku̱ Corinto̱
+  - osis: 2Cor
+    texts:
+      - Xu̱ju̱n xi ma joho xi kin'ekjíhi̱ xu̱ta̱ ni̱nku̱ Corinto̱
   - osis: Col
     texts:
       - Xu̱ju̱n xi kin'ekjíhi̱ xu̱ta̱ ni̱nku̱ Colosa̱
@@ -81,27 +81,29 @@ books:
   - osis:
       - osis: 1Thess
         before: *first
-    texts:
-      - xi tjun kin'ekjíhi̱ xu̱ta̱ ni̱nku̱ Tesaloni̱ka̱
-      - Ts.
-  - osis:
       - osis: 2Thess
         before: *second
     texts:
-      - xi ma joho xi kin'ekjíhi̱ xu̱ta̱ ni̱nku̱ Tesaloni̱ka̱
       - Ts.
+  - osis: 1Thess
+    texts:
+      - Xu̱ju̱n xi tjun kin'ekjíhi̱ xu̱ta̱ ni̱nku̱ Tesaloni̱ka̱
+  - osis: 2Thess
+    texts:
+      - Xu̱ju̱n xi ma joho xi kin'ekjíhi̱ xu̱ta̱ ni̱nku̱ Tesaloni̱ka̱
   - osis:
       - osis: 1Tim
         before: *first
-    texts:
-      - xi tjun kin'ekjíhi̱ Timoteo̱
-      - Ti.
-  - osis:
       - osis: 2Tim
         before: *second
     texts:
-      - xi ma joho xi kin'ekjíhi̱ Timoteo̱
       - Ti.
+  - osis: 1Tim
+    texts:
+      - Xu̱ju̱n xi tjun kin'ekjíhi̱ Timoteo̱
+  - osis: 2Tim
+    texts:
+      - Xu̱ju̱n xi ma joho xi kin'ekjíhi̱ Timoteo̱
   - osis: Titus
     texts:
       - Xu̱ju̱n xi kin'ekjíhi̱ Tito̱
@@ -121,15 +123,16 @@ books:
   - osis:
       - osis: 1Pet
         before: *first
-    texts:
-      - xi tjun kits'ínntu nda̱ postru̱ Pedro̱
-      - P.
-  - osis:
       - osis: 2Pet
         before: *second
     texts:
-      - xi ma joho xi kits'ínntu nda̱ postru̱ Pedro̱
       - P.
+  - osis: 1Pet
+    texts:
+      - Xu̱ju̱n xi tjun kits'ínntu nda̱ postru̱ Pedro̱
+  - osis: 2Pet
+    texts:
+      - Xu̱ju̱n xi ma joho xi kits'ínntu nda̱ postru̱ Pedro̱
   - osis: Jude
     texts:
       - Xu̱ju̱n xi kits'ínntu Juda̱

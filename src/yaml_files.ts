@@ -1,6 +1,7 @@
 import { readFile } from "fs/promises";
 import YAML from "yaml";
 import { langCodeToFileBase } from "./lang_code_utils";
+import { applyLanguageOverridesFile } from "./overrides";
 
 type UnknownRecord = Record<string, unknown>;
 
@@ -99,6 +100,8 @@ export async function getYamlData(langs: string[], langDir: string, config: GetY
 		const fileContent = await getFileContent(`${langDir}/${langCodeToFileBase(lang)}.yaml`);
 		const parsed = YAML.parse(fileContent) as unknown;
 		const data: LanguageData = (parsed && typeof parsed === "object") ? (parsed as LanguageData) : {};
+		// Hand-maintained changes live beside the (often generated) language file so that regenerating it can't lose them.
+		await applyLanguageOverridesFile(data as Record<string, unknown>, langDir, langCodeToFileBase(lang));
 		
 		if (i === 0) {
 			// First language sets all variables and options
@@ -113,6 +116,16 @@ export async function getYamlData(langs: string[], langDir: string, config: GetY
 			}
 			if (data.translations) {
 				result.translations = data.translations;
+			}
+			// Append generated translation rows, if any, after the hand-edited rows; duplicates resolve hand-first in parseTranslationRows.
+			try {
+				const genContent = await getFileContent(`${langDir}/gen/${langCodeToFileBase(lang)}-translations.yaml`);
+				const genData = YAML.parse(genContent) as LanguageData | null;
+				if (genData?.translations) {
+					result.translations = [...(result.translations ?? []), ...genData.translations];
+				}
+			} catch {
+				// Generated translations are optional.
 			}
 		} else if (isCross) {
 			if (data.variables) {

@@ -193,6 +193,7 @@ books:
   - osis: Mark
     texts:
       - မႃႇ​ၵူႉ
+      - မႃႇၵူႉ
       - မႃႇ
   - osis: Luke
     texts:
@@ -213,6 +214,7 @@ books:
   - osis: Acts
     texts:
       - တမၢၼ်ႇ​ၸဝ်ႈ
+      - တမၢၼ်ႇၸဝ်ႈ
       - တမၢၼ်ႇ
       - တ
   - osis: Rom

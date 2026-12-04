@@ -31,7 +31,7 @@ default:
     short: କରିନ୍ଥୀୟଙ୍କ ପ୍ରତି ଦ୍ୱିତୀୟ ପତ୍ର
   2John:
     long: ୨ ଯୋହନ
-    short: ୨ ଯୋହନ
+    short: ଦ୍ଵି. ଯୋହ.
   2Kgs:
     long: ଦ୍ୱିତୀୟ ରାଜାବଳୀ
     short: ଦ୍ବି.ରା.
@@ -49,7 +49,7 @@ default:
     short: ୨ ତୀମଥି
   3John:
     long: ୩ ଯୋହନ
-    short: ୩ ଯୋହନ
+    short: ତୃ. ଯୋହ.
   Acts:
     long: ପ୍ରେରିତ
     short: ପ୍ରେରି.
@@ -223,7 +223,6 @@ translations:
       short: ଦ୍ଵି.କରି.
     2John:
       long: 2 ଯୋହନ
-      short: ଦ୍ଵି. ଯୋହ.
     2Kgs:
       long: 2 ରାଜାବଳୀ
       short: ଦ୍ଵି.ରା.
@@ -240,7 +239,6 @@ translations:
       short: ଦ୍ଵି.ତୀମ.
     3John:
       long: 3 ଯୋହନ
-      short: ତୃ. ଯୋହ.
     Ezra:
       short: ଏଜ୍ରା
     Hab:
@@ -264,9 +262,6 @@ translations:
       short: ପ୍ର. ବଂ.
     1Cor:
       short: ପ୍ର. କରି.
-    1John:
-      long: ୧ ଯୋହନ
-      short: ପ୍ର. ଯୋହ.
     1Kgs:
       short: ପ୍ର. ରା.
     1Sam:
@@ -280,9 +275,6 @@ translations:
       short: ଦ୍ଵି. ବଂ.
     2Cor:
       short: ଦ୍ଵି. କରି.
-    2John:
-      long: ୨ ଯୋହନ
-      short: ଦ୍ଵି. ଯୋହ.
     2Kgs:
       long: ଦ୍ଵିତୀୟ ରାଜାବଳୀ
       short: ଦ୍ଵି. ରା.
@@ -291,12 +283,6 @@ translations:
       short: ଦ୍ଵି. ଶା.
     2Tim:
       short: ଦ୍ଵି. ତୀମ.
-    3John:
-      long: ୩ ଯୋହନ
-      short: ତୃ. ଯୋହ.
-    Amos:
-      long: ଆମୋଷ
-      short: ଆମୋ.
     Deut:
       long: ଦ୍ଵିତୀୟ ବିବରଣ
       short: ଦ୍ଵି. ବି.
@@ -304,20 +290,8 @@ translations:
       long: ହବକ୍କୂକ
     Heb:
       short: ଏବ୍ରୀ.
-    Hos:
-      long: ହୋଶେୟ
-      short: ହୋଶେ.
     Job:
       short: ଆୟୁ.
-    Joel:
-      long: ଯୋୟେଲ
-      short: ଯୋୟେ.
-    John:
-      long: ଯୋହନ
-      short: ଯୋହ.
-    Josh:
-      long: ଯିହୋଶୂୟ
-      short: ଯିହୋ.
     Judg:
       short: ବିଚା.
     Luke:
@@ -330,14 +304,6 @@ translations:
     Phil:
       long: ଫିଲିପ୍‍ପୀୟ
       short: ଫିଲିପ୍‍ପୀ.
-    Phlm:
-      long: ଫିଲୀମୋନ
-    Prov:
-      long: ହିତୋପଦେଶ
-      short: ହିତୋ.
-    Rom:
-      long: ରୋମୀୟ
-      short: ରୋମୀ.
     Ruth:
       long: ରତର ବିବରଣ
       short: ରତ.
@@ -357,10 +323,14 @@ translations:
       short: ୧ ତୀମଥି
     2Cor:
       long: କରିନ୍ଥୀୟଙ୍କ ପ୍ରତି ଦ୍ୱିତୀୟ ପତ୍ର
+    2John:
+      short: ୨ ଯୋହନ
     2Pet:
       short: ୨ ପିତର
     2Thess:
       short: ୨ ଥେସଲନୀକୀୟ
+    3John:
+      short: ୩ ଯୋହନ
     Acts:
       short: ପ୍ରେରି
     Col:
@@ -426,6 +396,7 @@ translations:
       short: ୨ କରିନ୍ଥୀ
     2John:
       long: ଯୋହନଙ୍କ ଦ୍ୱିତୀୟ ପତ୍ର
+      short: ୨ ଯୋହନ
     2Pet:
       long: ପିତରଙ୍କ ଦ୍ୱିତୀୟ ପତ୍ର
       short: ୨ ପିତର
@@ -436,6 +407,7 @@ translations:
       long: ତୀମଥିଙ୍କ ନିକଟକୁ ପାଉଲଙ୍କ ଦ୍ୱିତୀୟ ପତ୍ର
     3John:
       long: ଯୋହନଙ୍କ ତୃତୀୟ ପତ୍ର
+      short: ୩ ଯୋହନ
     Acts:
       short: ପ୍ରେରିତ
     Col:

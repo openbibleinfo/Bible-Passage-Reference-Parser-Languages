@@ -80,7 +80,7 @@ default:
   Eccl:
     long: Cohèlet
     short: Cohèlet
-  EpJer:
+  Jer:
     long: Jeremies
     short: Jeremies
   Eph:
@@ -128,9 +128,6 @@ default:
   Jdt:
     long: Judit
     short: Judit
-  Jer:
-    long: Jeremies
-    short: Jeremies
   Job:
     long: Job
     short: Job

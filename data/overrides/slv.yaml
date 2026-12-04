@@ -1,0 +1,7 @@
+# Hand-maintained changes applied on top of data/slv.yaml when it is built.
+# That file is generated, so manual changes go here, not there.
+# "S." (Saint) leads names of both 1 and 2 John. The import of the source names does not treat a word shared by several numbered positions as a number; this test pins that.
+tests:
+  - it: should not read a title as a book number
+    text: S. Janez 1:1
+    osis: John.1.1

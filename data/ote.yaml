@@ -1,10 +1,8 @@
 variables:
   first: &first
     - "1"
-    - Rá
   second: &second
     - "2"
-    - Rá
 books:
   - osis: Rev
     texts:
@@ -22,6 +20,12 @@ books:
     texts:
       - Nsan Luca
       - Lc.
+  - osis: 1John
+    texts:
+      - Rá Mʉdi Ra Xuua
+  - osis: 2John
+    texts:
+      - Rá Ñoho Ra Xuua
   - osis: 3John
     texts:
       - Rá Hñu Ra Xuua
@@ -29,14 +33,9 @@ books:
   - osis:
       - osis: 1John
         before: *first
-    texts:
-      - Mʉdi Ra Xuua
-      - Jn.
-  - osis:
       - osis: 2John
         before: *second
     texts:
-      - Ñoho Ra Xuua
       - Jn.
   - osis: John
     texts:
@@ -53,15 +52,16 @@ books:
   - osis:
       - osis: 1Cor
         before: *first
-    texts:
-      - Mʉdi Ra Corintio
-      - Co.
-  - osis:
       - osis: 2Cor
         before: *second
     texts:
-      - Ñoho Ra Corintio
       - Co.
+  - osis: 1Cor
+    texts:
+      - Rá Mʉdi Ra Corintio
+  - osis: 2Cor
+    texts:
+      - Rá Ñoho Ra Corintio
   - osis: Col
     texts:
       - Ra Colosense
@@ -81,27 +81,29 @@ books:
   - osis:
       - osis: 1Thess
         before: *first
-    texts:
-      - Mʉdi Ra Tesalonicense
-      - Ts.
-  - osis:
       - osis: 2Thess
         before: *second
     texts:
-      - Ñoho Ra Tesalonicense
       - Ts.
+  - osis: 1Thess
+    texts:
+      - Rá Mʉdi Ra Tesalonicense
+  - osis: 2Thess
+    texts:
+      - Rá Ñoho Ra Tesalonicense
   - osis:
       - osis: 1Tim
         before: *first
-    texts:
-      - Mʉdi Ra Timoteo
-      - Ti.
-  - osis:
       - osis: 2Tim
         before: *second
     texts:
-      - Ñoho Ra Timoteo
       - Ti.
+  - osis: 1Tim
+    texts:
+      - Rá Mʉdi Ra Timoteo
+  - osis: 2Tim
+    texts:
+      - Rá Ñoho Ra Timoteo
   - osis: Titus
     texts:
       - Ra Tito
@@ -118,17 +120,18 @@ books:
     texts:
       - Ra Santiago
       - Stg.
+  - osis: 1Pet
+    texts:
+      - Rá Mʉdi Ra Pedro
+  - osis: 2Pet
+    texts:
+      - Rá Ñoho Ra Pedro
   - osis:
       - osis: 1Pet
         before: *first
-    texts:
-      - Mʉdi Ra Pedro
-      - Pedro
-  - osis:
       - osis: 2Pet
         before: *second
     texts:
-      - Ñoho Ra Pedro
       - Pedro
   - osis: Jude
     texts:

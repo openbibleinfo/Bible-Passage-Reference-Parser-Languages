@@ -14,30 +14,24 @@
   texts:
     - Luka
     - Luk
+- osis: 1John
+  texts:
+    - Barua ya Yohane ya mbele
+- osis: 2John
+  texts:
+    - Barua ya Yohane ya kavili
 - osis: 3John
   texts:
     - Barua ya Yohane ya kararu
     - 3 Yoh
 - osis: 1John
   texts:
-    - 1 ya Yohane ya mbele
     - 1 Yoh
-    - 1. ya Yohane ya mbele
     - 1. Yoh
-    - Barua ya Yohane ya mbele
-    - Barua Yoh
-    - Barua. ya Yohane ya mbele
-    - Barua. Yoh
 - osis: 2John
   texts:
-    - 2 ya Yohane ya kavili
     - 2 Yoh
-    - 2. ya Yohane ya kavili
     - 2. Yoh
-    - Barua ya Yohane ya kavili
-    - Barua Yoh
-    - Barua. ya Yohane ya kavili
-    - Barua. Yoh
 - osis: John
   texts:
     - Yohane
@@ -52,24 +46,18 @@
     - VaRo
 - osis: 1Cor
   texts:
-    - 1 ya Vakorinto ya mbele
     - 1 Vakor
-    - 1. ya Vakorinto ya mbele
     - 1. Vakor
-    - Barua ya Vakorinto ya mbele
-    - Barua Vakor
-    - Barua. ya Vakorinto ya mbele
-    - Barua. Vakor
 - osis: 2Cor
   texts:
-    - 2 ya Vakorinto ya kavili
     - 2 Vakor
-    - 2. ya Vakorinto ya kavili
     - 2. Vakor
+- osis: 1Cor
+  texts:
+    - Barua ya Vakorinto ya mbele
+- osis: 2Cor
+  texts:
     - Barua ya Vakorinto ya kavili
-    - Barua Vakor
-    - Barua. ya Vakorinto ya kavili
-    - Barua. Vakor
 - osis: Col
   texts:
     - Barua ya Vakolosai
@@ -88,43 +76,29 @@
     - Vaf
 - osis: 1Thess
   texts:
-    - 1 ya Vatesalonike ya mbele
     - 1 Vat
-    - 1. ya Vatesalonike ya mbele
     - 1. Vat
-    - Barua ya Vatesalonike ya mbele
-    - Barua Vat
-    - Barua. ya Vatesalonike ya mbele
-    - Barua. Vat
 - osis: 2Thess
   texts:
-    - 2 ya Vatesalonike ya kavili
     - 2 Vat
-    - 2. ya Vatesalonike ya kavili
     - 2. Vat
+- osis: 1Thess
+  texts:
+    - Barua ya Vatesalonike ya mbele
+- osis: 2Thess
+  texts:
     - Barua ya Vatesalonike ya kavili
-    - Barua Vat
-    - Barua. ya Vatesalonike ya kavili
-    - Barua. Vat
 - osis: 1Tim
   texts:
-    - 1 ya Timoteo ya mbele
-    - 1. ya Timoteo ya mbele
     - Barua ya Timoteo ya mbele
-    - Barua. ya Timoteo ya mbele
-- osis: 1Tim
-  texts:
     - 1Tim
 - osis: 2Tim
   texts:
-    - 2 ya Timoteo ya kavili
     - 2 Tim
-    - 2. ya Timoteo ya kavili
     - 2. Tim
+- osis: 2Tim
+  texts:
     - Barua ya Timoteo ya kavili
-    - Barua Tim
-    - Barua. ya Timoteo ya kavili
-    - Barua. Tim
 - osis: Titus
   texts:
     - Barua ya Tito
@@ -143,23 +117,15 @@
     - Yak
 - osis: 1Pet
   texts:
-    - 1 ya Petiro ya mbele
-    - 1. ya Petiro ya mbele
     - Barua ya Petiro ya mbele
-    - Barua. ya Petiro ya mbele
-- osis: 1Pet
-  texts:
     - 1Pet
 - osis: 2Pet
   texts:
-    - 2 ya Petiro ya kavili
     - 2 Pet
-    - 2. ya Petiro ya kavili
     - 2. Pet
+- osis: 2Pet
+  texts:
     - Barua ya Petiro ya kavili
-    - Barua Pet
-    - Barua. ya Petiro ya kavili
-    - Barua. Pet
 - osis: Jude
   texts:
     - Barua ya Yuda

@@ -224,7 +224,6 @@
   texts:
     - Daniyeli
     - Danyeri
-    - Dan
 - osis: Hos
   texts:
     - Hoseya
@@ -359,7 +358,6 @@
   texts:
     - Abarooma
     - Abaruumi
-    - Bar
     - Rom
 - osis: 1Cor
   texts:
@@ -411,7 +409,6 @@
     - Abafilippi
     - Abafiripi
     - Baf
-    - Fil
 - osis: 1Thess
   texts:
     - 1 Abasessaloniika
@@ -477,7 +474,6 @@
     - Filemooni
     - Firemooni
     - Filem
-    - Fil
     - Fir
 - osis: Heb
   texts:
@@ -527,7 +523,6 @@
 - osis: Bar
   texts:
     - Baruku
-    - Bar
 - osis: Sus
   texts:
     - Susanna
@@ -544,9 +539,6 @@
     - 2 Bamak
     - 2. Abamakkabeewo
     - 2. Bamak
-- osis: DanGr
-  texts:
-    - Dan
 - osis: EsthGr
   texts:
     - Esiteeri Eky'oluyonaani
@@ -557,3 +549,18 @@
     - Esiteeri
     - Eseza
     - Es
+- osis:
+    - Dan
+    - DanGr
+  texts:
+    - Dan
+- osis:
+    - Rom
+    - Bar
+  texts:
+    - Bar
+- osis:
+    - Phil
+    - Phlm
+  texts:
+    - Fil

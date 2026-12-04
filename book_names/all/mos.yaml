@@ -15,7 +15,6 @@
     - Maan-kʋʋr sebre
     - Maan‑kʋʋre
     - Man
-    - Mk
 - osis: Num
   texts:
     - Sõadga
@@ -272,7 +271,6 @@
     - A Mark Sõng
     - Mark
     - Mrk
-    - Mk
 - osis: Luke
   texts:
     - A Luk koe‑noogo
@@ -494,3 +492,8 @@
   texts:
     - Estɛr
     - Est
+- osis:
+    - Lev
+    - Mark
+  texts:
+    - Mk

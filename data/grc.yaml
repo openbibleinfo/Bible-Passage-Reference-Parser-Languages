@@ -7,7 +7,12 @@ variables:
     - Γʹ
   fourth: &fourth
     - Δʹ
-  ab: []
+  ab:
+    - α
+    - β
+    - γ
+    - δ
+    - ε
   and:
     - και
   chapter:
@@ -663,3 +668,11 @@ books:
 translations:
   - SEPTUAGINT
   - SEPT
+tests:
+  - it: should handle Greek verse letters
+    text: Γε 1:1β, 2
+    osis: Gen.1.1-Gen.1.2
+  - it: should handle Greek verse letters
+    text: Γε 1:1α
+    osis: Gen.1.1
+    indices: [[0, 7]]

@@ -94,6 +94,9 @@ default:
     short: Est
   EsthGr:
     long: Estera (2. del)
+    short: EstD
+  AddEsth:
+    long: Shtvki K'esteri.
     short: Add. Eſter.
   Exod:
     long: 2 Mojzes
@@ -194,8 +197,7 @@ default:
   Phlm:
     long: Filemonu
     short: Flm
-  PrAzar:
-    long: SHTVKI HDANIELV.
+  AddDan:
     short: Add. Dan.
   PrMan:
     long: Manassova Molitov.
@@ -400,8 +402,6 @@ translations:
     Esth:
       long: Esterine Bvqve.
       short: Eſter.
-    EsthGr:
-      long: SHTVKI K'ESTERI.
     Exod:
       long: II. Mosessove Bvqve.
       short: Exod.
@@ -679,8 +679,6 @@ translations:
       long: Danijel
     DanGr:
       long: Danijel (2. del)
-    EsthGr:
-      short: EstD
     Ezek:
       long: Ezekijel
     Ezra:

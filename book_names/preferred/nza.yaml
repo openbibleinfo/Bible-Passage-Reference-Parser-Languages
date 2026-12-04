@@ -6,13 +6,13 @@ default:
     long: 1Jɔ̂
     short: 1Jɔ
   1Pet:
-    long: 1Pità
+    long: 1Pità
     short: 1Pi
   1Thess:
-    long: 1Tɛ̀salonikà
+    long: 1Tɛ̀salonikà
     short: 1Tɛ
   1Tim:
-    long: 1Timɔtì
+    long: 1Timɔtì
     short: 1Ti
   2Cor:
     long: 2Kɔrɛ̀
@@ -21,13 +21,13 @@ default:
     long: 2Jɔ̂
     short: 2Jɔ
   2Pet:
-    long: 2Pità
+    long: 2Pità
     short: 2Pi
   2Thess:
-    long: 2Tɛ̀salonikà
+    long: 2Tɛ̀salonikà
     short: 2Tɛ
   2Tim:
-    long: 2Timɔtì
+    long: 2Timɔtì
     short: 2Ti
   3John:
     long: 3Jɔ̂
@@ -36,16 +36,16 @@ default:
     long: Chwɛ̀bye
     short: Chw
   Col:
-    long: Koloshyà
+    long: Koloshyà
     short: Kol
   Eph:
     long: Efɛ́sɔ̀
     short: Efɛ
   Gal:
-    long: Gàlashyà
-    short: Gà
+    long: Gàlashyà
+    short: Gà
   Heb:
-    long: Hibrò
+    long: Hibrò
     short: Hib
   Jas:
     long: Jɛ̂
@@ -54,8 +54,8 @@ default:
     long: Jɔ̂
     short: Jɔ̂
   Jude:
-    long: Jûd
-    short: Jû
+    long: Jûd
+    short: Jû
   Luke:
     long: Luka
     short: Luk
@@ -63,20 +63,20 @@ default:
     long: Mak
     short: Mak
   Matt:
-    long: Matyò
+    long: Matyò
     short: Mat
   Phil:
-    long: Filìpi
+    long: Filìpi
     short: Fil
   Phlm:
-    long: Fìlimù
+    long: Fìlimù
     short: Flm
   Rev:
-    long: Bye á bàkɛte
+    long: Bye á bàkɛte
     short: Bye
   Rom:
-    long: Romà
+    long: Romà
     short: Rom
   Titus:
-    long: Tátò
+    long: Tátò
     short: Tat

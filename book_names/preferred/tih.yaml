@@ -87,8 +87,8 @@ default:
   Esth:
     long: Ester
     short: Est.
-  EsthGr:
-    long: PINARUANG RA KITAB ESTER
+  AddEsth:
+    long: Pinaruang Ra Kitab Ester
     short: Pnr.
   Exod:
     long: Kaingkualan
@@ -189,8 +189,8 @@ default:
   Phlm:
     long: Pilimon
     short: Plm.
-  PrAzar:
-    long: PINARUANG RA DANIL
+  AddDan:
+    long: Pinaruang Ra Danil
   Prov:
     long: Amsal
     short: Ams.

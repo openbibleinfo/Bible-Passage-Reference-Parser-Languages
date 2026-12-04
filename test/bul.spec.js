@@ -6,7 +6,7 @@ describe("Localized book Gen (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Gen (bul)", () => {
 		expect(p.parse("Първа Моисеева 1:1").osis()).toEqual("Gen.1.1");
@@ -17,13 +17,36 @@ describe("Localized book Gen (bul)", () => {
 		expect(p.parse("1. Моисеева 1:1").osis()).toEqual("Gen.1.1");
 		expect(p.parse("I Моисеева 1:1").osis()).toEqual("Gen.1.1");
 		expect(p.parse("I. Моисеева 1:1").osis()).toEqual("Gen.1.1");
+		expect(p.parse("Първа книга Моисеева 1:1").osis()).toEqual("Gen.1.1");
+		expect(p.parse("Битие 1:1").osis()).toEqual("Gen.1.1");
+		expect(p.parse("Gen 1:1").osis()).toEqual("Gen.1.1");
+		expect(p.parse("Бит 1:1").osis()).toEqual("Gen.1.1");
+	});
+	it("should report the position of the whole reference: Gen (bul)", () => {
+		const samples = [
+			"Първа Моисеева 1:1",
+			"Първа. Моисеева 1:1",
+			"Първо Моисеева 1:1",
+			"Първо. Моисеева 1:1",
+			"1 Моисеева 1:1",
+			"1. Моисеева 1:1",
+			"I Моисеева 1:1",
+			"I. Моисеева 1:1",
+			"Първа книга Моисеева 1:1",
+			"Битие 1:1",
+			"Gen 1:1",
+			"Бит 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
 	});
 });
 describe("Localized book Exod (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Exod (bul)", () => {
 		expect(p.parse("Втора Моисеева 1:1").osis()).toEqual("Exod.1.1");
@@ -34,13 +57,36 @@ describe("Localized book Exod (bul)", () => {
 		expect(p.parse("2. Моисеева 1:1").osis()).toEqual("Exod.1.1");
 		expect(p.parse("II Моисеева 1:1").osis()).toEqual("Exod.1.1");
 		expect(p.parse("II. Моисеева 1:1").osis()).toEqual("Exod.1.1");
+		expect(p.parse("Втора книга Моисеева 1:1").osis()).toEqual("Exod.1.1");
+		expect(p.parse("Изход 1:1").osis()).toEqual("Exod.1.1");
+		expect(p.parse("Exod 1:1").osis()).toEqual("Exod.1.1");
+		expect(p.parse("Изх 1:1").osis()).toEqual("Exod.1.1");
+	});
+	it("should report the position of the whole reference: Exod (bul)", () => {
+		const samples = [
+			"Втора Моисеева 1:1",
+			"Втора. Моисеева 1:1",
+			"Второ Моисеева 1:1",
+			"Второ. Моисеева 1:1",
+			"2 Моисеева 1:1",
+			"2. Моисеева 1:1",
+			"II Моисеева 1:1",
+			"II. Моисеева 1:1",
+			"Втора книга Моисеева 1:1",
+			"Изход 1:1",
+			"Exod 1:1",
+			"Изх 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
 	});
 });
 describe("Localized book Lev (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Lev (bul)", () => {
 		expect(p.parse("Трета Моисеева 1:1").osis()).toEqual("Lev.1.1");
@@ -51,13 +97,36 @@ describe("Localized book Lev (bul)", () => {
 		expect(p.parse("3. Моисеева 1:1").osis()).toEqual("Lev.1.1");
 		expect(p.parse("III Моисеева 1:1").osis()).toEqual("Lev.1.1");
 		expect(p.parse("III. Моисеева 1:1").osis()).toEqual("Lev.1.1");
+		expect(p.parse("Трета книга Моисеева 1:1").osis()).toEqual("Lev.1.1");
+		expect(p.parse("Левит 1:1").osis()).toEqual("Lev.1.1");
+		expect(p.parse("Lev 1:1").osis()).toEqual("Lev.1.1");
+		expect(p.parse("Лев 1:1").osis()).toEqual("Lev.1.1");
+	});
+	it("should report the position of the whole reference: Lev (bul)", () => {
+		const samples = [
+			"Трета Моисеева 1:1",
+			"Трета. Моисеева 1:1",
+			"Трето Моисеева 1:1",
+			"Трето. Моисеева 1:1",
+			"3 Моисеева 1:1",
+			"3. Моисеева 1:1",
+			"III Моисеева 1:1",
+			"III. Моисеева 1:1",
+			"Трета книга Моисеева 1:1",
+			"Левит 1:1",
+			"Lev 1:1",
+			"Лев 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
 	});
 });
 describe("Localized book Num (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Num (bul)", () => {
 		expect(p.parse("Четвърта Моисеева 1:1").osis()).toEqual("Num.1.1");
@@ -68,39 +137,38 @@ describe("Localized book Num (bul)", () => {
 		expect(p.parse("4. Моисеева 1:1").osis()).toEqual("Num.1.1");
 		expect(p.parse("IV Моисеева 1:1").osis()).toEqual("Num.1.1");
 		expect(p.parse("IV. Моисеева 1:1").osis()).toEqual("Num.1.1");
+		expect(p.parse("Четвърта книга Моисеева 1:1").osis()).toEqual("Num.1.1");
+		expect(p.parse("Числа 1:1").osis()).toEqual("Num.1.1");
+		expect(p.parse("Числ 1:1").osis()).toEqual("Num.1.1");
+		expect(p.parse("Num 1:1").osis()).toEqual("Num.1.1");
+		expect(p.parse("Чис 1:1").osis()).toEqual("Num.1.1");
 	});
-});
-describe("Localized book Gen (bul)", () => {
-	let p = {}
-	beforeEach(() => {
-		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
-	});
-	it("should handle book: Gen (bul)", () => {
-		expect(p.parse("Първа книга Моисеева 1:1").osis()).toEqual("Gen.1.1");
-		expect(p.parse("Битие 1:1").osis()).toEqual("Gen.1.1");
-		expect(p.parse("Gen 1:1").osis()).toEqual("Gen.1.1");
-		expect(p.parse("Бит 1:1").osis()).toEqual("Gen.1.1");
-	});
-});
-describe("Localized book Exod (bul)", () => {
-	let p = {}
-	beforeEach(() => {
-		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
-	});
-	it("should handle book: Exod (bul)", () => {
-		expect(p.parse("Втора книга Моисеева 1:1").osis()).toEqual("Exod.1.1");
-		expect(p.parse("Изход 1:1").osis()).toEqual("Exod.1.1");
-		expect(p.parse("Exod 1:1").osis()).toEqual("Exod.1.1");
-		expect(p.parse("Изх 1:1").osis()).toEqual("Exod.1.1");
+	it("should report the position of the whole reference: Num (bul)", () => {
+		const samples = [
+			"Четвърта Моисеева 1:1",
+			"Четвърта. Моисеева 1:1",
+			"Четвърто Моисеева 1:1",
+			"Четвърто. Моисеева 1:1",
+			"4 Моисеева 1:1",
+			"4. Моисеева 1:1",
+			"IV Моисеева 1:1",
+			"IV. Моисеева 1:1",
+			"Четвърта книга Моисеева 1:1",
+			"Числа 1:1",
+			"Числ 1:1",
+			"Num 1:1",
+			"Чис 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
 	});
 });
 describe("Localized book Bel (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Bel (bul)", () => {
 		expect(p.parse("Вил и змеят 1:1").osis()).toEqual("Bel.1.1");
@@ -108,39 +176,23 @@ describe("Localized book Bel (bul)", () => {
 		expect(p.parse("Бел 1:1").osis()).toEqual("Bel.1.1");
 		expect(p.parse("Вил 1:1").osis()).toEqual("Bel.1.1");
 	});
-});
-describe("Localized book Lev (bul)", () => {
-	let p = {}
-	beforeEach(() => {
-		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
-	});
-	it("should handle book: Lev (bul)", () => {
-		expect(p.parse("Трета книга Моисеева 1:1").osis()).toEqual("Lev.1.1");
-		expect(p.parse("Левит 1:1").osis()).toEqual("Lev.1.1");
-		expect(p.parse("Lev 1:1").osis()).toEqual("Lev.1.1");
-		expect(p.parse("Лев 1:1").osis()).toEqual("Lev.1.1");
-	});
-});
-describe("Localized book Num (bul)", () => {
-	let p = {}
-	beforeEach(() => {
-		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
-	});
-	it("should handle book: Num (bul)", () => {
-		expect(p.parse("Четвърта книга Моисеева 1:1").osis()).toEqual("Num.1.1");
-		expect(p.parse("Числа 1:1").osis()).toEqual("Num.1.1");
-		expect(p.parse("Числ 1:1").osis()).toEqual("Num.1.1");
-		expect(p.parse("Num 1:1").osis()).toEqual("Num.1.1");
-		expect(p.parse("Чис 1:1").osis()).toEqual("Num.1.1");
+	it("should report the position of the whole reference: Bel (bul)", () => {
+		const samples = [
+			"Вил и змеят 1:1",
+			"Bel 1:1",
+			"Бел 1:1",
+			"Вил 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
 	});
 });
 describe("Localized book Sir (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Sir (bul)", () => {
 		expect(p.parse("Книга Премъдрост на Иисуса, син Сирахов 1:1").osis()).toEqual("Sir.1.1");
@@ -151,12 +203,26 @@ describe("Localized book Sir (bul)", () => {
 		expect(p.parse("Sir 1:1").osis()).toEqual("Sir.1.1");
 		expect(p.parse("Сир 1:1").osis()).toEqual("Sir.1.1");
 	});
+	it("should report the position of the whole reference: Sir (bul)", () => {
+		const samples = [
+			"Книга Премъдрост на Иисуса, син Сирахов 1:1",
+			"Премъдрост на Иисус, син Сирахов 1:1",
+			"Книга на Сирах 1:1",
+			"Сирахов 1:1",
+			"Сирах 1:1",
+			"Sir 1:1",
+			"Сир 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Wis (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Wis (bul)", () => {
 		expect(p.parse("Книга Премъдрост Соломонова 1:1").osis()).toEqual("Wis.1.1");
@@ -167,12 +233,26 @@ describe("Localized book Wis (bul)", () => {
 		expect(p.parse("Прем 1:1").osis()).toEqual("Wis.1.1");
 		expect(p.parse("Wis 1:1").osis()).toEqual("Wis.1.1");
 	});
+	it("should report the position of the whole reference: Wis (bul)", () => {
+		const samples = [
+			"Книга Премъдрост Соломонова 1:1",
+			"Премъдрост Соломонова 1:1",
+			"Премъдрост на Соломон 1:1",
+			"Книга на мъдростта 1:1",
+			"Премъдрост 1:1",
+			"Прем 1:1",
+			"Wis 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Lam (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Lam (bul)", () => {
 		expect(p.parse("Книга Плач Иеремиев 1:1").osis()).toEqual("Lam.1.1");
@@ -186,12 +266,29 @@ describe("Localized book Lam (bul)", () => {
 		expect(p.parse("Плач 1:1").osis()).toEqual("Lam.1.1");
 		expect(p.parse("Lam 1:1").osis()).toEqual("Lam.1.1");
 	});
+	it("should report the position of the whole reference: Lam (bul)", () => {
+		const samples = [
+			"Книга Плач Иеремиев 1:1",
+			"Плачът на Йеремия 1:1",
+			"Плачът на Еремия 1:1",
+			"Плач Иеремиев 1:1",
+			"Плач Еремиев 1:1",
+			"Плач Иер 1:1",
+			"П. Йер 1:1",
+			"П Йер 1:1",
+			"Плач 1:1",
+			"Lam 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book EpJer (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: EpJer (bul)", () => {
 		expect(p.parse("Послание на Иеремия 1:1").osis()).toEqual("EpJer.1.1");
@@ -202,12 +299,26 @@ describe("Localized book EpJer (bul)", () => {
 		expect(p.parse("Пос Йер 1:1").osis()).toEqual("EpJer.1.1");
 		expect(p.parse("EpJer 1:1").osis()).toEqual("EpJer.1.1");
 	});
+	it("should report the position of the whole reference: EpJer (bul)", () => {
+		const samples = [
+			"Послание на Иеремия 1:1",
+			"Послание на Йеремия 1:1",
+			"Поел. Иер 1:1",
+			"Поел Иер 1:1",
+			"Пос. Йер 1:1",
+			"Пос Йер 1:1",
+			"EpJer 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Rev (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Rev (bul)", () => {
 		expect(p.parse("Откровение на св. Иоана Богослова 1:1").osis()).toEqual("Rev.1.1");
@@ -220,12 +331,28 @@ describe("Localized book Rev (bul)", () => {
 		expect(p.parse("Rev 1:1").osis()).toEqual("Rev.1.1");
 		expect(p.parse("Отк 1:1").osis()).toEqual("Rev.1.1");
 	});
+	it("should report the position of the whole reference: Rev (bul)", () => {
+		const samples = [
+			"Откровение на св. Иоана Богослова 1:1",
+			"Откровение на св Иоана Богослова 1:1",
+			"Откровението на Йоан 1:1",
+			"Откровение на Йоан 1:1",
+			"Апокалипсис 1:1",
+			"Откровение 1:1",
+			"Откр 1:1",
+			"Rev 1:1",
+			"Отк 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book PrMan (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: PrMan (bul)", () => {
 		expect(p.parse("Молитвата на Манасия 1:1").osis()).toEqual("PrMan.1.1");
@@ -234,12 +361,24 @@ describe("Localized book PrMan (bul)", () => {
 		expect(p.parse("PrMan 1:1").osis()).toEqual("PrMan.1.1");
 		expect(p.parse("М Ман 1:1").osis()).toEqual("PrMan.1.1");
 	});
+	it("should report the position of the whole reference: PrMan (bul)", () => {
+		const samples = [
+			"Молитвата на Манасия 1:1",
+			"Манасия 1:1",
+			"М. Ман 1:1",
+			"PrMan 1:1",
+			"М Ман 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Deut (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Deut (bul)", () => {
 		expect(p.parse("Пета книга Моисеева 1:1").osis()).toEqual("Deut.1.1");
@@ -250,12 +389,26 @@ describe("Localized book Deut (bul)", () => {
 		expect(p.parse("Втор 1:1").osis()).toEqual("Deut.1.1");
 		expect(p.parse("Вт 1:1").osis()).toEqual("Deut.1.1");
 	});
+	it("should report the position of the whole reference: Deut (bul)", () => {
+		const samples = [
+			"Пета книга Моисеева 1:1",
+			"Второзаконие 1:1",
+			"5 Моисеева 1:1",
+			"Второзак 1:1",
+			"Deut 1:1",
+			"Втор 1:1",
+			"Вт 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Josh (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Josh (bul)", () => {
 		expect(p.parse("Книга на Исус Навиев 1:1").osis()).toEqual("Josh.1.1");
@@ -272,12 +425,32 @@ describe("Localized book Josh (bul)", () => {
 		expect(p.parse("И. Н 1:1").osis()).toEqual("Josh.1.1");
 		expect(p.parse("И.Н 1:1").osis()).toEqual("Josh.1.1");
 	});
+	it("should report the position of the whole reference: Josh (bul)", () => {
+		const samples = [
+			"Книга на Исус Навиев 1:1",
+			"Книга Иисус Навин 1:1",
+			"Иисус Навин 1:1",
+			"Исус Навиев 1:1",
+			"Исус Навин 1:1",
+			"Иис. Нав 1:1",
+			"Иис Нав 1:1",
+			"Ис. Нав 1:1",
+			"Ис Нав 1:1",
+			"Josh 1:1",
+			"И Н 1:1",
+			"И. Н 1:1",
+			"И.Н 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Judg (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Judg (bul)", () => {
 		expect(p.parse("Книга Съдии Израилеви 1:1").osis()).toEqual("Judg.1.1");
@@ -287,24 +460,47 @@ describe("Localized book Judg (bul)", () => {
 		expect(p.parse("Judg 1:1").osis()).toEqual("Judg.1.1");
 		expect(p.parse("Съд 1:1").osis()).toEqual("Judg.1.1");
 	});
+	it("should report the position of the whole reference: Judg (bul)", () => {
+		const samples = [
+			"Книга Съдии Израилеви 1:1",
+			"Книга на съдиите 1:1",
+			"Съдии Израилеви 1:1",
+			"Съдии 1:1",
+			"Judg 1:1",
+			"Съд 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Ruth (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Ruth (bul)", () => {
 		expect(p.parse("Книга Рут 1:1").osis()).toEqual("Ruth.1.1");
 		expect(p.parse("Ruth 1:1").osis()).toEqual("Ruth.1.1");
 		expect(p.parse("Рут 1:1").osis()).toEqual("Ruth.1.1");
 	});
+	it("should report the position of the whole reference: Ruth (bul)", () => {
+		const samples = [
+			"Книга Рут 1:1",
+			"Ruth 1:1",
+			"Рут 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book 1Esd (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: 1Esd (bul)", () => {
 		expect(p.parse("Първа книга на Ездра 1:1").osis()).toEqual("1Esd.1.1");
@@ -312,13 +508,39 @@ describe("Localized book 1Esd (bul)", () => {
 		expect(p.parse("1 Ездр 1:1").osis()).toEqual("1Esd.1.1");
 		expect(p.parse("1 Езд 1:1").osis()).toEqual("1Esd.1.1");
 		expect(p.parse("1Esd 1:1").osis()).toEqual("1Esd.1.1");
+		expect(p.parse("Първа Ездра 1:1").osis()).toEqual("1Esd.1.1");
+		expect(p.parse("Първа. Ездра 1:1").osis()).toEqual("1Esd.1.1");
+		expect(p.parse("Първо Ездра 1:1").osis()).toEqual("1Esd.1.1");
+		expect(p.parse("Първо. Ездра 1:1").osis()).toEqual("1Esd.1.1");
+		expect(p.parse("1. Ездра 1:1").osis()).toEqual("1Esd.1.1");
+		expect(p.parse("I Ездра 1:1").osis()).toEqual("1Esd.1.1");
+		expect(p.parse("I. Ездра 1:1").osis()).toEqual("1Esd.1.1");
+	});
+	it("should report the position of the whole reference: 1Esd (bul)", () => {
+		const samples = [
+			"Първа книга на Ездра 1:1",
+			"1 Ездра 1:1",
+			"1 Ездр 1:1",
+			"1 Езд 1:1",
+			"1Esd 1:1",
+			"Първа Ездра 1:1",
+			"Първа. Ездра 1:1",
+			"Първо Ездра 1:1",
+			"Първо. Ездра 1:1",
+			"1. Ездра 1:1",
+			"I Ездра 1:1",
+			"I. Ездра 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
 	});
 });
 describe("Localized book 2Esd (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: 2Esd (bul)", () => {
 		expect(p.parse("Втора книга на Ездра 1:1").osis()).toEqual("2Esd.1.1");
@@ -327,49 +549,13 @@ describe("Localized book 2Esd (bul)", () => {
 		expect(p.parse("3 Ездр 1:1").osis()).toEqual("2Esd.1.1");
 		expect(p.parse("2 Езд 1:1").osis()).toEqual("2Esd.1.1");
 		expect(p.parse("2Esd 1:1").osis()).toEqual("2Esd.1.1");
-	});
-});
-describe("Localized book 1Esd (bul)", () => {
-	let p = {}
-	beforeEach(() => {
-		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
-	});
-	it("should handle book: 1Esd (bul)", () => {
-		expect(p.parse("Първа Ездра 1:1").osis()).toEqual("1Esd.1.1");
-		expect(p.parse("Първа. Ездра 1:1").osis()).toEqual("1Esd.1.1");
-		expect(p.parse("Първо Ездра 1:1").osis()).toEqual("1Esd.1.1");
-		expect(p.parse("Първо. Ездра 1:1").osis()).toEqual("1Esd.1.1");
-		expect(p.parse("1 Ездра 1:1").osis()).toEqual("1Esd.1.1");
-		expect(p.parse("1. Ездра 1:1").osis()).toEqual("1Esd.1.1");
-		expect(p.parse("I Ездра 1:1").osis()).toEqual("1Esd.1.1");
-		expect(p.parse("I. Ездра 1:1").osis()).toEqual("1Esd.1.1");
-	});
-});
-describe("Localized book 2Esd (bul)", () => {
-	let p = {}
-	beforeEach(() => {
-		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
-	});
-	it("should handle book: 2Esd (bul)", () => {
 		expect(p.parse("Втора Ездра 1:1").osis()).toEqual("2Esd.1.1");
 		expect(p.parse("Втора. Ездра 1:1").osis()).toEqual("2Esd.1.1");
 		expect(p.parse("Второ Ездра 1:1").osis()).toEqual("2Esd.1.1");
 		expect(p.parse("Второ. Ездра 1:1").osis()).toEqual("2Esd.1.1");
-		expect(p.parse("2 Ездра 1:1").osis()).toEqual("2Esd.1.1");
 		expect(p.parse("2. Ездра 1:1").osis()).toEqual("2Esd.1.1");
 		expect(p.parse("II Ездра 1:1").osis()).toEqual("2Esd.1.1");
 		expect(p.parse("II. Ездра 1:1").osis()).toEqual("2Esd.1.1");
-	});
-});
-describe("Localized book 2Esd (bul)", () => {
-	let p = {}
-	beforeEach(() => {
-		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
-	});
-	it("should handle book: 2Esd (bul)", () => {
 		expect(p.parse("Трета Ездра 1:1").osis()).toEqual("2Esd.1.1");
 		expect(p.parse("Трета. Ездра 1:1").osis()).toEqual("2Esd.1.1");
 		expect(p.parse("Трето Ездра 1:1").osis()).toEqual("2Esd.1.1");
@@ -379,22 +565,64 @@ describe("Localized book 2Esd (bul)", () => {
 		expect(p.parse("III Ездра 1:1").osis()).toEqual("2Esd.1.1");
 		expect(p.parse("III. Ездра 1:1").osis()).toEqual("2Esd.1.1");
 	});
+	it("should report the position of the whole reference: 2Esd (bul)", () => {
+		const samples = [
+			"Втора книга на Ездра 1:1",
+			"2 Ездра 1:1",
+			"2 Ездр 1:1",
+			"3 Ездр 1:1",
+			"2 Езд 1:1",
+			"2Esd 1:1",
+			"Втора Ездра 1:1",
+			"Втора. Ездра 1:1",
+			"Второ Ездра 1:1",
+			"Второ. Ездра 1:1",
+			"2. Ездра 1:1",
+			"II Ездра 1:1",
+			"II. Ездра 1:1",
+			"Трета Ездра 1:1",
+			"Трета. Ездра 1:1",
+			"Трето Ездра 1:1",
+			"Трето. Ездра 1:1",
+			"3 Ездра 1:1",
+			"3. Ездра 1:1",
+			"III Ездра 1:1",
+			"III. Ездра 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Ezra (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Ezra (bul)", () => {
 		expect(p.parse("Ездра 1:1").osis()).toEqual("Ezra.1.1");
+		expect(p.parse("Книга на Ездра 1:1").osis()).toEqual("Ezra.1.1");
+		expect(p.parse("Ezra 1:1").osis()).toEqual("Ezra.1.1");
+		expect(p.parse("Езд 1:1").osis()).toEqual("Ezra.1.1");
+	});
+	it("should report the position of the whole reference: Ezra (bul)", () => {
+		const samples = [
+			"Ездра 1:1",
+			"Книга на Ездра 1:1",
+			"Ezra 1:1",
+			"Езд 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
 	});
 });
 describe("Localized book Isa (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Isa (bul)", () => {
 		expect(p.parse("Книга на пророк Исаия 1:1").osis()).toEqual("Isa.1.1");
@@ -403,12 +631,24 @@ describe("Localized book Isa (bul)", () => {
 		expect(p.parse("Isa 1:1").osis()).toEqual("Isa.1.1");
 		expect(p.parse("Ис 1:1").osis()).toEqual("Isa.1.1");
 	});
+	it("should report the position of the whole reference: Isa (bul)", () => {
+		const samples = [
+			"Книга на пророк Исаия 1:1",
+			"Исаия 1:1",
+			"Исая 1:1",
+			"Isa 1:1",
+			"Ис 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book 1Sam (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: 1Sam (bul)", () => {
 		expect(p.parse("Първа Книга на царете 1:1").osis()).toEqual("1Sam.1.1");
@@ -451,13 +691,84 @@ describe("Localized book 1Sam (bul)", () => {
 		expect(p.parse("I. Царств 1:1").osis()).toEqual("1Sam.1.1");
 		expect(p.parse("I. Царе 1:1").osis()).toEqual("1Sam.1.1");
 		expect(p.parse("I. Цар 1:1").osis()).toEqual("1Sam.1.1");
+		expect(p.parse("Първа Самуил 1:1").osis()).toEqual("1Sam.1.1");
+		expect(p.parse("Първа. Самуил 1:1").osis()).toEqual("1Sam.1.1");
+		expect(p.parse("Първо Самуил 1:1").osis()).toEqual("1Sam.1.1");
+		expect(p.parse("Първо. Самуил 1:1").osis()).toEqual("1Sam.1.1");
+		expect(p.parse("1 Самуил 1:1").osis()).toEqual("1Sam.1.1");
+		expect(p.parse("1. Самуил 1:1").osis()).toEqual("1Sam.1.1");
+		expect(p.parse("I Самуил 1:1").osis()).toEqual("1Sam.1.1");
+		expect(p.parse("I. Самуил 1:1").osis()).toEqual("1Sam.1.1");
+		expect(p.parse("Първа книга на Самуил 1:1").osis()).toEqual("1Sam.1.1");
+		expect(p.parse("Първа книга Царства 1:1").osis()).toEqual("1Sam.1.1");
+		expect(p.parse("1Sam 1:1").osis()).toEqual("1Sam.1.1");
+		expect(p.parse("1 Ц 1:1").osis()).toEqual("1Sam.1.1");
+	});
+	it("should report the position of the whole reference: 1Sam (bul)", () => {
+		const samples = [
+			"Първа Книга на царете 1:1",
+			"Първа Царства 1:1",
+			"Първа Царств 1:1",
+			"Първа Царе 1:1",
+			"Първа Цар 1:1",
+			"Първа. Книга на царете 1:1",
+			"Първа. Царства 1:1",
+			"Първа. Царств 1:1",
+			"Първа. Царе 1:1",
+			"Първа. Цар 1:1",
+			"Първо Книга на царете 1:1",
+			"Първо Царства 1:1",
+			"Първо Царств 1:1",
+			"Първо Царе 1:1",
+			"Първо Цар 1:1",
+			"Първо. Книга на царете 1:1",
+			"Първо. Царства 1:1",
+			"Първо. Царств 1:1",
+			"Първо. Царе 1:1",
+			"Първо. Цар 1:1",
+			"1 Книга на царете 1:1",
+			"1 Царства 1:1",
+			"1 Царств 1:1",
+			"1 Царе 1:1",
+			"1 Цар 1:1",
+			"1. Книга на царете 1:1",
+			"1. Царства 1:1",
+			"1. Царств 1:1",
+			"1. Царе 1:1",
+			"1. Цар 1:1",
+			"I Книга на царете 1:1",
+			"I Царства 1:1",
+			"I Царств 1:1",
+			"I Царе 1:1",
+			"I Цар 1:1",
+			"I. Книга на царете 1:1",
+			"I. Царства 1:1",
+			"I. Царств 1:1",
+			"I. Царе 1:1",
+			"I. Цар 1:1",
+			"Първа Самуил 1:1",
+			"Първа. Самуил 1:1",
+			"Първо Самуил 1:1",
+			"Първо. Самуил 1:1",
+			"1 Самуил 1:1",
+			"1. Самуил 1:1",
+			"I Самуил 1:1",
+			"I. Самуил 1:1",
+			"Първа книга на Самуил 1:1",
+			"Първа книга Царства 1:1",
+			"1Sam 1:1",
+			"1 Ц 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
 	});
 });
 describe("Localized book 2Sam (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: 2Sam (bul)", () => {
 		expect(p.parse("Втора Книга на царете 1:1").osis()).toEqual("2Sam.1.1");
@@ -500,13 +811,84 @@ describe("Localized book 2Sam (bul)", () => {
 		expect(p.parse("II. Царств 1:1").osis()).toEqual("2Sam.1.1");
 		expect(p.parse("II. Царе 1:1").osis()).toEqual("2Sam.1.1");
 		expect(p.parse("II. Цар 1:1").osis()).toEqual("2Sam.1.1");
+		expect(p.parse("Втора Самуил 1:1").osis()).toEqual("2Sam.1.1");
+		expect(p.parse("Втора. Самуил 1:1").osis()).toEqual("2Sam.1.1");
+		expect(p.parse("Второ Самуил 1:1").osis()).toEqual("2Sam.1.1");
+		expect(p.parse("Второ. Самуил 1:1").osis()).toEqual("2Sam.1.1");
+		expect(p.parse("2 Самуил 1:1").osis()).toEqual("2Sam.1.1");
+		expect(p.parse("2. Самуил 1:1").osis()).toEqual("2Sam.1.1");
+		expect(p.parse("II Самуил 1:1").osis()).toEqual("2Sam.1.1");
+		expect(p.parse("II. Самуил 1:1").osis()).toEqual("2Sam.1.1");
+		expect(p.parse("Втора книга на Самуил 1:1").osis()).toEqual("2Sam.1.1");
+		expect(p.parse("Втора книга Царства 1:1").osis()).toEqual("2Sam.1.1");
+		expect(p.parse("2Sam 1:1").osis()).toEqual("2Sam.1.1");
+		expect(p.parse("2 Ц 1:1").osis()).toEqual("2Sam.1.1");
+	});
+	it("should report the position of the whole reference: 2Sam (bul)", () => {
+		const samples = [
+			"Втора Книга на царете 1:1",
+			"Втора Царства 1:1",
+			"Втора Царств 1:1",
+			"Втора Царе 1:1",
+			"Втора Цар 1:1",
+			"Втора. Книга на царете 1:1",
+			"Втора. Царства 1:1",
+			"Втора. Царств 1:1",
+			"Втора. Царе 1:1",
+			"Втора. Цар 1:1",
+			"Второ Книга на царете 1:1",
+			"Второ Царства 1:1",
+			"Второ Царств 1:1",
+			"Второ Царе 1:1",
+			"Второ Цар 1:1",
+			"Второ. Книга на царете 1:1",
+			"Второ. Царства 1:1",
+			"Второ. Царств 1:1",
+			"Второ. Царе 1:1",
+			"Второ. Цар 1:1",
+			"2 Книга на царете 1:1",
+			"2 Царства 1:1",
+			"2 Царств 1:1",
+			"2 Царе 1:1",
+			"2 Цар 1:1",
+			"2. Книга на царете 1:1",
+			"2. Царства 1:1",
+			"2. Царств 1:1",
+			"2. Царе 1:1",
+			"2. Цар 1:1",
+			"II Книга на царете 1:1",
+			"II Царства 1:1",
+			"II Царств 1:1",
+			"II Царе 1:1",
+			"II Цар 1:1",
+			"II. Книга на царете 1:1",
+			"II. Царства 1:1",
+			"II. Царств 1:1",
+			"II. Царе 1:1",
+			"II. Цар 1:1",
+			"Втора Самуил 1:1",
+			"Втора. Самуил 1:1",
+			"Второ Самуил 1:1",
+			"Второ. Самуил 1:1",
+			"2 Самуил 1:1",
+			"2. Самуил 1:1",
+			"II Самуил 1:1",
+			"II. Самуил 1:1",
+			"Втора книга на Самуил 1:1",
+			"Втора книга Царства 1:1",
+			"2Sam 1:1",
+			"2 Ц 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
 	});
 });
 describe("Localized book 1Kgs (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: 1Kgs (bul)", () => {
 		expect(p.parse("Трета Книга на царете 1:1").osis()).toEqual("1Kgs.1.1");
@@ -549,13 +931,68 @@ describe("Localized book 1Kgs (bul)", () => {
 		expect(p.parse("III. Царств 1:1").osis()).toEqual("1Kgs.1.1");
 		expect(p.parse("III. Царе 1:1").osis()).toEqual("1Kgs.1.1");
 		expect(p.parse("III. Цар 1:1").osis()).toEqual("1Kgs.1.1");
+		expect(p.parse("Трета книга на царете 1:1").osis()).toEqual("1Kgs.1.1");
+		expect(p.parse("Трета книга Царства 1:1").osis()).toEqual("1Kgs.1.1");
+		expect(p.parse("1Kgs 1:1").osis()).toEqual("1Kgs.1.1");
+		expect(p.parse("3 Ц 1:1").osis()).toEqual("1Kgs.1.1");
+	});
+	it("should report the position of the whole reference: 1Kgs (bul)", () => {
+		const samples = [
+			"Трета Книга на царете 1:1",
+			"Трета Царства 1:1",
+			"Трета Царств 1:1",
+			"Трета Царе 1:1",
+			"Трета Цар 1:1",
+			"Трета. Книга на царете 1:1",
+			"Трета. Царства 1:1",
+			"Трета. Царств 1:1",
+			"Трета. Царе 1:1",
+			"Трета. Цар 1:1",
+			"Трето Книга на царете 1:1",
+			"Трето Царства 1:1",
+			"Трето Царств 1:1",
+			"Трето Царе 1:1",
+			"Трето Цар 1:1",
+			"Трето. Книга на царете 1:1",
+			"Трето. Царства 1:1",
+			"Трето. Царств 1:1",
+			"Трето. Царе 1:1",
+			"Трето. Цар 1:1",
+			"3 Книга на царете 1:1",
+			"3 Царства 1:1",
+			"3 Царств 1:1",
+			"3 Царе 1:1",
+			"3 Цар 1:1",
+			"3. Книга на царете 1:1",
+			"3. Царства 1:1",
+			"3. Царств 1:1",
+			"3. Царе 1:1",
+			"3. Цар 1:1",
+			"III Книга на царете 1:1",
+			"III Царства 1:1",
+			"III Царств 1:1",
+			"III Царе 1:1",
+			"III Цар 1:1",
+			"III. Книга на царете 1:1",
+			"III. Царства 1:1",
+			"III. Царств 1:1",
+			"III. Царе 1:1",
+			"III. Цар 1:1",
+			"Трета книга на царете 1:1",
+			"Трета книга Царства 1:1",
+			"1Kgs 1:1",
+			"3 Ц 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
 	});
 });
 describe("Localized book 2Kgs (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: 2Kgs (bul)", () => {
 		expect(p.parse("Четвърта Книга на царете 1:1").osis()).toEqual("2Kgs.1.1");
@@ -598,103 +1035,68 @@ describe("Localized book 2Kgs (bul)", () => {
 		expect(p.parse("IV. Царств 1:1").osis()).toEqual("2Kgs.1.1");
 		expect(p.parse("IV. Царе 1:1").osis()).toEqual("2Kgs.1.1");
 		expect(p.parse("IV. Цар 1:1").osis()).toEqual("2Kgs.1.1");
-	});
-});
-describe("Localized book 1Sam (bul)", () => {
-	let p = {}
-	beforeEach(() => {
-		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
-	});
-	it("should handle book: 1Sam (bul)", () => {
-		expect(p.parse("Първа Самуил 1:1").osis()).toEqual("1Sam.1.1");
-		expect(p.parse("Първа. Самуил 1:1").osis()).toEqual("1Sam.1.1");
-		expect(p.parse("Първо Самуил 1:1").osis()).toEqual("1Sam.1.1");
-		expect(p.parse("Първо. Самуил 1:1").osis()).toEqual("1Sam.1.1");
-		expect(p.parse("1 Самуил 1:1").osis()).toEqual("1Sam.1.1");
-		expect(p.parse("1. Самуил 1:1").osis()).toEqual("1Sam.1.1");
-		expect(p.parse("I Самуил 1:1").osis()).toEqual("1Sam.1.1");
-		expect(p.parse("I. Самуил 1:1").osis()).toEqual("1Sam.1.1");
-	});
-});
-describe("Localized book 2Sam (bul)", () => {
-	let p = {}
-	beforeEach(() => {
-		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
-	});
-	it("should handle book: 2Sam (bul)", () => {
-		expect(p.parse("Втора Самуил 1:1").osis()).toEqual("2Sam.1.1");
-		expect(p.parse("Втора. Самуил 1:1").osis()).toEqual("2Sam.1.1");
-		expect(p.parse("Второ Самуил 1:1").osis()).toEqual("2Sam.1.1");
-		expect(p.parse("Второ. Самуил 1:1").osis()).toEqual("2Sam.1.1");
-		expect(p.parse("2 Самуил 1:1").osis()).toEqual("2Sam.1.1");
-		expect(p.parse("2. Самуил 1:1").osis()).toEqual("2Sam.1.1");
-		expect(p.parse("II Самуил 1:1").osis()).toEqual("2Sam.1.1");
-		expect(p.parse("II. Самуил 1:1").osis()).toEqual("2Sam.1.1");
-	});
-});
-describe("Localized book 2Sam (bul)", () => {
-	let p = {}
-	beforeEach(() => {
-		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
-	});
-	it("should handle book: 2Sam (bul)", () => {
-		expect(p.parse("Втора книга на Самуил 1:1").osis()).toEqual("2Sam.1.1");
-		expect(p.parse("Втора книга Царства 1:1").osis()).toEqual("2Sam.1.1");
-		expect(p.parse("2 Царе 1:1").osis()).toEqual("2Sam.1.1");
-		expect(p.parse("2Sam 1:1").osis()).toEqual("2Sam.1.1");
-		expect(p.parse("2 Ц 1:1").osis()).toEqual("2Sam.1.1");
-	});
-});
-describe("Localized book 1Sam (bul)", () => {
-	let p = {}
-	beforeEach(() => {
-		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
-	});
-	it("should handle book: 1Sam (bul)", () => {
-		expect(p.parse("Първа книга на Самуил 1:1").osis()).toEqual("1Sam.1.1");
-		expect(p.parse("Първа книга Царства 1:1").osis()).toEqual("1Sam.1.1");
-		expect(p.parse("1 Царе 1:1").osis()).toEqual("1Sam.1.1");
-		expect(p.parse("1Sam 1:1").osis()).toEqual("1Sam.1.1");
-		expect(p.parse("1 Ц 1:1").osis()).toEqual("1Sam.1.1");
-	});
-});
-describe("Localized book 2Kgs (bul)", () => {
-	let p = {}
-	beforeEach(() => {
-		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
-	});
-	it("should handle book: 2Kgs (bul)", () => {
 		expect(p.parse("Четвърта книга на царете 1:1").osis()).toEqual("2Kgs.1.1");
 		expect(p.parse("Четвърта книга Царства 1:1").osis()).toEqual("2Kgs.1.1");
-		expect(p.parse("4 Царе 1:1").osis()).toEqual("2Kgs.1.1");
 		expect(p.parse("2Kgs 1:1").osis()).toEqual("2Kgs.1.1");
 		expect(p.parse("4 Ц 1:1").osis()).toEqual("2Kgs.1.1");
 	});
-});
-describe("Localized book 1Kgs (bul)", () => {
-	let p = {}
-	beforeEach(() => {
-		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
-	});
-	it("should handle book: 1Kgs (bul)", () => {
-		expect(p.parse("Трета книга на царете 1:1").osis()).toEqual("1Kgs.1.1");
-		expect(p.parse("Трета книга Царства 1:1").osis()).toEqual("1Kgs.1.1");
-		expect(p.parse("3 Царе 1:1").osis()).toEqual("1Kgs.1.1");
-		expect(p.parse("1Kgs 1:1").osis()).toEqual("1Kgs.1.1");
-		expect(p.parse("3 Ц 1:1").osis()).toEqual("1Kgs.1.1");
+	it("should report the position of the whole reference: 2Kgs (bul)", () => {
+		const samples = [
+			"Четвърта Книга на царете 1:1",
+			"Четвърта Царства 1:1",
+			"Четвърта Царств 1:1",
+			"Четвърта Царе 1:1",
+			"Четвърта Цар 1:1",
+			"Четвърта. Книга на царете 1:1",
+			"Четвърта. Царства 1:1",
+			"Четвърта. Царств 1:1",
+			"Четвърта. Царе 1:1",
+			"Четвърта. Цар 1:1",
+			"Четвърто Книга на царете 1:1",
+			"Четвърто Царства 1:1",
+			"Четвърто Царств 1:1",
+			"Четвърто Царе 1:1",
+			"Четвърто Цар 1:1",
+			"Четвърто. Книга на царете 1:1",
+			"Четвърто. Царства 1:1",
+			"Четвърто. Царств 1:1",
+			"Четвърто. Царе 1:1",
+			"Четвърто. Цар 1:1",
+			"4 Книга на царете 1:1",
+			"4 Царства 1:1",
+			"4 Царств 1:1",
+			"4 Царе 1:1",
+			"4 Цар 1:1",
+			"4. Книга на царете 1:1",
+			"4. Царства 1:1",
+			"4. Царств 1:1",
+			"4. Царе 1:1",
+			"4. Цар 1:1",
+			"IV Книга на царете 1:1",
+			"IV Царства 1:1",
+			"IV Царств 1:1",
+			"IV Царе 1:1",
+			"IV Цар 1:1",
+			"IV. Книга на царете 1:1",
+			"IV. Царства 1:1",
+			"IV. Царств 1:1",
+			"IV. Царе 1:1",
+			"IV. Цар 1:1",
+			"Четвърта книга на царете 1:1",
+			"Четвърта книга Царства 1:1",
+			"2Kgs 1:1",
+			"4 Ц 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
 	});
 });
 describe("Localized book 1Chr (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: 1Chr (bul)", () => {
 		expect(p.parse("Първа Книга на летописите 1:1").osis()).toEqual("1Chr.1.1");
@@ -729,13 +1131,60 @@ describe("Localized book 1Chr (bul)", () => {
 		expect(p.parse("I. Летописи 1:1").osis()).toEqual("1Chr.1.1");
 		expect(p.parse("I. Парал 1:1").osis()).toEqual("1Chr.1.1");
 		expect(p.parse("I. Лет 1:1").osis()).toEqual("1Chr.1.1");
+		expect(p.parse("или Първа книга Паралипоменон 1:1").osis()).toEqual("1Chr.1.1");
+		expect(p.parse("Първа книга Паралипоменон 1:1").osis()).toEqual("1Chr.1.1");
+		expect(p.parse("Първа книга на летописите 1:1").osis()).toEqual("1Chr.1.1");
+		expect(p.parse("1Chr 1:1").osis()).toEqual("1Chr.1.1");
+	});
+	it("should report the position of the whole reference: 1Chr (bul)", () => {
+		const samples = [
+			"Първа Книга на летописите 1:1",
+			"Първа Летописи 1:1",
+			"Първа Парал 1:1",
+			"Първа Лет 1:1",
+			"Първа. Книга на летописите 1:1",
+			"Първа. Летописи 1:1",
+			"Първа. Парал 1:1",
+			"Първа. Лет 1:1",
+			"Първо Книга на летописите 1:1",
+			"Първо Летописи 1:1",
+			"Първо Парал 1:1",
+			"Първо Лет 1:1",
+			"Първо. Книга на летописите 1:1",
+			"Първо. Летописи 1:1",
+			"Първо. Парал 1:1",
+			"Първо. Лет 1:1",
+			"1 Книга на летописите 1:1",
+			"1 Летописи 1:1",
+			"1 Парал 1:1",
+			"1 Лет 1:1",
+			"1. Книга на летописите 1:1",
+			"1. Летописи 1:1",
+			"1. Парал 1:1",
+			"1. Лет 1:1",
+			"I Книга на летописите 1:1",
+			"I Летописи 1:1",
+			"I Парал 1:1",
+			"I Лет 1:1",
+			"I. Книга на летописите 1:1",
+			"I. Летописи 1:1",
+			"I. Парал 1:1",
+			"I. Лет 1:1",
+			"или Първа книга Паралипоменон 1:1",
+			"Първа книга Паралипоменон 1:1",
+			"Първа книга на летописите 1:1",
+			"1Chr 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
 	});
 });
 describe("Localized book 2Chr (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: 2Chr (bul)", () => {
 		expect(p.parse("Втора Книга на летописите 1:1").osis()).toEqual("2Chr.1.1");
@@ -770,55 +1219,60 @@ describe("Localized book 2Chr (bul)", () => {
 		expect(p.parse("II. Летописи 1:1").osis()).toEqual("2Chr.1.1");
 		expect(p.parse("II. Парал 1:1").osis()).toEqual("2Chr.1.1");
 		expect(p.parse("II. Лет 1:1").osis()).toEqual("2Chr.1.1");
-	});
-});
-describe("Localized book 2Chr (bul)", () => {
-	let p = {}
-	beforeEach(() => {
-		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
-	});
-	it("should handle book: 2Chr (bul)", () => {
 		expect(p.parse("или Втора книга Паралипоменон 1:1").osis()).toEqual("2Chr.1.1");
 		expect(p.parse("Втора книга Паралипоменон 1:1").osis()).toEqual("2Chr.1.1");
 		expect(p.parse("Втора книга на летописите 1:1").osis()).toEqual("2Chr.1.1");
-		expect(p.parse("2 Летописи 1:1").osis()).toEqual("2Chr.1.1");
-		expect(p.parse("2 Лет 1:1").osis()).toEqual("2Chr.1.1");
 		expect(p.parse("2Chr 1:1").osis()).toEqual("2Chr.1.1");
 	});
-});
-describe("Localized book 1Chr (bul)", () => {
-	let p = {}
-	beforeEach(() => {
-		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
-	});
-	it("should handle book: 1Chr (bul)", () => {
-		expect(p.parse("или Първа книга Паралипоменон 1:1").osis()).toEqual("1Chr.1.1");
-		expect(p.parse("Първа книга Паралипоменон 1:1").osis()).toEqual("1Chr.1.1");
-		expect(p.parse("Първа книга на летописите 1:1").osis()).toEqual("1Chr.1.1");
-		expect(p.parse("1 Летописи 1:1").osis()).toEqual("1Chr.1.1");
-		expect(p.parse("1 Лет 1:1").osis()).toEqual("1Chr.1.1");
-		expect(p.parse("1Chr 1:1").osis()).toEqual("1Chr.1.1");
-	});
-});
-describe("Localized book Ezra (bul)", () => {
-	let p = {}
-	beforeEach(() => {
-		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
-	});
-	it("should handle book: Ezra (bul)", () => {
-		expect(p.parse("Книга на Ездра 1:1").osis()).toEqual("Ezra.1.1");
-		expect(p.parse("Ezra 1:1").osis()).toEqual("Ezra.1.1");
-		expect(p.parse("Езд 1:1").osis()).toEqual("Ezra.1.1");
+	it("should report the position of the whole reference: 2Chr (bul)", () => {
+		const samples = [
+			"Втора Книга на летописите 1:1",
+			"Втора Летописи 1:1",
+			"Втора Парал 1:1",
+			"Втора Лет 1:1",
+			"Втора. Книга на летописите 1:1",
+			"Втора. Летописи 1:1",
+			"Втора. Парал 1:1",
+			"Втора. Лет 1:1",
+			"Второ Книга на летописите 1:1",
+			"Второ Летописи 1:1",
+			"Второ Парал 1:1",
+			"Второ Лет 1:1",
+			"Второ. Книга на летописите 1:1",
+			"Второ. Летописи 1:1",
+			"Второ. Парал 1:1",
+			"Второ. Лет 1:1",
+			"2 Книга на летописите 1:1",
+			"2 Летописи 1:1",
+			"2 Парал 1:1",
+			"2 Лет 1:1",
+			"2. Книга на летописите 1:1",
+			"2. Летописи 1:1",
+			"2. Парал 1:1",
+			"2. Лет 1:1",
+			"II Книга на летописите 1:1",
+			"II Летописи 1:1",
+			"II Парал 1:1",
+			"II Лет 1:1",
+			"II. Книга на летописите 1:1",
+			"II. Летописи 1:1",
+			"II. Парал 1:1",
+			"II. Лет 1:1",
+			"или Втора книга Паралипоменон 1:1",
+			"Втора книга Паралипоменон 1:1",
+			"Втора книга на летописите 1:1",
+			"2Chr 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
 	});
 });
 describe("Localized book Neh (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Neh (bul)", () => {
 		expect(p.parse("Книга на Неемия 1:1").osis()).toEqual("Neh.1.1");
@@ -826,12 +1280,23 @@ describe("Localized book Neh (bul)", () => {
 		expect(p.parse("Неем 1:1").osis()).toEqual("Neh.1.1");
 		expect(p.parse("Neh 1:1").osis()).toEqual("Neh.1.1");
 	});
+	it("should report the position of the whole reference: Neh (bul)", () => {
+		const samples = [
+			"Книга на Неемия 1:1",
+			"Неемия 1:1",
+			"Неем 1:1",
+			"Neh 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book GkEsth (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: GkEsth (bul)", () => {
 		expect(p.parse("Книга Естир (според Септуагинта) 1:1").osis()).toEqual("GkEsth.1.1");
@@ -840,12 +1305,24 @@ describe("Localized book GkEsth (bul)", () => {
 		expect(p.parse("Ест Септ 1:1").osis()).toEqual("GkEsth.1.1");
 		expect(p.parse("GkEsth 1:1").osis()).toEqual("GkEsth.1.1");
 	});
+	it("should report the position of the whole reference: GkEsth (bul)", () => {
+		const samples = [
+			"Книга Естир (според Септуагинта) 1:1",
+			"Естир (според Септуагинта) 1:1",
+			"Ест. Септ 1:1",
+			"Ест Септ 1:1",
+			"GkEsth 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Esth (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Esth (bul)", () => {
 		expect(p.parse("Книга Естир 1:1").osis()).toEqual("Esth.1.1");
@@ -853,12 +1330,23 @@ describe("Localized book Esth (bul)", () => {
 		expect(p.parse("Esth 1:1").osis()).toEqual("Esth.1.1");
 		expect(p.parse("Ест 1:1").osis()).toEqual("Esth.1.1");
 	});
+	it("should report the position of the whole reference: Esth (bul)", () => {
+		const samples = [
+			"Книга Естир 1:1",
+			"Естир 1:1",
+			"Esth 1:1",
+			"Ест 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Job (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Job (bul)", () => {
 		expect(p.parse("Книга на Иова 1:1").osis()).toEqual("Job.1.1");
@@ -867,12 +1355,24 @@ describe("Localized book Job (bul)", () => {
 		expect(p.parse("Иов 1:1").osis()).toEqual("Job.1.1");
 		expect(p.parse("Йов 1:1").osis()).toEqual("Job.1.1");
 	});
+	it("should report the position of the whole reference: Job (bul)", () => {
+		const samples = [
+			"Книга на Иова 1:1",
+			"Книга на Йов 1:1",
+			"Job 1:1",
+			"Иов 1:1",
+			"Йов 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Ps (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Ps (bul)", () => {
 		expect(p.parse("Псалтир 1:1").osis()).toEqual("Ps.1.1");
@@ -881,12 +1381,24 @@ describe("Localized book Ps (bul)", () => {
 		expect(p.parse("Ps 1:1").osis()).toEqual("Ps.1.1");
 		expect(p.parse("Пс 1:1").osis()).toEqual("Ps.1.1");
 	});
+	it("should report the position of the whole reference: Ps (bul)", () => {
+		const samples = [
+			"Псалтир 1:1",
+			"Псалми 1:1",
+			"Псалом 1:1",
+			"Ps 1:1",
+			"Пс 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book PrAzar (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: PrAzar (bul)", () => {
 		expect(p.parse("Молитвата на Азария 1:1").osis()).toEqual("PrAzar.1.1");
@@ -894,12 +1406,23 @@ describe("Localized book PrAzar (bul)", () => {
 		expect(p.parse("М. Аза 1:1").osis()).toEqual("PrAzar.1.1");
 		expect(p.parse("М Аза 1:1").osis()).toEqual("PrAzar.1.1");
 	});
+	it("should report the position of the whole reference: PrAzar (bul)", () => {
+		const samples = [
+			"Молитвата на Азария 1:1",
+			"PrAzar 1:1",
+			"М. Аза 1:1",
+			"М Аза 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Prov (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Prov (bul)", () => {
 		expect(p.parse("Книга Притчи Соломонови 1:1").osis()).toEqual("Prov.1.1");
@@ -909,12 +1432,25 @@ describe("Localized book Prov (bul)", () => {
 		expect(p.parse("Prov 1:1").osis()).toEqual("Prov.1.1");
 		expect(p.parse("Пр 1:1").osis()).toEqual("Prov.1.1");
 	});
+	it("should report the position of the whole reference: Prov (bul)", () => {
+		const samples = [
+			"Книга Притчи Соломонови 1:1",
+			"Притчи Соломонови 1:1",
+			"Притчи 1:1",
+			"Притч 1:1",
+			"Prov 1:1",
+			"Пр 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Eccl (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Eccl (bul)", () => {
 		expect(p.parse("Книга на Еклисиаста или Проповедника 1:1").osis()).toEqual("Eccl.1.1");
@@ -925,12 +1461,26 @@ describe("Localized book Eccl (bul)", () => {
 		expect(p.parse("Eccl 1:1").osis()).toEqual("Eccl.1.1");
 		expect(p.parse("Екл 1:1").osis()).toEqual("Eccl.1.1");
 	});
+	it("should report the position of the whole reference: Eccl (bul)", () => {
+		const samples = [
+			"Книга на Еклисиаста или Проповедника 1:1",
+			"Проповедника 1:1",
+			"Еклисиаста 1:1",
+			"Еклесиаст 1:1",
+			"Еклисиаст 1:1",
+			"Eccl 1:1",
+			"Екл 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book SgThree (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: SgThree (bul)", () => {
 		expect(p.parse("Песента на тримата младежи 1:1").osis()).toEqual("SgThree.1.1");
@@ -938,12 +1488,23 @@ describe("Localized book SgThree (bul)", () => {
 		expect(p.parse("П. Мл 1:1").osis()).toEqual("SgThree.1.1");
 		expect(p.parse("П Мл 1:1").osis()).toEqual("SgThree.1.1");
 	});
+	it("should report the position of the whole reference: SgThree (bul)", () => {
+		const samples = [
+			"Песента на тримата младежи 1:1",
+			"SgThree 1:1",
+			"П. Мл 1:1",
+			"П Мл 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Song (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Song (bul)", () => {
 		expect(p.parse("Книга Песен на Песните, от Соломона 1:1").osis()).toEqual("Song.1.1");
@@ -955,12 +1516,27 @@ describe("Localized book Song (bul)", () => {
 		expect(p.parse("П П 1:1").osis()).toEqual("Song.1.1");
 		expect(p.parse("Пес 1:1").osis()).toEqual("Song.1.1");
 	});
+	it("should report the position of the whole reference: Song (bul)", () => {
+		const samples = [
+			"Книга Песен на Песните, от Соломона 1:1",
+			"Песен на песните 1:1",
+			"Пес. на песн 1:1",
+			"Пес на песн 1:1",
+			"Song 1:1",
+			"П. П 1:1",
+			"П П 1:1",
+			"Пес 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Jer (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Jer (bul)", () => {
 		expect(p.parse("Книга на пророк Йеремия 1:1").osis()).toEqual("Jer.1.1");
@@ -973,12 +1549,28 @@ describe("Localized book Jer (bul)", () => {
 		expect(p.parse("Йер 1:1").osis()).toEqual("Jer.1.1");
 		expect(p.parse("Ер 1:1").osis()).toEqual("Jer.1.1");
 	});
+	it("should report the position of the whole reference: Jer (bul)", () => {
+		const samples = [
+			"Книга на пророк Йеремия 1:1",
+			"Книга на пророк Еремия 1:1",
+			"Иеремия 1:1",
+			"Йеремия 1:1",
+			"Еремия 1:1",
+			"Jer 1:1",
+			"Иер 1:1",
+			"Йер 1:1",
+			"Ер 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Ezek (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Ezek (bul)", () => {
 		expect(p.parse("Книга на пророк Иезекииля 1:1").osis()).toEqual("Ezek.1.1");
@@ -992,12 +1584,29 @@ describe("Localized book Ezek (bul)", () => {
 		expect(p.parse("Иез 1:1").osis()).toEqual("Ezek.1.1");
 		expect(p.parse("Йез 1:1").osis()).toEqual("Ezek.1.1");
 	});
+	it("should report the position of the whole reference: Ezek (bul)", () => {
+		const samples = [
+			"Книга на пророк Иезекииля 1:1",
+			"Книга на пророк Езекиил 1:1",
+			"Иезекииля 1:1",
+			"Йезекиил 1:1",
+			"Езекиил 1:1",
+			"Езекил 1:1",
+			"Ezek 1:1",
+			"Езек 1:1",
+			"Иез 1:1",
+			"Йез 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Dan (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Dan (bul)", () => {
 		expect(p.parse("Книга на пророк Даниила 1:1").osis()).toEqual("Dan.1.1");
@@ -1008,12 +1617,26 @@ describe("Localized book Dan (bul)", () => {
 		expect(p.parse("Dan 1:1").osis()).toEqual("Dan.1.1");
 		expect(p.parse("Дан 1:1").osis()).toEqual("Dan.1.1");
 	});
+	it("should report the position of the whole reference: Dan (bul)", () => {
+		const samples = [
+			"Книга на пророк Даниила 1:1",
+			"Книга на пророк Даниил 1:1",
+			"Даниила 1:1",
+			"Данаил 1:1",
+			"Даниил 1:1",
+			"Dan 1:1",
+			"Дан 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Hos (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Hos (bul)", () => {
 		expect(p.parse("Книга на пророк Осия 1:1").osis()).toEqual("Hos.1.1");
@@ -1021,12 +1644,23 @@ describe("Localized book Hos (bul)", () => {
 		expect(p.parse("Hos 1:1").osis()).toEqual("Hos.1.1");
 		expect(p.parse("Ос 1:1").osis()).toEqual("Hos.1.1");
 	});
+	it("should report the position of the whole reference: Hos (bul)", () => {
+		const samples = [
+			"Книга на пророк Осия 1:1",
+			"Осия 1:1",
+			"Hos 1:1",
+			"Ос 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Joel (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Joel (bul)", () => {
 		expect(p.parse("Книга на пророк Иоиля 1:1").osis()).toEqual("Joel.1.1");
@@ -1036,12 +1670,25 @@ describe("Localized book Joel (bul)", () => {
 		expect(p.parse("Иоил 1:1").osis()).toEqual("Joel.1.1");
 		expect(p.parse("Йоил 1:1").osis()).toEqual("Joel.1.1");
 	});
+	it("should report the position of the whole reference: Joel (bul)", () => {
+		const samples = [
+			"Книга на пророк Иоиля 1:1",
+			"Книга на пророк Иоил 1:1",
+			"Иоиля 1:1",
+			"Joel 1:1",
+			"Иоил 1:1",
+			"Йоил 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Amos (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Amos (bul)", () => {
 		expect(p.parse("Книга на пророк Амоса 1:1").osis()).toEqual("Amos.1.1");
@@ -1051,12 +1698,25 @@ describe("Localized book Amos (bul)", () => {
 		expect(p.parse("Амос 1:1").osis()).toEqual("Amos.1.1");
 		expect(p.parse("Ам 1:1").osis()).toEqual("Amos.1.1");
 	});
+	it("should report the position of the whole reference: Amos (bul)", () => {
+		const samples = [
+			"Книга на пророк Амоса 1:1",
+			"Книга на пророк Амос 1:1",
+			"Амоса 1:1",
+			"Amos 1:1",
+			"Амос 1:1",
+			"Ам 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Obad (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Obad (bul)", () => {
 		expect(p.parse("Книга на пророк Авдий 1:1").osis()).toEqual("Obad.1.1");
@@ -1064,12 +1724,23 @@ describe("Localized book Obad (bul)", () => {
 		expect(p.parse("Obad 1:1").osis()).toEqual("Obad.1.1");
 		expect(p.parse("Авд 1:1").osis()).toEqual("Obad.1.1");
 	});
+	it("should report the position of the whole reference: Obad (bul)", () => {
+		const samples = [
+			"Книга на пророк Авдий 1:1",
+			"Авдий 1:1",
+			"Obad 1:1",
+			"Авд 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Jonah (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Jonah (bul)", () => {
 		expect(p.parse("Книга на пророк Иона 1:1").osis()).toEqual("Jonah.1.1");
@@ -1078,12 +1749,24 @@ describe("Localized book Jonah (bul)", () => {
 		expect(p.parse("Йона 1:1").osis()).toEqual("Jonah.1.1");
 		expect(p.parse("Йон 1:1").osis()).toEqual("Jonah.1.1");
 	});
+	it("should report the position of the whole reference: Jonah (bul)", () => {
+		const samples = [
+			"Книга на пророк Иона 1:1",
+			"Jonah 1:1",
+			"Иона 1:1",
+			"Йона 1:1",
+			"Йон 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Mic (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Mic (bul)", () => {
 		expect(p.parse("Книга на пророк Михей 1:1").osis()).toEqual("Mic.1.1");
@@ -1091,12 +1774,23 @@ describe("Localized book Mic (bul)", () => {
 		expect(p.parse("Mic 1:1").osis()).toEqual("Mic.1.1");
 		expect(p.parse("Мих 1:1").osis()).toEqual("Mic.1.1");
 	});
+	it("should report the position of the whole reference: Mic (bul)", () => {
+		const samples = [
+			"Книга на пророк Михей 1:1",
+			"Михей 1:1",
+			"Mic 1:1",
+			"Мих 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Nah (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Nah (bul)", () => {
 		expect(p.parse("Книга на пророк Наума 1:1").osis()).toEqual("Nah.1.1");
@@ -1105,12 +1799,24 @@ describe("Localized book Nah (bul)", () => {
 		expect(p.parse("Наум 1:1").osis()).toEqual("Nah.1.1");
 		expect(p.parse("Nah 1:1").osis()).toEqual("Nah.1.1");
 	});
+	it("should report the position of the whole reference: Nah (bul)", () => {
+		const samples = [
+			"Книга на пророк Наума 1:1",
+			"Книга на пророк Наум 1:1",
+			"Наума 1:1",
+			"Наум 1:1",
+			"Nah 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Hab (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Hab (bul)", () => {
 		expect(p.parse("Книга на пророк Авакума 1:1").osis()).toEqual("Hab.1.1");
@@ -1120,14 +1826,27 @@ describe("Localized book Hab (bul)", () => {
 		expect(p.parse("Авак 1:1").osis()).toEqual("Hab.1.1");
 		expect(p.parse("Hab 1:1").osis()).toEqual("Hab.1.1");
 		expect(p.parse("Авк 1:1").osis()).toEqual("Hab.1.1");
-		expect(p.parse("Ав 1:1").osis()).toEqual("Hab.1.1");
+	});
+	it("should report the position of the whole reference: Hab (bul)", () => {
+		const samples = [
+			"Книга на пророк Авакума 1:1",
+			"Книга на пророк Авакум 1:1",
+			"Авакума 1:1",
+			"Авакум 1:1",
+			"Авак 1:1",
+			"Hab 1:1",
+			"Авк 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
 	});
 });
 describe("Localized book Zeph (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Zeph (bul)", () => {
 		expect(p.parse("Книга на пророк Софония 1:1").osis()).toEqual("Zeph.1.1");
@@ -1136,12 +1855,24 @@ describe("Localized book Zeph (bul)", () => {
 		expect(p.parse("Zeph 1:1").osis()).toEqual("Zeph.1.1");
 		expect(p.parse("Соф 1:1").osis()).toEqual("Zeph.1.1");
 	});
+	it("should report the position of the whole reference: Zeph (bul)", () => {
+		const samples = [
+			"Книга на пророк Софония 1:1",
+			"Софоний 1:1",
+			"Софония 1:1",
+			"Zeph 1:1",
+			"Соф 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Hag (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Hag (bul)", () => {
 		expect(p.parse("Книга на пророк Агей 1:1").osis()).toEqual("Hag.1.1");
@@ -1149,12 +1880,23 @@ describe("Localized book Hag (bul)", () => {
 		expect(p.parse("Hag 1:1").osis()).toEqual("Hag.1.1");
 		expect(p.parse("Аг 1:1").osis()).toEqual("Hag.1.1");
 	});
+	it("should report the position of the whole reference: Hag (bul)", () => {
+		const samples = [
+			"Книга на пророк Агей 1:1",
+			"Агей 1:1",
+			"Hag 1:1",
+			"Аг 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Zech (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Zech (bul)", () => {
 		expect(p.parse("Книга на пророк Захария 1:1").osis()).toEqual("Zech.1.1");
@@ -1162,12 +1904,23 @@ describe("Localized book Zech (bul)", () => {
 		expect(p.parse("Zech 1:1").osis()).toEqual("Zech.1.1");
 		expect(p.parse("Зах 1:1").osis()).toEqual("Zech.1.1");
 	});
+	it("should report the position of the whole reference: Zech (bul)", () => {
+		const samples = [
+			"Книга на пророк Захария 1:1",
+			"Захария 1:1",
+			"Zech 1:1",
+			"Зах 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Mal (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Mal (bul)", () => {
 		expect(p.parse("Книга на пророк Малахия 1:1").osis()).toEqual("Mal.1.1");
@@ -1175,12 +1928,23 @@ describe("Localized book Mal (bul)", () => {
 		expect(p.parse("Mal 1:1").osis()).toEqual("Mal.1.1");
 		expect(p.parse("Мал 1:1").osis()).toEqual("Mal.1.1");
 	});
+	it("should report the position of the whole reference: Mal (bul)", () => {
+		const samples = [
+			"Книга на пророк Малахия 1:1",
+			"Малахия 1:1",
+			"Mal 1:1",
+			"Мал 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Matt (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Matt (bul)", () => {
 		expect(p.parse("От Матея свето Евангелие 1:1").osis()).toEqual("Matt.1.1");
@@ -1191,12 +1955,26 @@ describe("Localized book Matt (bul)", () => {
 		expect(p.parse("Мат 1:1").osis()).toEqual("Matt.1.1");
 		expect(p.parse("Мт 1:1").osis()).toEqual("Matt.1.1");
 	});
+	it("should report the position of the whole reference: Matt (bul)", () => {
+		const samples = [
+			"От Матея свето Евангелие 1:1",
+			"Евангелие от Матей 1:1",
+			"От Матея 1:1",
+			"Матей 1:1",
+			"Matt 1:1",
+			"Мат 1:1",
+			"Мт 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Mark (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Mark (bul)", () => {
 		expect(p.parse("От Марка свето Евангелие 1:1").osis()).toEqual("Mark.1.1");
@@ -1207,12 +1985,26 @@ describe("Localized book Mark (bul)", () => {
 		expect(p.parse("Марк 1:1").osis()).toEqual("Mark.1.1");
 		expect(p.parse("Мк 1:1").osis()).toEqual("Mark.1.1");
 	});
+	it("should report the position of the whole reference: Mark (bul)", () => {
+		const samples = [
+			"От Марка свето Евангелие 1:1",
+			"Евангелие от Марко 1:1",
+			"От Марка 1:1",
+			"Марко 1:1",
+			"Mark 1:1",
+			"Марк 1:1",
+			"Мк 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Luke (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Luke (bul)", () => {
 		expect(p.parse("От Лука свето Евангелие 1:1").osis()).toEqual("Luke.1.1");
@@ -1223,12 +2015,26 @@ describe("Localized book Luke (bul)", () => {
 		expect(p.parse("Лук 1:1").osis()).toEqual("Luke.1.1");
 		expect(p.parse("Лк 1:1").osis()).toEqual("Luke.1.1");
 	});
+	it("should report the position of the whole reference: Luke (bul)", () => {
+		const samples = [
+			"От Лука свето Евангелие 1:1",
+			"Евангелие от Лука 1:1",
+			"От Лука 1:1",
+			"Luke 1:1",
+			"Лука 1:1",
+			"Лук 1:1",
+			"Лк 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book 1John (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: 1John (bul)", () => {
 		expect(p.parse("Първа Йоаново 1:1").osis()).toEqual("1John.1.1");
@@ -1239,13 +2045,58 @@ describe("Localized book 1John (bul)", () => {
 		expect(p.parse("1. Йоаново 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("I Йоаново 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("I. Йоаново 1:1").osis()).toEqual("1John.1.1");
+		expect(p.parse("Първо съборно послание на св. ап. Иоана Богослова 1:1").osis()).toEqual("1John.1.1");
+		expect(p.parse("Първо съборно послание на св ап. Иоана Богослова 1:1").osis()).toEqual("1John.1.1");
+		expect(p.parse("Първо съборно послание на св. ап Иоана Богослова 1:1").osis()).toEqual("1John.1.1");
+		expect(p.parse("Първо съборно послание на св ап Иоана Богослова 1:1").osis()).toEqual("1John.1.1");
+		expect(p.parse("Първо послание на Йоан 1:1").osis()).toEqual("1John.1.1");
+		expect(p.parse("1 Йоан 1:1").osis()).toEqual("1John.1.1");
+		expect(p.parse("1John 1:1").osis()).toEqual("1John.1.1");
+		expect(p.parse("1 Йн 1:1").osis()).toEqual("1John.1.1");
+		expect(p.parse("Първа Йоан 1:1").osis()).toEqual("1John.1.1");
+		expect(p.parse("Първа. Йоан 1:1").osis()).toEqual("1John.1.1");
+		expect(p.parse("Първо Йоан 1:1").osis()).toEqual("1John.1.1");
+		expect(p.parse("Първо. Йоан 1:1").osis()).toEqual("1John.1.1");
+		expect(p.parse("1. Йоан 1:1").osis()).toEqual("1John.1.1");
+		expect(p.parse("I Йоан 1:1").osis()).toEqual("1John.1.1");
+		expect(p.parse("I. Йоан 1:1").osis()).toEqual("1John.1.1");
+	});
+	it("should report the position of the whole reference: 1John (bul)", () => {
+		const samples = [
+			"Първа Йоаново 1:1",
+			"Първа. Йоаново 1:1",
+			"Първо Йоаново 1:1",
+			"Първо. Йоаново 1:1",
+			"1 Йоаново 1:1",
+			"1. Йоаново 1:1",
+			"I Йоаново 1:1",
+			"I. Йоаново 1:1",
+			"Първо съборно послание на св. ап. Иоана Богослова 1:1",
+			"Първо съборно послание на св ап. Иоана Богослова 1:1",
+			"Първо съборно послание на св. ап Иоана Богослова 1:1",
+			"Първо съборно послание на св ап Иоана Богослова 1:1",
+			"Първо послание на Йоан 1:1",
+			"1 Йоан 1:1",
+			"1John 1:1",
+			"1 Йн 1:1",
+			"Първа Йоан 1:1",
+			"Първа. Йоан 1:1",
+			"Първо Йоан 1:1",
+			"Първо. Йоан 1:1",
+			"1. Йоан 1:1",
+			"I Йоан 1:1",
+			"I. Йоан 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
 	});
 });
 describe("Localized book 2John (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: 2John (bul)", () => {
 		expect(p.parse("Втора Йоаново 1:1").osis()).toEqual("2John.1.1");
@@ -1256,13 +2107,58 @@ describe("Localized book 2John (bul)", () => {
 		expect(p.parse("2. Йоаново 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("II Йоаново 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("II. Йоаново 1:1").osis()).toEqual("2John.1.1");
+		expect(p.parse("Второ съборно послание на св. ап. Иоана Богослова 1:1").osis()).toEqual("2John.1.1");
+		expect(p.parse("Второ съборно послание на св ап. Иоана Богослова 1:1").osis()).toEqual("2John.1.1");
+		expect(p.parse("Второ съборно послание на св. ап Иоана Богослова 1:1").osis()).toEqual("2John.1.1");
+		expect(p.parse("Второ съборно послание на св ап Иоана Богослова 1:1").osis()).toEqual("2John.1.1");
+		expect(p.parse("Второ послание на Йоан 1:1").osis()).toEqual("2John.1.1");
+		expect(p.parse("2 Йоан 1:1").osis()).toEqual("2John.1.1");
+		expect(p.parse("2John 1:1").osis()).toEqual("2John.1.1");
+		expect(p.parse("2 Йн 1:1").osis()).toEqual("2John.1.1");
+		expect(p.parse("Втора Йоан 1:1").osis()).toEqual("2John.1.1");
+		expect(p.parse("Втора. Йоан 1:1").osis()).toEqual("2John.1.1");
+		expect(p.parse("Второ Йоан 1:1").osis()).toEqual("2John.1.1");
+		expect(p.parse("Второ. Йоан 1:1").osis()).toEqual("2John.1.1");
+		expect(p.parse("2. Йоан 1:1").osis()).toEqual("2John.1.1");
+		expect(p.parse("II Йоан 1:1").osis()).toEqual("2John.1.1");
+		expect(p.parse("II. Йоан 1:1").osis()).toEqual("2John.1.1");
+	});
+	it("should report the position of the whole reference: 2John (bul)", () => {
+		const samples = [
+			"Втора Йоаново 1:1",
+			"Втора. Йоаново 1:1",
+			"Второ Йоаново 1:1",
+			"Второ. Йоаново 1:1",
+			"2 Йоаново 1:1",
+			"2. Йоаново 1:1",
+			"II Йоаново 1:1",
+			"II. Йоаново 1:1",
+			"Второ съборно послание на св. ап. Иоана Богослова 1:1",
+			"Второ съборно послание на св ап. Иоана Богослова 1:1",
+			"Второ съборно послание на св. ап Иоана Богослова 1:1",
+			"Второ съборно послание на св ап Иоана Богослова 1:1",
+			"Второ послание на Йоан 1:1",
+			"2 Йоан 1:1",
+			"2John 1:1",
+			"2 Йн 1:1",
+			"Втора Йоан 1:1",
+			"Втора. Йоан 1:1",
+			"Второ Йоан 1:1",
+			"Второ. Йоан 1:1",
+			"2. Йоан 1:1",
+			"II Йоан 1:1",
+			"II. Йоан 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
 	});
 });
 describe("Localized book 3John (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: 3John (bul)", () => {
 		expect(p.parse("Трета Йоаново 1:1").osis()).toEqual("3John.1.1");
@@ -1273,130 +2169,61 @@ describe("Localized book 3John (bul)", () => {
 		expect(p.parse("3. Йоаново 1:1").osis()).toEqual("3John.1.1");
 		expect(p.parse("III Йоаново 1:1").osis()).toEqual("3John.1.1");
 		expect(p.parse("III. Йоаново 1:1").osis()).toEqual("3John.1.1");
-	});
-});
-describe("Localized book 1John (bul)", () => {
-	let p = {}
-	beforeEach(() => {
-		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
-	});
-	it("should handle book: 1John (bul)", () => {
-		expect(p.parse("Първо съборно послание на св. ап. Иоана Богослова 1:1").osis()).toEqual("1John.1.1");
-		expect(p.parse("Първо съборно послание на св ап. Иоана Богослова 1:1").osis()).toEqual("1John.1.1");
-		expect(p.parse("Първо съборно послание на св. ап Иоана Богослова 1:1").osis()).toEqual("1John.1.1");
-		expect(p.parse("Първо съборно послание на св ап Иоана Богослова 1:1").osis()).toEqual("1John.1.1");
-		expect(p.parse("Първо послание на Йоан 1:1").osis()).toEqual("1John.1.1");
-		expect(p.parse("1 Йоаново 1:1").osis()).toEqual("1John.1.1");
-		expect(p.parse("1 Йоан 1:1").osis()).toEqual("1John.1.1");
-		expect(p.parse("1John 1:1").osis()).toEqual("1John.1.1");
-		expect(p.parse("1 Йн 1:1").osis()).toEqual("1John.1.1");
-	});
-});
-describe("Localized book 2John (bul)", () => {
-	let p = {}
-	beforeEach(() => {
-		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
-	});
-	it("should handle book: 2John (bul)", () => {
-		expect(p.parse("Второ съборно послание на св. ап. Иоана Богослова 1:1").osis()).toEqual("2John.1.1");
-		expect(p.parse("Второ съборно послание на св ап. Иоана Богослова 1:1").osis()).toEqual("2John.1.1");
-		expect(p.parse("Второ съборно послание на св. ап Иоана Богослова 1:1").osis()).toEqual("2John.1.1");
-		expect(p.parse("Второ съборно послание на св ап Иоана Богослова 1:1").osis()).toEqual("2John.1.1");
-		expect(p.parse("Второ послание на Йоан 1:1").osis()).toEqual("2John.1.1");
-		expect(p.parse("2 Йоаново 1:1").osis()).toEqual("2John.1.1");
-		expect(p.parse("2 Йоан 1:1").osis()).toEqual("2John.1.1");
-		expect(p.parse("2John 1:1").osis()).toEqual("2John.1.1");
-		expect(p.parse("2 Йн 1:1").osis()).toEqual("2John.1.1");
-	});
-});
-describe("Localized book 3John (bul)", () => {
-	let p = {}
-	beforeEach(() => {
-		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
-	});
-	it("should handle book: 3John (bul)", () => {
 		expect(p.parse("Трето съборно послание на св. ап. Иоана Богослова 1:1").osis()).toEqual("3John.1.1");
 		expect(p.parse("Трето съборно послание на св ап. Иоана Богослова 1:1").osis()).toEqual("3John.1.1");
 		expect(p.parse("Трето съборно послание на св. ап Иоана Богослова 1:1").osis()).toEqual("3John.1.1");
 		expect(p.parse("Трето съборно послание на св ап Иоана Богослова 1:1").osis()).toEqual("3John.1.1");
 		expect(p.parse("Трето послание на Йоан 1:1").osis()).toEqual("3John.1.1");
-		expect(p.parse("3 Йоаново 1:1").osis()).toEqual("3John.1.1");
 		expect(p.parse("3 Йоан 1:1").osis()).toEqual("3John.1.1");
 		expect(p.parse("3John 1:1").osis()).toEqual("3John.1.1");
 		expect(p.parse("3 Йн 1:1").osis()).toEqual("3John.1.1");
-	});
-});
-describe("Localized book 1John (bul)", () => {
-	let p = {}
-	beforeEach(() => {
-		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
-	});
-	it("should handle book: 1John (bul)", () => {
-		expect(p.parse("Първа Йоан 1:1").osis()).toEqual("1John.1.1");
-		expect(p.parse("Първа. Йоан 1:1").osis()).toEqual("1John.1.1");
-		expect(p.parse("Първо Йоан 1:1").osis()).toEqual("1John.1.1");
-		expect(p.parse("Първо. Йоан 1:1").osis()).toEqual("1John.1.1");
-		expect(p.parse("1 Йоан 1:1").osis()).toEqual("1John.1.1");
-		expect(p.parse("1. Йоан 1:1").osis()).toEqual("1John.1.1");
-		expect(p.parse("I Йоан 1:1").osis()).toEqual("1John.1.1");
-		expect(p.parse("I. Йоан 1:1").osis()).toEqual("1John.1.1");
-	});
-});
-describe("Localized book 2John (bul)", () => {
-	let p = {}
-	beforeEach(() => {
-		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
-	});
-	it("should handle book: 2John (bul)", () => {
-		expect(p.parse("Втора Йоан 1:1").osis()).toEqual("2John.1.1");
-		expect(p.parse("Втора. Йоан 1:1").osis()).toEqual("2John.1.1");
-		expect(p.parse("Второ Йоан 1:1").osis()).toEqual("2John.1.1");
-		expect(p.parse("Второ. Йоан 1:1").osis()).toEqual("2John.1.1");
-		expect(p.parse("2 Йоан 1:1").osis()).toEqual("2John.1.1");
-		expect(p.parse("2. Йоан 1:1").osis()).toEqual("2John.1.1");
-		expect(p.parse("II Йоан 1:1").osis()).toEqual("2John.1.1");
-		expect(p.parse("II. Йоан 1:1").osis()).toEqual("2John.1.1");
-	});
-});
-describe("Localized book 3John (bul)", () => {
-	let p = {}
-	beforeEach(() => {
-		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
-	});
-	it("should handle book: 3John (bul)", () => {
 		expect(p.parse("Трета Йоан 1:1").osis()).toEqual("3John.1.1");
 		expect(p.parse("Трета. Йоан 1:1").osis()).toEqual("3John.1.1");
 		expect(p.parse("Трето Йоан 1:1").osis()).toEqual("3John.1.1");
 		expect(p.parse("Трето. Йоан 1:1").osis()).toEqual("3John.1.1");
-		expect(p.parse("3 Йоан 1:1").osis()).toEqual("3John.1.1");
 		expect(p.parse("3. Йоан 1:1").osis()).toEqual("3John.1.1");
 		expect(p.parse("III Йоан 1:1").osis()).toEqual("3John.1.1");
 		expect(p.parse("III. Йоан 1:1").osis()).toEqual("3John.1.1");
 	});
+	it("should report the position of the whole reference: 3John (bul)", () => {
+		const samples = [
+			"Трета Йоаново 1:1",
+			"Трета. Йоаново 1:1",
+			"Трето Йоаново 1:1",
+			"Трето. Йоаново 1:1",
+			"3 Йоаново 1:1",
+			"3. Йоаново 1:1",
+			"III Йоаново 1:1",
+			"III. Йоаново 1:1",
+			"Трето съборно послание на св. ап. Иоана Богослова 1:1",
+			"Трето съборно послание на св ап. Иоана Богослова 1:1",
+			"Трето съборно послание на св. ап Иоана Богослова 1:1",
+			"Трето съборно послание на св ап Иоана Богослова 1:1",
+			"Трето послание на Йоан 1:1",
+			"3 Йоан 1:1",
+			"3John 1:1",
+			"3 Йн 1:1",
+			"Трета Йоан 1:1",
+			"Трета. Йоан 1:1",
+			"Трето Йоан 1:1",
+			"Трето. Йоан 1:1",
+			"3. Йоан 1:1",
+			"III Йоан 1:1",
+			"III. Йоан 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book John (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: John (bul)", () => {
 		expect(p.parse("Йоан 1:1").osis()).toEqual("John.1.1");
-	});
-});
-describe("Localized book John (bul)", () => {
-	let p = {}
-	beforeEach(() => {
-		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
-	});
-	it("should handle book: John (bul)", () => {
 		expect(p.parse("От Иоана свето Евангелие 1:1").osis()).toEqual("John.1.1");
 		expect(p.parse("Евангелие от Йоан 1:1").osis()).toEqual("John.1.1");
 		expect(p.parse("От Иоана 1:1").osis()).toEqual("John.1.1");
@@ -1404,12 +2231,26 @@ describe("Localized book John (bul)", () => {
 		expect(p.parse("Иоан 1:1").osis()).toEqual("John.1.1");
 		expect(p.parse("Йн 1:1").osis()).toEqual("John.1.1");
 	});
+	it("should report the position of the whole reference: John (bul)", () => {
+		const samples = [
+			"Йоан 1:1",
+			"От Иоана свето Евангелие 1:1",
+			"Евангелие от Йоан 1:1",
+			"От Иоана 1:1",
+			"John 1:1",
+			"Иоан 1:1",
+			"Йн 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Acts (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Acts (bul)", () => {
 		expect(p.parse("Деяния на светите Апостоли 1:1").osis()).toEqual("Acts.1.1");
@@ -1423,12 +2264,29 @@ describe("Localized book Acts (bul)", () => {
 		expect(p.parse("Деян 1:1").osis()).toEqual("Acts.1.1");
 		expect(p.parse("Д А 1:1").osis()).toEqual("Acts.1.1");
 	});
+	it("should report the position of the whole reference: Acts (bul)", () => {
+		const samples = [
+			"Деяния на светите Апостоли 1:1",
+			"Деянията на апостолите 1:1",
+			"Деяния на апостолите 1:1",
+			"Апостол 1:1",
+			"Деяния 1:1",
+			"Acts 1:1",
+			"Д. А 1:1",
+			"Дела 1:1",
+			"Деян 1:1",
+			"Д А 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Rom (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Rom (bul)", () => {
 		expect(p.parse("Послание на св. ап. Павла до Римляни 1:1").osis()).toEqual("Rom.1.1");
@@ -1442,12 +2300,29 @@ describe("Localized book Rom (bul)", () => {
 		expect(p.parse("Rom 1:1").osis()).toEqual("Rom.1.1");
 		expect(p.parse("Рим 1:1").osis()).toEqual("Rom.1.1");
 	});
+	it("should report the position of the whole reference: Rom (bul)", () => {
+		const samples = [
+			"Послание на св. ап. Павла до Римляни 1:1",
+			"Послание на св ап. Павла до Римляни 1:1",
+			"Послание на св. ап Павла до Римляни 1:1",
+			"Послание на св ап Павла до Римляни 1:1",
+			"Послание към римляните 1:1",
+			"римляните 1:1",
+			"Римляни 1:1",
+			"Римл 1:1",
+			"Rom 1:1",
+			"Рим 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book 1Cor (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: 1Cor (bul)", () => {
 		expect(p.parse("Първа Коринтяните 1:1").osis()).toEqual("1Cor.1.1");
@@ -1474,13 +2349,56 @@ describe("Localized book 1Cor (bul)", () => {
 		expect(p.parse("I. Коринтяните 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("I. Коринтяни 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("I. Кор 1:1").osis()).toEqual("1Cor.1.1");
+		expect(p.parse("Първо послание на св. ап. Павла до Коринтяни 1:1").osis()).toEqual("1Cor.1.1");
+		expect(p.parse("Първо послание на св ап. Павла до Коринтяни 1:1").osis()).toEqual("1Cor.1.1");
+		expect(p.parse("Първо послание на св. ап Павла до Коринтяни 1:1").osis()).toEqual("1Cor.1.1");
+		expect(p.parse("Първо послание на св ап Павла до Коринтяни 1:1").osis()).toEqual("1Cor.1.1");
+		expect(p.parse("Първо послание към коринтяните 1:1").osis()).toEqual("1Cor.1.1");
+		expect(p.parse("1Cor 1:1").osis()).toEqual("1Cor.1.1");
+	});
+	it("should report the position of the whole reference: 1Cor (bul)", () => {
+		const samples = [
+			"Първа Коринтяните 1:1",
+			"Първа Коринтяни 1:1",
+			"Първа Кор 1:1",
+			"Първа. Коринтяните 1:1",
+			"Първа. Коринтяни 1:1",
+			"Първа. Кор 1:1",
+			"Първо Коринтяните 1:1",
+			"Първо Коринтяни 1:1",
+			"Първо Кор 1:1",
+			"Първо. Коринтяните 1:1",
+			"Първо. Коринтяни 1:1",
+			"Първо. Кор 1:1",
+			"1 Коринтяните 1:1",
+			"1 Коринтяни 1:1",
+			"1 Кор 1:1",
+			"1. Коринтяните 1:1",
+			"1. Коринтяни 1:1",
+			"1. Кор 1:1",
+			"I Коринтяните 1:1",
+			"I Коринтяни 1:1",
+			"I Кор 1:1",
+			"I. Коринтяните 1:1",
+			"I. Коринтяни 1:1",
+			"I. Кор 1:1",
+			"Първо послание на св. ап. Павла до Коринтяни 1:1",
+			"Първо послание на св ап. Павла до Коринтяни 1:1",
+			"Първо послание на св. ап Павла до Коринтяни 1:1",
+			"Първо послание на св ап Павла до Коринтяни 1:1",
+			"Първо послание към коринтяните 1:1",
+			"1Cor 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
 	});
 });
 describe("Localized book 2Cor (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: 2Cor (bul)", () => {
 		expect(p.parse("Втора Коринтяните 1:1").osis()).toEqual("2Cor.1.1");
@@ -1507,47 +2425,56 @@ describe("Localized book 2Cor (bul)", () => {
 		expect(p.parse("II. Коринтяните 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("II. Коринтяни 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("II. Кор 1:1").osis()).toEqual("2Cor.1.1");
-	});
-});
-describe("Localized book 2Cor (bul)", () => {
-	let p = {}
-	beforeEach(() => {
-		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
-	});
-	it("should handle book: 2Cor (bul)", () => {
 		expect(p.parse("Второ послание на св. ап. Павла до Коринтяни 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("Второ послание на св ап. Павла до Коринтяни 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("Второ послание на св. ап Павла до Коринтяни 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("Второ послание на св ап Павла до Коринтяни 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("Второ послание към коринтяните 1:1").osis()).toEqual("2Cor.1.1");
-		expect(p.parse("2 Коринтяни 1:1").osis()).toEqual("2Cor.1.1");
-		expect(p.parse("2 Кор 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("2Cor 1:1").osis()).toEqual("2Cor.1.1");
 	});
-});
-describe("Localized book 1Cor (bul)", () => {
-	let p = {}
-	beforeEach(() => {
-		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
-	});
-	it("should handle book: 1Cor (bul)", () => {
-		expect(p.parse("Първо послание на св. ап. Павла до Коринтяни 1:1").osis()).toEqual("1Cor.1.1");
-		expect(p.parse("Първо послание на св ап. Павла до Коринтяни 1:1").osis()).toEqual("1Cor.1.1");
-		expect(p.parse("Първо послание на св. ап Павла до Коринтяни 1:1").osis()).toEqual("1Cor.1.1");
-		expect(p.parse("Първо послание на св ап Павла до Коринтяни 1:1").osis()).toEqual("1Cor.1.1");
-		expect(p.parse("Първо послание към коринтяните 1:1").osis()).toEqual("1Cor.1.1");
-		expect(p.parse("1 Коринтяни 1:1").osis()).toEqual("1Cor.1.1");
-		expect(p.parse("1 Кор 1:1").osis()).toEqual("1Cor.1.1");
-		expect(p.parse("1Cor 1:1").osis()).toEqual("1Cor.1.1");
+	it("should report the position of the whole reference: 2Cor (bul)", () => {
+		const samples = [
+			"Втора Коринтяните 1:1",
+			"Втора Коринтяни 1:1",
+			"Втора Кор 1:1",
+			"Втора. Коринтяните 1:1",
+			"Втора. Коринтяни 1:1",
+			"Втора. Кор 1:1",
+			"Второ Коринтяните 1:1",
+			"Второ Коринтяни 1:1",
+			"Второ Кор 1:1",
+			"Второ. Коринтяните 1:1",
+			"Второ. Коринтяни 1:1",
+			"Второ. Кор 1:1",
+			"2 Коринтяните 1:1",
+			"2 Коринтяни 1:1",
+			"2 Кор 1:1",
+			"2. Коринтяните 1:1",
+			"2. Коринтяни 1:1",
+			"2. Кор 1:1",
+			"II Коринтяните 1:1",
+			"II Коринтяни 1:1",
+			"II Кор 1:1",
+			"II. Коринтяните 1:1",
+			"II. Коринтяни 1:1",
+			"II. Кор 1:1",
+			"Второ послание на св. ап. Павла до Коринтяни 1:1",
+			"Второ послание на св ап. Павла до Коринтяни 1:1",
+			"Второ послание на св. ап Павла до Коринтяни 1:1",
+			"Второ послание на св ап Павла до Коринтяни 1:1",
+			"Второ послание към коринтяните 1:1",
+			"2Cor 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
 	});
 });
 describe("Localized book Gal (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Gal (bul)", () => {
 		expect(p.parse("Послание на св. ап. Павла до Галатяни 1:1").osis()).toEqual("Gal.1.1");
@@ -1560,12 +2487,28 @@ describe("Localized book Gal (bul)", () => {
 		expect(p.parse("Gal 1:1").osis()).toEqual("Gal.1.1");
 		expect(p.parse("Гал 1:1").osis()).toEqual("Gal.1.1");
 	});
+	it("should report the position of the whole reference: Gal (bul)", () => {
+		const samples = [
+			"Послание на св. ап. Павла до Галатяни 1:1",
+			"Послание на св ап. Павла до Галатяни 1:1",
+			"Послание на св. ап Павла до Галатяни 1:1",
+			"Послание на св ап Павла до Галатяни 1:1",
+			"Послание към галатяните 1:1",
+			"Галатяните 1:1",
+			"Галатяни 1:1",
+			"Gal 1:1",
+			"Гал 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Eph (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Eph (bul)", () => {
 		expect(p.parse("Послание на св. ап. Павла до Ефесяни 1:1").osis()).toEqual("Eph.1.1");
@@ -1578,12 +2521,28 @@ describe("Localized book Eph (bul)", () => {
 		expect(p.parse("Eph 1:1").osis()).toEqual("Eph.1.1");
 		expect(p.parse("Еф 1:1").osis()).toEqual("Eph.1.1");
 	});
+	it("should report the position of the whole reference: Eph (bul)", () => {
+		const samples = [
+			"Послание на св. ап. Павла до Ефесяни 1:1",
+			"Послание на св ап. Павла до Ефесяни 1:1",
+			"Послание на св. ап Павла до Ефесяни 1:1",
+			"Послание на св ап Павла до Ефесяни 1:1",
+			"Послание към ефесяните 1:1",
+			"Ефесяните 1:1",
+			"Ефесяни 1:1",
+			"Eph 1:1",
+			"Еф 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Phil (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Phil (bul)", () => {
 		expect(p.parse("Послание на св. ап. Павла до Филипяни 1:1").osis()).toEqual("Phil.1.1");
@@ -1596,12 +2555,28 @@ describe("Localized book Phil (bul)", () => {
 		expect(p.parse("Phil 1:1").osis()).toEqual("Phil.1.1");
 		expect(p.parse("Фил 1:1").osis()).toEqual("Phil.1.1");
 	});
+	it("should report the position of the whole reference: Phil (bul)", () => {
+		const samples = [
+			"Послание на св. ап. Павла до Филипяни 1:1",
+			"Послание на св ап. Павла до Филипяни 1:1",
+			"Послание на св. ап Павла до Филипяни 1:1",
+			"Послание на св ап Павла до Филипяни 1:1",
+			"Послание към филипяните 1:1",
+			"Филипяните 1:1",
+			"Филипяни 1:1",
+			"Phil 1:1",
+			"Фил 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Col (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Col (bul)", () => {
 		expect(p.parse("Послание на св. ап. Павла до Колосяни 1:1").osis()).toEqual("Col.1.1");
@@ -1614,12 +2589,28 @@ describe("Localized book Col (bul)", () => {
 		expect(p.parse("Col 1:1").osis()).toEqual("Col.1.1");
 		expect(p.parse("Кол 1:1").osis()).toEqual("Col.1.1");
 	});
+	it("should report the position of the whole reference: Col (bul)", () => {
+		const samples = [
+			"Послание на св. ап. Павла до Колосяни 1:1",
+			"Послание на св ап. Павла до Колосяни 1:1",
+			"Послание на св. ап Павла до Колосяни 1:1",
+			"Послание на св ап Павла до Колосяни 1:1",
+			"Послание към колосяните 1:1",
+			"Колосяните 1:1",
+			"Колосяни 1:1",
+			"Col 1:1",
+			"Кол 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book 1Thess (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: 1Thess (bul)", () => {
 		expect(p.parse("Първа Солунците 1:1").osis()).toEqual("1Thess.1.1");
@@ -1654,13 +2645,64 @@ describe("Localized book 1Thess (bul)", () => {
 		expect(p.parse("I. Солуняни 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("I. Солунци 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("I. Сол 1:1").osis()).toEqual("1Thess.1.1");
+		expect(p.parse("Първо послание на св. ап. Павла до Солуняни 1:1").osis()).toEqual("1Thess.1.1");
+		expect(p.parse("Първо послание на св ап. Павла до Солуняни 1:1").osis()).toEqual("1Thess.1.1");
+		expect(p.parse("Първо послание на св. ап Павла до Солуняни 1:1").osis()).toEqual("1Thess.1.1");
+		expect(p.parse("Първо послание на св ап Павла до Солуняни 1:1").osis()).toEqual("1Thess.1.1");
+		expect(p.parse("Първо послание към солунците 1:1").osis()).toEqual("1Thess.1.1");
+		expect(p.parse("1Thess 1:1").osis()).toEqual("1Thess.1.1");
+	});
+	it("should report the position of the whole reference: 1Thess (bul)", () => {
+		const samples = [
+			"Първа Солунците 1:1",
+			"Първа Солуняни 1:1",
+			"Първа Солунци 1:1",
+			"Първа Сол 1:1",
+			"Първа. Солунците 1:1",
+			"Първа. Солуняни 1:1",
+			"Първа. Солунци 1:1",
+			"Първа. Сол 1:1",
+			"Първо Солунците 1:1",
+			"Първо Солуняни 1:1",
+			"Първо Солунци 1:1",
+			"Първо Сол 1:1",
+			"Първо. Солунците 1:1",
+			"Първо. Солуняни 1:1",
+			"Първо. Солунци 1:1",
+			"Първо. Сол 1:1",
+			"1 Солунците 1:1",
+			"1 Солуняни 1:1",
+			"1 Солунци 1:1",
+			"1 Сол 1:1",
+			"1. Солунците 1:1",
+			"1. Солуняни 1:1",
+			"1. Солунци 1:1",
+			"1. Сол 1:1",
+			"I Солунците 1:1",
+			"I Солуняни 1:1",
+			"I Солунци 1:1",
+			"I Сол 1:1",
+			"I. Солунците 1:1",
+			"I. Солуняни 1:1",
+			"I. Солунци 1:1",
+			"I. Сол 1:1",
+			"Първо послание на св. ап. Павла до Солуняни 1:1",
+			"Първо послание на св ап. Павла до Солуняни 1:1",
+			"Първо послание на св. ап Павла до Солуняни 1:1",
+			"Първо послание на св ап Павла до Солуняни 1:1",
+			"Първо послание към солунците 1:1",
+			"1Thess 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
 	});
 });
 describe("Localized book 2Thess (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: 2Thess (bul)", () => {
 		expect(p.parse("Втора Солунците 1:1").osis()).toEqual("2Thess.1.1");
@@ -1695,47 +2737,64 @@ describe("Localized book 2Thess (bul)", () => {
 		expect(p.parse("II. Солуняни 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("II. Солунци 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("II. Сол 1:1").osis()).toEqual("2Thess.1.1");
-	});
-});
-describe("Localized book 2Thess (bul)", () => {
-	let p = {}
-	beforeEach(() => {
-		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
-	});
-	it("should handle book: 2Thess (bul)", () => {
 		expect(p.parse("Второ послание на св. ап. Павла до Солуняни 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("Второ послание на св ап. Павла до Солуняни 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("Второ послание на св. ап Павла до Солуняни 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("Второ послание на св ап Павла до Солуняни 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("Второ послание към солунците 1:1").osis()).toEqual("2Thess.1.1");
-		expect(p.parse("2 Солунци 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("2Thess 1:1").osis()).toEqual("2Thess.1.1");
-		expect(p.parse("2 Сол 1:1").osis()).toEqual("2Thess.1.1");
 	});
-});
-describe("Localized book 1Thess (bul)", () => {
-	let p = {}
-	beforeEach(() => {
-		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
-	});
-	it("should handle book: 1Thess (bul)", () => {
-		expect(p.parse("Първо послание на св. ап. Павла до Солуняни 1:1").osis()).toEqual("1Thess.1.1");
-		expect(p.parse("Първо послание на св ап. Павла до Солуняни 1:1").osis()).toEqual("1Thess.1.1");
-		expect(p.parse("Първо послание на св. ап Павла до Солуняни 1:1").osis()).toEqual("1Thess.1.1");
-		expect(p.parse("Първо послание на св ап Павла до Солуняни 1:1").osis()).toEqual("1Thess.1.1");
-		expect(p.parse("Първо послание към солунците 1:1").osis()).toEqual("1Thess.1.1");
-		expect(p.parse("1 Солунци 1:1").osis()).toEqual("1Thess.1.1");
-		expect(p.parse("1Thess 1:1").osis()).toEqual("1Thess.1.1");
-		expect(p.parse("1 Сол 1:1").osis()).toEqual("1Thess.1.1");
+	it("should report the position of the whole reference: 2Thess (bul)", () => {
+		const samples = [
+			"Втора Солунците 1:1",
+			"Втора Солуняни 1:1",
+			"Втора Солунци 1:1",
+			"Втора Сол 1:1",
+			"Втора. Солунците 1:1",
+			"Втора. Солуняни 1:1",
+			"Втора. Солунци 1:1",
+			"Втора. Сол 1:1",
+			"Второ Солунците 1:1",
+			"Второ Солуняни 1:1",
+			"Второ Солунци 1:1",
+			"Второ Сол 1:1",
+			"Второ. Солунците 1:1",
+			"Второ. Солуняни 1:1",
+			"Второ. Солунци 1:1",
+			"Второ. Сол 1:1",
+			"2 Солунците 1:1",
+			"2 Солуняни 1:1",
+			"2 Солунци 1:1",
+			"2 Сол 1:1",
+			"2. Солунците 1:1",
+			"2. Солуняни 1:1",
+			"2. Солунци 1:1",
+			"2. Сол 1:1",
+			"II Солунците 1:1",
+			"II Солуняни 1:1",
+			"II Солунци 1:1",
+			"II Сол 1:1",
+			"II. Солунците 1:1",
+			"II. Солуняни 1:1",
+			"II. Солунци 1:1",
+			"II. Сол 1:1",
+			"Второ послание на св. ап. Павла до Солуняни 1:1",
+			"Второ послание на св ап. Павла до Солуняни 1:1",
+			"Второ послание на св. ап Павла до Солуняни 1:1",
+			"Второ послание на св ап Павла до Солуняни 1:1",
+			"Второ послание към солунците 1:1",
+			"2Thess 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
 	});
 });
 describe("Localized book 1Tim (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: 1Tim (bul)", () => {
 		expect(p.parse("Първа Тимотей 1:1").osis()).toEqual("1Tim.1.1");
@@ -1754,13 +2813,48 @@ describe("Localized book 1Tim (bul)", () => {
 		expect(p.parse("I Тим 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("I. Тимотей 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("I. Тим 1:1").osis()).toEqual("1Tim.1.1");
+		expect(p.parse("Първо послание на св. ап. Павла до Тимотея 1:1").osis()).toEqual("1Tim.1.1");
+		expect(p.parse("Първо послание на св ап. Павла до Тимотея 1:1").osis()).toEqual("1Tim.1.1");
+		expect(p.parse("Първо послание на св. ап Павла до Тимотея 1:1").osis()).toEqual("1Tim.1.1");
+		expect(p.parse("Първо послание на св ап Павла до Тимотея 1:1").osis()).toEqual("1Tim.1.1");
+		expect(p.parse("Първо послание към Тимотей 1:1").osis()).toEqual("1Tim.1.1");
+		expect(p.parse("1Tim 1:1").osis()).toEqual("1Tim.1.1");
+	});
+	it("should report the position of the whole reference: 1Tim (bul)", () => {
+		const samples = [
+			"Първа Тимотей 1:1",
+			"Първа Тим 1:1",
+			"Първа. Тимотей 1:1",
+			"Първа. Тим 1:1",
+			"Първо Тимотей 1:1",
+			"Първо Тим 1:1",
+			"Първо. Тимотей 1:1",
+			"Първо. Тим 1:1",
+			"1 Тимотей 1:1",
+			"1 Тим 1:1",
+			"1. Тимотей 1:1",
+			"1. Тим 1:1",
+			"I Тимотей 1:1",
+			"I Тим 1:1",
+			"I. Тимотей 1:1",
+			"I. Тим 1:1",
+			"Първо послание на св. ап. Павла до Тимотея 1:1",
+			"Първо послание на св ап. Павла до Тимотея 1:1",
+			"Първо послание на св. ап Павла до Тимотея 1:1",
+			"Първо послание на св ап Павла до Тимотея 1:1",
+			"Първо послание към Тимотей 1:1",
+			"1Tim 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
 	});
 });
 describe("Localized book 2Tim (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: 2Tim (bul)", () => {
 		expect(p.parse("Втора Тимотей 1:1").osis()).toEqual("2Tim.1.1");
@@ -1779,47 +2873,48 @@ describe("Localized book 2Tim (bul)", () => {
 		expect(p.parse("II Тим 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("II. Тимотей 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("II. Тим 1:1").osis()).toEqual("2Tim.1.1");
-	});
-});
-describe("Localized book 2Tim (bul)", () => {
-	let p = {}
-	beforeEach(() => {
-		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
-	});
-	it("should handle book: 2Tim (bul)", () => {
 		expect(p.parse("Второ послание на св. ап. Павла до Тимотея 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("Второ послание на св ап. Павла до Тимотея 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("Второ послание на св. ап Павла до Тимотея 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("Второ послание на св ап Павла до Тимотея 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("Второ послание към Тимотей 1:1").osis()).toEqual("2Tim.1.1");
-		expect(p.parse("2 Тимотей 1:1").osis()).toEqual("2Tim.1.1");
-		expect(p.parse("2 Тим 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("2Tim 1:1").osis()).toEqual("2Tim.1.1");
 	});
-});
-describe("Localized book 1Tim (bul)", () => {
-	let p = {}
-	beforeEach(() => {
-		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
-	});
-	it("should handle book: 1Tim (bul)", () => {
-		expect(p.parse("Първо послание на св. ап. Павла до Тимотея 1:1").osis()).toEqual("1Tim.1.1");
-		expect(p.parse("Първо послание на св ап. Павла до Тимотея 1:1").osis()).toEqual("1Tim.1.1");
-		expect(p.parse("Първо послание на св. ап Павла до Тимотея 1:1").osis()).toEqual("1Tim.1.1");
-		expect(p.parse("Първо послание на св ап Павла до Тимотея 1:1").osis()).toEqual("1Tim.1.1");
-		expect(p.parse("Първо послание към Тимотей 1:1").osis()).toEqual("1Tim.1.1");
-		expect(p.parse("1 Тимотей 1:1").osis()).toEqual("1Tim.1.1");
-		expect(p.parse("1 Тим 1:1").osis()).toEqual("1Tim.1.1");
-		expect(p.parse("1Tim 1:1").osis()).toEqual("1Tim.1.1");
+	it("should report the position of the whole reference: 2Tim (bul)", () => {
+		const samples = [
+			"Втора Тимотей 1:1",
+			"Втора Тим 1:1",
+			"Втора. Тимотей 1:1",
+			"Втора. Тим 1:1",
+			"Второ Тимотей 1:1",
+			"Второ Тим 1:1",
+			"Второ. Тимотей 1:1",
+			"Второ. Тим 1:1",
+			"2 Тимотей 1:1",
+			"2 Тим 1:1",
+			"2. Тимотей 1:1",
+			"2. Тим 1:1",
+			"II Тимотей 1:1",
+			"II Тим 1:1",
+			"II. Тимотей 1:1",
+			"II. Тим 1:1",
+			"Второ послание на св. ап. Павла до Тимотея 1:1",
+			"Второ послание на св ап. Павла до Тимотея 1:1",
+			"Второ послание на св. ап Павла до Тимотея 1:1",
+			"Второ послание на св ап Павла до Тимотея 1:1",
+			"Второ послание към Тимотей 1:1",
+			"2Tim 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
 	});
 });
 describe("Localized book Titus (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Titus (bul)", () => {
 		expect(p.parse("Послание на св. ап. Павла до Тита 1:1").osis()).toEqual("Titus.1.1");
@@ -1830,12 +2925,26 @@ describe("Localized book Titus (bul)", () => {
 		expect(p.parse("Titus 1:1").osis()).toEqual("Titus.1.1");
 		expect(p.parse("Тит 1:1").osis()).toEqual("Titus.1.1");
 	});
+	it("should report the position of the whole reference: Titus (bul)", () => {
+		const samples = [
+			"Послание на св. ап. Павла до Тита 1:1",
+			"Послание на св ап. Павла до Тита 1:1",
+			"Послание на св. ап Павла до Тита 1:1",
+			"Послание на св ап Павла до Тита 1:1",
+			"Послание към Тит 1:1",
+			"Titus 1:1",
+			"Тит 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Phlm (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Phlm (bul)", () => {
 		expect(p.parse("Послание на св. ап. Павла до Филимона 1:1").osis()).toEqual("Phlm.1.1");
@@ -1848,12 +2957,28 @@ describe("Localized book Phlm (bul)", () => {
 		expect(p.parse("Phlm 1:1").osis()).toEqual("Phlm.1.1");
 		expect(p.parse("Флм 1:1").osis()).toEqual("Phlm.1.1");
 	});
+	it("should report the position of the whole reference: Phlm (bul)", () => {
+		const samples = [
+			"Послание на св. ап. Павла до Филимона 1:1",
+			"Послание на св ап. Павла до Филимона 1:1",
+			"Послание на св. ап Павла до Филимона 1:1",
+			"Послание на св ап Павла до Филимона 1:1",
+			"Послание към Филимон 1:1",
+			"Филимон 1:1",
+			"Филим 1:1",
+			"Phlm 1:1",
+			"Флм 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Heb (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Heb (bul)", () => {
 		expect(p.parse("Послание на св. ап. Павла до Евреите 1:1").osis()).toEqual("Heb.1.1");
@@ -1866,12 +2991,28 @@ describe("Localized book Heb (bul)", () => {
 		expect(p.parse("Heb 1:1").osis()).toEqual("Heb.1.1");
 		expect(p.parse("Евр 1:1").osis()).toEqual("Heb.1.1");
 	});
+	it("should report the position of the whole reference: Heb (bul)", () => {
+		const samples = [
+			"Послание на св. ап. Павла до Евреите 1:1",
+			"Послание на св ап. Павла до Евреите 1:1",
+			"Послание на св. ап Павла до Евреите 1:1",
+			"Послание на св ап Павла до Евреите 1:1",
+			"Послание към евреите 1:1",
+			"Евреите 1:1",
+			"Евреи 1:1",
+			"Heb 1:1",
+			"Евр 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Jas (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Jas (bul)", () => {
 		expect(p.parse("Съборно послание на св. ап. Иакова 1:1").osis()).toEqual("Jas.1.1");
@@ -1884,12 +3025,28 @@ describe("Localized book Jas (bul)", () => {
 		expect(p.parse("Иак 1:1").osis()).toEqual("Jas.1.1");
 		expect(p.parse("Як 1:1").osis()).toEqual("Jas.1.1");
 	});
+	it("should report the position of the whole reference: Jas (bul)", () => {
+		const samples = [
+			"Съборно послание на св. ап. Иакова 1:1",
+			"Съборно послание на св ап. Иакова 1:1",
+			"Съборно послание на св. ап Иакова 1:1",
+			"Съборно послание на св ап Иакова 1:1",
+			"Послание на Яков 1:1",
+			"Яков 1:1",
+			"Jas 1:1",
+			"Иак 1:1",
+			"Як 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book 1Pet (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: 1Pet (bul)", () => {
 		expect(p.parse("Първа Петрово 1:1").osis()).toEqual("1Pet.1.1");
@@ -1924,13 +3081,64 @@ describe("Localized book 1Pet (bul)", () => {
 		expect(p.parse("I. Петър 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("I. Петр 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("I. Пет 1:1").osis()).toEqual("1Pet.1.1");
+		expect(p.parse("Първо съборно послание на св. ап. Петра 1:1").osis()).toEqual("1Pet.1.1");
+		expect(p.parse("Първо съборно послание на св ап. Петра 1:1").osis()).toEqual("1Pet.1.1");
+		expect(p.parse("Първо съборно послание на св. ап Петра 1:1").osis()).toEqual("1Pet.1.1");
+		expect(p.parse("Първо съборно послание на св ап Петра 1:1").osis()).toEqual("1Pet.1.1");
+		expect(p.parse("Първо послание на Петър 1:1").osis()).toEqual("1Pet.1.1");
+		expect(p.parse("1Pet 1:1").osis()).toEqual("1Pet.1.1");
+	});
+	it("should report the position of the whole reference: 1Pet (bul)", () => {
+		const samples = [
+			"Първа Петрово 1:1",
+			"Първа Петър 1:1",
+			"Първа Петр 1:1",
+			"Първа Пет 1:1",
+			"Първа. Петрово 1:1",
+			"Първа. Петър 1:1",
+			"Първа. Петр 1:1",
+			"Първа. Пет 1:1",
+			"Първо Петрово 1:1",
+			"Първо Петър 1:1",
+			"Първо Петр 1:1",
+			"Първо Пет 1:1",
+			"Първо. Петрово 1:1",
+			"Първо. Петър 1:1",
+			"Първо. Петр 1:1",
+			"Първо. Пет 1:1",
+			"1 Петрово 1:1",
+			"1 Петър 1:1",
+			"1 Петр 1:1",
+			"1 Пет 1:1",
+			"1. Петрово 1:1",
+			"1. Петър 1:1",
+			"1. Петр 1:1",
+			"1. Пет 1:1",
+			"I Петрово 1:1",
+			"I Петър 1:1",
+			"I Петр 1:1",
+			"I Пет 1:1",
+			"I. Петрово 1:1",
+			"I. Петър 1:1",
+			"I. Петр 1:1",
+			"I. Пет 1:1",
+			"Първо съборно послание на св. ап. Петра 1:1",
+			"Първо съборно послание на св ап. Петра 1:1",
+			"Първо съборно послание на св. ап Петра 1:1",
+			"Първо съборно послание на св ап Петра 1:1",
+			"Първо послание на Петър 1:1",
+			"1Pet 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
 	});
 });
 describe("Localized book 2Pet (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: 2Pet (bul)", () => {
 		expect(p.parse("Втора Петрово 1:1").osis()).toEqual("2Pet.1.1");
@@ -1965,47 +3173,64 @@ describe("Localized book 2Pet (bul)", () => {
 		expect(p.parse("II. Петър 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("II. Петр 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("II. Пет 1:1").osis()).toEqual("2Pet.1.1");
-	});
-});
-describe("Localized book 2Pet (bul)", () => {
-	let p = {}
-	beforeEach(() => {
-		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
-	});
-	it("should handle book: 2Pet (bul)", () => {
 		expect(p.parse("Второ съборно послание на св. ап. Петра 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("Второ съборно послание на св ап. Петра 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("Второ съборно послание на св. ап Петра 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("Второ съборно послание на св ап Петра 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("Второ послание на Петър 1:1").osis()).toEqual("2Pet.1.1");
-		expect(p.parse("2 Петрово 1:1").osis()).toEqual("2Pet.1.1");
-		expect(p.parse("2 Пет 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("2Pet 1:1").osis()).toEqual("2Pet.1.1");
 	});
-});
-describe("Localized book 1Pet (bul)", () => {
-	let p = {}
-	beforeEach(() => {
-		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
-	});
-	it("should handle book: 1Pet (bul)", () => {
-		expect(p.parse("Първо съборно послание на св. ап. Петра 1:1").osis()).toEqual("1Pet.1.1");
-		expect(p.parse("Първо съборно послание на св ап. Петра 1:1").osis()).toEqual("1Pet.1.1");
-		expect(p.parse("Първо съборно послание на св. ап Петра 1:1").osis()).toEqual("1Pet.1.1");
-		expect(p.parse("Първо съборно послание на св ап Петра 1:1").osis()).toEqual("1Pet.1.1");
-		expect(p.parse("Първо послание на Петър 1:1").osis()).toEqual("1Pet.1.1");
-		expect(p.parse("1 Петрово 1:1").osis()).toEqual("1Pet.1.1");
-		expect(p.parse("1 Пет 1:1").osis()).toEqual("1Pet.1.1");
-		expect(p.parse("1Pet 1:1").osis()).toEqual("1Pet.1.1");
+	it("should report the position of the whole reference: 2Pet (bul)", () => {
+		const samples = [
+			"Втора Петрово 1:1",
+			"Втора Петър 1:1",
+			"Втора Петр 1:1",
+			"Втора Пет 1:1",
+			"Втора. Петрово 1:1",
+			"Втора. Петър 1:1",
+			"Втора. Петр 1:1",
+			"Втора. Пет 1:1",
+			"Второ Петрово 1:1",
+			"Второ Петър 1:1",
+			"Второ Петр 1:1",
+			"Второ Пет 1:1",
+			"Второ. Петрово 1:1",
+			"Второ. Петър 1:1",
+			"Второ. Петр 1:1",
+			"Второ. Пет 1:1",
+			"2 Петрово 1:1",
+			"2 Петър 1:1",
+			"2 Петр 1:1",
+			"2 Пет 1:1",
+			"2. Петрово 1:1",
+			"2. Петър 1:1",
+			"2. Петр 1:1",
+			"2. Пет 1:1",
+			"II Петрово 1:1",
+			"II Петър 1:1",
+			"II Петр 1:1",
+			"II Пет 1:1",
+			"II. Петрово 1:1",
+			"II. Петър 1:1",
+			"II. Петр 1:1",
+			"II. Пет 1:1",
+			"Второ съборно послание на св. ап. Петра 1:1",
+			"Второ съборно послание на св ап. Петра 1:1",
+			"Второ съборно послание на св. ап Петра 1:1",
+			"Второ съборно послание на св ап Петра 1:1",
+			"Второ послание на Петър 1:1",
+			"2Pet 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
 	});
 });
 describe("Localized book Jude (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Jude (bul)", () => {
 		expect(p.parse("Съборно послание на св. ап. Иуда 1:1").osis()).toEqual("Jude.1.1");
@@ -2017,12 +3242,27 @@ describe("Localized book Jude (bul)", () => {
 		expect(p.parse("Иуд 1:1").osis()).toEqual("Jude.1.1");
 		expect(p.parse("Юда 1:1").osis()).toEqual("Jude.1.1");
 	});
+	it("should report the position of the whole reference: Jude (bul)", () => {
+		const samples = [
+			"Съборно послание на св. ап. Иуда 1:1",
+			"Съборно послание на св ап. Иуда 1:1",
+			"Съборно послание на св. ап Иуда 1:1",
+			"Съборно послание на св ап Иуда 1:1",
+			"Послание на Юда 1:1",
+			"Jude 1:1",
+			"Иуд 1:1",
+			"Юда 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Tob (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Tob (bul)", () => {
 		expect(p.parse("Книга на Товита 1:1").osis()).toEqual("Tob.1.1");
@@ -2034,12 +3274,27 @@ describe("Localized book Tob (bul)", () => {
 		expect(p.parse("Tob 1:1").osis()).toEqual("Tob.1.1");
 		expect(p.parse("Тов 1:1").osis()).toEqual("Tob.1.1");
 	});
+	it("should report the position of the whole reference: Tob (bul)", () => {
+		const samples = [
+			"Книга на Товита 1:1",
+			"Книга за Тобия 1:1",
+			"Книга на Товит 1:1",
+			"Товита 1:1",
+			"Тобия 1:1",
+			"Товит 1:1",
+			"Tob 1:1",
+			"Тов 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Jdt (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Jdt (bul)", () => {
 		expect(p.parse("Книга за Юдита 1:1").osis()).toEqual("Jdt.1.1");
@@ -2049,12 +3304,25 @@ describe("Localized book Jdt (bul)", () => {
 		expect(p.parse("Jdt 1:1").osis()).toEqual("Jdt.1.1");
 		expect(p.parse("Юд 1:1").osis()).toEqual("Jdt.1.1");
 	});
+	it("should report the position of the whole reference: Jdt (bul)", () => {
+		const samples = [
+			"Книга за Юдита 1:1",
+			"Книга Иудит 1:1",
+			"Иудит 1:1",
+			"Юдит 1:1",
+			"Jdt 1:1",
+			"Юд 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Bar (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Bar (bul)", () => {
 		expect(p.parse("Книга на пророк Варуха 1:1").osis()).toEqual("Bar.1.1");
@@ -2064,24 +3332,47 @@ describe("Localized book Bar (bul)", () => {
 		expect(p.parse("Bar 1:1").osis()).toEqual("Bar.1.1");
 		expect(p.parse("Вар 1:1").osis()).toEqual("Bar.1.1");
 	});
+	it("should report the position of the whole reference: Bar (bul)", () => {
+		const samples = [
+			"Книга на пророк Варуха 1:1",
+			"Книга на Барух 1:1",
+			"Варуха 1:1",
+			"Варух 1:1",
+			"Bar 1:1",
+			"Вар 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Sus (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Sus (bul)", () => {
 		expect(p.parse("Сусана 1:1").osis()).toEqual("Sus.1.1");
 		expect(p.parse("Sus 1:1").osis()).toEqual("Sus.1.1");
 		expect(p.parse("Сус 1:1").osis()).toEqual("Sus.1.1");
 	});
+	it("should report the position of the whole reference: Sus (bul)", () => {
+		const samples = [
+			"Сусана 1:1",
+			"Sus 1:1",
+			"Сус 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book 1Macc (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: 1Macc (bul)", () => {
 		expect(p.parse("Първа Макавеи 1:1").osis()).toEqual("1Macc.1.1");
@@ -2092,13 +3383,36 @@ describe("Localized book 1Macc (bul)", () => {
 		expect(p.parse("1. Макавеи 1:1").osis()).toEqual("1Macc.1.1");
 		expect(p.parse("I Макавеи 1:1").osis()).toEqual("1Macc.1.1");
 		expect(p.parse("I. Макавеи 1:1").osis()).toEqual("1Macc.1.1");
+		expect(p.parse("Първа книга на Макавеите 1:1").osis()).toEqual("1Macc.1.1");
+		expect(p.parse("Първа книга Макавейска 1:1").osis()).toEqual("1Macc.1.1");
+		expect(p.parse("1 Мак 1:1").osis()).toEqual("1Macc.1.1");
+		expect(p.parse("1Macc 1:1").osis()).toEqual("1Macc.1.1");
+	});
+	it("should report the position of the whole reference: 1Macc (bul)", () => {
+		const samples = [
+			"Първа Макавеи 1:1",
+			"Първа. Макавеи 1:1",
+			"Първо Макавеи 1:1",
+			"Първо. Макавеи 1:1",
+			"1 Макавеи 1:1",
+			"1. Макавеи 1:1",
+			"I Макавеи 1:1",
+			"I. Макавеи 1:1",
+			"Първа книга на Макавеите 1:1",
+			"Първа книга Макавейска 1:1",
+			"1 Мак 1:1",
+			"1Macc 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
 	});
 });
 describe("Localized book 2Macc (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: 2Macc (bul)", () => {
 		expect(p.parse("Втора Макавеи 1:1").osis()).toEqual("2Macc.1.1");
@@ -2109,13 +3423,36 @@ describe("Localized book 2Macc (bul)", () => {
 		expect(p.parse("2. Макавеи 1:1").osis()).toEqual("2Macc.1.1");
 		expect(p.parse("II Макавеи 1:1").osis()).toEqual("2Macc.1.1");
 		expect(p.parse("II. Макавеи 1:1").osis()).toEqual("2Macc.1.1");
+		expect(p.parse("Втора книга на Макавеите 1:1").osis()).toEqual("2Macc.1.1");
+		expect(p.parse("Втора книга Макавейска 1:1").osis()).toEqual("2Macc.1.1");
+		expect(p.parse("2 Мак 1:1").osis()).toEqual("2Macc.1.1");
+		expect(p.parse("2Macc 1:1").osis()).toEqual("2Macc.1.1");
+	});
+	it("should report the position of the whole reference: 2Macc (bul)", () => {
+		const samples = [
+			"Втора Макавеи 1:1",
+			"Втора. Макавеи 1:1",
+			"Второ Макавеи 1:1",
+			"Второ. Макавеи 1:1",
+			"2 Макавеи 1:1",
+			"2. Макавеи 1:1",
+			"II Макавеи 1:1",
+			"II. Макавеи 1:1",
+			"Втора книга на Макавеите 1:1",
+			"Втора книга Макавейска 1:1",
+			"2 Мак 1:1",
+			"2Macc 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
 	});
 });
 describe("Localized book 3Macc (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: 3Macc (bul)", () => {
 		expect(p.parse("Трета Макавеи 1:1").osis()).toEqual("3Macc.1.1");
@@ -2126,13 +3463,36 @@ describe("Localized book 3Macc (bul)", () => {
 		expect(p.parse("3. Макавеи 1:1").osis()).toEqual("3Macc.1.1");
 		expect(p.parse("III Макавеи 1:1").osis()).toEqual("3Macc.1.1");
 		expect(p.parse("III. Макавеи 1:1").osis()).toEqual("3Macc.1.1");
+		expect(p.parse("Трето книга на Макавеите 1:1").osis()).toEqual("3Macc.1.1");
+		expect(p.parse("Трета книга Макавейска 1:1").osis()).toEqual("3Macc.1.1");
+		expect(p.parse("3 Мак 1:1").osis()).toEqual("3Macc.1.1");
+		expect(p.parse("3Macc 1:1").osis()).toEqual("3Macc.1.1");
+	});
+	it("should report the position of the whole reference: 3Macc (bul)", () => {
+		const samples = [
+			"Трета Макавеи 1:1",
+			"Трета. Макавеи 1:1",
+			"Трето Макавеи 1:1",
+			"Трето. Макавеи 1:1",
+			"3 Макавеи 1:1",
+			"3. Макавеи 1:1",
+			"III Макавеи 1:1",
+			"III. Макавеи 1:1",
+			"Трето книга на Макавеите 1:1",
+			"Трета книга Макавейска 1:1",
+			"3 Мак 1:1",
+			"3Macc 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
 	});
 });
 describe("Localized book 4Macc (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: 4Macc (bul)", () => {
 		expect(p.parse("Четвърта Макавеи 1:1").osis()).toEqual("4Macc.1.1");
@@ -2143,88 +3503,70 @@ describe("Localized book 4Macc (bul)", () => {
 		expect(p.parse("4. Макавеи 1:1").osis()).toEqual("4Macc.1.1");
 		expect(p.parse("IV Макавеи 1:1").osis()).toEqual("4Macc.1.1");
 		expect(p.parse("IV. Макавеи 1:1").osis()).toEqual("4Macc.1.1");
-	});
-});
-describe("Localized book 2Macc (bul)", () => {
-	let p = {}
-	beforeEach(() => {
-		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
-	});
-	it("should handle book: 2Macc (bul)", () => {
-		expect(p.parse("Втора книга на Макавеите 1:1").osis()).toEqual("2Macc.1.1");
-		expect(p.parse("Втора книга Макавейска 1:1").osis()).toEqual("2Macc.1.1");
-		expect(p.parse("2 Макавеи 1:1").osis()).toEqual("2Macc.1.1");
-		expect(p.parse("2 Мак 1:1").osis()).toEqual("2Macc.1.1");
-		expect(p.parse("2Macc 1:1").osis()).toEqual("2Macc.1.1");
-	});
-});
-describe("Localized book 3Macc (bul)", () => {
-	let p = {}
-	beforeEach(() => {
-		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
-	});
-	it("should handle book: 3Macc (bul)", () => {
-		expect(p.parse("Трето книга на Макавеите 1:1").osis()).toEqual("3Macc.1.1");
-		expect(p.parse("Трета книга Макавейска 1:1").osis()).toEqual("3Macc.1.1");
-		expect(p.parse("3 Макавеи 1:1").osis()).toEqual("3Macc.1.1");
-		expect(p.parse("3 Мак 1:1").osis()).toEqual("3Macc.1.1");
-		expect(p.parse("3Macc 1:1").osis()).toEqual("3Macc.1.1");
-	});
-});
-describe("Localized book 4Macc (bul)", () => {
-	let p = {}
-	beforeEach(() => {
-		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
-	});
-	it("should handle book: 4Macc (bul)", () => {
 		expect(p.parse("Четвърта книга на Макавеите 1:1").osis()).toEqual("4Macc.1.1");
-		expect(p.parse("4 Макавеи 1:1").osis()).toEqual("4Macc.1.1");
 		expect(p.parse("4 Мак 1:1").osis()).toEqual("4Macc.1.1");
 		expect(p.parse("4Macc 1:1").osis()).toEqual("4Macc.1.1");
 	});
-});
-describe("Localized book 1Macc (bul)", () => {
-	let p = {}
-	beforeEach(() => {
-		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
-	});
-	it("should handle book: 1Macc (bul)", () => {
-		expect(p.parse("Първа книга на Макавеите 1:1").osis()).toEqual("1Macc.1.1");
-		expect(p.parse("Първа книга Макавейска 1:1").osis()).toEqual("1Macc.1.1");
-		expect(p.parse("1 Макавеи 1:1").osis()).toEqual("1Macc.1.1");
-		expect(p.parse("1 Мак 1:1").osis()).toEqual("1Macc.1.1");
-		expect(p.parse("1Macc 1:1").osis()).toEqual("1Macc.1.1");
-	});
-});
-describe("Localized book Hab,Obad (bul)", () => {
-	let p = {}
-	beforeEach(() => {
-		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
-	});
-	it("should handle book: Hab,Obad (bul)", () => {
-		expect(p.parse("Ав 1:1").osis()).toEqual("Hab.1.1");
+	it("should report the position of the whole reference: 4Macc (bul)", () => {
+		const samples = [
+			"Четвърта Макавеи 1:1",
+			"Четвърта. Макавеи 1:1",
+			"Четвърто Макавеи 1:1",
+			"Четвърто. Макавеи 1:1",
+			"4 Макавеи 1:1",
+			"4. Макавеи 1:1",
+			"IV Макавеи 1:1",
+			"IV. Макавеи 1:1",
+			"Четвърта книга на Макавеите 1:1",
+			"4 Мак 1:1",
+			"4Macc 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
 	});
 });
 describe("Localized book Ezek,Ezra (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Ezek,Ezra (bul)", () => {
 		expect(p.parse("Ез 1:1").osis()).toEqual("Ezek.1.1");
+	});
+	it("should report the position of the whole reference: Ezek,Ezra (bul)", () => {
+		const samples = [
+			"Ез 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
+});
+describe("Localized book Hab,Obad (bul)", () => {
+	let p = {}
+	beforeEach(() => {
+		p = new bcv_parser(lang);
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
+	});
+	it("should handle book: Hab,Obad (bul)", () => {
+		expect(p.parse("Ав 1:1").osis()).toEqual("Hab.1.1");
+	});
+	it("should report the position of the whole reference: Hab,Obad (bul)", () => {
+		const samples = [
+			"Ав 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
 	});
 });
 describe("Parser helper should handle ranges (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle ranges (bul)", () => {
 		expect(p.parse("Titus 1:1 - 2").osis()).toEqual("Titus.1.1-Titus.1.2");
@@ -2242,7 +3584,7 @@ describe("Parser helper should handle chapters (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle chapters (bul)", () => {
 		expect(p.parse("Titus 1:1, глава 2").osis()).toEqual("Titus.1.1,Titus.2");
@@ -2257,7 +3599,7 @@ describe("Parser helper should handle verses (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle verses (bul)", () => {
 		expect(p.parse("Exod 1:1 ст 3").osis()).toEqual("Exod.1.1,Exod.1.3");
@@ -2268,7 +3610,7 @@ describe("Parser helper should handle 'and' (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle 'and' (bul)", () => {
 		expect(p.parse("Exod 1:1 и 3").osis()).toEqual("Exod.1.1,Exod.1.3");
@@ -2279,7 +3621,7 @@ describe("Parser helper should handle titles (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle titles (bul)", () => {
 		expect(p.parse("Ps 3 title, 4:2, 5:title").osis()).toEqual("Ps.3.1,Ps.4.2,Ps.5.1");
@@ -2289,7 +3631,7 @@ describe("Parser helper should handle 'ff' (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle 'ff' (bul)", () => {
 		expect(p.parse("Rev 3и сл, 4:2и сл").osis()).toEqual("Rev.3-Rev.22,Rev.4.2-Rev.4.11");
@@ -2299,7 +3641,7 @@ describe("Parser helper should handle translations (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle translations (bul)", () => {
 		expect(p.parse("Lev 1 (ERV)").osis_and_translations()).toEqual([["Lev.1","ERV"]]);
@@ -2310,7 +3652,7 @@ describe("Parser helper should handle book ranges (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book ranges (bul)", () => {
 		p.set_options({"book_alone_strategy":"full","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona","book_range_strategy":"include"});
@@ -2325,7 +3667,7 @@ describe("Parser helper should handle boundaries (bul)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle boundaries (bul)", () => {
 		p.set_options({"book_alone_strategy":"full","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});

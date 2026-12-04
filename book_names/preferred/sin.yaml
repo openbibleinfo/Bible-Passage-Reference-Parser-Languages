@@ -16,7 +16,7 @@ default:
     short: 1 මකබි
   1Pet:
     long: 1 පේතෘස්
-    short: 1 පේදු
+    short: 1 පේතෘ
   1Sam:
     long: 1 සාමුවෙල්
     short: 1 සාමු
@@ -43,7 +43,7 @@ default:
     short: 2 මකබි
   2Pet:
     long: 2 පේතෘස්
-    short: 2 පේදු
+    short: 2 පේතෘ
   2Sam:
     long: 2 සාමුවෙල්
     short: 2 සාමු
@@ -55,12 +55,12 @@ default:
     short: 2 තිමෝ
   3John:
     long: 3 ජොහන්
-    short: 3 ජොහ
+    short: 3 ජොහ
   Acts:
     long: ක්‍රියා
     short: ක්‍රියා
   Amos:
-    long: අාමොස්
+    long: අාමොස්
     short: ආමො
   Bar:
     long: බාරුක්
@@ -229,58 +229,46 @@ translations:
       long: 1 රාජාවලියේ
     1Pet:
       long: 1 පේදුරු
+      short: 1 පේදු
     2Chr:
       long: 2 වංශාවලියේ
     2Kgs:
       long: 2 රාජාවලියේ
     2Pet:
       long: 2 පේදුරු
+      short: 2 පේදු
     Ezek:
       long: එසකියෙල්ගේ
     Ruth:
       long: රූත්
   srov:
-    1Cor:
-      short: 1 කොරි
     1John:
       long: 1 යොහන්
-      short: 1 යොහ
-    1Pet:
-      short: 1 පේතෘ
-    1Tim:
-      short: 1 තිමෝ
-    2Cor:
-      short: 2 කොරි
+      short: 1 යොහ
     2John:
       long: 2 යොහන්
-      short: 2 යොහ
-    2Pet:
-      short: 2 පේතෘ
-    2Tim:
-      short: 2 තිමෝ
+      short: 2 යොහ
     3John:
       long: 3 යොහන්
-      short: 3 යොහ
+      short: 3 යොහ
     Amos:
       long: ආමොස්
-    Col:
-      short: කොලො
     Deut:
       long: ද්වීතීය කථාව
       short: ද්වී.නි.
     Jas:
       long: යාකොබ්
-      short: යාකො
+      short: යාකො
     Jer:
       long: ජෙරෙමියා
     John:
       long: ශු. යොහන්
-      short: යොහ
+      short: යොහ
     Josh:
       long: යෝෂුවා
-      short: යෝෂු
+      short: යෝෂු
     Jude:
-      long: යූදස් (යූද්)
+      long: යූදස්
       short: යූද්
     Judg:
       long: විනිශ්චයකාරයන්ගේ පොත
@@ -303,18 +291,14 @@ translations:
     Rev:
       long: එළිදරව්
     Rom:
-      short: රාේම
+      short: රාේම
   scv:
     1John:
       long: 1 යොහන්
       short: 1 යොහ
-    1Pet:
-      short: 1 පේතෘ
     2John:
       long: 2 යොහන්
       short: 2 යොහ
-    2Pet:
-      short: 2 පේතෘ
     3John:
       long: 3 යොහන්
       short: 3 යොහ
@@ -351,13 +335,11 @@ translations:
   snrv:
     1Pet:
       long: 1 පේදුරු
+      short: 1 පේදු
     2Chr:
       long: 2 වංශාවලිය
     2Pet:
       long: 2 පේදුරු
-    3John:
-      short: 3 ජොහ
-    Amos:
-      long: අාමොස්
+      short: 2 පේදු
     Josh:
       long: ජෝෂුවා

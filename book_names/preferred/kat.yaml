@@ -6,7 +6,7 @@ default:
     long: 1 Corinthians
     short: 1კო
   1Esd:
-    long: 1 Esdras (Greek)
+    long: 1 Esdras
     short: 2ეზ
   1John:
     long: 1 John
@@ -205,7 +205,6 @@ default:
     short: ფს
   Ps151:
     long: 151-ე ფსალმუნი
-    short: "151"
   Rev:
     long: Revelation
     short: გცხ
@@ -216,7 +215,7 @@ default:
     long: Ruth
     short: რთ
   Sir:
-    long: Sirach (Ecclesiasticus)
+    long: Sirach
     short: ზრქ
   Song:
     long: Song of Songs

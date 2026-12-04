@@ -40,7 +40,6 @@
   texts:
     - Abaramuzi
     - Abar
-    - Bar
 - osis: Ruth
   texts:
     - Ruusi
@@ -96,7 +95,6 @@
     - Neh
 - osis: Esth
   texts:
-    - Esiteeri
     - Esit
     - Est
 - osis: Job
@@ -321,16 +319,9 @@
 - osis: Jude
   texts:
     - Yuda
-    - Yud
 - osis: Tob
   texts:
     - Tobi
-- osis: Jdt
-  texts:
-    - Yud
-- osis: Bar
-  texts:
-    - Bar
 - osis: 1Macc
   texts:
     - 1 Maka
@@ -339,6 +330,18 @@
   texts:
     - 2 Maka
     - 2. Maka
-- osis: EsthGr
+- osis:
+    - Judg
+    - Bar
+  texts:
+    - Bar
+- osis:
+    - Esth
+    - EsthGr
   texts:
     - Esiteeri
+- osis:
+    - Jude
+    - Jdt
+  texts:
+    - Yud

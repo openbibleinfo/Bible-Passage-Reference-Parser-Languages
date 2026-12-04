@@ -139,9 +139,6 @@
 - osis: Zech
   texts:
     - Zek.
-- osis: Mal
-  texts:
-    - Mar.
 - osis: Matt
   texts:
     - Mateu
@@ -149,7 +146,6 @@
 - osis: Mark
   texts:
     - Marku
-    - Mar.
     - Mk.
 - osis: Luke
   texts:
@@ -339,3 +335,8 @@
   texts:
     - Judha
     - Jud.
+- osis:
+    - Mal
+    - Mark
+  texts:
+    - Mar.

@@ -133,7 +133,6 @@
 - osis: Jonah
   texts:
     - Jona
-    - Jon
 - osis: Mic
   texts:
     - Maika
@@ -194,7 +193,6 @@
     - 3. Jn
 - osis: John
   texts:
-    - Jon
     - Jn
 - osis: Acts
   texts:
@@ -287,3 +285,8 @@
 - osis: Jude
   texts:
     - Jud
+- osis:
+    - Jonah
+    - John
+  texts:
+    - Jon

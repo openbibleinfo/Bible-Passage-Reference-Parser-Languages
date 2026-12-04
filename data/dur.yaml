@@ -83,8 +83,8 @@ books:
       - Fi
   - osis: Heb
     texts:
-      - Nán Eebərә́ə Vʉ
-      - Ná Eebərә́ə
+      - Nán Eebərə́ə Vʉ
+      - Ná Eebərə́ə
   - osis:
       - osis: 1Cor
         before: *first

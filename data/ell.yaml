@@ -1,13 +1,11 @@
 variables:
   first: &first
     - Α΄
-    - Πpωth
-    - Προσ
+    - Πρωτη
   second: &second
     - Β΄
     - Βασιλειων
-    - Δeyteph
-    - Προσ
+    - Δευτερη
   third: &third
     - Γ΄
 books:
@@ -45,7 +43,7 @@ books:
       - ΕπΙ
   - osis: Rev
     texts:
-      - Aπokaλyψh Toy Iωannoy
+      - Αποκαλυψη Του Ιωαννου
       - Αποκαλυψισ Ιωαννου
       - Αποκαλυψη Ιωαννου
       - Απ
@@ -199,104 +197,102 @@ books:
       - Μαλ
   - osis: Matt
     texts:
-      - To Kata Matθaion Eyaγγeλio
+      - Το Κατα Ματθαιον Ευαγγελιο
       - Κατα Ματθαιον
       - Μτ
   - osis: Mark
     texts:
-      - To Kata Μαρκον Eyaγγeλio
+      - Το Κατα Μαρκον Ευαγγελιο
       - Κατα Μαρκον
       - Μκ
   - osis: Luke
     texts:
-      - To Kata Λoykan Eyaγγeλio
+      - Το Κατα Λουκαν Ευαγγελιο
       - Κατα Λουκαν
       - Lucan
       - Λκ
-  - osis:
-      - osis: 3John
-        before: *third
-    texts:
-      - Ιωαννου
-      - Ιω
   - osis: 3John
     texts:
-      - Tpith Eπiσtoλh Iωannoy
+      - Τριτη Επιστολη Ιωαννου
   - osis:
       - osis: 1John
         before: *first
       - osis: 2John
         before: *second
     texts:
-      - Eπiσtoλh Iωannoy
+      - Επιστολη Ιωαννου
+      - Ιωαννου
+      - Ιω
+  - osis:
+      - osis: 3John
+        before: *third
+    texts:
       - Ιωαννου
       - Ιω
   - osis: John
     texts:
-      - To Kata Iωannhn Eyaγγeλio
+      - Το Κατα Ιωαννην Ευαγγελιο
       - Κατα Ιωαννην
       - Ιω
   - osis: Acts
     texts:
-      - Πpaξeiσ Tωn Aπoσtoλωn
+      - Πραξεισ Των Αποστολων
       - Πραξεισ Αποστολων
       - Praxis
       - Πραξ
   - osis: Rom
     texts:
-      - Eπiσtoλh Πpoσ Pωmaioyσ
+      - Επιστολη Προσ Ρωμαιουσ
       - Προσ Ρωμαιουσ
       - Ρωμ
   - osis:
+      - osis: 1Cor
+        before: *first
       - osis: 2Cor
         before: *second
     texts:
-      - Κορινθιουσ Β΄
+      - Επιστολη Προσ Κορινθιουσ
       - Κορ
+  - osis: 1Cor
+    texts:
+      - Προσ Κορινθιουσ Α΄
   - osis: 2Cor
     texts:
-      - Δeytepη Eπiσtoλh Πpoσ Kopinθioyσ
-  - osis:
-      - osis: 1Cor
-        before: *first
-    texts:
-      - Eπiσtoλh Πpoσ Kopinθioyσ
-      - Κορινθιουσ Α΄
-      - Κορ
+      - Προσ Κορινθιουσ Β΄
   - osis: Col
     texts:
-      - Eπiσtoλh Πpoσ Koλoσσaeiσ
+      - Επιστολη Προσ Κολοσσαεισ
       - Προσ Κολοσσαεισ
       - Κολ
   - osis: Gal
     texts:
-      - Eπiσtoλh Πpoσ Γaλataσ
+      - Επιστολη Προσ Γαλατασ
       - Προσ Γαλατασ
       - Γαλ
   - osis: Eph
     texts:
-      - Eπiσtoλh Πpoσ Eφeσioyσ
+      - Επιστολη Προσ Εφεσιουσ
       - Προσ Εφεσιουσ
       - Εφ
   - osis: Phil
     texts:
-      - Eπiσtoλh Πpoσ Φiλiππhσioyσ
+      - Επιστολη Προσ Φιλιππησιουσ
       - Προσ Φιλιππησιουσ
       - Φιλ
   - osis:
       - osis: 1Thess
         before: *first
-    texts:
-      - Eπiσtoλh Πpoσ Θeσσaλonikeiσ
-      - Θεσσαλονικεισ Α΄
-      - Θεσ
-  - osis:
       - osis: 2Thess
         before: *second
     texts:
-      - Eπiσtoλh Πpoσ Θeσσaλonikeiσ
-      - Θεσσαλονικεισ Β΄
+      - Επιστολη Προσ Θεσσαλονικεισ
       - Θεσ
+  - osis: 1Thess
+    texts:
+      - Προσ Θεσσαλονικεισ Α΄
+  - osis: 2Thess
+    texts:
+      - Προσ Θεσσαλονικεισ Β΄
   - osis:
       - osis: 2Sam
         before: *second
@@ -310,27 +306,27 @@ books:
       - osis: 2Tim
         before: *second
     texts:
-      - Eπiσtoλh Πpoσ Timoθeon
+      - Επιστολη Προσ Τιμοθεον
       - Προσ Τιμοθεον
       - Τιμ
   - osis: Titus
     texts:
-      - Eπiσtoλh Πpoσ Titon
+      - Επιστολη Προσ Τιτον
       - Προσ Τιτον
       - Τιτ
   - osis: Phlm
     texts:
-      - Eπiσtoλh Πpoσ Φiλhmona
+      - Επιστολη Προσ Φιλημονα
       - Προσ Φιλημονα
       - Φλμ
   - osis: Heb
     texts:
-      - Eπiσtoλh Πpoσ Ebpaioyσ
+      - Επιστολη Προσ Εβραιουσ
       - Προσ Εβραιουσ
       - Εβρ
   - osis: Jas
     texts:
-      - Eπiσtoλh Iakωboy
+      - Επιστολη Ιακωβου
       - Ιακωβου
       - Ιακ
   - osis:
@@ -339,12 +335,12 @@ books:
       - osis: 2Pet
         before: *second
     texts:
-      - Eπiσtoλh Πetpoy
+      - Επιστολη Πετρου
       - Πετρου
       - Πε
   - osis: Jude
     texts:
-      - Eπiσtoλh Ioyδa
+      - Επιστολη Ιουδα
       - Ιουδα
   - osis: Tob
     texts:

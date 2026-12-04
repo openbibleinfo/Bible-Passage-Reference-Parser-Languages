@@ -1,10 +1,8 @@
 variables:
   first: &first
     - "1"
-    - Gboo
   second: &second
     - "2"
-    - Gboo
   third: &third
     - "3"
 books:
@@ -37,17 +35,18 @@ books:
     texts:
       - Gboo Domi Ko A
       - Domi
-  - osis:
-      - osis: 2Cor
-        before: *second
+  - osis: 1Cor
     texts:
-      - Fean Bɔɛ Kɔyindi Ko A
-      - Kɔyindi
+      - Gboo Saa Kɔyindi Ko A
+  - osis: 2Cor
+    texts:
+      - Gboo Fean Bɔɛ Kɔyindi Ko A
   - osis:
       - osis: 1Cor
         before: *first
+      - osis: 2Cor
+        before: *second
     texts:
-      - Saa Kɔyindi Ko A
       - Kɔyindi
   - osis: Col
     texts:
@@ -65,17 +64,18 @@ books:
     texts:
       - Gboo Fiipai Ko A
       - Fiipai
-  - osis:
-      - osis: 2Thess
-        before: *second
+  - osis: 1Thess
     texts:
-      - Fean Bɔɛ Tɛsadonika Ko A
-      - Tɛsadonika
+      - Gboo Saa Tɛsadonika Ko A
+  - osis: 2Thess
+    texts:
+      - Gboo Fean Bɔɛ Tɛsadonika Ko A
   - osis:
       - osis: 1Thess
         before: *first
+      - osis: 2Thess
+        before: *second
     texts:
-      - Saa Tɛsadonika Ko A
       - Tɛsadonika
   - osis:
       - osis: 1Tim

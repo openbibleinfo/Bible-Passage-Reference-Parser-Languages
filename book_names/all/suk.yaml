@@ -9,7 +9,6 @@
 - osis: Lev
   texts:
     - Bagabīji
-    - Bag
 - osis: Num
   texts:
     - Kūbala
@@ -272,7 +271,6 @@
     - BaGalatia
     - Baga
     - Bgl.
-    - Bag
 - osis: Eph
   texts:
     - BaEfeso
@@ -379,3 +377,8 @@
     - Yuda
     - Yd.
     - Yud
+- osis:
+    - Lev
+    - Gal
+  texts:
+    - Bag

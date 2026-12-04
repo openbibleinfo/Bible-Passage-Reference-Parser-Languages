@@ -24,9 +24,6 @@
 - osis: Josh
   texts:
     - Yos
-- osis: Judg
-  texts:
-    - Ŵak
 - osis: Ruth
   texts:
     - Lut
@@ -69,9 +66,6 @@
 - osis: Job
   texts:
     - Yob
-- osis: Ps
-  texts:
-    - Mas
 - osis: Prov
   texts:
     - Mis
@@ -169,7 +163,6 @@
   texts:
     - Masengo
     - Mase
-    - Mas
 - osis: Rom
   texts:
     - Ŵaloma
@@ -197,7 +190,6 @@
   texts:
     - Ŵakolosai
     - Akolo
-    - Ŵak
 - osis: Gal
   texts:
     - ŴaGalatia
@@ -288,3 +280,13 @@
   texts:
     - Yuda
     - Yud
+- osis:
+    - Judg
+    - Col
+  texts:
+    - Ŵak
+- osis:
+    - Ps
+    - Acts
+  texts:
+    - Mas

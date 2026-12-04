@@ -1,10 +1,8 @@
 variables:
   first: &first
     - "1"
-    - Ӧксыяслӧн
   second: &second
     - "2"
-    - Ӧксыяслӧн
 books:
   - osis: Gen
     texts:
@@ -48,37 +46,21 @@ books:
     texts:
       - Исай
       - Ис.
-  - osis:
-      - osis: 1Sam
-        before: *first
-    texts:
-      - 1 небӧг
   - osis: 1Sam
     texts:
+      - Ӧксыяслӧн 1 небӧг
       - 1Ӧкс.
-  - osis:
-      - osis: 2Sam
-        before: *second
-    texts:
-      - 2 небӧг
   - osis: 2Sam
     texts:
+      - Ӧксыяслӧн 2 небӧг
       - 2Ӧкс.
-  - osis:
-      - osis: 1Kgs
-        before: *first
-    texts:
-      - 3 небӧг
   - osis: 1Kgs
     texts:
+      - Ӧксыяслӧн 3 небӧг
       - 3Ӧкс.
-  - osis:
-      - osis: 2Kgs
-        before: *second
-    texts:
-      - 4 небӧг
   - osis: 2Kgs
     texts:
+      - Ӧксыяслӧн 4 небӧг
       - 4Ӧкс.
   - osis:
       - osis: 1Chr

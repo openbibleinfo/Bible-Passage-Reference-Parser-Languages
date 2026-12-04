@@ -226,7 +226,6 @@
     - Eze
 - osis: Dan
   texts:
-    - Danieli
     - Dan.
     - Dan
 - osis: Hos
@@ -533,7 +532,6 @@
 - osis: Jude
   texts:
     - Yuda
-    - Yud
 - osis: Tob
   texts:
     - Tobiti
@@ -543,7 +541,6 @@
     - Yudithi
     - Yudi
     - Ydt
-    - Yud
 - osis: Bar
   texts:
     - Baruku
@@ -564,15 +561,11 @@
     - 2 Mak
     - 2. Wamakabayo
     - 2. Mak
-- osis: DanGr
-  texts:
-    - Danieli
 - osis: EsthGr
   texts:
     - Esta (Gir)
     - Est (Gir)
     - Esta G
-    - Esta
     - EstG
     - Estk
     - EsG
@@ -580,6 +573,20 @@
   texts:
     - Esteri
     - Est.
-    - Esta
     - Est
     - Es
+- osis:
+    - Dan
+    - DanGr
+  texts:
+    - Danieli
+- osis:
+    - Jude
+    - Jdt
+  texts:
+    - Yud
+- osis:
+    - EsthGr
+    - Esth
+  texts:
+    - Esta

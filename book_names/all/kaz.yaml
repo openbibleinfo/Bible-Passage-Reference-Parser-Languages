@@ -42,40 +42,28 @@
     - Иш
 - osis: 1Sam
   texts:
+    - Патшалықтар 1-ж.
     - Пат1
 - osis: 2Sam
   texts:
+    - Патшалықтар 2-ж.
     - Пат2
 - osis: 1Kgs
   texts:
     - Патшалықтар 3-ж.
-    - Патшалықтар. 3-ж.
-- osis: 1Kgs
-  texts:
     - Пат3
 - osis: 2Kgs
   texts:
     - Патшалықтар 4-ж.
-    - Патшалықтар. 4-ж.
-- osis: 2Kgs
-  texts:
     - Пат4
 - osis: 1Chr
   texts:
     - Шежірелер 1-ж.
     - Шеж1
-- osis: 1Sam
-  texts:
-    - Патшалықтар 1-ж.
-    - Патшалықтар. 1-ж.
 - osis: 2Chr
   texts:
     - Шежірелер 2-ж.
     - Шеж2
-- osis: 2Sam
-  texts:
-    - Патшалықтар 2-ж.
-    - Патшалықтар. 2-ж.
 - osis: Ezra
   texts:
     - Езра

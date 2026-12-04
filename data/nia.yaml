@@ -1,8 +1,3 @@
-variables:
-  first: &first
-    - Soera
-  second: &second
-    - Soera
 books:
   - osis: Gen
     texts:
@@ -48,53 +43,29 @@ books:
     texts:
       - Soera Jesaja
       - Jes.
-  - osis:
-      - osis: 1Sam
-        before: *first
-    texts:
-      - Zamoeëli I.
   - osis: 1Sam
     texts:
+      - Soera Zamoeëli I.
       - Sam. I.
-  - osis:
-      - osis: 2Sam
-        before: *second
-    texts:
-      - Zamoeëli II.
   - osis: 2Sam
     texts:
+      - Soera Zamoeëli II.
       - Sam. II.
-  - osis:
-      - osis: 1Kgs
-        before: *first
-    texts:
-      - Razo I.
   - osis: 1Kgs
     texts:
+      - Soera Razo I.
       - Raz. I.
-  - osis:
-      - osis: 2Kgs
-        before: *second
-    texts:
-      - Razo II.
   - osis: 2Kgs
     texts:
+      - Soera Razo II.
       - Raz. II.
-  - osis:
-      - osis: 1Chr
-        before: *first
-    texts:
-      - Ngaʼõtõ I.
   - osis: 1Chr
     texts:
+      - Soera Ngaʼõtõ I.
       - Ngaʼõt. I.
-  - osis:
-      - osis: 2Chr
-        before: *second
-    texts:
-      - Ngaʼõtõ II.
   - osis: 2Chr
     texts:
+      - Soera Ngaʼõtõ II.
       - Ngaʼõt. II.
   - osis: Ezra
     texts:

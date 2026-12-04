@@ -44,7 +44,6 @@ books:
     texts:
       - Say Sulat ni Jeremias
       - Sul. nen Jer.
-      - Jeremias
       - Jere.
   - osis: Rev
     texts:
@@ -89,12 +88,6 @@ books:
     texts:
       - Saray Arari
       - Ar.
-  - osis: 1Kgs
-    texts:
-      - Saray Arari
-  - osis: 2Kgs
-    texts:
-      - Saray Arari
   - osis:
       - osis: 1Chr
         before: *first

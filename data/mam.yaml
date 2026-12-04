@@ -69,9 +69,6 @@ books:
     texts:
       - Reyes
       - R
-  - osis: 2Chr
-    texts:
-      - 1 Crónicas
   - osis:
       - osis: 1Chr
         before: *first

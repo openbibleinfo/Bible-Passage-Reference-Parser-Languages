@@ -121,7 +121,6 @@
 - osis: Dan
   texts:
     - Daniɛl
-    - Dan
 - osis: Hos
   texts:
     - Hozia
@@ -307,12 +306,14 @@
     - 2 Mak
     - 2. Makabiis
     - 2. Mak
-- osis: DanGr
-  texts:
-    - Dan
 - osis: EsthGr
   texts:
     - Ɛsta Gk
 - osis: Esth
   texts:
     - Ɛsta
+- osis:
+    - Dan
+    - DanGr
+  texts:
+    - Dan

@@ -6,7 +6,7 @@ default:
     long: 1. Korintiešiem
     short: 1Kor
   1Esd:
-    long: 1 Esdras (Greek)
+    long: 1 Esdras
     short: 2Ezr
   1John:
     long: 1. Jāņa
@@ -219,7 +219,7 @@ default:
     long: Rutes
     short: Rut
   Sir:
-    long: Sirach (Ecclesiasticus)
+    long: Sirach
     short: Sīr
   Song:
     long: Augstā dziesma

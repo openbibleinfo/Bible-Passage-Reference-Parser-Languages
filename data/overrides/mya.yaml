@@ -1,0 +1,10 @@
+# Hand-maintained changes applied on top of data/mya.yaml when it is built.
+# That file is generated, so manual changes go here, not there.
+# The source marks line-break points inside names with zero-width spaces. The import of the source names also stores each such name without them; these tests pin that.
+tests:
+  - it: should accept a name typed without its zero-width spaces
+    text: ကမၻာဦး 1:1
+    osis: Gen.1.1
+  - it: should accept a name that keeps its zero-width spaces
+    text: က​မၻာ​ဦး 1:1
+    osis: Gen.1.1

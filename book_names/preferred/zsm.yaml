@@ -89,8 +89,8 @@ default:
   Esth:
     long: Ester
     short: Est
-  EsthGr:
-    long: T. ESTER
+  AddEsth:
+    long: T. Ester
     short: T. Est
   Exod:
     long: Keluaran
@@ -191,8 +191,8 @@ default:
   Phlm:
     long: Filemon
     short: Flm
-  PrAzar:
-    long: TAMBAHAN DANIEL
+  AddDan:
+    long: Tambahan Daniel
     short: T. Dan
   Prov:
     long: Amsal

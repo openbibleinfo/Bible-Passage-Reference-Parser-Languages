@@ -1,6 +1,5 @@
 default:
   1Cor:
-    long: Korɛ̃nti tãn
     short: 1Kor
   1John:
     long: 1 Nsyɔ̃
@@ -12,7 +11,6 @@ default:
     long: 1 Timote
     short: 1Tim
   2Cor:
-    long: Korɛ̃nti tãn
     short: 2Kor
   2John:
     long: 2 Nsyɔ̃
@@ -27,16 +25,16 @@ default:
     long: 3 Nsyɔ̃
     short: 3 Nsyɔ̃
   Acts:
-    long: Tyípɩ́nɩ̀
-    short: TYÍ
+    long: Tyípɩ́nɩ̀
+    short: Tyí
   Col:
     long: Kolɔsɩ
     short: Kol
   Eph:
-    long: Yefɛsɩ tãn
+    long: Yefɛsɩ tãn
     short: Yef
   Gal:
-    long: Kalatɩ tãn
+    long: Kalatɩ tãn
     short: Kal
   Jas:
     long: Nsyakɩ
@@ -60,7 +58,7 @@ default:
     long: Filemo
     short: Fil
   Rom:
-    long: Wrome tãn
+    long: Wrome tãn
     short: Wro
   Titus:
     long: Titi

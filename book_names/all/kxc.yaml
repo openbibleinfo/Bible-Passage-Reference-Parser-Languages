@@ -45,44 +45,26 @@
 - osis: 1Sam
   texts:
     - Mataafa Saamu'eeli a paayyota
-    - Mataafa. Saamu'eeli a paayyota
-- osis: 1Sam
-  texts:
     - Saamu a 1ta
 - osis: 2Sam
   texts:
     - Mataafa Saamu'eeli a lammatta
-    - Mataafa. Saamu'eeli a lammatta
-- osis: 2Sam
-  texts:
     - Saamu a 2ta
 - osis: 1Kgs
   texts:
     - Mataafa a Nuqussa a paayyota
-    - Mataafa. a Nuqussa a paayyota
-- osis: 1Kgs
-  texts:
     - nuqu a 1ta
 - osis: 2Kgs
   texts:
     - Mataafa a Nuqussa a lammatta
-    - Mataafa. a Nuqussa a lammatta
-- osis: 2Kgs
-  texts:
     - nuqu a 2ta
 - osis: 1Chr
   texts:
     - Mataafa Otoowwa a paayyota
-    - Mataafa. Otoowwa a paayyota
-- osis: 1Chr
-  texts:
     - otoo a 1ta
 - osis: 2Chr
   texts:
     - Mataafa Otoowwa a lammatta
-    - Mataafa. Otoowwa a lammatta
-- osis: 2Chr
-  texts:
     - otoo a 2ta
 - osis: Ezra
   texts:

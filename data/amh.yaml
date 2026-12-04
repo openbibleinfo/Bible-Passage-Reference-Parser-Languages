@@ -2,15 +2,11 @@ variables:
   first: &first
     - "1"
     - 1ኛ
-    - መጽ​ሐፈ
     - አንደኛ
-    - ወደ
   second: &second
     - "2"
     - 2ኛ
     - ሁለተኛ
-    - መጽ​ሐፈ
-    - ወደ
 books:
   - osis: Gen
     texts:
@@ -39,6 +35,7 @@ books:
       - ኦሪት ዘኍ​ልቍ
       - ኦሪት ዘኊልቊ
       - ኦሪት ዘኍልቊ
+      - ኦሪት ዘኍልቍ
       - ዘኍ​.
       - ዘኍልቍ
       - ዘኍ.
@@ -57,6 +54,7 @@ books:
   - osis: Lam
     texts:
       - ሰቆ​ቃወ ኤር​ም​ያስ ነቢይ
+      - ሰቆቃወ ኤርምያስ ነቢይ
       - ሰቈቃወ ኤርምያስ
       - ሰቆ.ኤ.
       - ሰ.ኤ.
@@ -65,6 +63,7 @@ books:
   - osis: EpJer
     texts:
       - ተረፈ ኤር​ም​ያስ
+      - ተረፈ ኤርምያስ
       - ተረ.ኤር.
   - osis: Rev
     texts:
@@ -84,6 +83,7 @@ books:
   - osis: Josh
     texts:
       - መጽ​ሐፈ ኢያሱ ወልደ ነዌ
+      - መጽሐፈ ኢያሱ ወልደ ነዌ
       - መጽሐፈ ኢያሱ
       - ኢያ.
       - ኢያሱ
@@ -100,21 +100,15 @@ books:
       - መጽ​ሐፈ ሩት
       - መጽሐፈ ሩት
       - ሩት
-  - osis:
-      - osis: 1Esd
-        before: *first
-    texts:
-      - ዕዝራ ሱቱ​ኤል
   - osis: 1Esd
     texts:
+      - መጽ​ሐፈ ዕዝራ ሱቱ​ኤል
+      - መጽሐፈ ዕዝራ ሱቱኤል
       - ዕዝ.ሱቱ.
-  - osis:
-      - osis: 2Esd
-        before: *second
-    texts:
-      - ዕዝራ ካልእ
   - osis: 2Esd
     texts:
+      - መጽ​ሐፈ ዕዝራ ካልእ
+      - መጽሐፈ ዕዝራ ካልእ
       - ዕዝ.ካል.
   - osis: Isa
     texts:
@@ -123,72 +117,66 @@ books:
       - ኢሳይያስ
       - ኢሳ.
       - ኢሳ
+  - osis: 1Sam
+    texts:
+      - መጽ​ሐፈ ሳሙ​ኤል ቀዳ​ማዊ
+      - መጽሐፈ ሳሙኤል ቀዳማዊ
+      - 1ሳሙ.
+      - 1ሳሙ
+  - osis: 2Sam
+    texts:
+      - መጽ​ሐፈ ሳሙ​ኤል ካልእ
+      - መጽሐፈ ሳሙኤል ካልእ
+      - 2ሳሙ.
+      - 2ሳሙ
   - osis:
       - osis: 1Sam
         before: *first
-    texts:
-      - ሳሙ​ኤል ቀዳ​ማዊ
-      - መጽሐፈ ሳሙኤል
-      - ሳሙኤል
-  - osis: 1Sam
-    texts:
-      - 1ሳሙ.
-      - 1ሳሙ
-  - osis:
       - osis: 2Sam
         before: *second
     texts:
       - መጽሐፈ ሳሙኤል
-      - ሳሙ​ኤል ካልእ
       - ሳሙኤል
-  - osis: 2Sam
+  - osis: 1Kgs
     texts:
-      - 2ሳሙ.
-      - 2ሳሙ
+      - መጽ​ሐፈ ነገ​ሥት ቀዳ​ማዊ
+      - መጽሐፈ ነገሥት ቀዳማዊ
+      - 1ነገ.
+      - 1ነገ
+  - osis: 2Kgs
+    texts:
+      - መጽ​ሐፈ ነገ​ሥት ካልእ
+      - መጽሐፈ ነገሥት ካልእ
+      - 2ነገ.
+      - 2ነገ
   - osis:
       - osis: 1Kgs
         before: *first
-    texts:
-      - ነገ​ሥት ቀዳ​ማዊ
-      - መጽሐፈ ነገሥት
-      - ነገሥት
-  - osis: 1Kgs
-    texts:
-      - 1ነገ.
-      - 1ነገ
-  - osis:
       - osis: 2Kgs
         before: *second
     texts:
       - መጽሐፈ ነገሥት
-      - ነገ​ሥት ካልእ
       - ነገሥት
-  - osis: 2Kgs
+  - osis: 1Chr
     texts:
-      - 2ነገ.
-      - 2ነገ
+      - መጽ​ሐፈ ዜና መዋ​ዕል ቀዳ​ማዊ
+      - መጽሐፈ ዜና መዋዕል ቀዳማዊ
+      - 1ዜ.መ.
+      - 1ዜና
+  - osis: 2Chr
+    texts:
+      - መጽ​ሐፈ ዜና መዋ​ዕል ካልእ
+      - መጽሐፈ ዜና መዋዕል ካልእ
+      - 2ዜ.መ.
+      - 2ዜና
   - osis:
       - osis: 1Chr
         before: *first
-    texts:
-      - ዜና መዋ​ዕል ቀዳ​ማዊ
-      - መጽሐፈ ዜና መዋዕል
-      - ዜና መዋዕል
-  - osis: 1Chr
-    texts:
-      - 1ዜ.መ.
-      - 1ዜና
-  - osis:
       - osis: 2Chr
         before: *second
     texts:
       - መጽሐፈ ዜና መዋዕል
-      - ዜና መዋ​ዕል ካልእ
       - ዜና መዋዕል
-  - osis: 2Chr
-    texts:
-      - 2ዜ.መ.
-      - 2ዜና
   - osis: Ezra
     texts:
       - መጽ​ሐፈ ዕዝራ
@@ -203,12 +191,6 @@ books:
       - ነህምያ
       - ነህ.
       - ነህ
-  - osis: Esth
-    texts:
-      - መጽሐፈ አስቴር
-      - አስቴር
-      - አስ.
-      - አስ
   - osis: Job
     texts:
       - መጽ​ሐፈ ኢዮብ
@@ -239,6 +221,7 @@ books:
   - osis: Song
     texts:
       - መሓ​ልየ መሓ​ልይ ዘሰ​ሎ​ሞን
+      - መሓልየ መሓልይ ዘሰሎሞን
       - መኃልየ መኃልይ
       - ማሕልየ መሓልይ
       - መኃ. መኃ.
@@ -258,12 +241,6 @@ books:
       - ሕዝቅኤል
       - ሕዝ.
       - ሕዝ
-  - osis: Dan
-    texts:
-      - ትንቢተ ዳንኤል
-      - ዳንኤል
-      - ዳን.
-      - ዳን
   - osis: Hos
     texts:
       - ትን​ቢተ ሆሴዕ
@@ -370,11 +347,13 @@ books:
   - osis: 1John
     texts:
       - የዮ​ሐ​ንስ መል​እ​ክት 1
+      - የዮሐንስ መልእክት 1
       - 1ዮሐ.
       - 1ዮሐ
   - osis: 2John
     texts:
       - የዮ​ሐ​ንስ መእ​ል​ክት 2
+      - የዮሐንስ መእልክት 2
       - 2ዮሐ.
       - 2ዮሐ
   - osis: 3John
@@ -382,6 +361,7 @@ books:
       - የዮ​ሐ​ንስ መል​እ​ክት 3
       - 3ኛ የዮሐንስ መልእክት
       - 3 የዮሐንስ መልእክት
+      - የዮሐንስ መልእክት 3
       - 3 ዮሐንስ
       - 3ዮሐ.
       - 3ዮሐ
@@ -414,28 +394,26 @@ books:
       - ወደ ሮም ሰዎች
       - ሮሜ
       - ሮም
+  - osis: 1Cor
+    texts:
+      - ወደ ቆሮ​ን​ቶስ ሰዎች 1
+      - ወደ ቆሮንቶስ ሰዎች 1
+      - 1ቆሮ.
+      - 1ቆሮ
+  - osis: 2Cor
+    texts:
+      - ወደ ቆሮ​ን​ቶስ ሰዎች 2
+      - ወደ ቆሮንቶስ ሰዎች 2
+      - 2ቆሮ.
+      - 2ቆሮ
   - osis:
       - osis: 1Cor
         before: *first
-    texts:
-      - ቆሮ​ን​ቶስ ሰዎች 1
-      - ወደ ቆሮንቶስ ሰዎች
-      - ቆሮንቶስ
-  - osis: 1Cor
-    texts:
-      - 1ቆሮ.
-      - 1ቆሮ
-  - osis:
       - osis: 2Cor
         before: *second
     texts:
-      - ቆሮ​ን​ቶስ ሰዎች 2
       - ወደ ቆሮንቶስ ሰዎች
       - ቆሮንቶስ
-  - osis: 2Cor
-    texts:
-      - 2ቆሮ.
-      - 2ቆሮ
   - osis: Col
     texts:
       - ወደ ቈላ​ስ​ይስ ሰዎች
@@ -468,52 +446,47 @@ books:
       - ፊልጵ.
       - ፊል.
       - ፊል
-  - osis:
-      - osis: 1Thess
-        before: *first
-    texts:
-      - ተሰ​ሎ​ንቄ ሰዎች 1
-      - ወደ ተሰሎንቄ ሰዎች
-      - ተሰሎንቄ ሰዎች
-      - ተሰሎንቄ
   - osis: 1Thess
     texts:
+      - ወደ ተሰ​ሎ​ንቄ ሰዎች 1
+      - ወደ ተሰሎንቄ ሰዎች 1
       - 1ተሰ.
       - 1ተሰ
-  - osis:
-      - osis: 2Thess
-        before: *second
-    texts:
-      - ተሰ​ሎ​ንቄ ሰዎች 2
-      - ወደ ተሰሎንቄ ሰዎች
-      - ተሰሎንቄ ሰዎች
-      - ተሰሎንቄ
   - osis: 2Thess
     texts:
+      - ወደ ተሰ​ሎ​ንቄ ሰዎች 2
+      - ወደ ተሰሎንቄ ሰዎች 2
       - 2ተሰ.
       - 2ተሰ
   - osis:
-      - osis: 1Tim
+      - osis: 1Thess
         before: *first
+      - osis: 2Thess
+        before: *second
     texts:
-      - ጢሞ​ቴ​ዎስ 1
-      - ወደ ጢሞቴዎስ
-      - ጢሞቴዎስ
+      - ወደ ተሰሎንቄ ሰዎች
+      - ተሰሎንቄ ሰዎች
+      - ተሰሎንቄ
   - osis: 1Tim
     texts:
+      - ወደ ጢሞ​ቴ​ዎስ 1
+      - ወደ ጢሞቴዎስ 1
       - 1ጢሞ.
       - 1ጢሞ
+  - osis: 2Tim
+    texts:
+      - ወደ ጢሞ​ቴ​ዎስ 2
+      - ወደ ጢሞቴዎስ 2
+      - 2ጢሞ.
+      - 2ጢሞ
   - osis:
+      - osis: 1Tim
+        before: *first
       - osis: 2Tim
         before: *second
     texts:
-      - ጢሞ​ቴ​ዎስ 2
       - ወደ ጢሞቴዎስ
       - ጢሞቴዎስ
-  - osis: 2Tim
-    texts:
-      - 2ጢሞ.
-      - 2ጢሞ
   - osis: Titus
     texts:
       - ወደ ቲቶ
@@ -540,6 +513,13 @@ books:
       - ያዕቆብ
       - ያዕ.
       - ያዕ
+  - osis: 2Pet
+    texts:
+      - የጴ​ጥ​ሮስ መል​እ​ክት 2
+      - የጴጥሮስ መልእክት 2
+      - 2ጴ​ጥ.
+      - 2ጴጥ.
+      - 2ጴጥ
   - osis:
       - osis: 1Pet
         before: *first
@@ -548,15 +528,10 @@ books:
     texts:
       - የጴጥሮስ መልእክት
       - ጴጥሮስ
-  - osis: 2Pet
-    texts:
-      - የጴ​ጥ​ሮስ መል​እ​ክት 2
-      - 2ጴ​ጥ.
-      - 2ጴጥ.
-      - 2ጴጥ
   - osis: 1Pet
     texts:
       - የጴ​ጥ​ሮስ መል​እ​ክት
+      - የጴጥሮስ መልእክት
       - 1ጴ​ጥ.
       - 1ጴጥ.
       - 1ጴጥ
@@ -570,6 +545,7 @@ books:
   - osis: Tob
     texts:
       - መጽ​ሐፈ ጦቢት
+      - መጽሐፈ ጦቢት
       - ጦቢ.
   - osis: Jdt
     texts:
@@ -597,10 +573,24 @@ books:
   - osis: DanGr
     texts:
       - ትን​ቢተ ዳን​ኤል
+      - ትንቢተ ዳንኤል
+  - osis: Dan
+    texts:
+      - ትንቢተ ዳንኤል
+      - ዳንኤል
+      - ዳን.
+      - ዳን
   - osis: EsthGr
     texts:
       - መጽ​ሐፈ አስ​ቴር
+      - መጽሐፈ አስቴር
       - አስ.
+  - osis: Esth
+    texts:
+      - መጽሐፈ አስቴር
+      - አስቴር
+      - አስ.
+      - አስ
 translations:
   - AMH62
   - ACED

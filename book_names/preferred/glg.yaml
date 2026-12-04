@@ -75,7 +75,7 @@ default:
     long: Deuteronomio
     short: Dt
   Eccl:
-    long: Qohélet (Eclesiastés)
+    long: Qohélet
     short: Ecl
   Eph:
     long: Efesios

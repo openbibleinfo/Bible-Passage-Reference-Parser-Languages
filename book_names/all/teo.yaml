@@ -13,7 +13,6 @@
 - osis: Num
   texts:
     - Aimario
-    - Mar
 - osis: Lam
   texts:
     - Akuudian
@@ -179,7 +178,6 @@
   texts:
     - Marako
     - Mariko
-    - Mar
     - Mk
 - osis: Luke
   texts:
@@ -341,3 +339,8 @@
   texts:
     - Yuda
     - Yud
+- osis:
+    - Num
+    - Mark
+  texts:
+    - Mar

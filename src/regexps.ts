@@ -23,20 +23,28 @@ function expandNormalizedStrings(strings: string[], normalize: NormalizeMode): s
 		out.add(str);
 		const nfd = str.normalize("NFD");
 		const stripped = nfd.replace(/\p{M}+/gu, "");
-		out.add(stripped);
+		out.add(recompose(stripped));
 		out.add(nfd.normalize("NFC"));
 		for (const variant of expandAccentVariants(str)) {
-			out.add(variant);
+			out.add(recompose(variant));
 		}
 	}
 	return [...out];
+}
+
+// Removing marks from a decomposed string, or from one character of a sequence, can leave a decomposed result (Hangul jamo; "o" + combining tilde from "ọ" + combining tilde). The parser only matches NFC text, so put such a result back into NFC. A string containing a character that NFC itself replaces (the Greek numeral sign, which language data lists on purpose as a look-alike) is left as written.
+function recompose(str: string): string {
+	for (const ch of str) {
+		if (ch.normalize("NFC") !== ch) return str;
+	}
+	return str.normalize("NFC");
 }
 
 function expandAccentVariants(str: string, maxVariants = 256): string[] {
 	const choices: string[][] = [];
 	for (const ch of str) {
 		const nfd = ch.normalize("NFD");
-		const base = nfd.replace(/\p{M}+/gu, "");
+		const base = recompose(nfd.replace(/\p{M}+/gu, ""));
 		if (base !== ch) {
 			choices.push([ch, base]);
 		} else {

@@ -81,8 +81,10 @@ default:
     long: Ebesa
     short: Eb
   Esth:
-    long: Nehemaia
     short: Esd
+  Neh:
+    long: Nehemaia
+    short: Neh
   EsthGr:
     long: Eseda Girigi
     short: EsG
@@ -170,9 +172,6 @@ default:
   Nah:
     long: Nahumu
     short: Nah
-  Neh:
-    long: Nehemaia
-    short: Neh
   Num:
     long: Dagalenego
     short: Dag

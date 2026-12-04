@@ -1,0 +1,5 @@
+# Hand-maintained changes applied on top of data/kat.yaml when it is built.
+# That file is generated, so manual changes go here, not there.
+remove_books:
+  # The parser has no separate Psalm 151 book (it reads Psalm 151 as a chapter of Psalms), so this entry can't work. Its names were: 151-ე ფსალმუნი, Psalm 151
+  - Ps151

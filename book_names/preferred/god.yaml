@@ -1,82 +1,82 @@
 default:
   1Cor:
-    long: 1 Kolɛtɩ‑dunyʋä
+    long: 1 Kolɛtɩ‑dunyʋä
     short: 1 Kolɛ
   1John:
-    long: 1 Zään
-    short: 1 Zään
+    long: 1 Zään
+    short: 1 Zään
   1Pet:
-    long: 1 Pɩɛlö
+    long: 1 Pɩɛlö
     short: 1 Pɩɛ
   1Thess:
-    long: 1 Tesalonikö‑dunyʋä
+    long: 1 Tesalonikö‑dunyʋä
     short: 1 Tesa
   1Tim:
     long: 1 Timotee
     short: 1 Timo
   2Cor:
-    long: 2 Kolɛtɩ‑dunyʋä
+    long: 2 Kolɛtɩ‑dunyʋä
     short: 2 Kolɛ
   2John:
-    long: 2 Zään
-    short: 2 Zään
+    long: 2 Zään
+    short: 2 Zään
   2Pet:
-    long: 2 Pɩɛlö
+    long: 2 Pɩɛlö
     short: 2 Pɩɛ
   2Thess:
-    long: 2 Tesalonikö‑dunyʋä
+    long: 2 Tesalonikö‑dunyʋä
     short: 2 Tesa
   2Tim:
     long: 2 Timotee
     short: 2 Timo
   3John:
-    long: 3 Zään
-    short: 3 Zään
+    long: 3 Zään
+    short: 3 Zään
   Acts:
     long: Nʋnʋgbɩɩ
     short: Nʋnʋ
   Col:
-    long: Kolɔsʋ‑dunyʋä
+    long: Kolɔsʋ‑dunyʋä
     short: Kolɔ
   Eph:
-    long: Efɛzɩ‑dunyʋä
+    long: Efɛzɩ‑dunyʋä
     short: Efɛ
   Gal:
-    long: Galatɩnyʋä
+    long: Galatɩnyʋä
     short: Gala
   Heb:
-    long: Eblëënyʋä
-    short: Eblëë
+    long: Eblëënyʋä
+    short: Eblëë
   Jas:
-    long: Zakö
-    short: Zakö
+    long: Zakö
+    short: Zakö
   John:
-    long: Zään
-    short: Zään
+    long: Zään
+    short: Zään
   Jude:
-    long: Zudö
-    short: Zudö
+    long: Zudö
+    short: Zudö
   Luke:
-    long: Lukö
-    short: Lukö
+    long: Lukö
+    short: Lukö
   Mark:
-    long: Makö
-    short: Makö
+    long: Makö
+    short: Makö
   Matt:
     long: Matie
     short: Matie
   Phil:
-    long: Filipʋ‑dunyʋä
+    long: Filipʋ‑dunyʋä
     short: Fili
   Phlm:
     long: Filemɔɔ
     short: File
   Rev:
-    long: "'Yii Ghlä‑wälɩ"
-    short: Ghlä
+    long: "'Yii Ghlä‑wälɩ"
+    short: Ghlä
   Rom:
-    long: Wlɔmʋ‑dunyʋä
+    long: Wlɔmʋ‑dunyʋä
     short: Wlɔmʋ
   Titus:
-    long: Titö
-    short: Titö
+    long: Titö
+    short: Titö

@@ -116,7 +116,6 @@
     - Neh
 - osis: Esth
   texts:
-    - Esta
     - Est
 - osis: Job
   texts:
@@ -149,7 +148,6 @@
     - Esek
 - osis: Dan
   texts:
-    - Daniel
     - Dan
 - osis: Hos
   texts:
@@ -432,8 +430,14 @@
     - II. Mak
 - osis: DanGr
   texts:
-    - Daniel
     - Dani
-- osis: EsthGr
+- osis:
+    - Esth
+    - EsthGr
   texts:
     - Esta
+- osis:
+    - Dan
+    - DanGr
+  texts:
+    - Daniel

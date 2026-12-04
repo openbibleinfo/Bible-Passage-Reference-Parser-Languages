@@ -191,9 +191,9 @@ default:
   Phlm:
     long: Filemon
     short: Flm
-  PrAzar:
+  DanGr:
     long: Daniyel yunaniŋkeere
-    short: DYU
+    short: Dyu
   Prov:
     long: Balndi
     short: Bal

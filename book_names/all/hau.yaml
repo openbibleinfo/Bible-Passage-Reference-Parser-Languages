@@ -326,7 +326,6 @@
     - Yohanna
     - يَحْيَى
     - يَحـ
-    - Yah
     - Yoh
 - osis: Acts
   texts:
@@ -387,7 +386,6 @@
     - Filibbiyawa
     - ڢِلِبْ
     - Fili
-    - Fil
 - osis: 1Thess
   texts:
     - 1 تَسَلُواْنِكَاوَا
@@ -445,7 +443,6 @@
     - ڢِلِمُوانْ
     - Filemon
     - ڢِلْ
-    - Fil
     - Flm
 - osis: Heb
   texts:
@@ -488,4 +485,13 @@
     - Yahuda
     - يَهُو
     - Yahu
+- osis:
+    - John
+    - Jude
+  texts:
     - Yah
+- osis:
+    - Phil
+    - Phlm
+  texts:
+    - Fil

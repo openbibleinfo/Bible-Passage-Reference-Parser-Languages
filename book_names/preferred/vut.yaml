@@ -37,13 +37,10 @@ default:
     short: Ə
   Col:
     long: Nùb Kòlóòs
-    short: Nù
   Eph:
     long: Nùb Èféès
-    short: Nù
   Gal:
     long: Nùb Gàlàtíì
-    short: Nù
   Heb:
     long: Gbàŋ Èbɨ̀rə́ə̀
     short: Gb
@@ -67,7 +64,6 @@ default:
     short: Mà
   Phil:
     long: Nùb Fìlíìb
-    short: Nù
   Phlm:
     long: Fìlèmôŋ
     short: Fì

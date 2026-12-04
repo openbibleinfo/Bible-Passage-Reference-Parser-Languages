@@ -38,38 +38,26 @@
   texts:
     - 1 Sam
     - 1. Sam
-    - Ri Sam
-    - Ri. Sam
 - osis: 2Sam
   texts:
     - 2 Sam
     - 2. Sam
-    - Ri Sam
-    - Ri. Sam
 - osis: 1Kgs
   texts:
     - 1 Rey
     - 1. Rey
-    - Ri Rey
-    - Ri. Rey
 - osis: 2Kgs
   texts:
     - 2 Rey
     - 2. Rey
-    - Ri Rey
-    - Ri. Rey
 - osis: 1Chr
   texts:
     - 1 Crón
     - 1. Crón
-    - Ri Crón
-    - Ri. Crón
 - osis: 2Chr
   texts:
     - 2 Crón
     - 2. Crón
-    - Ri Crón
-    - Ri. Crón
 - osis: Ezra
   texts:
     - Esd
@@ -163,9 +151,11 @@
     - Lc
 - osis: 1John
   texts:
+    - Ri naꞌey carta ri xutzꞌibaj ri apóstol San Juan
     - 1Jn.
 - osis: 2John
   texts:
+    - Ri rucaꞌn carta ri xutzꞌibaj ri apóstol San Juan
     - 2Jn.
 - osis: 3John
   texts:
@@ -183,40 +173,20 @@
     - Jn
 - osis: 1John
   texts:
-    - 1 naꞌey carta ri xutzꞌibaj ri apóstol San Juan
     - 1 Juan
     - 1 Jn.
     - 1 Jn
-    - 1. naꞌey carta ri xutzꞌibaj ri apóstol San Juan
     - 1. Juan
     - 1. Jn.
     - 1. Jn
-    - Ri naꞌey carta ri xutzꞌibaj ri apóstol San Juan
-    - Ri Juan
-    - Ri Jn.
-    - Ri Jn
-    - Ri. naꞌey carta ri xutzꞌibaj ri apóstol San Juan
-    - Ri. Juan
-    - Ri. Jn.
-    - Ri. Jn
 - osis: 2John
   texts:
-    - 2 rucaꞌn carta ri xutzꞌibaj ri apóstol San Juan
     - 2 Juan
     - 2 Jn.
     - 2 Jn
-    - 2. rucaꞌn carta ri xutzꞌibaj ri apóstol San Juan
     - 2. Juan
     - 2. Jn.
     - 2. Jn
-    - Ri rucaꞌn carta ri xutzꞌibaj ri apóstol San Juan
-    - Ri Juan
-    - Ri Jn.
-    - Ri Jn
-    - Ri. rucaꞌn carta ri xutzꞌibaj ri apóstol San Juan
-    - Ri. Juan
-    - Ri. Jn.
-    - Ri. Jn
 - osis: Acts
   texts:
     - Ri rusamaj ri Dios ri xquiꞌen can ri apóstoles
@@ -232,45 +202,27 @@
     - Ro
 - osis: 1Cor
   texts:
-    - 1 naꞌey carta ri xutzꞌibaj ri apóstol San Pablo chique ri quiniman ri Jesucristo pa tinamit Corinto
     - 1 Corintios
     - 1 Co.
     - 1 Co
-    - 1. naꞌey carta ri xutzꞌibaj ri apóstol San Pablo chique ri quiniman ri Jesucristo pa tinamit Corinto
     - 1. Corintios
     - 1. Co.
     - 1. Co
-    - Ri naꞌey carta ri xutzꞌibaj ri apóstol San Pablo chique ri quiniman ri Jesucristo pa tinamit Corinto
-    - Ri Corintios
-    - Ri Co.
-    - Ri Co
-    - Ri. naꞌey carta ri xutzꞌibaj ri apóstol San Pablo chique ri quiniman ri Jesucristo pa tinamit Corinto
-    - Ri. Corintios
-    - Ri. Co.
-    - Ri. Co
-- osis: 1Cor
-  texts:
-    - 1Co.
 - osis: 2Cor
   texts:
-    - 2 rucaꞌn carta ri xutzꞌibaj ri apóstol San Pablo chique ri quiniman ri Jesucristo pa tinamit Corinto
     - 2 Corintios
     - 2 Co.
     - 2 Co
-    - 2. rucaꞌn carta ri xutzꞌibaj ri apóstol San Pablo chique ri quiniman ri Jesucristo pa tinamit Corinto
     - 2. Corintios
     - 2. Co.
     - 2. Co
-    - Ri rucaꞌn carta ri xutzꞌibaj ri apóstol San Pablo chique ri quiniman ri Jesucristo pa tinamit Corinto
-    - Ri Corintios
-    - Ri Co.
-    - Ri Co
-    - Ri. rucaꞌn carta ri xutzꞌibaj ri apóstol San Pablo chique ri quiniman ri Jesucristo pa tinamit Corinto
-    - Ri. Corintios
-    - Ri. Co.
-    - Ri. Co
+- osis: 1Cor
+  texts:
+    - Ri naꞌey carta ri xutzꞌibaj ri apóstol San Pablo chique ri quiniman ri Jesucristo pa tinamit Corinto
+    - 1Co.
 - osis: 2Cor
   texts:
+    - Ri rucaꞌn carta ri xutzꞌibaj ri apóstol San Pablo chique ri quiniman ri Jesucristo pa tinamit Corinto
     - 2Co.
 - osis: Col
   texts:
@@ -301,96 +253,56 @@
     - Flp
 - osis: 1Thess
   texts:
-    - 1 naꞌey carta ri xutzꞌibaj ri apóstol San Pablo chique ri quiniman ri Jesucristo pa tinamit Tesalónica
     - 1 Tesalonicenses
     - 1 Ts.
     - 1 Te
     - 1 Ts
-    - 1. naꞌey carta ri xutzꞌibaj ri apóstol San Pablo chique ri quiniman ri Jesucristo pa tinamit Tesalónica
     - 1. Tesalonicenses
     - 1. Ts.
     - 1. Te
     - 1. Ts
-    - Ri naꞌey carta ri xutzꞌibaj ri apóstol San Pablo chique ri quiniman ri Jesucristo pa tinamit Tesalónica
-    - Ri Tesalonicenses
-    - Ri Ts.
-    - Ri Te
-    - Ri Ts
-    - Ri. naꞌey carta ri xutzꞌibaj ri apóstol San Pablo chique ri quiniman ri Jesucristo pa tinamit Tesalónica
-    - Ri. Tesalonicenses
-    - Ri. Ts.
-    - Ri. Te
-    - Ri. Ts
-- osis: 1Thess
-  texts:
-    - 1Ts.
 - osis: 2Thess
   texts:
-    - 2 rucaꞌn carta ri xutzꞌibaj ri apóstol San Pablo chique ri quiniman ri Jesucristo pa tinamit Tesalónica
     - 2 Tesalonicenses
     - 2 Ts.
     - 2 Te
     - 2 Ts
-    - 2. rucaꞌn carta ri xutzꞌibaj ri apóstol San Pablo chique ri quiniman ri Jesucristo pa tinamit Tesalónica
     - 2. Tesalonicenses
     - 2. Ts.
     - 2. Te
     - 2. Ts
-    - Ri rucaꞌn carta ri xutzꞌibaj ri apóstol San Pablo chique ri quiniman ri Jesucristo pa tinamit Tesalónica
-    - Ri Tesalonicenses
-    - Ri Ts.
-    - Ri Te
-    - Ri Ts
-    - Ri. rucaꞌn carta ri xutzꞌibaj ri apóstol San Pablo chique ri quiniman ri Jesucristo pa tinamit Tesalónica
-    - Ri. Tesalonicenses
-    - Ri. Ts.
-    - Ri. Te
-    - Ri. Ts
+- osis: 1Thess
+  texts:
+    - Ri naꞌey carta ri xutzꞌibaj ri apóstol San Pablo chique ri quiniman ri Jesucristo pa tinamit Tesalónica
+    - 1Ts.
 - osis: 2Thess
   texts:
+    - Ri rucaꞌn carta ri xutzꞌibaj ri apóstol San Pablo chique ri quiniman ri Jesucristo pa tinamit Tesalónica
     - 2Ts.
 - osis: 1Tim
   texts:
-    - 1 naꞌey carta ri xutzꞌibaj ri apóstol San Pablo che ri Timoteo
-    - 1 Timoteo
-    - 1 Ti.
-    - 1 Ti
-    - 1. naꞌey carta ri xutzꞌibaj ri apóstol San Pablo che ri Timoteo
-    - 1. Timoteo
-    - 1. Ti.
-    - 1. Ti
     - Ri naꞌey carta ri xutzꞌibaj ri apóstol San Pablo che ri Timoteo
-    - Ri Timoteo
-    - Ri Ti.
-    - Ri Ti
-    - Ri. naꞌey carta ri xutzꞌibaj ri apóstol San Pablo che ri Timoteo
-    - Ri. Timoteo
-    - Ri. Ti.
-    - Ri. Ti
-- osis: 1Tim
-  texts:
     - 1Ti.
 - osis: 2Tim
   texts:
-    - 2 rucaꞌn carta ri xutzꞌibaj ri apóstol San Pablo che ri Timoteo
+    - Ri rucaꞌn carta ri xutzꞌibaj ri apóstol San Pablo che ri Timoteo
+    - 2Ti.
+- osis: 1Tim
+  texts:
+    - 1 Timoteo
+    - 1 Ti.
+    - 1 Ti
+    - 1. Timoteo
+    - 1. Ti.
+    - 1. Ti
+- osis: 2Tim
+  texts:
     - 2 Timoteo
     - 2 Ti.
     - 2 Ti
-    - 2. rucaꞌn carta ri xutzꞌibaj ri apóstol San Pablo che ri Timoteo
     - 2. Timoteo
     - 2. Ti.
     - 2. Ti
-    - Ri rucaꞌn carta ri xutzꞌibaj ri apóstol San Pablo che ri Timoteo
-    - Ri Timoteo
-    - Ri Ti.
-    - Ri Ti
-    - Ri. rucaꞌn carta ri xutzꞌibaj ri apóstol San Pablo che ri Timoteo
-    - Ri. Timoteo
-    - Ri. Ti.
-    - Ri. Ti
-- osis: 2Tim
-  texts:
-    - 2Ti.
 - osis: Titus
   texts:
     - Ri carta ri xutzꞌibaj ri apóstol San Pablo che ri Tito
@@ -418,54 +330,32 @@
     - Stg
 - osis: 1Pet
   texts:
-    - 1 naꞌey carta ri xutzꞌibaj ri apóstol San Pedro
+    - Ri naꞌey carta ri xutzꞌibaj ri apóstol San Pedro
+    - 1P.
+- osis: 2Pet
+  texts:
+    - Ri rucaꞌn carta ri xutzꞌibaj ri apóstol San Pedro
+    - 2P.
+- osis: 1Pet
+  texts:
     - 1 Pedro
     - 1 P.
     - 1 Pe
     - 1 P
-    - 1. naꞌey carta ri xutzꞌibaj ri apóstol San Pedro
     - 1. Pedro
     - 1. P.
     - 1. Pe
     - 1. P
-    - Ri naꞌey carta ri xutzꞌibaj ri apóstol San Pedro
-    - Ri Pedro
-    - Ri P.
-    - Ri Pe
-    - Ri P
-    - Ri. naꞌey carta ri xutzꞌibaj ri apóstol San Pedro
-    - Ri. Pedro
-    - Ri. P.
-    - Ri. Pe
-    - Ri. P
-- osis: 1Pet
-  texts:
-    - 1P.
 - osis: 2Pet
   texts:
-    - 2 rucaꞌn carta ri xutzꞌibaj ri apóstol San Pedro
     - 2 Pedro
     - 2 P.
     - 2 Pe
     - 2 P
-    - 2. rucaꞌn carta ri xutzꞌibaj ri apóstol San Pedro
     - 2. Pedro
     - 2. P.
     - 2. Pe
     - 2. P
-    - Ri rucaꞌn carta ri xutzꞌibaj ri apóstol San Pedro
-    - Ri Pedro
-    - Ri P.
-    - Ri Pe
-    - Ri P
-    - Ri. rucaꞌn carta ri xutzꞌibaj ri apóstol San Pedro
-    - Ri. Pedro
-    - Ri. P.
-    - Ri. Pe
-    - Ri. P
-- osis: 2Pet
-  texts:
-    - 2P.
 - osis: Jude
   texts:
     - Ri carta ri xutzꞌibaj ri apóstol San Judas

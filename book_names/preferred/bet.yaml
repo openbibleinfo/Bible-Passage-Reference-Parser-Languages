@@ -9,7 +9,7 @@ default:
     long: 1 Piɛlɩ
     short: 1 Piɛ
   1Thess:
-    long: 1 Tesaloniikö a ‑nʋa
+    long: 1 Tesaloniikö a ‑nʋa
     short: 1 Tesa
   1Tim:
     long: 1 Timotee
@@ -24,7 +24,7 @@ default:
     long: 2 Piɛlɩ
     short: 2 Piɛ
   2Thess:
-    long: 2 Tesaloniikö a ‑nʋa
+    long: 2 Tesaloniikö a ‑nʋa
     short: 2 Tesa
   2Tim:
     long: 2 Timotee
@@ -48,8 +48,8 @@ default:
     long: Ebleewaa
     short: Eblee
   Jas:
-    long: Zaakö
-    short: Zaakö
+    long: Zaakö
+    short: Zaakö
   John:
     long: Zaa
     short: Zaa
@@ -57,25 +57,25 @@ default:
     long: Zwiidɩ
     short: Zwii
   Luke:
-    long: Lwiikö
+    long: Lwiikö
     short: Lwii
   Mark:
-    long: Maakö
-    short: Maakö
+    long: Maakö
+    short: Maakö
   Matt:
     long: Matie
     short: Matie
   Phil:
-    long: Filiipö a ‑nʋa
+    long: Filiipö a ‑nʋa
     short: Fili
   Phlm:
     long: Filemɔɔ
     short: File
   Rev:
-    long: "'Ylimötulanɩlii"
-    short: "'Ylimö"
+    long: "'Ylimötulanɩlii"
+    short: "'Ylimö"
   Rom:
-    long: Ghlɔɔmö a ‑nʋa
+    long: Ghlɔɔmö a ‑nʋa
     short: Ghlɔ
   Titus:
     long: Tiitɩ

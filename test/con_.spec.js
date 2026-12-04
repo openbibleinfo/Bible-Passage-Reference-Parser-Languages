@@ -12,6 +12,15 @@ describe("Localized book Gen (con)", () => {
 		expect(p.parse("Génesis 1:1").osis()).toEqual("Gen.1.1");
 		expect(p.parse("Gn 1:1").osis()).toEqual("Gen.1.1");
 	});
+	it("should report the position of the whole reference: Gen (con)", () => {
+		const samples = [
+			"Génesis 1:1",
+			"Gn 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Exod (con)", () => {
 	let p = {}
@@ -22,6 +31,15 @@ describe("Localized book Exod (con)", () => {
 	it("should handle book: Exod (con)", () => {
 		expect(p.parse("Éxodo 1:1").osis()).toEqual("Exod.1.1");
 		expect(p.parse("Ex 1:1").osis()).toEqual("Exod.1.1");
+	});
+	it("should report the position of the whole reference: Exod (con)", () => {
+		const samples = [
+			"Éxodo 1:1",
+			"Ex 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
 	});
 });
 describe("Localized book Lev (con)", () => {
@@ -34,6 +52,15 @@ describe("Localized book Lev (con)", () => {
 		expect(p.parse("Levítico 1:1").osis()).toEqual("Lev.1.1");
 		expect(p.parse("Lv 1:1").osis()).toEqual("Lev.1.1");
 	});
+	it("should report the position of the whole reference: Lev (con)", () => {
+		const samples = [
+			"Levítico 1:1",
+			"Lv 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Num (con)", () => {
 	let p = {}
@@ -44,6 +71,15 @@ describe("Localized book Num (con)", () => {
 	it("should handle book: Num (con)", () => {
 		expect(p.parse("Números 1:1").osis()).toEqual("Num.1.1");
 		expect(p.parse("Nm 1:1").osis()).toEqual("Num.1.1");
+	});
+	it("should report the position of the whole reference: Num (con)", () => {
+		const samples = [
+			"Números 1:1",
+			"Nm 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
 	});
 });
 describe("Localized book Rev (con)", () => {
@@ -56,6 +92,15 @@ describe("Localized book Rev (con)", () => {
 		expect(p.parse("Canjaen'cho 1:1").osis()).toEqual("Rev.1.1");
 		expect(p.parse("Ap 1:1").osis()).toEqual("Rev.1.1");
 	});
+	it("should report the position of the whole reference: Rev (con)", () => {
+		const samples = [
+			"Canjaen'cho 1:1",
+			"Ap 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Deut (con)", () => {
 	let p = {}
@@ -66,6 +111,15 @@ describe("Localized book Deut (con)", () => {
 	it("should handle book: Deut (con)", () => {
 		expect(p.parse("Deuteronomio 1:1").osis()).toEqual("Deut.1.1");
 		expect(p.parse("Dt 1:1").osis()).toEqual("Deut.1.1");
+	});
+	it("should report the position of the whole reference: Deut (con)", () => {
+		const samples = [
+			"Deuteronomio 1:1",
+			"Dt 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
 	});
 });
 describe("Localized book Josh (con)", () => {
@@ -78,6 +132,15 @@ describe("Localized book Josh (con)", () => {
 		expect(p.parse("Josué 1:1").osis()).toEqual("Josh.1.1");
 		expect(p.parse("Jos 1:1").osis()).toEqual("Josh.1.1");
 	});
+	it("should report the position of the whole reference: Josh (con)", () => {
+		const samples = [
+			"Josué 1:1",
+			"Jos 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Judg (con)", () => {
 	let p = {}
@@ -88,6 +151,15 @@ describe("Localized book Judg (con)", () => {
 	it("should handle book: Judg (con)", () => {
 		expect(p.parse("Jueces 1:1").osis()).toEqual("Judg.1.1");
 		expect(p.parse("Jc 1:1").osis()).toEqual("Judg.1.1");
+	});
+	it("should report the position of the whole reference: Judg (con)", () => {
+		const samples = [
+			"Jueces 1:1",
+			"Jc 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
 	});
 });
 describe("Localized book Ruth (con)", () => {
@@ -100,6 +172,15 @@ describe("Localized book Ruth (con)", () => {
 		expect(p.parse("Rut 1:1").osis()).toEqual("Ruth.1.1");
 		expect(p.parse("Rt 1:1").osis()).toEqual("Ruth.1.1");
 	});
+	it("should report the position of the whole reference: Ruth (con)", () => {
+		const samples = [
+			"Rut 1:1",
+			"Rt 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Isa (con)", () => {
 	let p = {}
@@ -110,6 +191,15 @@ describe("Localized book Isa (con)", () => {
 	it("should handle book: Isa (con)", () => {
 		expect(p.parse("Isaías 1:1").osis()).toEqual("Isa.1.1");
 		expect(p.parse("Is 1:1").osis()).toEqual("Isa.1.1");
+	});
+	it("should report the position of the whole reference: Isa (con)", () => {
+		const samples = [
+			"Isaías 1:1",
+			"Is 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
 	});
 });
 describe("Localized book 1Sam (con)", () => {
@@ -124,6 +214,17 @@ describe("Localized book 1Sam (con)", () => {
 		expect(p.parse("1. Samuel 1:1").osis()).toEqual("1Sam.1.1");
 		expect(p.parse("1. Sm 1:1").osis()).toEqual("1Sam.1.1");
 	});
+	it("should report the position of the whole reference: 1Sam (con)", () => {
+		const samples = [
+			"1 Samuel 1:1",
+			"1 Sm 1:1",
+			"1. Samuel 1:1",
+			"1. Sm 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book 2Sam (con)", () => {
 	let p = {}
@@ -136,6 +237,17 @@ describe("Localized book 2Sam (con)", () => {
 		expect(p.parse("2 Sm 1:1").osis()).toEqual("2Sam.1.1");
 		expect(p.parse("2. Samuel 1:1").osis()).toEqual("2Sam.1.1");
 		expect(p.parse("2. Sm 1:1").osis()).toEqual("2Sam.1.1");
+	});
+	it("should report the position of the whole reference: 2Sam (con)", () => {
+		const samples = [
+			"2 Samuel 1:1",
+			"2 Sm 1:1",
+			"2. Samuel 1:1",
+			"2. Sm 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
 	});
 });
 describe("Localized book 1Kgs (con)", () => {
@@ -150,6 +262,17 @@ describe("Localized book 1Kgs (con)", () => {
 		expect(p.parse("1. Reyes 1:1").osis()).toEqual("1Kgs.1.1");
 		expect(p.parse("1. Re 1:1").osis()).toEqual("1Kgs.1.1");
 	});
+	it("should report the position of the whole reference: 1Kgs (con)", () => {
+		const samples = [
+			"1 Reyes 1:1",
+			"1 Re 1:1",
+			"1. Reyes 1:1",
+			"1. Re 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book 2Kgs (con)", () => {
 	let p = {}
@@ -163,6 +286,17 @@ describe("Localized book 2Kgs (con)", () => {
 		expect(p.parse("2. Reyes 1:1").osis()).toEqual("2Kgs.1.1");
 		expect(p.parse("2. Re 1:1").osis()).toEqual("2Kgs.1.1");
 	});
+	it("should report the position of the whole reference: 2Kgs (con)", () => {
+		const samples = [
+			"2 Reyes 1:1",
+			"2 Re 1:1",
+			"2. Reyes 1:1",
+			"2. Re 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Ezra (con)", () => {
 	let p = {}
@@ -173,6 +307,15 @@ describe("Localized book Ezra (con)", () => {
 	it("should handle book: Ezra (con)", () => {
 		expect(p.parse("Esdras 1:1").osis()).toEqual("Ezra.1.1");
 		expect(p.parse("Esd 1:1").osis()).toEqual("Ezra.1.1");
+	});
+	it("should report the position of the whole reference: Ezra (con)", () => {
+		const samples = [
+			"Esdras 1:1",
+			"Esd 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
 	});
 });
 describe("Localized book Neh (con)", () => {
@@ -185,6 +328,15 @@ describe("Localized book Neh (con)", () => {
 		expect(p.parse("Nehemías 1:1").osis()).toEqual("Neh.1.1");
 		expect(p.parse("Neh 1:1").osis()).toEqual("Neh.1.1");
 	});
+	it("should report the position of the whole reference: Neh (con)", () => {
+		const samples = [
+			"Nehemías 1:1",
+			"Neh 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Job (con)", () => {
 	let p = {}
@@ -194,6 +346,14 @@ describe("Localized book Job (con)", () => {
 	});
 	it("should handle book: Job (con)", () => {
 		expect(p.parse("Job 1:1").osis()).toEqual("Job.1.1");
+	});
+	it("should report the position of the whole reference: Job (con)", () => {
+		const samples = [
+			"Job 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
 	});
 });
 describe("Localized book Ps (con)", () => {
@@ -206,6 +366,15 @@ describe("Localized book Ps (con)", () => {
 		expect(p.parse("Salmos 1:1").osis()).toEqual("Ps.1.1");
 		expect(p.parse("Sal 1:1").osis()).toEqual("Ps.1.1");
 	});
+	it("should report the position of the whole reference: Ps (con)", () => {
+		const samples = [
+			"Salmos 1:1",
+			"Sal 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Prov (con)", () => {
 	let p = {}
@@ -216,6 +385,15 @@ describe("Localized book Prov (con)", () => {
 	it("should handle book: Prov (con)", () => {
 		expect(p.parse("Proverbios 1:1").osis()).toEqual("Prov.1.1");
 		expect(p.parse("Pro 1:1").osis()).toEqual("Prov.1.1");
+	});
+	it("should report the position of the whole reference: Prov (con)", () => {
+		const samples = [
+			"Proverbios 1:1",
+			"Pro 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
 	});
 });
 describe("Localized book Jer (con)", () => {
@@ -228,6 +406,15 @@ describe("Localized book Jer (con)", () => {
 		expect(p.parse("Jeremías 1:1").osis()).toEqual("Jer.1.1");
 		expect(p.parse("Jer 1:1").osis()).toEqual("Jer.1.1");
 	});
+	it("should report the position of the whole reference: Jer (con)", () => {
+		const samples = [
+			"Jeremías 1:1",
+			"Jer 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Dan (con)", () => {
 	let p = {}
@@ -238,6 +425,15 @@ describe("Localized book Dan (con)", () => {
 	it("should handle book: Dan (con)", () => {
 		expect(p.parse("Daniel 1:1").osis()).toEqual("Dan.1.1");
 		expect(p.parse("Dan 1:1").osis()).toEqual("Dan.1.1");
+	});
+	it("should report the position of the whole reference: Dan (con)", () => {
+		const samples = [
+			"Daniel 1:1",
+			"Dan 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
 	});
 });
 describe("Localized book Hos (con)", () => {
@@ -250,6 +446,15 @@ describe("Localized book Hos (con)", () => {
 		expect(p.parse("Oseas 1:1").osis()).toEqual("Hos.1.1");
 		expect(p.parse("Os 1:1").osis()).toEqual("Hos.1.1");
 	});
+	it("should report the position of the whole reference: Hos (con)", () => {
+		const samples = [
+			"Oseas 1:1",
+			"Os 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Joel (con)", () => {
 	let p = {}
@@ -260,6 +465,15 @@ describe("Localized book Joel (con)", () => {
 	it("should handle book: Joel (con)", () => {
 		expect(p.parse("Joel 1:1").osis()).toEqual("Joel.1.1");
 		expect(p.parse("Jol 1:1").osis()).toEqual("Joel.1.1");
+	});
+	it("should report the position of the whole reference: Joel (con)", () => {
+		const samples = [
+			"Joel 1:1",
+			"Jol 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
 	});
 });
 describe("Localized book Amos (con)", () => {
@@ -272,6 +486,15 @@ describe("Localized book Amos (con)", () => {
 		expect(p.parse("Amós 1:1").osis()).toEqual("Amos.1.1");
 		expect(p.parse("Am 1:1").osis()).toEqual("Amos.1.1");
 	});
+	it("should report the position of the whole reference: Amos (con)", () => {
+		const samples = [
+			"Amós 1:1",
+			"Am 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Jonah (con)", () => {
 	let p = {}
@@ -282,6 +505,15 @@ describe("Localized book Jonah (con)", () => {
 	it("should handle book: Jonah (con)", () => {
 		expect(p.parse("Jonás 1:1").osis()).toEqual("Jonah.1.1");
 		expect(p.parse("Jon 1:1").osis()).toEqual("Jonah.1.1");
+	});
+	it("should report the position of the whole reference: Jonah (con)", () => {
+		const samples = [
+			"Jonás 1:1",
+			"Jon 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
 	});
 });
 describe("Localized book Mic (con)", () => {
@@ -294,6 +526,15 @@ describe("Localized book Mic (con)", () => {
 		expect(p.parse("Miqueas 1:1").osis()).toEqual("Mic.1.1");
 		expect(p.parse("Miq 1:1").osis()).toEqual("Mic.1.1");
 	});
+	it("should report the position of the whole reference: Mic (con)", () => {
+		const samples = [
+			"Miqueas 1:1",
+			"Miq 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Zech (con)", () => {
 	let p = {}
@@ -304,6 +545,15 @@ describe("Localized book Zech (con)", () => {
 	it("should handle book: Zech (con)", () => {
 		expect(p.parse("Zacarías 1:1").osis()).toEqual("Zech.1.1");
 		expect(p.parse("Zac 1:1").osis()).toEqual("Zech.1.1");
+	});
+	it("should report the position of the whole reference: Zech (con)", () => {
+		const samples = [
+			"Zacarías 1:1",
+			"Zac 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
 	});
 });
 describe("Localized book Mal (con)", () => {
@@ -316,6 +566,15 @@ describe("Localized book Mal (con)", () => {
 		expect(p.parse("Malaquías 1:1").osis()).toEqual("Mal.1.1");
 		expect(p.parse("Mal 1:1").osis()).toEqual("Mal.1.1");
 	});
+	it("should report the position of the whole reference: Mal (con)", () => {
+		const samples = [
+			"Malaquías 1:1",
+			"Mal 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Matt (con)", () => {
 	let p = {}
@@ -326,6 +585,15 @@ describe("Localized book Matt (con)", () => {
 	it("should handle book: Matt (con)", () => {
 		expect(p.parse("Mateo 1:1").osis()).toEqual("Matt.1.1");
 		expect(p.parse("Mt 1:1").osis()).toEqual("Matt.1.1");
+	});
+	it("should report the position of the whole reference: Matt (con)", () => {
+		const samples = [
+			"Mateo 1:1",
+			"Mt 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
 	});
 });
 describe("Localized book Mark (con)", () => {
@@ -338,6 +606,15 @@ describe("Localized book Mark (con)", () => {
 		expect(p.parse("Marcos 1:1").osis()).toEqual("Mark.1.1");
 		expect(p.parse("Mr 1:1").osis()).toEqual("Mark.1.1");
 	});
+	it("should report the position of the whole reference: Mark (con)", () => {
+		const samples = [
+			"Marcos 1:1",
+			"Mr 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Luke (con)", () => {
 	let p = {}
@@ -348,6 +625,15 @@ describe("Localized book Luke (con)", () => {
 	it("should handle book: Luke (con)", () => {
 		expect(p.parse("Lucas 1:1").osis()).toEqual("Luke.1.1");
 		expect(p.parse("Lc 1:1").osis()).toEqual("Luke.1.1");
+	});
+	it("should report the position of the whole reference: Luke (con)", () => {
+		const samples = [
+			"Lucas 1:1",
+			"Lc 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
 	});
 });
 describe("Localized book 1John (con)", () => {
@@ -362,6 +648,17 @@ describe("Localized book 1John (con)", () => {
 		expect(p.parse("1. Juan 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("1. Jn 1:1").osis()).toEqual("1John.1.1");
 	});
+	it("should report the position of the whole reference: 1John (con)", () => {
+		const samples = [
+			"1 Juan 1:1",
+			"1 Jn 1:1",
+			"1. Juan 1:1",
+			"1. Jn 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book 2John (con)", () => {
 	let p = {}
@@ -374,6 +671,17 @@ describe("Localized book 2John (con)", () => {
 		expect(p.parse("2 Jn 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("2. Juan 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("2. Jn 1:1").osis()).toEqual("2John.1.1");
+	});
+	it("should report the position of the whole reference: 2John (con)", () => {
+		const samples = [
+			"2 Juan 1:1",
+			"2 Jn 1:1",
+			"2. Juan 1:1",
+			"2. Jn 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
 	});
 });
 describe("Localized book 3John (con)", () => {
@@ -388,6 +696,17 @@ describe("Localized book 3John (con)", () => {
 		expect(p.parse("3. Juan 1:1").osis()).toEqual("3John.1.1");
 		expect(p.parse("3. Jn 1:1").osis()).toEqual("3John.1.1");
 	});
+	it("should report the position of the whole reference: 3John (con)", () => {
+		const samples = [
+			"3 Juan 1:1",
+			"3 Jn 1:1",
+			"3. Juan 1:1",
+			"3. Jn 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book John (con)", () => {
 	let p = {}
@@ -398,6 +717,15 @@ describe("Localized book John (con)", () => {
 	it("should handle book: John (con)", () => {
 		expect(p.parse("Juan 1:1").osis()).toEqual("John.1.1");
 		expect(p.parse("Jn 1:1").osis()).toEqual("John.1.1");
+	});
+	it("should report the position of the whole reference: John (con)", () => {
+		const samples = [
+			"Juan 1:1",
+			"Jn 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
 	});
 });
 describe("Localized book Acts (con)", () => {
@@ -410,6 +738,15 @@ describe("Localized book Acts (con)", () => {
 		expect(p.parse("Tson'fa'cho 1:1").osis()).toEqual("Acts.1.1");
 		expect(p.parse("Tson 1:1").osis()).toEqual("Acts.1.1");
 	});
+	it("should report the position of the whole reference: Acts (con)", () => {
+		const samples = [
+			"Tson'fa'cho 1:1",
+			"Tson 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Rom (con)", () => {
 	let p = {}
@@ -420,6 +757,15 @@ describe("Localized book Rom (con)", () => {
 	it("should handle book: Rom (con)", () => {
 		expect(p.parse("Romanos 1:1").osis()).toEqual("Rom.1.1");
 		expect(p.parse("Rom 1:1").osis()).toEqual("Rom.1.1");
+	});
+	it("should report the position of the whole reference: Rom (con)", () => {
+		const samples = [
+			"Romanos 1:1",
+			"Rom 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
 	});
 });
 describe("Localized book 1Cor (con)", () => {
@@ -434,6 +780,17 @@ describe("Localized book 1Cor (con)", () => {
 		expect(p.parse("1. Corinto'su 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("1. Co 1:1").osis()).toEqual("1Cor.1.1");
 	});
+	it("should report the position of the whole reference: 1Cor (con)", () => {
+		const samples = [
+			"1 Corinto'su 1:1",
+			"1 Co 1:1",
+			"1. Corinto'su 1:1",
+			"1. Co 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book 2Cor (con)", () => {
 	let p = {}
@@ -447,6 +804,17 @@ describe("Localized book 2Cor (con)", () => {
 		expect(p.parse("2. Corinto'su 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("2. Co 1:1").osis()).toEqual("2Cor.1.1");
 	});
+	it("should report the position of the whole reference: 2Cor (con)", () => {
+		const samples = [
+			"2 Corinto'su 1:1",
+			"2 Co 1:1",
+			"2. Corinto'su 1:1",
+			"2. Co 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Col (con)", () => {
 	let p = {}
@@ -457,6 +825,15 @@ describe("Localized book Col (con)", () => {
 	it("should handle book: Col (con)", () => {
 		expect(p.parse("Colosa'su 1:1").osis()).toEqual("Col.1.1");
 		expect(p.parse("Col 1:1").osis()).toEqual("Col.1.1");
+	});
+	it("should report the position of the whole reference: Col (con)", () => {
+		const samples = [
+			"Colosa'su 1:1",
+			"Col 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
 	});
 });
 describe("Localized book Gal (con)", () => {
@@ -469,6 +846,15 @@ describe("Localized book Gal (con)", () => {
 		expect(p.parse("Galacia'su 1:1").osis()).toEqual("Gal.1.1");
 		expect(p.parse("Ga 1:1").osis()).toEqual("Gal.1.1");
 	});
+	it("should report the position of the whole reference: Gal (con)", () => {
+		const samples = [
+			"Galacia'su 1:1",
+			"Ga 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Eph (con)", () => {
 	let p = {}
@@ -480,6 +866,15 @@ describe("Localized book Eph (con)", () => {
 		expect(p.parse("Efeso'su 1:1").osis()).toEqual("Eph.1.1");
 		expect(p.parse("Ef 1:1").osis()).toEqual("Eph.1.1");
 	});
+	it("should report the position of the whole reference: Eph (con)", () => {
+		const samples = [
+			"Efeso'su 1:1",
+			"Ef 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Phil (con)", () => {
 	let p = {}
@@ -490,6 +885,15 @@ describe("Localized book Phil (con)", () => {
 	it("should handle book: Phil (con)", () => {
 		expect(p.parse("Filipo'su 1:1").osis()).toEqual("Phil.1.1");
 		expect(p.parse("Flp 1:1").osis()).toEqual("Phil.1.1");
+	});
+	it("should report the position of the whole reference: Phil (con)", () => {
+		const samples = [
+			"Filipo'su 1:1",
+			"Flp 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
 	});
 });
 describe("Localized book 1Thess (con)", () => {
@@ -504,6 +908,17 @@ describe("Localized book 1Thess (con)", () => {
 		expect(p.parse("1. Tesalónica'su 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("1. Ts 1:1").osis()).toEqual("1Thess.1.1");
 	});
+	it("should report the position of the whole reference: 1Thess (con)", () => {
+		const samples = [
+			"1 Tesalónica'su 1:1",
+			"1 Ts 1:1",
+			"1. Tesalónica'su 1:1",
+			"1. Ts 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book 2Thess (con)", () => {
 	let p = {}
@@ -516,6 +931,17 @@ describe("Localized book 2Thess (con)", () => {
 		expect(p.parse("2 Ts 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("2. Tesalónica'su 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("2. Ts 1:1").osis()).toEqual("2Thess.1.1");
+	});
+	it("should report the position of the whole reference: 2Thess (con)", () => {
+		const samples = [
+			"2 Tesalónica'su 1:1",
+			"2 Ts 1:1",
+			"2. Tesalónica'su 1:1",
+			"2. Ts 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
 	});
 });
 describe("Localized book 1Tim (con)", () => {
@@ -530,6 +956,17 @@ describe("Localized book 1Tim (con)", () => {
 		expect(p.parse("1. Timoteoga 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("1. Ti 1:1").osis()).toEqual("1Tim.1.1");
 	});
+	it("should report the position of the whole reference: 1Tim (con)", () => {
+		const samples = [
+			"1 Timoteoga 1:1",
+			"1 Ti 1:1",
+			"1. Timoteoga 1:1",
+			"1. Ti 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book 2Tim (con)", () => {
 	let p = {}
@@ -543,6 +980,17 @@ describe("Localized book 2Tim (con)", () => {
 		expect(p.parse("2. Timoteoga 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("2. Ti 1:1").osis()).toEqual("2Tim.1.1");
 	});
+	it("should report the position of the whole reference: 2Tim (con)", () => {
+		const samples = [
+			"2 Timoteoga 1:1",
+			"2 Ti 1:1",
+			"2. Timoteoga 1:1",
+			"2. Ti 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Titus (con)", () => {
 	let p = {}
@@ -553,6 +1001,15 @@ describe("Localized book Titus (con)", () => {
 	it("should handle book: Titus (con)", () => {
 		expect(p.parse("Titonga 1:1").osis()).toEqual("Titus.1.1");
 		expect(p.parse("Tit 1:1").osis()).toEqual("Titus.1.1");
+	});
+	it("should report the position of the whole reference: Titus (con)", () => {
+		const samples = [
+			"Titonga 1:1",
+			"Tit 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
 	});
 });
 describe("Localized book Phlm (con)", () => {
@@ -565,6 +1022,15 @@ describe("Localized book Phlm (con)", () => {
 		expect(p.parse("Filemónga 1:1").osis()).toEqual("Phlm.1.1");
 		expect(p.parse("Flm 1:1").osis()).toEqual("Phlm.1.1");
 	});
+	it("should report the position of the whole reference: Phlm (con)", () => {
+		const samples = [
+			"Filemónga 1:1",
+			"Flm 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Heb (con)", () => {
 	let p = {}
@@ -576,6 +1042,15 @@ describe("Localized book Heb (con)", () => {
 		expect(p.parse("Hebreo'su 1:1").osis()).toEqual("Heb.1.1");
 		expect(p.parse("Heb 1:1").osis()).toEqual("Heb.1.1");
 	});
+	it("should report the position of the whole reference: Heb (con)", () => {
+		const samples = [
+			"Hebreo'su 1:1",
+			"Heb 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Jas (con)", () => {
 	let p = {}
@@ -586,6 +1061,15 @@ describe("Localized book Jas (con)", () => {
 	it("should handle book: Jas (con)", () => {
 		expect(p.parse("Santiago 1:1").osis()).toEqual("Jas.1.1");
 		expect(p.parse("Stg 1:1").osis()).toEqual("Jas.1.1");
+	});
+	it("should report the position of the whole reference: Jas (con)", () => {
+		const samples = [
+			"Santiago 1:1",
+			"Stg 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
 	});
 });
 describe("Localized book 1Pet (con)", () => {
@@ -600,6 +1084,17 @@ describe("Localized book 1Pet (con)", () => {
 		expect(p.parse("1. Pedro 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("1. P 1:1").osis()).toEqual("1Pet.1.1");
 	});
+	it("should report the position of the whole reference: 1Pet (con)", () => {
+		const samples = [
+			"1 Pedro 1:1",
+			"1 P 1:1",
+			"1. Pedro 1:1",
+			"1. P 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book 2Pet (con)", () => {
 	let p = {}
@@ -613,6 +1108,17 @@ describe("Localized book 2Pet (con)", () => {
 		expect(p.parse("2. Pedro 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("2. P 1:1").osis()).toEqual("2Pet.1.1");
 	});
+	it("should report the position of the whole reference: 2Pet (con)", () => {
+		const samples = [
+			"2 Pedro 1:1",
+			"2 P 1:1",
+			"2. Pedro 1:1",
+			"2. P 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Jude (con)", () => {
 	let p = {}
@@ -623,6 +1129,15 @@ describe("Localized book Jude (con)", () => {
 	it("should handle book: Jude (con)", () => {
 		expect(p.parse("Judas 1:1").osis()).toEqual("Jude.1.1");
 		expect(p.parse("Jud 1:1").osis()).toEqual("Jude.1.1");
+	});
+	it("should report the position of the whole reference: Jude (con)", () => {
+		const samples = [
+			"Judas 1:1",
+			"Jud 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
 	});
 });
 describe("Parser helper should handle book ranges (con)", () => {

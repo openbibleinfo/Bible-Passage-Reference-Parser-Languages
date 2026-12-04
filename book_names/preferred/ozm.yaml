@@ -6,7 +6,7 @@ default:
     long: 1 Yʉanes
     short: 1Yʉ
   1Pet:
-    long: 1 Pétrus
+    long: 1 Pyɛr
     short: 1P
   1Thess:
     long: 1 Tesalonika
@@ -21,7 +21,7 @@ default:
     long: 2 Yʉanes
     short: 2Yʉ
   2Pet:
-    long: 2 Pétrus
+    long: 2 Pyɛr
     short: 2P
   2Thess:
     long: 2 Tesalonika

@@ -6,8 +6,8 @@ default:
     long: 1Kln
     short: 1Kln
   1John:
-    long: 1Zãa
-    short: 1Zãa
+    long: 1Zãa
+    short: 1Zãa
   1Kgs:
     long: 1Kia
     short: 1Kia
@@ -30,8 +30,8 @@ default:
     long: 2Kln
     short: 2Kln
   2John:
-    long: 2Zãa
-    short: 2Zãa
+    long: 2Zãa
+    short: 2Zãa
   2Kgs:
     long: 2Kia
     short: 2Kia
@@ -48,11 +48,11 @@ default:
     long: 2Tim
     short: 2Tim
   3John:
-    long: 3Zãa
-    short: 3Zãa
+    long: 3Zãa
+    short: 3Zãa
   Acts:
-    long: Zĩn
-    short: Zĩn
+    long: Zĩn
+    short: Zĩn
   Amos:
     long: Amↄ
     short: Amↄ
@@ -117,8 +117,8 @@ default:
     long: Yoɛ
     short: Yoɛ
   John:
-    long: Zãa
-    short: Zãa
+    long: Zãa
+    short: Zãa
   Jonah:
     long: Yon
     short: Yon
@@ -174,8 +174,8 @@ default:
     long: Yaa
     short: Yaa
   Ps:
-    long: Soũ
-    short: Soũ
+    long: Soũ
+    short: Soũ
   Rev:
     long: Zia
     short: Zia

@@ -9,7 +9,7 @@ default:
     long: 1 Pi
     short: 1Pi
   1Thess:
-    long: 1 Tèsàlonikà
+    long: 1 Tès
     short: 1Tè
   1Tim:
     long: 1 Tim
@@ -24,7 +24,7 @@ default:
     long: 2 Pi
     short: 2Pi
   2Thess:
-    long: 2 Tès
+    long: 2 Tès
     short: 2Tè
   2Tim:
     long: 2 Tim
@@ -88,6 +88,8 @@ translations:
       long: 1 Jɔn
     1Pet:
       long: 1 Pità
+    1Thess:
+      long: 1 Tèsàlonikà
     1Tim:
       long: 1 Timotì
     2Cor:
@@ -119,14 +121,12 @@ translations:
     Titus:
       long: Tayitùs
   mgo:
-    1Thess:
-      long: Tès
     Acts:
-      long: Ɨ̀fàʼì
+      long: Ɨ̀fàʼì
     Heb:
       long: Mɨ̀h
     Jude:
-      long: Jûd
+      long: Jûd
     Mark:
       long: Mk
     Matt:
@@ -134,4 +134,4 @@ translations:
     Phlm:
       long: Flm
     Rev:
-      long: Ɨnû
+      long: Ɨnû

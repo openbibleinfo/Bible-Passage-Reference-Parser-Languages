@@ -30,7 +30,6 @@ default:
     long: 2 Timoteo
     short: 2 Ti.
   3John:
-    long: 2 Juan
     short: 3 Jn.
   Acts:
     long: Los Hechos

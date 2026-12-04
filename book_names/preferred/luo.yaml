@@ -83,7 +83,7 @@ default:
   Esth:
     long: Esta
     short: Est
-  EsthGr:
+  AddEsth:
     long: Esta, kod weche moko momedie
     short: Esta-kod
   Exod:

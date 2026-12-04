@@ -1,8 +1,3 @@
-variables:
-  first: &first
-    - Ndị
-  second: &second
-    - Ndị
 books:
   - osis: Gen
     texts:
@@ -200,21 +195,13 @@ books:
     texts:
       - Ndị Rom
       - Rom
-  - osis:
-      - osis: 1Cor
-        before: *first
-    texts:
-      - Kọrẹntị Ibuzọ
   - osis: 1Cor
     texts:
+      - Ndị Kọrẹntị Ibuzọ
       - 1Kọ
-  - osis:
-      - osis: 2Cor
-        before: *second
-    texts:
-      - Kọrẹntị Nke Ẹbụọ
   - osis: 2Cor
     texts:
+      - Ndị Kọrẹntị Nke Ẹbụọ
       - 2Kọ
   - osis: Col
     texts:
@@ -232,21 +219,13 @@ books:
     texts:
       - Ndị Filipi
       - Fil
-  - osis:
-      - osis: 1Thess
-        before: *first
-    texts:
-      - Tẹsalonika Ibuzọ
   - osis: 1Thess
     texts:
+      - Ndị Tẹsalonika Ibuzọ
       - 1Tẹ
-  - osis:
-      - osis: 2Thess
-        before: *second
-    texts:
-      - Tẹsalonika Nke Ẹbụọ
   - osis: 2Thess
     texts:
+      - Ndị Tẹsalonika Nke Ẹbụọ
       - 2Tẹ
   - osis: 1Tim
     texts:

@@ -144,7 +144,7 @@ default:
     long: Малахи
     short: Мал
   Mark:
-    long: Марk
+    long: Марк
     short: Мк
   Matt:
     long: Матай
@@ -245,8 +245,6 @@ translations:
       short: Шүү
     Lev:
       short: Лев
-    Mark:
-      long: Марк
     Num:
       short: Тоо
     Phil:

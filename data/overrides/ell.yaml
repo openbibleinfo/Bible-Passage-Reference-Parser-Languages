@@ -1,0 +1,10 @@
+# Hand-maintained changes applied on top of data/ell.yaml when it is built.
+# That file is generated, so manual changes go here, not there.
+# One translation's names were typed with Latin letters wherever a Greek capital looks the same. The import of the source names turns them back into Greek; these tests pin that.
+tests:
+  - it: should read Greek capitals
+    text: ΑΠΟΚΑΛΥΨΗ ΤΟΥ ΙΩΑΝΝΟΥ 1:1
+    osis: Rev.1.1
+  - it: should read Greek capitals
+    text: ΤΟ ΚΑΤΑ ΜΑΡΚΟΝ ΕΥΑΓΓΕΛΙΟ 1:1
+    osis: Mark.1.1

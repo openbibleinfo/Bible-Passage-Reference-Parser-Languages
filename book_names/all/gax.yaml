@@ -79,177 +79,63 @@
     - Isa
 - osis: 1Sam
   texts:
-    - 1 Saamu'eelii ka 1ffaa
     - 1 Samueli
     - 1 Sam
-    - 1. Saamu'eelii ka 1ffaa
     - 1. Samueli
     - 1. Sam
-    - Ergaa Saamu'eelii ka 1ffaa
-    - Ergaa Samueli
-    - Ergaa Sam
-    - Ergaa. Saamu'eelii ka 1ffaa
-    - Ergaa. Samueli
-    - Ergaa. Sam
-    - Gara Saamu'eelii ka 1ffaa
-    - Gara Samueli
-    - Gara Sam
-    - Gara. Saamu'eelii ka 1ffaa
-    - Gara. Samueli
-    - Gara. Sam
-    - Kitaaba Saamu'eelii ka 1ffaa
-    - Kitaaba Samueli
-    - Kitaaba Sam
-    - Kitaaba. Saamu'eelii ka 1ffaa
-    - Kitaaba. Samueli
-    - Kitaaba. Sam
+- osis: 2Sam
+  texts:
+    - 2 Samueli
+    - 2 Sam
+    - 2. Samueli
+    - 2. Sam
 - osis: 1Sam
   texts:
+    - Kitaaba Saamu'eelii ka 1ffaa
     - Sam. 1ffaa
 - osis: 2Sam
   texts:
-    - 2 Saamu'eelii ka 2ffaa
-    - 2 Samueli
-    - 2 Sam
-    - 2. Saamu'eelii ka 2ffaa
-    - 2. Samueli
-    - 2. Sam
-    - Ergaa Saamu'eelii ka 2ffaa
-    - Ergaa Samueli
-    - Ergaa Sam
-    - Ergaa. Saamu'eelii ka 2ffaa
-    - Ergaa. Samueli
-    - Ergaa. Sam
-    - Gara Saamu'eelii ka 2ffaa
-    - Gara Samueli
-    - Gara Sam
-    - Gara. Saamu'eelii ka 2ffaa
-    - Gara. Samueli
-    - Gara. Sam
     - Kitaaba Saamu'eelii ka 2ffaa
-    - Kitaaba Samueli
-    - Kitaaba Sam
-    - Kitaaba. Saamu'eelii ka 2ffaa
-    - Kitaaba. Samueli
-    - Kitaaba. Sam
-- osis: 2Sam
-  texts:
     - Sam. 2ffaa
 - osis: 1Kgs
   texts:
-    - 1 Moototaa ka 1ffaa
     - 1 Hayyoota
     - 1 Hay
-    - 1. Moototaa ka 1ffaa
     - 1. Hayyoota
     - 1. Hay
-    - Ergaa Moototaa ka 1ffaa
-    - Ergaa Hayyoota
-    - Ergaa Hay
-    - Ergaa. Moototaa ka 1ffaa
-    - Ergaa. Hayyoota
-    - Ergaa. Hay
-    - Gara Moototaa ka 1ffaa
-    - Gara Hayyoota
-    - Gara Hay
-    - Gara. Moototaa ka 1ffaa
-    - Gara. Hayyoota
-    - Gara. Hay
-    - Kitaaba Moototaa ka 1ffaa
-    - Kitaaba Hayyoota
-    - Kitaaba Hay
-    - Kitaaba. Moototaa ka 1ffaa
-    - Kitaaba. Hayyoota
-    - Kitaaba. Hay
+- osis: 2Kgs
+  texts:
+    - 2 Hayyoota
+    - 2 Hay
+    - 2. Hayyoota
+    - 2. Hay
 - osis: 1Kgs
   texts:
+    - Kitaaba Moototaa ka 1ffaa
     - Mot. 1ffaa
 - osis: 2Kgs
   texts:
-    - 2 Mootota ka 2ffaa
-    - 2 Hayyoota
-    - 2 Hay
-    - 2. Mootota ka 2ffaa
-    - 2. Hayyoota
-    - 2. Hay
-    - Ergaa Mootota ka 2ffaa
-    - Ergaa Hayyoota
-    - Ergaa Hay
-    - Ergaa. Mootota ka 2ffaa
-    - Ergaa. Hayyoota
-    - Ergaa. Hay
-    - Gara Mootota ka 2ffaa
-    - Gara Hayyoota
-    - Gara Hay
-    - Gara. Mootota ka 2ffaa
-    - Gara. Hayyoota
-    - Gara. Hay
     - Kitaaba Mootota ka 2ffaa
-    - Kitaaba Hayyoota
-    - Kitaaba Hay
-    - Kitaaba. Mootota ka 2ffaa
-    - Kitaaba. Hayyoota
-    - Kitaaba. Hay
-- osis: 2Kgs
-  texts:
     - Mot. 2ffaa
 - osis: 1Chr
   texts:
-    - 1 Seena'aa ka 1ffaa
     - 1 Odu duri
     - 1 Od-dur
-    - 1. Seena'aa ka 1ffaa
     - 1. Odu duri
     - 1. Od-dur
-    - Ergaa Seena'aa ka 1ffaa
-    - Ergaa Odu duri
-    - Ergaa Od-dur
-    - Ergaa. Seena'aa ka 1ffaa
-    - Ergaa. Odu duri
-    - Ergaa. Od-dur
-    - Gara Seena'aa ka 1ffaa
-    - Gara Odu duri
-    - Gara Od-dur
-    - Gara. Seena'aa ka 1ffaa
-    - Gara. Odu duri
-    - Gara. Od-dur
-    - Kitaaba Seena'aa ka 1ffaa
-    - Kitaaba Odu duri
-    - Kitaaba Od-dur
-    - Kitaaba. Seena'aa ka 1ffaa
-    - Kitaaba. Odu duri
-    - Kitaaba. Od-dur
+- osis: 2Chr
+  texts:
+    - 2 Odu duri
+    - 2 Od-dur
+    - 2. Odu duri
+    - 2. Od-dur
 - osis: 1Chr
   texts:
+    - Kitaaba Seena'aa ka 1ffaa
     - Sen. 1ffaa
 - osis: 2Chr
   texts:
-    - 2 Seena'aa ka 2ffaa
-    - 2 Odu duri
-    - 2 Od-dur
-    - 2. Seena'aa ka 2ffaa
-    - 2. Odu duri
-    - 2. Od-dur
-    - Ergaa Seena'aa ka 2ffaa
-    - Ergaa Odu duri
-    - Ergaa Od-dur
-    - Ergaa. Seena'aa ka 2ffaa
-    - Ergaa. Odu duri
-    - Ergaa. Od-dur
-    - Gara Seena'aa ka 2ffaa
-    - Gara Odu duri
-    - Gara Od-dur
-    - Gara. Seena'aa ka 2ffaa
-    - Gara. Odu duri
-    - Gara. Od-dur
     - Kitaaba Seena'aa ka 2ffaa
-    - Kitaaba Odu duri
-    - Kitaaba Od-dur
-    - Kitaaba. Seena'aa ka 2ffaa
-    - Kitaaba. Odu duri
-    - Kitaaba. Od-dur
-- osis: 2Chr
-  texts:
     - Sen. 2ffaa
 - osis: Ezra
   texts:
@@ -416,6 +302,7 @@
     - Luq
 - osis: 1John
   texts:
+    - Ergaa Yohaannisii Ka 1ffaa
     - Yohaannisii Ka 1ffaa
     - 1Yohaannis
     - Yoh. 1ffaa
@@ -423,6 +310,7 @@
     - 1Yoh
 - osis: 2John
   texts:
+    - Ergaa Yohaannisii Ka 2ffaa
     - Yohaannisii Ka 2ffaa
     - 2Yohaannis
     - Yoh. 2ffaa
@@ -442,88 +330,24 @@
     - 3Yoh
 - osis: 1John
   texts:
-    - 1 Yohaannisii Ka 1ffaa
     - 1 Ergaa Yohaannisii
     - 1 Ergaa Yohaannis
     - 1 Yohona
     - 1 Yoh
-    - 1. Yohaannisii Ka 1ffaa
     - 1. Ergaa Yohaannisii
     - 1. Ergaa Yohaannis
     - 1. Yohona
     - 1. Yoh
-    - Ergaa Yohaannisii Ka 1ffaa
-    - Ergaa Ergaa Yohaannisii
-    - Ergaa Ergaa Yohaannis
-    - Ergaa Yohona
-    - Ergaa Yoh
-    - Ergaa. Yohaannisii Ka 1ffaa
-    - Ergaa. Ergaa Yohaannisii
-    - Ergaa. Ergaa Yohaannis
-    - Ergaa. Yohona
-    - Ergaa. Yoh
-    - Gara Yohaannisii Ka 1ffaa
-    - Gara Ergaa Yohaannisii
-    - Gara Ergaa Yohaannis
-    - Gara Yohona
-    - Gara Yoh
-    - Gara. Yohaannisii Ka 1ffaa
-    - Gara. Ergaa Yohaannisii
-    - Gara. Ergaa Yohaannis
-    - Gara. Yohona
-    - Gara. Yoh
-    - Kitaaba Yohaannisii Ka 1ffaa
-    - Kitaaba Ergaa Yohaannisii
-    - Kitaaba Ergaa Yohaannis
-    - Kitaaba Yohona
-    - Kitaaba Yoh
-    - Kitaaba. Yohaannisii Ka 1ffaa
-    - Kitaaba. Ergaa Yohaannisii
-    - Kitaaba. Ergaa Yohaannis
-    - Kitaaba. Yohona
-    - Kitaaba. Yoh
 - osis: 2John
   texts:
-    - 2 Yohaannisii Ka 2ffaa
     - 2 Ergaa Yohaannisii
     - 2 Ergaa Yohaannis
     - 2 Yohona
     - 2 Yoh
-    - 2. Yohaannisii Ka 2ffaa
     - 2. Ergaa Yohaannisii
     - 2. Ergaa Yohaannis
     - 2. Yohona
     - 2. Yoh
-    - Ergaa Yohaannisii Ka 2ffaa
-    - Ergaa Ergaa Yohaannisii
-    - Ergaa Ergaa Yohaannis
-    - Ergaa Yohona
-    - Ergaa Yoh
-    - Ergaa. Yohaannisii Ka 2ffaa
-    - Ergaa. Ergaa Yohaannisii
-    - Ergaa. Ergaa Yohaannis
-    - Ergaa. Yohona
-    - Ergaa. Yoh
-    - Gara Yohaannisii Ka 2ffaa
-    - Gara Ergaa Yohaannisii
-    - Gara Ergaa Yohaannis
-    - Gara Yohona
-    - Gara Yoh
-    - Gara. Yohaannisii Ka 2ffaa
-    - Gara. Ergaa Yohaannisii
-    - Gara. Ergaa Yohaannis
-    - Gara. Yohona
-    - Gara. Yoh
-    - Kitaaba Yohaannisii Ka 2ffaa
-    - Kitaaba Ergaa Yohaannisii
-    - Kitaaba Ergaa Yohaannis
-    - Kitaaba Yohona
-    - Kitaaba Yoh
-    - Kitaaba. Yohaannisii Ka 2ffaa
-    - Kitaaba. Ergaa Yohaannisii
-    - Kitaaba. Ergaa Yohaannis
-    - Kitaaba. Yohona
-    - Kitaaba. Yoh
 - osis: John
   texts:
     - Dubbii Nagayaa Ka Yohaannisii
@@ -557,116 +381,40 @@
     - Rum
 - osis: 1Cor
   texts:
-    - 1 Phaawuloos Gara worra Qorontoosii Erge ka 1ffaa
-    - 1 Worra Qorontoosii 1ffaa
-    - 1 Gara Worra Qorontoosii
-    - 1 Worra Qorontoosii
-    - 1 Korintho
-    - 1 Kor
-    - 1. Phaawuloos Gara worra Qorontoosii Erge ka 1ffaa
-    - 1. Worra Qorontoosii 1ffaa
-    - 1. Gara Worra Qorontoosii
-    - 1. Worra Qorontoosii
-    - 1. Korintho
-    - 1. Kor
     - Ergaa Phaawuloos Gara worra Qorontoosii Erge ka 1ffaa
-    - Ergaa Worra Qorontoosii 1ffaa
-    - Ergaa Gara Worra Qorontoosii
-    - Ergaa Worra Qorontoosii
-    - Ergaa Korintho
-    - Ergaa Kor
-    - Ergaa. Phaawuloos Gara worra Qorontoosii Erge ka 1ffaa
-    - Ergaa. Worra Qorontoosii 1ffaa
-    - Ergaa. Gara Worra Qorontoosii
-    - Ergaa. Worra Qorontoosii
-    - Ergaa. Korintho
-    - Ergaa. Kor
-    - Gara Phaawuloos Gara worra Qorontoosii Erge ka 1ffaa
     - Gara Worra Qorontoosii 1ffaa
-    - Gara Gara Worra Qorontoosii
-    - Gara Worra Qorontoosii
-    - Gara Korintho
-    - Gara Kor
-    - Gara. Phaawuloos Gara worra Qorontoosii Erge ka 1ffaa
-    - Gara. Worra Qorontoosii 1ffaa
-    - Gara. Gara Worra Qorontoosii
-    - Gara. Worra Qorontoosii
-    - Gara. Korintho
-    - Gara. Kor
-    - Kitaaba Phaawuloos Gara worra Qorontoosii Erge ka 1ffaa
-    - Kitaaba Worra Qorontoosii 1ffaa
-    - Kitaaba Gara Worra Qorontoosii
-    - Kitaaba Worra Qorontoosii
-    - Kitaaba Korintho
-    - Kitaaba Kor
-    - Kitaaba. Phaawuloos Gara worra Qorontoosii Erge ka 1ffaa
-    - Kitaaba. Worra Qorontoosii 1ffaa
-    - Kitaaba. Gara Worra Qorontoosii
-    - Kitaaba. Worra Qorontoosii
-    - Kitaaba. Korintho
-    - Kitaaba. Kor
-- osis: 1Cor
-  texts:
     - 1Qorontoos
     - Qor. 1ffaa
     - 1Qor.
     - 1Qor
 - osis: 2Cor
   texts:
-    - 2 Phaawuloos Gara Worra Qorontoosii Erge Ka 2ffaa
-    - 2 Worra Qorontoosii 2ffaa
-    - 2 Gara Worra Qorontoosii
-    - 2 Worra Qorontoosii
-    - 2 Korintho
-    - 2 Kor
-    - 2. Phaawuloos Gara Worra Qorontoosii Erge Ka 2ffaa
-    - 2. Worra Qorontoosii 2ffaa
-    - 2. Gara Worra Qorontoosii
-    - 2. Worra Qorontoosii
-    - 2. Korintho
-    - 2. Kor
     - Ergaa Phaawuloos Gara Worra Qorontoosii Erge Ka 2ffaa
-    - Ergaa Worra Qorontoosii 2ffaa
-    - Ergaa Gara Worra Qorontoosii
-    - Ergaa Worra Qorontoosii
-    - Ergaa Korintho
-    - Ergaa Kor
-    - Ergaa. Phaawuloos Gara Worra Qorontoosii Erge Ka 2ffaa
-    - Ergaa. Worra Qorontoosii 2ffaa
-    - Ergaa. Gara Worra Qorontoosii
-    - Ergaa. Worra Qorontoosii
-    - Ergaa. Korintho
-    - Ergaa. Kor
-    - Gara Phaawuloos Gara Worra Qorontoosii Erge Ka 2ffaa
     - Gara Worra Qorontoosii 2ffaa
-    - Gara Gara Worra Qorontoosii
-    - Gara Worra Qorontoosii
-    - Gara Korintho
-    - Gara Kor
-    - Gara. Phaawuloos Gara Worra Qorontoosii Erge Ka 2ffaa
-    - Gara. Worra Qorontoosii 2ffaa
-    - Gara. Gara Worra Qorontoosii
-    - Gara. Worra Qorontoosii
-    - Gara. Korintho
-    - Gara. Kor
-    - Kitaaba Phaawuloos Gara Worra Qorontoosii Erge Ka 2ffaa
-    - Kitaaba Worra Qorontoosii 2ffaa
-    - Kitaaba Gara Worra Qorontoosii
-    - Kitaaba Worra Qorontoosii
-    - Kitaaba Korintho
-    - Kitaaba Kor
-    - Kitaaba. Phaawuloos Gara Worra Qorontoosii Erge Ka 2ffaa
-    - Kitaaba. Worra Qorontoosii 2ffaa
-    - Kitaaba. Gara Worra Qorontoosii
-    - Kitaaba. Worra Qorontoosii
-    - Kitaaba. Korintho
-    - Kitaaba. Kor
-- osis: 2Cor
-  texts:
     - 2Qorontoos
     - Qor. 2ffaa
     - 2Qor.
     - 2Qor
+- osis: 1Cor
+  texts:
+    - 1 Gara Worra Qorontoosii
+    - 1 Worra Qorontoosii
+    - 1 Korintho
+    - 1 Kor
+    - 1. Gara Worra Qorontoosii
+    - 1. Worra Qorontoosii
+    - 1. Korintho
+    - 1. Kor
+- osis: 2Cor
+  texts:
+    - 2 Gara Worra Qorontoosii
+    - 2 Worra Qorontoosii
+    - 2 Korintho
+    - 2 Kor
+    - 2. Gara Worra Qorontoosii
+    - 2. Worra Qorontoosii
+    - 2. Korintho
+    - 2. Kor
 - osis: Col
   texts:
     - Ergaa Phaawuloos Gara Worra Qolaasiyaasii Erge
@@ -713,224 +461,72 @@
     - Flp
 - osis: 1Thess
   texts:
-    - 1 Phaawuloos Gara Worra Tasolonqe'ee Erge ka 1ffaa
-    - 1 Worra Tasolonqe'ee 1ffaa
     - 1 Gara Worra Tasaloonqee
     - 1 Worra Tasalonqe'ee
     - 1 Thesalonike
     - 1 Thes
-    - 1. Phaawuloos Gara Worra Tasolonqe'ee Erge ka 1ffaa
-    - 1. Worra Tasolonqe'ee 1ffaa
     - 1. Gara Worra Tasaloonqee
     - 1. Worra Tasalonqe'ee
     - 1. Thesalonike
     - 1. Thes
-    - Ergaa Phaawuloos Gara Worra Tasolonqe'ee Erge ka 1ffaa
-    - Ergaa Worra Tasolonqe'ee 1ffaa
-    - Ergaa Gara Worra Tasaloonqee
-    - Ergaa Worra Tasalonqe'ee
-    - Ergaa Thesalonike
-    - Ergaa Thes
-    - Ergaa. Phaawuloos Gara Worra Tasolonqe'ee Erge ka 1ffaa
-    - Ergaa. Worra Tasolonqe'ee 1ffaa
-    - Ergaa. Gara Worra Tasaloonqee
-    - Ergaa. Worra Tasalonqe'ee
-    - Ergaa. Thesalonike
-    - Ergaa. Thes
-    - Gara Phaawuloos Gara Worra Tasolonqe'ee Erge ka 1ffaa
-    - Gara Worra Tasolonqe'ee 1ffaa
-    - Gara Gara Worra Tasaloonqee
-    - Gara Worra Tasalonqe'ee
-    - Gara Thesalonike
-    - Gara Thes
-    - Gara. Phaawuloos Gara Worra Tasolonqe'ee Erge ka 1ffaa
-    - Gara. Worra Tasolonqe'ee 1ffaa
-    - Gara. Gara Worra Tasaloonqee
-    - Gara. Worra Tasalonqe'ee
-    - Gara. Thesalonike
-    - Gara. Thes
-    - Kitaaba Phaawuloos Gara Worra Tasolonqe'ee Erge ka 1ffaa
-    - Kitaaba Worra Tasolonqe'ee 1ffaa
-    - Kitaaba Gara Worra Tasaloonqee
-    - Kitaaba Worra Tasalonqe'ee
-    - Kitaaba Thesalonike
-    - Kitaaba Thes
-    - Kitaaba. Phaawuloos Gara Worra Tasolonqe'ee Erge ka 1ffaa
-    - Kitaaba. Worra Tasolonqe'ee 1ffaa
-    - Kitaaba. Gara Worra Tasaloonqee
-    - Kitaaba. Worra Tasalonqe'ee
-    - Kitaaba. Thesalonike
-    - Kitaaba. Thes
+- osis: 2Thess
+  texts:
+    - 2 Gara Worra Tasaloonqee
+    - 2 Worra Tasalonqe'ee
+    - 2 Thesalonike
+    - 2 Thes
+    - 2. Gara Worra Tasaloonqee
+    - 2. Worra Tasalonqe'ee
+    - 2. Thesalonike
+    - 2. Thes
 - osis: 1Thess
   texts:
+    - Ergaa Phaawuloos Gara Worra Tasolonqe'ee Erge ka 1ffaa
+    - Gara Worra Tasolonqe'ee 1ffaa
     - 1Tasaloonqe
     - Tas. 1ffaa
     - 1Tas.
     - 1Tas
 - osis: 2Thess
   texts:
-    - 2 Phaawuloos Gara Worra Tasolonqe'ee Erge ka 2ffaa
-    - 2 Worra Tasolonqe'ee 2ffaa
-    - 2 Gara Worra Tasaloonqee
-    - 2 Worra Tasalonqe'ee
-    - 2 Thesalonike
-    - 2 Thes
-    - 2. Phaawuloos Gara Worra Tasolonqe'ee Erge ka 2ffaa
-    - 2. Worra Tasolonqe'ee 2ffaa
-    - 2. Gara Worra Tasaloonqee
-    - 2. Worra Tasalonqe'ee
-    - 2. Thesalonike
-    - 2. Thes
     - Ergaa Phaawuloos Gara Worra Tasolonqe'ee Erge ka 2ffaa
-    - Ergaa Worra Tasolonqe'ee 2ffaa
-    - Ergaa Gara Worra Tasaloonqee
-    - Ergaa Worra Tasalonqe'ee
-    - Ergaa Thesalonike
-    - Ergaa Thes
-    - Ergaa. Phaawuloos Gara Worra Tasolonqe'ee Erge ka 2ffaa
-    - Ergaa. Worra Tasolonqe'ee 2ffaa
-    - Ergaa. Gara Worra Tasaloonqee
-    - Ergaa. Worra Tasalonqe'ee
-    - Ergaa. Thesalonike
-    - Ergaa. Thes
-    - Gara Phaawuloos Gara Worra Tasolonqe'ee Erge ka 2ffaa
     - Gara Worra Tasolonqe'ee 2ffaa
-    - Gara Gara Worra Tasaloonqee
-    - Gara Worra Tasalonqe'ee
-    - Gara Thesalonike
-    - Gara Thes
-    - Gara. Phaawuloos Gara Worra Tasolonqe'ee Erge ka 2ffaa
-    - Gara. Worra Tasolonqe'ee 2ffaa
-    - Gara. Gara Worra Tasaloonqee
-    - Gara. Worra Tasalonqe'ee
-    - Gara. Thesalonike
-    - Gara. Thes
-    - Kitaaba Phaawuloos Gara Worra Tasolonqe'ee Erge ka 2ffaa
-    - Kitaaba Worra Tasolonqe'ee 2ffaa
-    - Kitaaba Gara Worra Tasaloonqee
-    - Kitaaba Worra Tasalonqe'ee
-    - Kitaaba Thesalonike
-    - Kitaaba Thes
-    - Kitaaba. Phaawuloos Gara Worra Tasolonqe'ee Erge ka 2ffaa
-    - Kitaaba. Worra Tasolonqe'ee 2ffaa
-    - Kitaaba. Gara Worra Tasaloonqee
-    - Kitaaba. Worra Tasalonqe'ee
-    - Kitaaba. Thesalonike
-    - Kitaaba. Thes
-- osis: 2Thess
-  texts:
     - 2Tasaloonqe
     - Tas. 2ffaa
     - 2Tas.
     - 2Tas
 - osis: 1Tim
   texts:
-    - 1 Phaawuloos Gara Ximootewoosii Erge ka 1ffaa
-    - 1 Ximootewoosii 1ffaa
     - 1 Gara Ximotewoosii
     - 1 Ximootewoos
     - 1 Timotheo
     - 1 Tim
-    - 1. Phaawuloos Gara Ximootewoosii Erge ka 1ffaa
-    - 1. Ximootewoosii 1ffaa
     - 1. Gara Ximotewoosii
     - 1. Ximootewoos
     - 1. Timotheo
     - 1. Tim
-    - Ergaa Phaawuloos Gara Ximootewoosii Erge ka 1ffaa
-    - Ergaa Ximootewoosii 1ffaa
-    - Ergaa Gara Ximotewoosii
-    - Ergaa Ximootewoos
-    - Ergaa Timotheo
-    - Ergaa Tim
-    - Ergaa. Phaawuloos Gara Ximootewoosii Erge ka 1ffaa
-    - Ergaa. Ximootewoosii 1ffaa
-    - Ergaa. Gara Ximotewoosii
-    - Ergaa. Ximootewoos
-    - Ergaa. Timotheo
-    - Ergaa. Tim
-    - Gara Phaawuloos Gara Ximootewoosii Erge ka 1ffaa
-    - Gara Ximootewoosii 1ffaa
-    - Gara Gara Ximotewoosii
-    - Gara Ximootewoos
-    - Gara Timotheo
-    - Gara Tim
-    - Gara. Phaawuloos Gara Ximootewoosii Erge ka 1ffaa
-    - Gara. Ximootewoosii 1ffaa
-    - Gara. Gara Ximotewoosii
-    - Gara. Ximootewoos
-    - Gara. Timotheo
-    - Gara. Tim
-    - Kitaaba Phaawuloos Gara Ximootewoosii Erge ka 1ffaa
-    - Kitaaba Ximootewoosii 1ffaa
-    - Kitaaba Gara Ximotewoosii
-    - Kitaaba Ximootewoos
-    - Kitaaba Timotheo
-    - Kitaaba Tim
-    - Kitaaba. Phaawuloos Gara Ximootewoosii Erge ka 1ffaa
-    - Kitaaba. Ximootewoosii 1ffaa
-    - Kitaaba. Gara Ximotewoosii
-    - Kitaaba. Ximootewoos
-    - Kitaaba. Timotheo
-    - Kitaaba. Tim
+- osis: 2Tim
+  texts:
+    - 2 Gara Ximotewoosii
+    - 2 Ximootewoos
+    - 2 Timotheo
+    - 2 Tim
+    - 2. Gara Ximotewoosii
+    - 2. Ximootewoos
+    - 2. Timotheo
+    - 2. Tim
 - osis: 1Tim
   texts:
+    - Ergaa Phaawuloos Gara Ximootewoosii Erge ka 1ffaa
+    - Gara Ximootewoosii 1ffaa
     - 1Ximootewoos
     - Xim. 1ffaa
     - 1Xim.
     - 1Xim
 - osis: 2Tim
   texts:
-    - 2 Phaawuloos Gara Ximootewoosii Erge ka 2ffaa
-    - 2 Ximootewoosii 2ffaa
-    - 2 Gara Ximotewoosii
-    - 2 Ximootewoos
-    - 2 Timotheo
-    - 2 Tim
-    - 2. Phaawuloos Gara Ximootewoosii Erge ka 2ffaa
-    - 2. Ximootewoosii 2ffaa
-    - 2. Gara Ximotewoosii
-    - 2. Ximootewoos
-    - 2. Timotheo
-    - 2. Tim
     - Ergaa Phaawuloos Gara Ximootewoosii Erge ka 2ffaa
-    - Ergaa Ximootewoosii 2ffaa
-    - Ergaa Gara Ximotewoosii
-    - Ergaa Ximootewoos
-    - Ergaa Timotheo
-    - Ergaa Tim
-    - Ergaa. Phaawuloos Gara Ximootewoosii Erge ka 2ffaa
-    - Ergaa. Ximootewoosii 2ffaa
-    - Ergaa. Gara Ximotewoosii
-    - Ergaa. Ximootewoos
-    - Ergaa. Timotheo
-    - Ergaa. Tim
-    - Gara Phaawuloos Gara Ximootewoosii Erge ka 2ffaa
     - Gara Ximootewoosii 2ffaa
-    - Gara Gara Ximotewoosii
-    - Gara Ximootewoos
-    - Gara Timotheo
-    - Gara Tim
-    - Gara. Phaawuloos Gara Ximootewoosii Erge ka 2ffaa
-    - Gara. Ximootewoosii 2ffaa
-    - Gara. Gara Ximotewoosii
-    - Gara. Ximootewoos
-    - Gara. Timotheo
-    - Gara. Tim
-    - Kitaaba Phaawuloos Gara Ximootewoosii Erge ka 2ffaa
-    - Kitaaba Ximootewoosii 2ffaa
-    - Kitaaba Gara Ximotewoosii
-    - Kitaaba Ximootewoos
-    - Kitaaba Timotheo
-    - Kitaaba Tim
-    - Kitaaba. Phaawuloos Gara Ximootewoosii Erge ka 2ffaa
-    - Kitaaba. Ximootewoosii 2ffaa
-    - Kitaaba. Gara Ximotewoosii
-    - Kitaaba. Ximootewoos
-    - Kitaaba. Timotheo
-    - Kitaaba. Tim
-- osis: 2Tim
-  texts:
     - 2Ximootewoos
     - Xim. 2ffaa
     - 2Xim.
@@ -981,48 +577,7 @@
     - Yaq
 - osis: 1Pet
   texts:
-    - 1 Pheexroosii Ka 1ffaa
-    - 1 Ergaa Pheexroosii
-    - 1 Ergaa Phexiros
-    - 1 Petro
-    - 1 Pet
-    - 1. Pheexroosii Ka 1ffaa
-    - 1. Ergaa Pheexroosii
-    - 1. Ergaa Phexiros
-    - 1. Petro
-    - 1. Pet
     - Ergaa Pheexroosii Ka 1ffaa
-    - Ergaa Ergaa Pheexroosii
-    - Ergaa Ergaa Phexiros
-    - Ergaa Petro
-    - Ergaa Pet
-    - Ergaa. Pheexroosii Ka 1ffaa
-    - Ergaa. Ergaa Pheexroosii
-    - Ergaa. Ergaa Phexiros
-    - Ergaa. Petro
-    - Ergaa. Pet
-    - Gara Pheexroosii Ka 1ffaa
-    - Gara Ergaa Pheexroosii
-    - Gara Ergaa Phexiros
-    - Gara Petro
-    - Gara Pet
-    - Gara. Pheexroosii Ka 1ffaa
-    - Gara. Ergaa Pheexroosii
-    - Gara. Ergaa Phexiros
-    - Gara. Petro
-    - Gara. Pet
-    - Kitaaba Pheexroosii Ka 1ffaa
-    - Kitaaba Ergaa Pheexroosii
-    - Kitaaba Ergaa Phexiros
-    - Kitaaba Petro
-    - Kitaaba Pet
-    - Kitaaba. Pheexroosii Ka 1ffaa
-    - Kitaaba. Ergaa Pheexroosii
-    - Kitaaba. Ergaa Phexiros
-    - Kitaaba. Petro
-    - Kitaaba. Pet
-- osis: 1Pet
-  texts:
     - Pheexroosii Ka 1ffaa
     - Phex. 1ffaa
     - 1Phexros
@@ -1031,54 +586,33 @@
     - 1Phe
 - osis: 2Pet
   texts:
-    - 2 Pheexroosii Ka 2ffaa
-    - 2 Ergaa Pheexroosii
-    - 2 Ergaa Phexiros
-    - 2 Petro
-    - 2 Pet
-    - 2. Pheexroosii Ka 2ffaa
-    - 2. Ergaa Pheexroosii
-    - 2. Ergaa Phexiros
-    - 2. Petro
-    - 2. Pet
     - Ergaa Pheexroosii Ka 2ffaa
-    - Ergaa Ergaa Pheexroosii
-    - Ergaa Ergaa Phexiros
-    - Ergaa Petro
-    - Ergaa Pet
-    - Ergaa. Pheexroosii Ka 2ffaa
-    - Ergaa. Ergaa Pheexroosii
-    - Ergaa. Ergaa Phexiros
-    - Ergaa. Petro
-    - Ergaa. Pet
-    - Gara Pheexroosii Ka 2ffaa
-    - Gara Ergaa Pheexroosii
-    - Gara Ergaa Phexiros
-    - Gara Petro
-    - Gara Pet
-    - Gara. Pheexroosii Ka 2ffaa
-    - Gara. Ergaa Pheexroosii
-    - Gara. Ergaa Phexiros
-    - Gara. Petro
-    - Gara. Pet
-    - Kitaaba Pheexroosii Ka 2ffaa
-    - Kitaaba Ergaa Pheexroosii
-    - Kitaaba Ergaa Phexiros
-    - Kitaaba Petro
-    - Kitaaba Pet
-    - Kitaaba. Pheexroosii Ka 2ffaa
-    - Kitaaba. Ergaa Pheexroosii
-    - Kitaaba. Ergaa Phexiros
-    - Kitaaba. Petro
-    - Kitaaba. Pet
-- osis: 2Pet
-  texts:
     - Pheexroosii Ka 2ffaa
     - Phex. 2ffaa
     - 2Phexros
     - 2Phex.
     - 2Phex
     - 2Phe
+- osis: 1Pet
+  texts:
+    - 1 Ergaa Pheexroosii
+    - 1 Ergaa Phexiros
+    - 1 Petro
+    - 1 Pet
+    - 1. Ergaa Pheexroosii
+    - 1. Ergaa Phexiros
+    - 1. Petro
+    - 1. Pet
+- osis: 2Pet
+  texts:
+    - 2 Ergaa Pheexroosii
+    - 2 Ergaa Phexiros
+    - 2 Petro
+    - 2 Pet
+    - 2. Ergaa Pheexroosii
+    - 2. Ergaa Phexiros
+    - 2. Petro
+    - 2. Pet
 - osis: Jude
   texts:
     - Ergaa Yihuudaan Erge
@@ -1109,36 +643,12 @@
     - 1 Mak
     - 1. Makabayo
     - 1. Mak
-    - Ergaa Makabayo
-    - Ergaa Mak
-    - Ergaa. Makabayo
-    - Ergaa. Mak
-    - Gara Makabayo
-    - Gara Mak
-    - Gara. Makabayo
-    - Gara. Mak
-    - Kitaaba Makabayo
-    - Kitaaba Mak
-    - Kitaaba. Makabayo
-    - Kitaaba. Mak
 - osis: 2Macc
   texts:
     - 2 Makabayo
     - 2 Mak
     - 2. Makabayo
     - 2. Mak
-    - Ergaa Makabayo
-    - Ergaa Mak
-    - Ergaa. Makabayo
-    - Ergaa. Mak
-    - Gara Makabayo
-    - Gara Mak
-    - Gara. Makabayo
-    - Gara. Mak
-    - Kitaaba Makabayo
-    - Kitaaba Mak
-    - Kitaaba. Makabayo
-    - Kitaaba. Mak
 - osis: EsthGr
   texts:
     - Esta (Grikitini)

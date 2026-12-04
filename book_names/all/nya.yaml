@@ -187,7 +187,6 @@
     - Daniele
     - Danieli
     - Dan.
-    - Dan
 - osis: Hos
   texts:
     - Hoseya
@@ -444,14 +443,10 @@
     - 2Pet.
 - osis: Jude
   texts:
-    - Yud.
     - Yuda
 - osis: Tob
   texts:
     - Tob.
-- osis: Jdt
-  texts:
-    - Yud.
 - osis: Bar
   texts:
     - Bar.
@@ -472,7 +467,16 @@
 - osis: DanGr
   texts:
     - Daniel Greek
-    - Dan
 - osis: EsthGr
   texts:
     - Esr.
+- osis:
+    - Dan
+    - DanGr
+  texts:
+    - Dan
+- osis:
+    - Jude
+    - Jdt
+  texts:
+    - Yud.

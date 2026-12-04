@@ -1,10 +1,3 @@
-variables:
-  first: &first
-    - Առ
-    - Թագաւորութեանց
-  second: &second
-    - Առ
-    - Թագաւորութեանց
 books:
   - osis: Gen
     texts:
@@ -39,16 +32,18 @@ books:
   - osis: Isa
     texts:
       - Մարգարէութիւն Եսայեայ
-  - osis:
-      - osis: 1Kgs
-        before: *first
+  - osis: 1Sam
     texts:
-      - Երրորդ
-  - osis:
-      - osis: 2Kgs
-        before: *second
+      - Թագաւորութեանց Առաջին
+  - osis: 2Sam
     texts:
-      - Չորրորդ
+      - Թագաւորութեանց Երկրորդ
+  - osis: 1Kgs
+    texts:
+      - Թագաւորութեանց Երրորդ
+  - osis: 2Kgs
+    texts:
+      - Թագաւորութեանց Չորրորդ
   - osis: 1Chr
     texts:
       - Մնացորդաց Առաջին
@@ -145,16 +140,12 @@ books:
   - osis: Rom
     texts:
       - Պաւղոսի Առաքելոյ Առ Հռովմայեցիս Թուղթ
-  - osis:
-      - osis: 1Cor
-        before: *first
+  - osis: 1Cor
     texts:
-      - Կորնթացիս Առաջին Թուղթ
-  - osis:
-      - osis: 2Cor
-        before: *second
+      - Առ Կորնթացիս Առաջին Թուղթ
+  - osis: 2Cor
     texts:
-      - Կորնթացիս Երկրորդ Թուղթ
+      - Առ Կորնթացիս Երկրորդ Թուղթ
   - osis: Col
     texts:
       - Առ Կողոսացիս Թուղթ
@@ -167,31 +158,18 @@ books:
   - osis: Phil
     texts:
       - Առ Փիլիպեցիս Թուղթ
-  - osis:
-      - osis: 1Thess
-        before: *first
+  - osis: 1Thess
     texts:
-      - Թեսաղոնիկեցիս Առաջին Թուղթ
-  - osis:
-      - osis: 2Thess
-        before: *second
+      - Առ Թեսաղոնիկեցիս Առաջին Թուղթ
+  - osis: 2Thess
     texts:
-      - Թեսաղոնիկեցիս Երկրորդ Թուղթ
-  - osis:
-      - osis: 1Tim
-        before: *first
+      - Առ Թեսաղոնիկեցիս Երկրորդ Թուղթ
+  - osis: 1Tim
     texts:
-      - Տիմոթէոս Առաջին Թուղթ
-  - osis:
-      - osis: 1Sam
-        before: *first
+      - Առ Տիմոթէոս Առաջին Թուղթ
+  - osis: 2Tim
     texts:
-      - Առաջին
-  - osis:
-      - osis: 2Tim
-        before: *second
-    texts:
-      - Տիմոթէոս Երկրորդ Թուղթ
+      - Առ Տիմոթէոս Երկրորդ Թուղթ
   - osis: Titus
     texts:
       - Առ Տիտոս Թուղթ
@@ -210,11 +188,6 @@ books:
   - osis: 2Pet
     texts:
       - Թուղթ Պետրոսի Երկրորդ
-  - osis:
-      - osis: 2Sam
-        before: *second
-    texts:
-      - Երկրորդ
   - osis: Jude
     texts:
       - Թուղթ Յուդայի Առաքելոյ Կաթողիկէ

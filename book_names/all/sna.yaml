@@ -139,25 +139,21 @@
     - 1 Makoro
     - 1 Makor
     - 1 Nhor
-    - 1 Mak
     - 1. Makoronike
     - 1. Nhoroondo
     - 1. Makoro
     - 1. Makor
     - 1. Nhor
-    - 1. Mak
     - I Makoronike
     - I Nhoroondo
     - I Makoro
     - I Makor
     - I Nhor
-    - I Mak
     - I. Makoronike
     - I. Nhoroondo
     - I. Makoro
     - I. Makor
     - I. Nhor
-    - I. Mak
 - osis: 2Chr
   texts:
     - 2 Makoronike
@@ -165,25 +161,21 @@
     - 2 Makoro
     - 2 Makor
     - 2 Nhor
-    - 2 Mak
     - 2. Makoronike
     - 2. Nhoroondo
     - 2. Makoro
     - 2. Makor
     - 2. Nhor
-    - 2. Mak
     - II Makoronike
     - II Nhoroondo
     - II Makoro
     - II Makor
     - II Nhor
-    - II Mak
     - II. Makoronike
     - II. Nhoroondo
     - II. Makoro
     - II. Makor
     - II. Nhor
-    - II. Mak
 - osis: Ezra
   texts:
     - Ezira
@@ -304,7 +296,6 @@
     - Maraki
     - Marak
     - Mara
-    - Mar
 - osis: Matt
   texts:
     - Mateo
@@ -317,7 +308,6 @@
     - Marko
     - Mako
     - Mak
-    - Mar
 - osis: Luke
   texts:
     - Ruka
@@ -642,7 +632,6 @@
     - Judasi
     - Judha
     - Judh
-    - Jud
 - osis: Tob
   texts:
     - Tobhiti
@@ -650,7 +639,6 @@
 - osis: Jdt
   texts:
     - Judhisi
-    - Jud
 - osis: Bar
   texts:
     - Bharuku
@@ -658,23 +646,15 @@
 - osis: 1Macc
   texts:
     - 1 Vanamakabhi
-    - 1 Mak
     - 1. Vanamakabhi
-    - 1. Mak
     - I Vanamakabhi
-    - I Mak
     - I. Vanamakabhi
-    - I. Mak
 - osis: 2Macc
   texts:
     - 2 Vanamakabhi
-    - 2 Mak
     - 2. Vanamakabhi
-    - 2. Mak
     - II Vanamakabhi
-    - II Mak
     - II. Vanamakabhi
-    - II. Mak
 - osis: DanGr
   texts:
     - Dhanieri g
@@ -699,3 +679,29 @@
     - Esita
     - Esit
     - Este
+- osis:
+    - 1Chr
+    - 1Macc
+  texts:
+    - 1 Mak
+    - 1. Mak
+    - I Mak
+    - I. Mak
+- osis:
+    - 2Chr
+    - 2Macc
+  texts:
+    - 2 Mak
+    - 2. Mak
+    - II Mak
+    - II. Mak
+- osis:
+    - Mal
+    - Mark
+  texts:
+    - Mar
+- osis:
+    - Jude
+    - Jdt
+  texts:
+    - Jud

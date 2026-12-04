@@ -189,8 +189,8 @@ default:
   Phlm:
     long: Filemon
     short: Flm
-  PrAzar:
-    long: TAMBAHAN DANIEL
+  AddDan:
+    long: Tambahan Daniel
   Prov:
     long: Amsal
     short: Ams

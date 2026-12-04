@@ -33,7 +33,7 @@ default:
     long: 3 Jouŋ
     short: 3Jo
   Acts:
-    long: Fàʼa
+    long: Fàʼa
     short: Faa
   Col:
     long: Koloshe
@@ -72,7 +72,7 @@ default:
     long: Filemu
     short: Fmu
   Rev:
-    long: Nnu Nōoŋ
+    long: Nnu Nōoŋ
     short: Noo
   Rom:
     long: Roma

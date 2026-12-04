@@ -1,82 +1,82 @@
 default:
   1Cor:
-    long: 1 Kòlitiyàns
-    short: 1Kò
+    long: 1 Kòlitiyàns
+    short: 1Kò
   1John:
     long: 1 Jon
     short: 1Jn
   1Pet:
-    long: 1 Bità
+    long: 1 Bità
     short: 1Bi
   1Thess:
-    long: 1 Tèsàloniyàns
-    short: 1Tè
+    long: 1 Tèsàloniyàns
+    short: 1Tè
   1Tim:
-    long: 1 Timotì
+    long: 1 Timotì
     short: 1Ti
   2Cor:
-    long: 2 Kòlitiyàns
-    short: 2Kò
+    long: 2 Kòlitiyàns
+    short: 2Kò
   2John:
     long: 2 Jon
     short: 2Jn
   2Pet:
-    long: 2 Bità
+    long: 2 Bità
     short: 2Bi
   2Thess:
-    long: 2 Tèsàloniyàns
-    short: 2Tè
+    long: 2 Tèsàloniyàns
+    short: 2Tè
   2Tim:
-    long: 2 Timotì
+    long: 2 Timotì
     short: 2Ti
   3John:
     long: 3 Jon
     short: 3Jn
   Acts:
-    long: Fêt
-    short: Fêt
+    long: Fêt
+    short: Fêt
   Col:
-    long: Kòlosiyàns
-    short: Kòl
+    long: Kòlosiyàns
+    short: Kòl
   Eph:
-    long: Efisiyàns
+    long: Efisiyàns
     short: Efi
   Gal:
-    long: Gàlesiyà
-    short: Gàl
+    long: Gàlesiyà
+    short: Gàl
   Heb:
-    long: Hibùlùs
+    long: Hibùlùs
     short: Hib
   Jas:
-    long: Jêms
-    short: Jêm
+    long: Jêms
+    short: Jêm
   John:
     long: Jon
     short: Jon
   Jude:
-    long: Jûd
-    short: Jûd
+    long: Jûd
+    short: Jûd
   Luke:
-    long: Lûk
-    short: Lûk
+    long: Lûk
+    short: Lûk
   Mark:
-    long: Mâk
-    short: Mâk
+    long: Mâk
+    short: Mâk
   Matt:
-    long: Matiyò
+    long: Matiyò
     short: Mat
   Phil:
-    long: Fìlibiyàns
-    short: Fìl
+    long: Fìlibiyàns
+    short: Fìl
   Phlm:
-    long: Filemùn
+    long: Filemùn
     short: Fim
   Rev:
     long: Gokhini
     short: Gok
   Rom:
-    long: Lumàns
+    long: Lumàns
     short: Lum
   Titus:
-    long: Taytùs
+    long: Taytùs
     short: Tay

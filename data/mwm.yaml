@@ -1,10 +1,8 @@
 variables:
   first: &first
     - "1"
-    - Makətūbə̄
   second: &second
     - "2"
-    - Makətūbə̄
 books:
   - osis: Gen
     texts:
@@ -71,46 +69,50 @@ books:
       - Makətūbə̄ yā Ijai
       - Ijai
       - Ij
+  - osis: 1Sam
+    texts:
+      - Makətūbə̄ kə́ ta kəga dɔ yā Samuel
+  - osis: 2Sam
+    texts:
+      - Makətūbə̄ kə́ nge ko̰ jōó yā Samuel
   - osis:
       - osis: 1Sam
         before: *first
-    texts:
-      - kə́ ta kəga dɔ yā Samuel
-      - Samuel
-      - Sam
-  - osis:
       - osis: 2Sam
         before: *second
     texts:
-      - kə́ nge ko̰ jōó yā Samuel
       - Samuel
       - Sam
+  - osis: 1Kgs
+    texts:
+      - Makətūbə̄ kə́ ta kəga dɔ yā Mban̄g gə̄
+  - osis: 2Kgs
+    texts:
+      - Makətūbə̄ kə́ nge ko̰ jōó yā Mban̄g gə̄
   - osis:
       - osis: 1Kgs
         before: *first
     texts:
-      - kə́ ta kəga dɔ yā Mban̄g gə̄
       - Mban̄g Gə̄
       - Mba
   - osis:
       - osis: 2Kgs
         before: *second
     texts:
-      - kə́ nge ko̰ jōó yā Mban̄g gə̄
       - Mban̄g
       - Mba
+  - osis: 1Chr
+    texts:
+      - Makətūbə̄ kə́ ta kəga dɔ kə́ dɔ Yá̰a̰ gə̄ ń rāān̄ yá̰á̰ tə́ ní
+  - osis: 2Chr
+    texts:
+      - Makətūbə̄ kə́ nge ko̰ jōó kə́ dɔ Yá̰a̰ gə̄ ń rāān̄ yá̰á̰ tə́ ní
   - osis:
       - osis: 1Chr
         before: *first
-    texts:
-      - kə́ ta kəga dɔ kə́ dɔ Yá̰a̰ gə̄ ń rāān̄ yá̰á̰ tə́ ní
-      - Yá̰a̰ Gə̄
-      - Yá̰a̰
-  - osis:
       - osis: 2Chr
         before: *second
     texts:
-      - kə́ nge ko̰ jōó kə́ dɔ Yá̰a̰ gə̄ ń rāān̄ yá̰á̰ tə́ ní
       - Yá̰a̰ Gə̄
       - Yá̰a̰
   - osis: Ezra
@@ -236,9 +238,11 @@ books:
       - Luk
   - osis: 1John
     texts:
+      - Makətūbə̄ kə́ ta kəga dɔ ń Ja̰a̰ ndang ní
       - 1Ja̰a̰
   - osis: 2John
     texts:
+      - Makətūbə̄ kə́ nge ko̰ jōó ń Ja̰a̰ ndang ní
       - 2Ja̰a̰
   - osis: 3John
     texts:
@@ -252,14 +256,9 @@ books:
   - osis:
       - osis: 1John
         before: *first
-    texts:
-      - kə́ ta kəga dɔ ń Ja̰a̰ ndang ní
-      - Ja̰a̰
-  - osis:
       - osis: 2John
         before: *second
     texts:
-      - kə́ nge ko̰ jōó ń Ja̰a̰ ndang ní
       - Ja̰a̰
   - osis: Acts
     texts:
@@ -270,24 +269,21 @@ books:
     texts:
       - Makətūbə̄ ń Pol ndang adə̄ Rom gə̄ ní
       - Rom
+  - osis: 1Cor
+    texts:
+      - Makətūbə̄ kə́ ta kəga dɔ ń Pol ndang adə̄ Korḛntə gə̄ ní
+      - 1Ko
+  - osis: 2Cor
+    texts:
+      - Makətūbə̄ kə́ nge ko̰ jōó ń Pol ndang adə̄ Korḛntə gə̄ ní
+      - 2Ko
   - osis:
       - osis: 1Cor
         before: *first
-    texts:
-      - kə́ ta kəga dɔ ń Pol ndang adə̄ Korḛntə gə̄ ní
-      - Korḛntə
-  - osis: 1Cor
-    texts:
-      - 1Ko
-  - osis:
       - osis: 2Cor
         before: *second
     texts:
-      - kə́ nge ko̰ jōó ń Pol ndang adə̄ Korḛntə gə̄ ní
       - Korḛntə
-  - osis: 2Cor
-    texts:
-      - 2Ko
   - osis: Col
     texts:
       - Makətūbə̄ ń Pol ndang adə̄ Kolosə gə̄ ní
@@ -307,36 +303,33 @@ books:
     texts:
       - Makətūbə̄ ń Pol ndang adə̄ Pilipə gə̄ ní
       - Pilipə
+  - osis: 1Thess
+    texts:
+      - Makətūbə̄ kə́ ta kəga dɔ ń Pol ndang adə̄ Tesalonik gə̄ ní
+      - 1Tes
+  - osis: 2Thess
+    texts:
+      - Makətūbə̄ kə́ nge ko̰ jōó ń Pol ndang adə̄ Tesalonik gə̄ ní
+      - 2Tes
   - osis:
       - osis: 1Thess
         before: *first
-    texts:
-      - kə́ ta kəga dɔ ń Pol ndang adə̄ Tesalonik gə̄ ní
-      - Tesalonik
-  - osis: 1Thess
-    texts:
-      - 1Tes
-  - osis:
       - osis: 2Thess
         before: *second
     texts:
-      - kə́ nge ko̰ jōó ń Pol ndang adə̄ Tesalonik gə̄ ní
       - Tesalonik
-  - osis: 2Thess
+  - osis: 1Tim
     texts:
-      - 2Tes
+      - Makətūbə̄ kə́ ta kəga dɔ ń Pol ndang adə̄ Timote ní
+  - osis: 2Tim
+    texts:
+      - Makətūbə̄ kə́ nge ko̰ jōó ń Pol ndang adə̄ Timote ní
   - osis:
       - osis: 1Tim
         before: *first
-    texts:
-      - kə́ ta kəga dɔ ń Pol ndang adə̄ Timote ní
-      - Timote
-      - Tim
-  - osis:
       - osis: 2Tim
         before: *second
     texts:
-      - kə́ nge ko̰ jōó ń Pol ndang adə̄ Timote ní
       - Timote
       - Tim
   - osis: Titus
@@ -359,24 +352,21 @@ books:
       - Makətūbə̄ ń Jakə ndang ní
       - Jakə
       - Jak
+  - osis: 1Pet
+    texts:
+      - Makətūbə̄ kə́ ta kəga dɔ ń Piyer ndang ní
+      - 1Pi
+  - osis: 2Pet
+    texts:
+      - Makətūbə̄ kə́ nge ko̰ jōó ń Piyer ndang ní
+      - 2Pi
   - osis:
       - osis: 1Pet
         before: *first
-    texts:
-      - kə́ ta kəga dɔ ń Piyer ndang ní
-      - Piyer
-  - osis: 1Pet
-    texts:
-      - 1Pi
-  - osis:
       - osis: 2Pet
         before: *second
     texts:
-      - kə́ nge ko̰ jōó ń Piyer ndang ní
       - Piyer
-  - osis: 2Pet
-    texts:
-      - 2Pi
   - osis: Jude
     texts:
       - Makətūbə̄ ń Jud ndang ní

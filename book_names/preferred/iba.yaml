@@ -90,8 +90,9 @@ default:
     long: Ester
     short: Est
   EsthGr:
-    long: Penambah Bup Ester
     short: EsG
+  AddEsth:
+    long: Penambah Bup Ester
   Exod:
     long: Pemansut
     short: P-sut
@@ -191,8 +192,7 @@ default:
   Phlm:
     long: Pilimon
     short: Plm
-  PrAzar:
-    long: Sembiang Asariah Enggau Lagu Orang Bujang Tiga Iku
+  SgThree:
     short: L3b
   Prov:
     long: Jaku-dalam

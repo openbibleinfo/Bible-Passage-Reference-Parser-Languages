@@ -1,10 +1,8 @@
 variables:
   first: &first
     - "1"
-    - Macaafa
   second: &second
     - "2"
-    - Macaafa
 books:
   - osis: Gen
     texts:
@@ -79,70 +77,55 @@ books:
   - osis:
       - osis: 1Sam
         before: *first
+      - osis: 2Sam
+        before: *second
     texts:
-      - Saamu'el Isa Duraa
       - Saamuʼeel
       - ሳሙኤል
   - osis: 1Sam
     texts:
+      - Macaafa Saamu'el Isa Duraa
       - 1Sam
       - 1Sm
       - 1ሳሙ
-  - osis:
-      - osis: 2Sam
-        before: *second
-    texts:
-      - Saamu'el Isa Lammaffaa
-      - Saamuʼeel
-      - ሳሙኤል
   - osis: 2Sam
     texts:
+      - Macaafa Saamu'el Isa Lammaffaa
       - 2Sam
       - 2Sm
       - 2ሳሙ
   - osis:
       - osis: 1Kgs
         before: *first
+      - osis: 2Kgs
+        before: *second
     texts:
-      - Moototaa Isa Duraa
       - Mootota
       - ሞቶተ
   - osis: 1Kgs
     texts:
+      - Macaafa Moototaa Isa Duraa
       - 1Mot
       - 1Mt
       - 1ሞቶ
-  - osis:
-      - osis: 2Kgs
-        before: *second
-    texts:
-      - Moototaa Isa Lammaffaa
-      - Mootota
-      - ሞቶተ
   - osis: 2Kgs
     texts:
+      - Macaafa Moototaa Isa Lammaffaa
       - 2Mot
       - 2Mt
       - 2ሞቶ
-  - osis:
-      - osis: 1Chr
-        before: *first
-    texts:
-      - Seenaa Baraa Isa Duraa
-      - Seenaa
-      - ሴና
   - osis: 1Chr
     texts:
+      - Macaafa Seenaa Baraa Isa Duraa
       - 1Sen
       - 1Sn
       - 1ሴና
-  - osis:
-      - osis: 2Chr
-        before: *second
+  - osis: 2Chr
     texts:
-      - Seenaa Baraa Isa Lammaffaa
-      - Seenaa
-      - ሴና
+      - Macaafa Seenaa Baraa Isa Lammaffaa
+      - 2Sen
+      - 2Sn
+      - 2ሴና
   - osis: Isa
     texts:
       - Macaafa Isaayaas Raajichaa
@@ -150,11 +133,14 @@ books:
       - እሳያስ
       - Isa
       - እሳ
-  - osis: 2Chr
+  - osis:
+      - osis: 1Chr
+        before: *first
+      - osis: 2Chr
+        before: *second
     texts:
-      - 2Sen
-      - 2Sn
-      - 2ሴና
+      - Seenaa
+      - ሴና
   - osis: Ezra
     texts:
       - Macaafa Izraa

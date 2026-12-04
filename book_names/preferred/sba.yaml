@@ -1,9 +1,9 @@
 default:
   1Chr:
-    long: 1 Sôrta Gḭka-Israɛlje
+    long: 1 Sôrta Gḭka-Israɛlje
     short: 1SgI
   1Cor:
-    long: 1 Njé gə́ Kɔrḭtə
+    long: 1 Njé gə́ Kɔrḭtə
     short: 1Kɔr
   1John:
     long: 1 Ja̰
@@ -24,10 +24,10 @@ default:
     long: 1 Timote
     short: 1Tim
   2Chr:
-    long: 2 Sôrta Gḭka Israɛlje
+    long: 2 Sôrta Gḭka Israɛlje
     short: 2SgI
   2Cor:
-    long: 2 Njé gə́ Kɔrḭtə
+    long: 2 Njé gə́ Kɔrḭtə
     short: 2Kɔr
   2John:
     long: 2 Ja̰
@@ -51,7 +51,7 @@ default:
     long: 3 Ja̰
     short: 3Ja̰
   Acts:
-    long: Néra Njékaḭkulaje
+    long: Néra Njékaḭkulaje
     short: Nnk
   Amos:
     long: Amɔs
@@ -75,7 +75,7 @@ default:
     long: Este
     short: Est
   Exod:
-    long: Teḛ-Raga
+    long: Teḛ-Raga
     short: Tr
   Ezek:
     long: Ejekel
@@ -87,7 +87,7 @@ default:
     long: Njé gə́ Galati
     short: Gal
   Gen:
-    long: Gḭ-Néje
+    long: Gḭ-Néje
     short: Gn
   Hab:
     long: Habakuk

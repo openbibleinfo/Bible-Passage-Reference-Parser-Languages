@@ -6,7 +6,7 @@ describe("Localized book Rev (san)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Rev (san)", () => {
 		expect(p.parse("prakaa\"sita.m 1:1").osis()).toEqual("Rev.1.1");
@@ -32,12 +32,41 @@ describe("Localized book Rev (san)", () => {
 		expect(p.parse("པྲཀཱཤིཏཾ 1:1").osis()).toEqual("Rev.1.1");
 		expect(p.parse("ပြကာၑိတံ 1:1").osis()).toEqual("Rev.1.1");
 	});
+	it("should report the position of the whole reference: Rev (san)", () => {
+		const samples = [
+			"prakaa\"sita.m 1:1",
+			"प्रकाशनाग्रन 1:1",
+			"ப்ரகாஸி²தம்ʼ 1:1",
+			"prakAshitaM 1:1",
+			"پْرَکاشِتَں 1:1",
+			"prakāśitaṁ 1:1",
+			"prakAzitaM 1:1",
+			"Revelation 1:1",
+			"ਪ੍ਰਕਾਸ਼ਿਤੰ 1:1",
+			"ප්‍රකාශිතං 1:1",
+			"प्रकाशितं 1:1",
+			"প্রকাশিতং 1:1",
+			"প্ৰকাশিতং 1:1",
+			"પ્રકાશિતં 1:1",
+			"ପ୍ରକାଶିତଂ 1:1",
+			"ప్రకాశితం 1:1",
+			"ಪ್ರಕಾಶಿತಂ 1:1",
+			"പ്രകാശിതം 1:1",
+			"ปฺรกาศิตํ 1:1",
+			"ប្រកាឝិតំ 1:1",
+			"པྲཀཱཤིཏཾ 1:1",
+			"ပြကာၑိတံ 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Matt (san)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Matt (san)", () => {
 		expect(p.parse("Matthew 1:1").osis()).toEqual("Matt.1.1");
@@ -47,6 +76,7 @@ describe("Localized book Matt (san)", () => {
 		expect(p.parse("மதி²​: 1:1").osis()).toEqual("Matt.1.1");
 		expect(p.parse("मत्ति 1:1").osis()).toEqual("Matt.1.1");
 		expect(p.parse("मत्ती 1:1").osis()).toEqual("Matt.1.1");
+		expect(p.parse("மதி²: 1:1").osis()).toEqual("Matt.1.1");
 		expect(p.parse("मथिः 1:1").osis()).toEqual("Matt.1.1");
 		expect(p.parse("মথিঃ 1:1").osis()).toEqual("Matt.1.1");
 		expect(p.parse("ਮਥਿਃ 1:1").osis()).toEqual("Matt.1.1");
@@ -61,12 +91,40 @@ describe("Localized book Matt (san)", () => {
 		expect(p.parse("မထိး 1:1").osis()).toEqual("Matt.1.1");
 		expect(p.parse("មថិះ 1:1").osis()).toEqual("Matt.1.1");
 	});
+	it("should report the position of the whole reference: Matt (san)", () => {
+		const samples = [
+			"Matthew 1:1",
+			"mathiH 1:1",
+			"mathiḥ 1:1",
+			"مَتھِح 1:1",
+			"மதி²​: 1:1",
+			"मत्ति 1:1",
+			"मत्ती 1:1",
+			"மதி²: 1:1",
+			"मथिः 1:1",
+			"মথিঃ 1:1",
+			"ਮਥਿਃ 1:1",
+			"મથિઃ 1:1",
+			"ମଥିଃ 1:1",
+			"మథిః 1:1",
+			"ಮಥಿಃ 1:1",
+			"മഥിഃ 1:1",
+			"මථිඃ 1:1",
+			"มถิ: 1:1",
+			"མཐིཿ 1:1",
+			"မထိး 1:1",
+			"មថិះ 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Mark (san)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Mark (san)", () => {
 		expect(p.parse("maarkaḥ 1:1").osis()).toEqual("Mark.1.1");
@@ -81,6 +139,7 @@ describe("Localized book Mark (san)", () => {
 		expect(p.parse("ਮਾਰ੍ਕਃ 1:1").osis()).toEqual("Mark.1.1");
 		expect(p.parse("માર્કઃ 1:1").osis()).toEqual("Mark.1.1");
 		expect(p.parse("ମାର୍କଃ 1:1").osis()).toEqual("Mark.1.1");
+		expect(p.parse("மார்க: 1:1").osis()).toEqual("Mark.1.1");
 		expect(p.parse("మార్కః 1:1").osis()).toEqual("Mark.1.1");
 		expect(p.parse("ಮಾರ್ಕಃ 1:1").osis()).toEqual("Mark.1.1");
 		expect(p.parse("මාර්කඃ 1:1").osis()).toEqual("Mark.1.1");
@@ -92,12 +151,42 @@ describe("Localized book Mark (san)", () => {
 		expect(p.parse("Mark 1:1").osis()).toEqual("Mark.1.1");
 		expect(p.parse("मर 1:1").osis()).toEqual("Mark.1.1");
 	});
+	it("should report the position of the whole reference: Mark (san)", () => {
+		const samples = [
+			"maarkaḥ 1:1",
+			"مارْکَح 1:1",
+			"மார்க​: 1:1",
+			"mArkaH 1:1",
+			"mārkaḥ 1:1",
+			"मारकुस 1:1",
+			"मार्कः 1:1",
+			"মার্কঃ 1:1",
+			"মাৰ্কঃ 1:1",
+			"ਮਾਰ੍ਕਃ 1:1",
+			"માર્કઃ 1:1",
+			"ମାର୍କଃ 1:1",
+			"மார்க: 1:1",
+			"మార్కః 1:1",
+			"ಮಾರ್ಕಃ 1:1",
+			"මාර්කඃ 1:1",
+			"มารฺก: 1:1",
+			"မာရ္ကး 1:1",
+			"മാർകഃ 1:1",
+			"མཱརྐཿ 1:1",
+			"មាក៌ះ 1:1",
+			"Mark 1:1",
+			"मर 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Luke (san)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Luke (san)", () => {
 		expect(p.parse("luukaḥ 1:1").osis()).toEqual("Luke.1.1");
@@ -113,6 +202,7 @@ describe("Localized book Luke (san)", () => {
 		expect(p.parse("ਲੂਕਃ 1:1").osis()).toEqual("Luke.1.1");
 		expect(p.parse("લૂકઃ 1:1").osis()).toEqual("Luke.1.1");
 		expect(p.parse("ଲୂକଃ 1:1").osis()).toEqual("Luke.1.1");
+		expect(p.parse("லூக: 1:1").osis()).toEqual("Luke.1.1");
 		expect(p.parse("లూకః 1:1").osis()).toEqual("Luke.1.1");
 		expect(p.parse("ಲೂಕಃ 1:1").osis()).toEqual("Luke.1.1");
 		expect(p.parse("ലൂകഃ 1:1").osis()).toEqual("Luke.1.1");
@@ -121,12 +211,40 @@ describe("Localized book Luke (san)", () => {
 		expect(p.parse("လူကး 1:1").osis()).toEqual("Luke.1.1");
 		expect(p.parse("លូកះ 1:1").osis()).toEqual("Luke.1.1");
 	});
+	it("should report the position of the whole reference: Luke (san)", () => {
+		const samples = [
+			"luukaḥ 1:1",
+			"لُوکَح 1:1",
+			"lUkaH 1:1",
+			"lūkaḥ 1:1",
+			"லூக​: 1:1",
+			"ལཱུཀཿ 1:1",
+			"Luke 1:1",
+			"लूकः 1:1",
+			"लूका 1:1",
+			"লূকঃ 1:1",
+			"ਲੂਕਃ 1:1",
+			"લૂકઃ 1:1",
+			"ଲୂକଃ 1:1",
+			"லூக: 1:1",
+			"లూకః 1:1",
+			"ಲೂಕಃ 1:1",
+			"ലൂകഃ 1:1",
+			"ලූකඃ 1:1",
+			"ลูก: 1:1",
+			"လူကး 1:1",
+			"លូកះ 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book 3John (san)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: 3John (san)", () => {
 		expect(p.parse("3 yOhanaH 1:1").osis()).toEqual("3John.1.1");
@@ -140,6 +258,7 @@ describe("Localized book 3John (san)", () => {
 		expect(p.parse("੩ ਯੋਹਨਃ 1:1").osis()).toEqual("3John.1.1");
 		expect(p.parse("૩ યોહનઃ 1:1").osis()).toEqual("3John.1.1");
 		expect(p.parse("୩ ଯୋହନଃ 1:1").osis()).toEqual("3John.1.1");
+		expect(p.parse("3 யோஹந: 1:1").osis()).toEqual("3John.1.1");
 		expect(p.parse("3 యోహనః 1:1").osis()).toEqual("3John.1.1");
 		expect(p.parse("೩ ಯೋಹನಃ 1:1").osis()).toEqual("3John.1.1");
 		expect(p.parse("3 യോഹനഃ 1:1").osis()).toEqual("3John.1.1");
@@ -150,12 +269,40 @@ describe("Localized book 3John (san)", () => {
 		expect(p.parse("3 John 1:1").osis()).toEqual("3John.1.1");
 		expect(p.parse("3 योहन 1:1").osis()).toEqual("3John.1.1");
 	});
+	it("should report the position of the whole reference: 3John (san)", () => {
+		const samples = [
+			"3 yOhanaH 1:1",
+			"3 yohanaḥ 1:1",
+			"3 yōhanaḥ 1:1",
+			"۳ یوہَنَح 1:1",
+			"3 யோஹந​: 1:1",
+			"၃ ယောဟနး 1:1",
+			"३ योहनः 1:1",
+			"৩ যোহনঃ 1:1",
+			"੩ ਯੋਹਨਃ 1:1",
+			"૩ યોહનઃ 1:1",
+			"୩ ଯୋହନଃ 1:1",
+			"3 யோஹந: 1:1",
+			"3 యోహనః 1:1",
+			"೩ ಯೋಹನಃ 1:1",
+			"3 യോഹനഃ 1:1",
+			"3 යෝහනඃ 1:1",
+			"๓ โยหน: 1:1",
+			"༣ ཡོཧནཿ 1:1",
+			"៣ យោហនះ 1:1",
+			"3 John 1:1",
+			"3 योहन 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book 1John (san)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: 1John (san)", () => {
 		expect(p.parse("1 yOhanaH 1:1").osis()).toEqual("1John.1.1");
@@ -169,6 +316,7 @@ describe("Localized book 1John (san)", () => {
 		expect(p.parse("1 ਯੋਹਨਃ 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("1 યોહનઃ 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("1 ଯୋହନଃ 1:1").osis()).toEqual("1John.1.1");
+		expect(p.parse("1 யோஹந: 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("1 యోహనః 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("1 ಯೋಹನಃ 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("1 യോഹനഃ 1:1").osis()).toEqual("1John.1.1");
@@ -189,6 +337,7 @@ describe("Localized book 1John (san)", () => {
 		expect(p.parse("1. ਯੋਹਨਃ 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("1. યોહનઃ 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("1. ଯୋହନଃ 1:1").osis()).toEqual("1John.1.1");
+		expect(p.parse("1. யோஹந: 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("1. యోహనః 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("1. ಯೋಹನಃ 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("1. യോഹനഃ 1:1").osis()).toEqual("1John.1.1");
@@ -209,6 +358,7 @@ describe("Localized book 1John (san)", () => {
 		expect(p.parse("۱ ਯੋਹਨਃ 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("۱ યોહનઃ 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("۱ ଯୋହନଃ 1:1").osis()).toEqual("1John.1.1");
+		expect(p.parse("۱ யோஹந: 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("۱ యోహనః 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("۱ ಯೋಹನಃ 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("۱ യോഹനഃ 1:1").osis()).toEqual("1John.1.1");
@@ -229,6 +379,7 @@ describe("Localized book 1John (san)", () => {
 		expect(p.parse("۱. ਯੋਹਨਃ 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("۱. યોહનઃ 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("۱. ଯୋହନଃ 1:1").osis()).toEqual("1John.1.1");
+		expect(p.parse("۱. யோஹந: 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("۱. యోహనః 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("۱. ಯೋಹನಃ 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("۱. യോഹനഃ 1:1").osis()).toEqual("1John.1.1");
@@ -249,6 +400,7 @@ describe("Localized book 1John (san)", () => {
 		expect(p.parse("१ ਯੋਹਨਃ 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("१ યોહનઃ 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("१ ଯୋହନଃ 1:1").osis()).toEqual("1John.1.1");
+		expect(p.parse("१ யோஹந: 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("१ యోహనః 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("१ ಯೋಹನಃ 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("१ യോഹനഃ 1:1").osis()).toEqual("1John.1.1");
@@ -269,6 +421,7 @@ describe("Localized book 1John (san)", () => {
 		expect(p.parse("१. ਯੋਹਨਃ 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("१. યોહનઃ 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("१. ଯୋହନଃ 1:1").osis()).toEqual("1John.1.1");
+		expect(p.parse("१. யோஹந: 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("१. యోహనః 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("१. ಯೋಹನಃ 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("१. യോഹനഃ 1:1").osis()).toEqual("1John.1.1");
@@ -289,6 +442,7 @@ describe("Localized book 1John (san)", () => {
 		expect(p.parse("১ ਯੋਹਨਃ 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("১ યોહનઃ 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("১ ଯୋହନଃ 1:1").osis()).toEqual("1John.1.1");
+		expect(p.parse("১ யோஹந: 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("১ యోహనః 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("১ ಯೋಹನಃ 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("১ യോഹനഃ 1:1").osis()).toEqual("1John.1.1");
@@ -309,6 +463,7 @@ describe("Localized book 1John (san)", () => {
 		expect(p.parse("১. ਯੋਹਨਃ 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("১. યોહનઃ 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("১. ଯୋହନଃ 1:1").osis()).toEqual("1John.1.1");
+		expect(p.parse("১. யோஹந: 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("১. యోహనః 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("১. ಯೋಹನಃ 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("১. യോഹനഃ 1:1").osis()).toEqual("1John.1.1");
@@ -329,6 +484,7 @@ describe("Localized book 1John (san)", () => {
 		expect(p.parse("੧ ਯੋਹਨਃ 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("੧ યોહનઃ 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("੧ ଯୋହନଃ 1:1").osis()).toEqual("1John.1.1");
+		expect(p.parse("੧ யோஹந: 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("੧ యోహనః 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("੧ ಯೋಹನಃ 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("੧ യോഹനഃ 1:1").osis()).toEqual("1John.1.1");
@@ -349,6 +505,7 @@ describe("Localized book 1John (san)", () => {
 		expect(p.parse("੧. ਯੋਹਨਃ 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("੧. યોહનઃ 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("੧. ଯୋହନଃ 1:1").osis()).toEqual("1John.1.1");
+		expect(p.parse("੧. யோஹந: 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("੧. యోహనః 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("੧. ಯೋಹನಃ 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("੧. യോഹനഃ 1:1").osis()).toEqual("1John.1.1");
@@ -369,6 +526,7 @@ describe("Localized book 1John (san)", () => {
 		expect(p.parse("૧ ਯੋਹਨਃ 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("૧ યોહનઃ 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("૧ ଯୋହନଃ 1:1").osis()).toEqual("1John.1.1");
+		expect(p.parse("૧ யோஹந: 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("૧ యోహనః 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("૧ ಯೋಹನಃ 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("૧ യോഹനഃ 1:1").osis()).toEqual("1John.1.1");
@@ -389,6 +547,7 @@ describe("Localized book 1John (san)", () => {
 		expect(p.parse("૧. ਯੋਹਨਃ 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("૧. યોહનઃ 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("૧. ଯୋହନଃ 1:1").osis()).toEqual("1John.1.1");
+		expect(p.parse("૧. யோஹந: 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("૧. యోహనః 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("૧. ಯೋಹನಃ 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("૧. യോഹനഃ 1:1").osis()).toEqual("1John.1.1");
@@ -409,6 +568,7 @@ describe("Localized book 1John (san)", () => {
 		expect(p.parse("୧ ਯੋਹਨਃ 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("୧ યોહનઃ 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("୧ ଯୋହନଃ 1:1").osis()).toEqual("1John.1.1");
+		expect(p.parse("୧ யோஹந: 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("୧ యోహనః 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("୧ ಯೋಹನಃ 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("୧ യോഹനഃ 1:1").osis()).toEqual("1John.1.1");
@@ -429,6 +589,7 @@ describe("Localized book 1John (san)", () => {
 		expect(p.parse("୧. ਯੋਹਨਃ 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("୧. યોહનઃ 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("୧. ଯୋହନଃ 1:1").osis()).toEqual("1John.1.1");
+		expect(p.parse("୧. யோஹந: 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("୧. యోహనః 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("୧. ಯೋಹನಃ 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("୧. യോഹനഃ 1:1").osis()).toEqual("1John.1.1");
@@ -449,6 +610,7 @@ describe("Localized book 1John (san)", () => {
 		expect(p.parse("೧ ਯੋਹਨਃ 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("೧ યોહનઃ 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("೧ ଯୋହନଃ 1:1").osis()).toEqual("1John.1.1");
+		expect(p.parse("೧ யோஹந: 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("೧ యోహనః 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("೧ ಯೋಹನಃ 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("೧ യോഹനഃ 1:1").osis()).toEqual("1John.1.1");
@@ -469,6 +631,7 @@ describe("Localized book 1John (san)", () => {
 		expect(p.parse("೧. ਯੋਹਨਃ 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("೧. યોહનઃ 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("೧. ଯୋହନଃ 1:1").osis()).toEqual("1John.1.1");
+		expect(p.parse("೧. யோஹந: 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("೧. యోహనః 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("೧. ಯೋಹನಃ 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("೧. യോഹനഃ 1:1").osis()).toEqual("1John.1.1");
@@ -489,6 +652,7 @@ describe("Localized book 1John (san)", () => {
 		expect(p.parse("๑ ਯੋਹਨਃ 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("๑ યોહનઃ 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("๑ ଯୋହନଃ 1:1").osis()).toEqual("1John.1.1");
+		expect(p.parse("๑ யோஹந: 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("๑ యోహనః 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("๑ ಯೋಹನಃ 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("๑ യോഹനഃ 1:1").osis()).toEqual("1John.1.1");
@@ -509,6 +673,7 @@ describe("Localized book 1John (san)", () => {
 		expect(p.parse("๑. ਯੋਹਨਃ 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("๑. યોહનઃ 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("๑. ଯୋହନଃ 1:1").osis()).toEqual("1John.1.1");
+		expect(p.parse("๑. யோஹந: 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("๑. యోహనః 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("๑. ಯೋಹನಃ 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("๑. യോഹനഃ 1:1").osis()).toEqual("1John.1.1");
@@ -529,6 +694,7 @@ describe("Localized book 1John (san)", () => {
 		expect(p.parse("༡ ਯੋਹਨਃ 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("༡ યોહનઃ 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("༡ ଯୋହନଃ 1:1").osis()).toEqual("1John.1.1");
+		expect(p.parse("༡ யோஹந: 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("༡ యోహనః 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("༡ ಯೋಹನಃ 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("༡ യോഹനഃ 1:1").osis()).toEqual("1John.1.1");
@@ -549,6 +715,7 @@ describe("Localized book 1John (san)", () => {
 		expect(p.parse("༡. ਯੋਹਨਃ 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("༡. યોહનઃ 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("༡. ଯୋହନଃ 1:1").osis()).toEqual("1John.1.1");
+		expect(p.parse("༡. யோஹந: 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("༡. యోహనః 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("༡. ಯೋಹನಃ 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("༡. യോഹനഃ 1:1").osis()).toEqual("1John.1.1");
@@ -569,6 +736,7 @@ describe("Localized book 1John (san)", () => {
 		expect(p.parse("၁ ਯੋਹਨਃ 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("၁ યોહનઃ 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("၁ ଯୋହନଃ 1:1").osis()).toEqual("1John.1.1");
+		expect(p.parse("၁ யோஹந: 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("၁ యోహనః 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("၁ ಯೋಹನಃ 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("၁ യോഹനഃ 1:1").osis()).toEqual("1John.1.1");
@@ -589,6 +757,7 @@ describe("Localized book 1John (san)", () => {
 		expect(p.parse("၁. ਯੋਹਨਃ 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("၁. યોહનઃ 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("၁. ଯୋହନଃ 1:1").osis()).toEqual("1John.1.1");
+		expect(p.parse("၁. யோஹந: 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("၁. యోహనః 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("၁. ಯೋಹನಃ 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("၁. യോഹനഃ 1:1").osis()).toEqual("1John.1.1");
@@ -609,6 +778,7 @@ describe("Localized book 1John (san)", () => {
 		expect(p.parse("១ ਯੋਹਨਃ 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("១ યોહનઃ 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("១ ଯୋହନଃ 1:1").osis()).toEqual("1John.1.1");
+		expect(p.parse("១ யோஹந: 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("១ యోహనః 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("១ ಯೋಹನಃ 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("១ യോഹനഃ 1:1").osis()).toEqual("1John.1.1");
@@ -629,6 +799,7 @@ describe("Localized book 1John (san)", () => {
 		expect(p.parse("១. ਯੋਹਨਃ 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("១. યોહનઃ 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("១. ଯୋହନଃ 1:1").osis()).toEqual("1John.1.1");
+		expect(p.parse("១. யோஹந: 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("១. యోహనః 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("១. ಯೋಹನಃ 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("១. യോഹനഃ 1:1").osis()).toEqual("1John.1.1");
@@ -639,12 +810,523 @@ describe("Localized book 1John (san)", () => {
 		expect(p.parse("១. John 1:1").osis()).toEqual("1John.1.1");
 		expect(p.parse("១. योहन 1:1").osis()).toEqual("1John.1.1");
 	});
+	it("should report the position of the whole reference: 1John (san)", () => {
+		const samples = [
+			"1 yOhanaH 1:1",
+			"1 yohanaḥ 1:1",
+			"1 yōhanaḥ 1:1",
+			"1 یوہَنَح 1:1",
+			"1 யோஹந​: 1:1",
+			"1 ယောဟနး 1:1",
+			"1 योहनः 1:1",
+			"1 যোহনঃ 1:1",
+			"1 ਯੋਹਨਃ 1:1",
+			"1 યોહનઃ 1:1",
+			"1 ଯୋହନଃ 1:1",
+			"1 யோஹந: 1:1",
+			"1 యోహనః 1:1",
+			"1 ಯೋಹನಃ 1:1",
+			"1 യോഹനഃ 1:1",
+			"1 යෝහනඃ 1:1",
+			"1 โยหน: 1:1",
+			"1 ཡོཧནཿ 1:1",
+			"1 យោហនះ 1:1",
+			"1 John 1:1",
+			"1 योहन 1:1",
+			"1. yOhanaH 1:1",
+			"1. yohanaḥ 1:1",
+			"1. yōhanaḥ 1:1",
+			"1. یوہَنَح 1:1",
+			"1. யோஹந​: 1:1",
+			"1. ယောဟနး 1:1",
+			"1. योहनः 1:1",
+			"1. যোহনঃ 1:1",
+			"1. ਯੋਹਨਃ 1:1",
+			"1. યોહનઃ 1:1",
+			"1. ଯୋହନଃ 1:1",
+			"1. யோஹந: 1:1",
+			"1. యోహనః 1:1",
+			"1. ಯೋಹನಃ 1:1",
+			"1. യോഹനഃ 1:1",
+			"1. යෝහනඃ 1:1",
+			"1. โยหน: 1:1",
+			"1. ཡོཧནཿ 1:1",
+			"1. យោហនះ 1:1",
+			"1. John 1:1",
+			"1. योहन 1:1",
+			"۱ yOhanaH 1:1",
+			"۱ yohanaḥ 1:1",
+			"۱ yōhanaḥ 1:1",
+			"۱ یوہَنَح 1:1",
+			"۱ யோஹந​: 1:1",
+			"۱ ယောဟနး 1:1",
+			"۱ योहनः 1:1",
+			"۱ যোহনঃ 1:1",
+			"۱ ਯੋਹਨਃ 1:1",
+			"۱ યોહનઃ 1:1",
+			"۱ ଯୋହନଃ 1:1",
+			"۱ யோஹந: 1:1",
+			"۱ యోహనః 1:1",
+			"۱ ಯೋಹನಃ 1:1",
+			"۱ യോഹനഃ 1:1",
+			"۱ යෝහනඃ 1:1",
+			"۱ โยหน: 1:1",
+			"۱ ཡོཧནཿ 1:1",
+			"۱ យោហនះ 1:1",
+			"۱ John 1:1",
+			"۱ योहन 1:1",
+			"۱. yOhanaH 1:1",
+			"۱. yohanaḥ 1:1",
+			"۱. yōhanaḥ 1:1",
+			"۱. یوہَنَح 1:1",
+			"۱. யோஹந​: 1:1",
+			"۱. ယောဟနး 1:1",
+			"۱. योहनः 1:1",
+			"۱. যোহনঃ 1:1",
+			"۱. ਯੋਹਨਃ 1:1",
+			"۱. યોહનઃ 1:1",
+			"۱. ଯୋହନଃ 1:1",
+			"۱. யோஹந: 1:1",
+			"۱. యోహనః 1:1",
+			"۱. ಯೋಹನಃ 1:1",
+			"۱. യോഹനഃ 1:1",
+			"۱. යෝහනඃ 1:1",
+			"۱. โยหน: 1:1",
+			"۱. ཡོཧནཿ 1:1",
+			"۱. យោហនះ 1:1",
+			"۱. John 1:1",
+			"۱. योहन 1:1",
+			"१ yOhanaH 1:1",
+			"१ yohanaḥ 1:1",
+			"१ yōhanaḥ 1:1",
+			"१ یوہَنَح 1:1",
+			"१ யோஹந​: 1:1",
+			"१ ယောဟနး 1:1",
+			"१ योहनः 1:1",
+			"१ যোহনঃ 1:1",
+			"१ ਯੋਹਨਃ 1:1",
+			"१ યોહનઃ 1:1",
+			"१ ଯୋହନଃ 1:1",
+			"१ யோஹந: 1:1",
+			"१ యోహనః 1:1",
+			"१ ಯೋಹನಃ 1:1",
+			"१ യോഹനഃ 1:1",
+			"१ යෝහනඃ 1:1",
+			"१ โยหน: 1:1",
+			"१ ཡོཧནཿ 1:1",
+			"१ យោហនះ 1:1",
+			"१ John 1:1",
+			"१ योहन 1:1",
+			"१. yOhanaH 1:1",
+			"१. yohanaḥ 1:1",
+			"१. yōhanaḥ 1:1",
+			"१. یوہَنَح 1:1",
+			"१. யோஹந​: 1:1",
+			"१. ယောဟနး 1:1",
+			"१. योहनः 1:1",
+			"१. যোহনঃ 1:1",
+			"१. ਯੋਹਨਃ 1:1",
+			"१. યોહનઃ 1:1",
+			"१. ଯୋହନଃ 1:1",
+			"१. யோஹந: 1:1",
+			"१. యోహనః 1:1",
+			"१. ಯೋಹನಃ 1:1",
+			"१. യോഹനഃ 1:1",
+			"१. යෝහනඃ 1:1",
+			"१. โยหน: 1:1",
+			"१. ཡོཧནཿ 1:1",
+			"१. យោហនះ 1:1",
+			"१. John 1:1",
+			"१. योहन 1:1",
+			"১ yOhanaH 1:1",
+			"১ yohanaḥ 1:1",
+			"১ yōhanaḥ 1:1",
+			"১ یوہَنَح 1:1",
+			"১ யோஹந​: 1:1",
+			"১ ယောဟနး 1:1",
+			"১ योहनः 1:1",
+			"১ যোহনঃ 1:1",
+			"১ ਯੋਹਨਃ 1:1",
+			"১ યોહનઃ 1:1",
+			"১ ଯୋହନଃ 1:1",
+			"১ யோஹந: 1:1",
+			"১ యోహనః 1:1",
+			"১ ಯೋಹನಃ 1:1",
+			"১ യോഹനഃ 1:1",
+			"১ යෝහනඃ 1:1",
+			"১ โยหน: 1:1",
+			"১ ཡོཧནཿ 1:1",
+			"১ យោហនះ 1:1",
+			"১ John 1:1",
+			"১ योहन 1:1",
+			"১. yOhanaH 1:1",
+			"১. yohanaḥ 1:1",
+			"১. yōhanaḥ 1:1",
+			"১. یوہَنَح 1:1",
+			"১. யோஹந​: 1:1",
+			"১. ယောဟနး 1:1",
+			"১. योहनः 1:1",
+			"১. যোহনঃ 1:1",
+			"১. ਯੋਹਨਃ 1:1",
+			"১. યોહનઃ 1:1",
+			"১. ଯୋହନଃ 1:1",
+			"১. யோஹந: 1:1",
+			"১. యోహనః 1:1",
+			"১. ಯೋಹನಃ 1:1",
+			"১. യോഹനഃ 1:1",
+			"১. යෝහනඃ 1:1",
+			"১. โยหน: 1:1",
+			"১. ཡོཧནཿ 1:1",
+			"১. យោហនះ 1:1",
+			"১. John 1:1",
+			"১. योहन 1:1",
+			"੧ yOhanaH 1:1",
+			"੧ yohanaḥ 1:1",
+			"੧ yōhanaḥ 1:1",
+			"੧ یوہَنَح 1:1",
+			"੧ யோஹந​: 1:1",
+			"੧ ယောဟနး 1:1",
+			"੧ योहनः 1:1",
+			"੧ যোহনঃ 1:1",
+			"੧ ਯੋਹਨਃ 1:1",
+			"੧ યોહનઃ 1:1",
+			"੧ ଯୋହନଃ 1:1",
+			"੧ யோஹந: 1:1",
+			"੧ యోహనః 1:1",
+			"੧ ಯೋಹನಃ 1:1",
+			"੧ യോഹനഃ 1:1",
+			"੧ යෝහනඃ 1:1",
+			"੧ โยหน: 1:1",
+			"੧ ཡོཧནཿ 1:1",
+			"੧ យោហនះ 1:1",
+			"੧ John 1:1",
+			"੧ योहन 1:1",
+			"੧. yOhanaH 1:1",
+			"੧. yohanaḥ 1:1",
+			"੧. yōhanaḥ 1:1",
+			"੧. یوہَنَح 1:1",
+			"੧. யோஹந​: 1:1",
+			"੧. ယောဟနး 1:1",
+			"੧. योहनः 1:1",
+			"੧. যোহনঃ 1:1",
+			"੧. ਯੋਹਨਃ 1:1",
+			"੧. યોહનઃ 1:1",
+			"੧. ଯୋହନଃ 1:1",
+			"੧. யோஹந: 1:1",
+			"੧. యోహనః 1:1",
+			"੧. ಯೋಹನಃ 1:1",
+			"੧. യോഹനഃ 1:1",
+			"੧. යෝහනඃ 1:1",
+			"੧. โยหน: 1:1",
+			"੧. ཡོཧནཿ 1:1",
+			"੧. យោហនះ 1:1",
+			"੧. John 1:1",
+			"੧. योहन 1:1",
+			"૧ yOhanaH 1:1",
+			"૧ yohanaḥ 1:1",
+			"૧ yōhanaḥ 1:1",
+			"૧ یوہَنَح 1:1",
+			"૧ யோஹந​: 1:1",
+			"૧ ယောဟနး 1:1",
+			"૧ योहनः 1:1",
+			"૧ যোহনঃ 1:1",
+			"૧ ਯੋਹਨਃ 1:1",
+			"૧ યોહનઃ 1:1",
+			"૧ ଯୋହନଃ 1:1",
+			"૧ யோஹந: 1:1",
+			"૧ యోహనః 1:1",
+			"૧ ಯೋಹನಃ 1:1",
+			"૧ യോഹനഃ 1:1",
+			"૧ යෝහනඃ 1:1",
+			"૧ โยหน: 1:1",
+			"૧ ཡོཧནཿ 1:1",
+			"૧ យោហនះ 1:1",
+			"૧ John 1:1",
+			"૧ योहन 1:1",
+			"૧. yOhanaH 1:1",
+			"૧. yohanaḥ 1:1",
+			"૧. yōhanaḥ 1:1",
+			"૧. یوہَنَح 1:1",
+			"૧. யோஹந​: 1:1",
+			"૧. ယောဟနး 1:1",
+			"૧. योहनः 1:1",
+			"૧. যোহনঃ 1:1",
+			"૧. ਯੋਹਨਃ 1:1",
+			"૧. યોહનઃ 1:1",
+			"૧. ଯୋହନଃ 1:1",
+			"૧. யோஹந: 1:1",
+			"૧. యోహనః 1:1",
+			"૧. ಯೋಹನಃ 1:1",
+			"૧. യോഹനഃ 1:1",
+			"૧. යෝහනඃ 1:1",
+			"૧. โยหน: 1:1",
+			"૧. ཡོཧནཿ 1:1",
+			"૧. យោហនះ 1:1",
+			"૧. John 1:1",
+			"૧. योहन 1:1",
+			"୧ yOhanaH 1:1",
+			"୧ yohanaḥ 1:1",
+			"୧ yōhanaḥ 1:1",
+			"୧ یوہَنَح 1:1",
+			"୧ யோஹந​: 1:1",
+			"୧ ယောဟနး 1:1",
+			"୧ योहनः 1:1",
+			"୧ যোহনঃ 1:1",
+			"୧ ਯੋਹਨਃ 1:1",
+			"୧ યોહનઃ 1:1",
+			"୧ ଯୋହନଃ 1:1",
+			"୧ யோஹந: 1:1",
+			"୧ యోహనః 1:1",
+			"୧ ಯೋಹನಃ 1:1",
+			"୧ യോഹനഃ 1:1",
+			"୧ යෝහනඃ 1:1",
+			"୧ โยหน: 1:1",
+			"୧ ཡོཧནཿ 1:1",
+			"୧ យោហនះ 1:1",
+			"୧ John 1:1",
+			"୧ योहन 1:1",
+			"୧. yOhanaH 1:1",
+			"୧. yohanaḥ 1:1",
+			"୧. yōhanaḥ 1:1",
+			"୧. یوہَنَح 1:1",
+			"୧. யோஹந​: 1:1",
+			"୧. ယောဟနး 1:1",
+			"୧. योहनः 1:1",
+			"୧. যোহনঃ 1:1",
+			"୧. ਯੋਹਨਃ 1:1",
+			"୧. યોહનઃ 1:1",
+			"୧. ଯୋହନଃ 1:1",
+			"୧. யோஹந: 1:1",
+			"୧. యోహనః 1:1",
+			"୧. ಯೋಹನಃ 1:1",
+			"୧. യോഹനഃ 1:1",
+			"୧. යෝහනඃ 1:1",
+			"୧. โยหน: 1:1",
+			"୧. ཡོཧནཿ 1:1",
+			"୧. យោហនះ 1:1",
+			"୧. John 1:1",
+			"୧. योहन 1:1",
+			"೧ yOhanaH 1:1",
+			"೧ yohanaḥ 1:1",
+			"೧ yōhanaḥ 1:1",
+			"೧ یوہَنَح 1:1",
+			"೧ யோஹந​: 1:1",
+			"೧ ယောဟနး 1:1",
+			"೧ योहनः 1:1",
+			"೧ যোহনঃ 1:1",
+			"೧ ਯੋਹਨਃ 1:1",
+			"೧ યોહનઃ 1:1",
+			"೧ ଯୋହନଃ 1:1",
+			"೧ யோஹந: 1:1",
+			"೧ యోహనః 1:1",
+			"೧ ಯೋಹನಃ 1:1",
+			"೧ യോഹനഃ 1:1",
+			"೧ යෝහනඃ 1:1",
+			"೧ โยหน: 1:1",
+			"೧ ཡོཧནཿ 1:1",
+			"೧ យោហនះ 1:1",
+			"೧ John 1:1",
+			"೧ योहन 1:1",
+			"೧. yOhanaH 1:1",
+			"೧. yohanaḥ 1:1",
+			"೧. yōhanaḥ 1:1",
+			"೧. یوہَنَح 1:1",
+			"೧. யோஹந​: 1:1",
+			"೧. ယောဟနး 1:1",
+			"೧. योहनः 1:1",
+			"೧. যোহনঃ 1:1",
+			"೧. ਯੋਹਨਃ 1:1",
+			"೧. યોહનઃ 1:1",
+			"೧. ଯୋହନଃ 1:1",
+			"೧. யோஹந: 1:1",
+			"೧. యోహనః 1:1",
+			"೧. ಯೋಹನಃ 1:1",
+			"೧. യോഹനഃ 1:1",
+			"೧. යෝහනඃ 1:1",
+			"೧. โยหน: 1:1",
+			"೧. ཡོཧནཿ 1:1",
+			"೧. យោហនះ 1:1",
+			"೧. John 1:1",
+			"೧. योहन 1:1",
+			"๑ yOhanaH 1:1",
+			"๑ yohanaḥ 1:1",
+			"๑ yōhanaḥ 1:1",
+			"๑ یوہَنَح 1:1",
+			"๑ யோஹந​: 1:1",
+			"๑ ယောဟနး 1:1",
+			"๑ योहनः 1:1",
+			"๑ যোহনঃ 1:1",
+			"๑ ਯੋਹਨਃ 1:1",
+			"๑ યોહનઃ 1:1",
+			"๑ ଯୋହନଃ 1:1",
+			"๑ யோஹந: 1:1",
+			"๑ యోహనః 1:1",
+			"๑ ಯೋಹನಃ 1:1",
+			"๑ യോഹനഃ 1:1",
+			"๑ යෝහනඃ 1:1",
+			"๑ โยหน: 1:1",
+			"๑ ཡོཧནཿ 1:1",
+			"๑ យោហនះ 1:1",
+			"๑ John 1:1",
+			"๑ योहन 1:1",
+			"๑. yOhanaH 1:1",
+			"๑. yohanaḥ 1:1",
+			"๑. yōhanaḥ 1:1",
+			"๑. یوہَنَح 1:1",
+			"๑. யோஹந​: 1:1",
+			"๑. ယောဟနး 1:1",
+			"๑. योहनः 1:1",
+			"๑. যোহনঃ 1:1",
+			"๑. ਯੋਹਨਃ 1:1",
+			"๑. યોહનઃ 1:1",
+			"๑. ଯୋହନଃ 1:1",
+			"๑. யோஹந: 1:1",
+			"๑. యోహనః 1:1",
+			"๑. ಯೋಹನಃ 1:1",
+			"๑. യോഹനഃ 1:1",
+			"๑. යෝහනඃ 1:1",
+			"๑. โยหน: 1:1",
+			"๑. ཡོཧནཿ 1:1",
+			"๑. យោហនះ 1:1",
+			"๑. John 1:1",
+			"๑. योहन 1:1",
+			"༡ yOhanaH 1:1",
+			"༡ yohanaḥ 1:1",
+			"༡ yōhanaḥ 1:1",
+			"༡ یوہَنَح 1:1",
+			"༡ யோஹந​: 1:1",
+			"༡ ယောဟနး 1:1",
+			"༡ योहनः 1:1",
+			"༡ যোহনঃ 1:1",
+			"༡ ਯੋਹਨਃ 1:1",
+			"༡ યોહનઃ 1:1",
+			"༡ ଯୋହନଃ 1:1",
+			"༡ யோஹந: 1:1",
+			"༡ యోహనః 1:1",
+			"༡ ಯೋಹನಃ 1:1",
+			"༡ യോഹനഃ 1:1",
+			"༡ යෝහනඃ 1:1",
+			"༡ โยหน: 1:1",
+			"༡ ཡོཧནཿ 1:1",
+			"༡ យោហនះ 1:1",
+			"༡ John 1:1",
+			"༡ योहन 1:1",
+			"༡. yOhanaH 1:1",
+			"༡. yohanaḥ 1:1",
+			"༡. yōhanaḥ 1:1",
+			"༡. یوہَنَح 1:1",
+			"༡. யோஹந​: 1:1",
+			"༡. ယောဟနး 1:1",
+			"༡. योहनः 1:1",
+			"༡. যোহনঃ 1:1",
+			"༡. ਯੋਹਨਃ 1:1",
+			"༡. યોહનઃ 1:1",
+			"༡. ଯୋହନଃ 1:1",
+			"༡. யோஹந: 1:1",
+			"༡. యోహనః 1:1",
+			"༡. ಯೋಹನಃ 1:1",
+			"༡. യോഹനഃ 1:1",
+			"༡. යෝහනඃ 1:1",
+			"༡. โยหน: 1:1",
+			"༡. ཡོཧནཿ 1:1",
+			"༡. យោហនះ 1:1",
+			"༡. John 1:1",
+			"༡. योहन 1:1",
+			"၁ yOhanaH 1:1",
+			"၁ yohanaḥ 1:1",
+			"၁ yōhanaḥ 1:1",
+			"၁ یوہَنَح 1:1",
+			"၁ யோஹந​: 1:1",
+			"၁ ယောဟနး 1:1",
+			"၁ योहनः 1:1",
+			"၁ যোহনঃ 1:1",
+			"၁ ਯੋਹਨਃ 1:1",
+			"၁ યોહનઃ 1:1",
+			"၁ ଯୋହନଃ 1:1",
+			"၁ யோஹந: 1:1",
+			"၁ యోహనః 1:1",
+			"၁ ಯೋಹನಃ 1:1",
+			"၁ യോഹനഃ 1:1",
+			"၁ යෝහනඃ 1:1",
+			"၁ โยหน: 1:1",
+			"၁ ཡོཧནཿ 1:1",
+			"၁ យោហនះ 1:1",
+			"၁ John 1:1",
+			"၁ योहन 1:1",
+			"၁. yOhanaH 1:1",
+			"၁. yohanaḥ 1:1",
+			"၁. yōhanaḥ 1:1",
+			"၁. یوہَنَح 1:1",
+			"၁. யோஹந​: 1:1",
+			"၁. ယောဟနး 1:1",
+			"၁. योहनः 1:1",
+			"၁. যোহনঃ 1:1",
+			"၁. ਯੋਹਨਃ 1:1",
+			"၁. યોહનઃ 1:1",
+			"၁. ଯୋହନଃ 1:1",
+			"၁. யோஹந: 1:1",
+			"၁. యోహనః 1:1",
+			"၁. ಯೋಹನಃ 1:1",
+			"၁. യോഹനഃ 1:1",
+			"၁. යෝහනඃ 1:1",
+			"၁. โยหน: 1:1",
+			"၁. ཡོཧནཿ 1:1",
+			"၁. យោហនះ 1:1",
+			"၁. John 1:1",
+			"၁. योहन 1:1",
+			"១ yOhanaH 1:1",
+			"១ yohanaḥ 1:1",
+			"១ yōhanaḥ 1:1",
+			"១ یوہَنَح 1:1",
+			"១ யோஹந​: 1:1",
+			"១ ယောဟနး 1:1",
+			"១ योहनः 1:1",
+			"១ যোহনঃ 1:1",
+			"១ ਯੋਹਨਃ 1:1",
+			"១ યોહનઃ 1:1",
+			"១ ଯୋହନଃ 1:1",
+			"១ யோஹந: 1:1",
+			"១ యోహనః 1:1",
+			"១ ಯೋಹನಃ 1:1",
+			"១ യോഹനഃ 1:1",
+			"១ යෝහනඃ 1:1",
+			"១ โยหน: 1:1",
+			"១ ཡོཧནཿ 1:1",
+			"១ យោហនះ 1:1",
+			"១ John 1:1",
+			"១ योहन 1:1",
+			"១. yOhanaH 1:1",
+			"១. yohanaḥ 1:1",
+			"១. yōhanaḥ 1:1",
+			"១. یوہَنَح 1:1",
+			"១. யோஹந​: 1:1",
+			"១. ယောဟနး 1:1",
+			"១. योहनः 1:1",
+			"១. যোহনঃ 1:1",
+			"១. ਯੋਹਨਃ 1:1",
+			"១. યોહનઃ 1:1",
+			"១. ଯୋହନଃ 1:1",
+			"១. யோஹந: 1:1",
+			"១. యోహనః 1:1",
+			"១. ಯೋಹನಃ 1:1",
+			"១. യോഹനഃ 1:1",
+			"១. යෝහනඃ 1:1",
+			"១. โยหน: 1:1",
+			"១. ཡོཧནཿ 1:1",
+			"១. យោហនះ 1:1",
+			"១. John 1:1",
+			"១. योहन 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book 2John (san)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: 2John (san)", () => {
 		expect(p.parse("2 yOhanaH 1:1").osis()).toEqual("2John.1.1");
@@ -658,6 +1340,7 @@ describe("Localized book 2John (san)", () => {
 		expect(p.parse("2 ਯੋਹਨਃ 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("2 યોહનઃ 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("2 ଯୋହନଃ 1:1").osis()).toEqual("2John.1.1");
+		expect(p.parse("2 யோஹந: 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("2 యోహనః 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("2 ಯೋಹನಃ 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("2 യോഹനഃ 1:1").osis()).toEqual("2John.1.1");
@@ -678,6 +1361,7 @@ describe("Localized book 2John (san)", () => {
 		expect(p.parse("2. ਯੋਹਨਃ 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("2. યોહનઃ 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("2. ଯୋହନଃ 1:1").osis()).toEqual("2John.1.1");
+		expect(p.parse("2. யோஹந: 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("2. యోహనః 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("2. ಯೋಹನಃ 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("2. യോഹനഃ 1:1").osis()).toEqual("2John.1.1");
@@ -698,6 +1382,7 @@ describe("Localized book 2John (san)", () => {
 		expect(p.parse("۲ ਯੋਹਨਃ 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("۲ યોહનઃ 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("۲ ଯୋହନଃ 1:1").osis()).toEqual("2John.1.1");
+		expect(p.parse("۲ யோஹந: 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("۲ యోహనః 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("۲ ಯೋಹನಃ 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("۲ യോഹനഃ 1:1").osis()).toEqual("2John.1.1");
@@ -718,6 +1403,7 @@ describe("Localized book 2John (san)", () => {
 		expect(p.parse("۲. ਯੋਹਨਃ 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("۲. યોહનઃ 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("۲. ଯୋହନଃ 1:1").osis()).toEqual("2John.1.1");
+		expect(p.parse("۲. யோஹந: 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("۲. యోహనః 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("۲. ಯೋಹನಃ 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("۲. യോഹനഃ 1:1").osis()).toEqual("2John.1.1");
@@ -738,6 +1424,7 @@ describe("Localized book 2John (san)", () => {
 		expect(p.parse("२ ਯੋਹਨਃ 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("२ યોહનઃ 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("२ ଯୋହନଃ 1:1").osis()).toEqual("2John.1.1");
+		expect(p.parse("२ யோஹந: 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("२ యోహనః 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("२ ಯೋಹನಃ 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("२ യോഹനഃ 1:1").osis()).toEqual("2John.1.1");
@@ -758,6 +1445,7 @@ describe("Localized book 2John (san)", () => {
 		expect(p.parse("२. ਯੋਹਨਃ 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("२. યોહનઃ 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("२. ଯୋହନଃ 1:1").osis()).toEqual("2John.1.1");
+		expect(p.parse("२. யோஹந: 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("२. యోహనః 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("२. ಯೋಹನಃ 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("२. യോഹനഃ 1:1").osis()).toEqual("2John.1.1");
@@ -778,6 +1466,7 @@ describe("Localized book 2John (san)", () => {
 		expect(p.parse("২ ਯੋਹਨਃ 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("২ યોહનઃ 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("২ ଯୋହନଃ 1:1").osis()).toEqual("2John.1.1");
+		expect(p.parse("২ யோஹந: 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("২ యోహనః 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("২ ಯೋಹನಃ 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("২ യോഹനഃ 1:1").osis()).toEqual("2John.1.1");
@@ -798,6 +1487,7 @@ describe("Localized book 2John (san)", () => {
 		expect(p.parse("২. ਯੋਹਨਃ 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("২. યોહનઃ 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("২. ଯୋହନଃ 1:1").osis()).toEqual("2John.1.1");
+		expect(p.parse("২. யோஹந: 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("২. యోహనః 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("২. ಯೋಹನಃ 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("২. യോഹനഃ 1:1").osis()).toEqual("2John.1.1");
@@ -818,6 +1508,7 @@ describe("Localized book 2John (san)", () => {
 		expect(p.parse("੨ ਯੋਹਨਃ 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("੨ યોહનઃ 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("੨ ଯୋହନଃ 1:1").osis()).toEqual("2John.1.1");
+		expect(p.parse("੨ யோஹந: 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("੨ యోహనః 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("੨ ಯೋಹನಃ 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("੨ യോഹനഃ 1:1").osis()).toEqual("2John.1.1");
@@ -838,6 +1529,7 @@ describe("Localized book 2John (san)", () => {
 		expect(p.parse("੨. ਯੋਹਨਃ 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("੨. યોહનઃ 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("੨. ଯୋହନଃ 1:1").osis()).toEqual("2John.1.1");
+		expect(p.parse("੨. யோஹந: 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("੨. యోహనః 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("੨. ಯೋಹನಃ 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("੨. യോഹനഃ 1:1").osis()).toEqual("2John.1.1");
@@ -858,6 +1550,7 @@ describe("Localized book 2John (san)", () => {
 		expect(p.parse("૨ ਯੋਹਨਃ 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("૨ યોહનઃ 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("૨ ଯୋହନଃ 1:1").osis()).toEqual("2John.1.1");
+		expect(p.parse("૨ யோஹந: 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("૨ యోహనః 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("૨ ಯೋಹನಃ 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("૨ യോഹനഃ 1:1").osis()).toEqual("2John.1.1");
@@ -878,6 +1571,7 @@ describe("Localized book 2John (san)", () => {
 		expect(p.parse("૨. ਯੋਹਨਃ 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("૨. યોહનઃ 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("૨. ଯୋହନଃ 1:1").osis()).toEqual("2John.1.1");
+		expect(p.parse("૨. யோஹந: 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("૨. యోహనః 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("૨. ಯೋಹನಃ 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("૨. യോഹനഃ 1:1").osis()).toEqual("2John.1.1");
@@ -898,6 +1592,7 @@ describe("Localized book 2John (san)", () => {
 		expect(p.parse("୨ ਯੋਹਨਃ 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("୨ યોહનઃ 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("୨ ଯୋହନଃ 1:1").osis()).toEqual("2John.1.1");
+		expect(p.parse("୨ யோஹந: 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("୨ యోహనః 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("୨ ಯೋಹನಃ 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("୨ യോഹനഃ 1:1").osis()).toEqual("2John.1.1");
@@ -918,6 +1613,7 @@ describe("Localized book 2John (san)", () => {
 		expect(p.parse("୨. ਯੋਹਨਃ 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("୨. યોહનઃ 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("୨. ଯୋହନଃ 1:1").osis()).toEqual("2John.1.1");
+		expect(p.parse("୨. யோஹந: 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("୨. యోహనః 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("୨. ಯೋಹನಃ 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("୨. യോഹനഃ 1:1").osis()).toEqual("2John.1.1");
@@ -938,6 +1634,7 @@ describe("Localized book 2John (san)", () => {
 		expect(p.parse("೨ ਯੋਹਨਃ 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("೨ યોહનઃ 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("೨ ଯୋହନଃ 1:1").osis()).toEqual("2John.1.1");
+		expect(p.parse("೨ யோஹந: 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("೨ యోహనః 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("೨ ಯೋಹನಃ 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("೨ യോഹനഃ 1:1").osis()).toEqual("2John.1.1");
@@ -958,6 +1655,7 @@ describe("Localized book 2John (san)", () => {
 		expect(p.parse("೨. ਯੋਹਨਃ 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("೨. યોહનઃ 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("೨. ଯୋହନଃ 1:1").osis()).toEqual("2John.1.1");
+		expect(p.parse("೨. யோஹந: 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("೨. యోహనః 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("೨. ಯೋಹನಃ 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("೨. യോഹനഃ 1:1").osis()).toEqual("2John.1.1");
@@ -978,6 +1676,7 @@ describe("Localized book 2John (san)", () => {
 		expect(p.parse("๒ ਯੋਹਨਃ 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("๒ યોહનઃ 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("๒ ଯୋହନଃ 1:1").osis()).toEqual("2John.1.1");
+		expect(p.parse("๒ யோஹந: 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("๒ యోహనః 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("๒ ಯೋಹನಃ 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("๒ യോഹനഃ 1:1").osis()).toEqual("2John.1.1");
@@ -998,6 +1697,7 @@ describe("Localized book 2John (san)", () => {
 		expect(p.parse("๒. ਯੋਹਨਃ 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("๒. યોહનઃ 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("๒. ଯୋହନଃ 1:1").osis()).toEqual("2John.1.1");
+		expect(p.parse("๒. யோஹந: 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("๒. యోహనః 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("๒. ಯೋಹನಃ 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("๒. യോഹനഃ 1:1").osis()).toEqual("2John.1.1");
@@ -1018,6 +1718,7 @@ describe("Localized book 2John (san)", () => {
 		expect(p.parse("༢ ਯੋਹਨਃ 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("༢ યોહનઃ 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("༢ ଯୋହନଃ 1:1").osis()).toEqual("2John.1.1");
+		expect(p.parse("༢ யோஹந: 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("༢ యోహనః 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("༢ ಯೋಹನಃ 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("༢ യോഹനഃ 1:1").osis()).toEqual("2John.1.1");
@@ -1038,6 +1739,7 @@ describe("Localized book 2John (san)", () => {
 		expect(p.parse("༢. ਯੋਹਨਃ 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("༢. યોહનઃ 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("༢. ଯୋହନଃ 1:1").osis()).toEqual("2John.1.1");
+		expect(p.parse("༢. யோஹந: 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("༢. యోహనః 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("༢. ಯೋಹನಃ 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("༢. യോഹനഃ 1:1").osis()).toEqual("2John.1.1");
@@ -1058,6 +1760,7 @@ describe("Localized book 2John (san)", () => {
 		expect(p.parse("၂ ਯੋਹਨਃ 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("၂ યોહનઃ 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("၂ ଯୋହନଃ 1:1").osis()).toEqual("2John.1.1");
+		expect(p.parse("၂ யோஹந: 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("၂ యోహనః 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("၂ ಯೋಹನಃ 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("၂ യോഹനഃ 1:1").osis()).toEqual("2John.1.1");
@@ -1078,6 +1781,7 @@ describe("Localized book 2John (san)", () => {
 		expect(p.parse("၂. ਯੋਹਨਃ 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("၂. યોહનઃ 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("၂. ଯୋହନଃ 1:1").osis()).toEqual("2John.1.1");
+		expect(p.parse("၂. யோஹந: 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("၂. యోహనః 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("၂. ಯೋಹನಃ 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("၂. യോഹനഃ 1:1").osis()).toEqual("2John.1.1");
@@ -1098,6 +1802,7 @@ describe("Localized book 2John (san)", () => {
 		expect(p.parse("២ ਯੋਹਨਃ 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("២ યોહનઃ 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("២ ଯୋହନଃ 1:1").osis()).toEqual("2John.1.1");
+		expect(p.parse("២ யோஹந: 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("២ యోహనః 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("២ ಯೋಹನಃ 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("២ യോഹനഃ 1:1").osis()).toEqual("2John.1.1");
@@ -1118,6 +1823,7 @@ describe("Localized book 2John (san)", () => {
 		expect(p.parse("២. ਯੋਹਨਃ 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("២. યોહનઃ 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("២. ଯୋହନଃ 1:1").osis()).toEqual("2John.1.1");
+		expect(p.parse("២. யோஹந: 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("២. యోహనః 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("២. ಯೋಹನಃ 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("២. യോഹനഃ 1:1").osis()).toEqual("2John.1.1");
@@ -1128,12 +1834,523 @@ describe("Localized book 2John (san)", () => {
 		expect(p.parse("២. John 1:1").osis()).toEqual("2John.1.1");
 		expect(p.parse("២. योहन 1:1").osis()).toEqual("2John.1.1");
 	});
+	it("should report the position of the whole reference: 2John (san)", () => {
+		const samples = [
+			"2 yOhanaH 1:1",
+			"2 yohanaḥ 1:1",
+			"2 yōhanaḥ 1:1",
+			"2 یوہَنَح 1:1",
+			"2 யோஹந​: 1:1",
+			"2 ယောဟနး 1:1",
+			"2 योहनः 1:1",
+			"2 যোহনঃ 1:1",
+			"2 ਯੋਹਨਃ 1:1",
+			"2 યોહનઃ 1:1",
+			"2 ଯୋହନଃ 1:1",
+			"2 யோஹந: 1:1",
+			"2 యోహనః 1:1",
+			"2 ಯೋಹನಃ 1:1",
+			"2 യോഹനഃ 1:1",
+			"2 යෝහනඃ 1:1",
+			"2 โยหน: 1:1",
+			"2 ཡོཧནཿ 1:1",
+			"2 យោហនះ 1:1",
+			"2 John 1:1",
+			"2 योहन 1:1",
+			"2. yOhanaH 1:1",
+			"2. yohanaḥ 1:1",
+			"2. yōhanaḥ 1:1",
+			"2. یوہَنَح 1:1",
+			"2. யோஹந​: 1:1",
+			"2. ယောဟနး 1:1",
+			"2. योहनः 1:1",
+			"2. যোহনঃ 1:1",
+			"2. ਯੋਹਨਃ 1:1",
+			"2. યોહનઃ 1:1",
+			"2. ଯୋହନଃ 1:1",
+			"2. யோஹந: 1:1",
+			"2. యోహనః 1:1",
+			"2. ಯೋಹನಃ 1:1",
+			"2. യോഹനഃ 1:1",
+			"2. යෝහනඃ 1:1",
+			"2. โยหน: 1:1",
+			"2. ཡོཧནཿ 1:1",
+			"2. យោហនះ 1:1",
+			"2. John 1:1",
+			"2. योहन 1:1",
+			"۲ yOhanaH 1:1",
+			"۲ yohanaḥ 1:1",
+			"۲ yōhanaḥ 1:1",
+			"۲ یوہَنَح 1:1",
+			"۲ யோஹந​: 1:1",
+			"۲ ယောဟနး 1:1",
+			"۲ योहनः 1:1",
+			"۲ যোহনঃ 1:1",
+			"۲ ਯੋਹਨਃ 1:1",
+			"۲ યોહનઃ 1:1",
+			"۲ ଯୋହନଃ 1:1",
+			"۲ யோஹந: 1:1",
+			"۲ యోహనః 1:1",
+			"۲ ಯೋಹನಃ 1:1",
+			"۲ യോഹനഃ 1:1",
+			"۲ යෝහනඃ 1:1",
+			"۲ โยหน: 1:1",
+			"۲ ཡོཧནཿ 1:1",
+			"۲ យោហនះ 1:1",
+			"۲ John 1:1",
+			"۲ योहन 1:1",
+			"۲. yOhanaH 1:1",
+			"۲. yohanaḥ 1:1",
+			"۲. yōhanaḥ 1:1",
+			"۲. یوہَنَح 1:1",
+			"۲. யோஹந​: 1:1",
+			"۲. ယောဟနး 1:1",
+			"۲. योहनः 1:1",
+			"۲. যোহনঃ 1:1",
+			"۲. ਯੋਹਨਃ 1:1",
+			"۲. યોહનઃ 1:1",
+			"۲. ଯୋହନଃ 1:1",
+			"۲. யோஹந: 1:1",
+			"۲. యోహనః 1:1",
+			"۲. ಯೋಹನಃ 1:1",
+			"۲. യോഹനഃ 1:1",
+			"۲. යෝහනඃ 1:1",
+			"۲. โยหน: 1:1",
+			"۲. ཡོཧནཿ 1:1",
+			"۲. យោហនះ 1:1",
+			"۲. John 1:1",
+			"۲. योहन 1:1",
+			"२ yOhanaH 1:1",
+			"२ yohanaḥ 1:1",
+			"२ yōhanaḥ 1:1",
+			"२ یوہَنَح 1:1",
+			"२ யோஹந​: 1:1",
+			"२ ယောဟနး 1:1",
+			"२ योहनः 1:1",
+			"२ যোহনঃ 1:1",
+			"२ ਯੋਹਨਃ 1:1",
+			"२ યોહનઃ 1:1",
+			"२ ଯୋହନଃ 1:1",
+			"२ யோஹந: 1:1",
+			"२ యోహనః 1:1",
+			"२ ಯೋಹನಃ 1:1",
+			"२ യോഹനഃ 1:1",
+			"२ යෝහනඃ 1:1",
+			"२ โยหน: 1:1",
+			"२ ཡོཧནཿ 1:1",
+			"२ យោហនះ 1:1",
+			"२ John 1:1",
+			"२ योहन 1:1",
+			"२. yOhanaH 1:1",
+			"२. yohanaḥ 1:1",
+			"२. yōhanaḥ 1:1",
+			"२. یوہَنَح 1:1",
+			"२. யோஹந​: 1:1",
+			"२. ယောဟနး 1:1",
+			"२. योहनः 1:1",
+			"२. যোহনঃ 1:1",
+			"२. ਯੋਹਨਃ 1:1",
+			"२. યોહનઃ 1:1",
+			"२. ଯୋହନଃ 1:1",
+			"२. யோஹந: 1:1",
+			"२. యోహనః 1:1",
+			"२. ಯೋಹನಃ 1:1",
+			"२. യോഹനഃ 1:1",
+			"२. යෝහනඃ 1:1",
+			"२. โยหน: 1:1",
+			"२. ཡོཧནཿ 1:1",
+			"२. យោហនះ 1:1",
+			"२. John 1:1",
+			"२. योहन 1:1",
+			"২ yOhanaH 1:1",
+			"২ yohanaḥ 1:1",
+			"২ yōhanaḥ 1:1",
+			"২ یوہَنَح 1:1",
+			"২ யோஹந​: 1:1",
+			"২ ယောဟနး 1:1",
+			"২ योहनः 1:1",
+			"২ যোহনঃ 1:1",
+			"২ ਯੋਹਨਃ 1:1",
+			"২ યોહનઃ 1:1",
+			"২ ଯୋହନଃ 1:1",
+			"২ யோஹந: 1:1",
+			"২ యోహనః 1:1",
+			"২ ಯೋಹನಃ 1:1",
+			"২ യോഹനഃ 1:1",
+			"২ යෝහනඃ 1:1",
+			"২ โยหน: 1:1",
+			"২ ཡོཧནཿ 1:1",
+			"২ យោហនះ 1:1",
+			"২ John 1:1",
+			"২ योहन 1:1",
+			"২. yOhanaH 1:1",
+			"২. yohanaḥ 1:1",
+			"২. yōhanaḥ 1:1",
+			"২. یوہَنَح 1:1",
+			"২. யோஹந​: 1:1",
+			"২. ယောဟနး 1:1",
+			"২. योहनः 1:1",
+			"২. যোহনঃ 1:1",
+			"২. ਯੋਹਨਃ 1:1",
+			"২. યોહનઃ 1:1",
+			"২. ଯୋହନଃ 1:1",
+			"২. யோஹந: 1:1",
+			"২. యోహనః 1:1",
+			"২. ಯೋಹನಃ 1:1",
+			"২. യോഹനഃ 1:1",
+			"২. යෝහනඃ 1:1",
+			"২. โยหน: 1:1",
+			"২. ཡོཧནཿ 1:1",
+			"২. យោហនះ 1:1",
+			"২. John 1:1",
+			"২. योहन 1:1",
+			"੨ yOhanaH 1:1",
+			"੨ yohanaḥ 1:1",
+			"੨ yōhanaḥ 1:1",
+			"੨ یوہَنَح 1:1",
+			"੨ யோஹந​: 1:1",
+			"੨ ယောဟနး 1:1",
+			"੨ योहनः 1:1",
+			"੨ যোহনঃ 1:1",
+			"੨ ਯੋਹਨਃ 1:1",
+			"੨ યોહનઃ 1:1",
+			"੨ ଯୋହନଃ 1:1",
+			"੨ யோஹந: 1:1",
+			"੨ యోహనః 1:1",
+			"੨ ಯೋಹನಃ 1:1",
+			"੨ യോഹനഃ 1:1",
+			"੨ යෝහනඃ 1:1",
+			"੨ โยหน: 1:1",
+			"੨ ཡོཧནཿ 1:1",
+			"੨ យោហនះ 1:1",
+			"੨ John 1:1",
+			"੨ योहन 1:1",
+			"੨. yOhanaH 1:1",
+			"੨. yohanaḥ 1:1",
+			"੨. yōhanaḥ 1:1",
+			"੨. یوہَنَح 1:1",
+			"੨. யோஹந​: 1:1",
+			"੨. ယောဟနး 1:1",
+			"੨. योहनः 1:1",
+			"੨. যোহনঃ 1:1",
+			"੨. ਯੋਹਨਃ 1:1",
+			"੨. યોહનઃ 1:1",
+			"੨. ଯୋହନଃ 1:1",
+			"੨. யோஹந: 1:1",
+			"੨. యోహనః 1:1",
+			"੨. ಯೋಹನಃ 1:1",
+			"੨. യോഹനഃ 1:1",
+			"੨. යෝහනඃ 1:1",
+			"੨. โยหน: 1:1",
+			"੨. ཡོཧནཿ 1:1",
+			"੨. យោហនះ 1:1",
+			"੨. John 1:1",
+			"੨. योहन 1:1",
+			"૨ yOhanaH 1:1",
+			"૨ yohanaḥ 1:1",
+			"૨ yōhanaḥ 1:1",
+			"૨ یوہَنَح 1:1",
+			"૨ யோஹந​: 1:1",
+			"૨ ယောဟနး 1:1",
+			"૨ योहनः 1:1",
+			"૨ যোহনঃ 1:1",
+			"૨ ਯੋਹਨਃ 1:1",
+			"૨ યોહનઃ 1:1",
+			"૨ ଯୋହନଃ 1:1",
+			"૨ யோஹந: 1:1",
+			"૨ యోహనః 1:1",
+			"૨ ಯೋಹನಃ 1:1",
+			"૨ യോഹനഃ 1:1",
+			"૨ යෝහනඃ 1:1",
+			"૨ โยหน: 1:1",
+			"૨ ཡོཧནཿ 1:1",
+			"૨ យោហនះ 1:1",
+			"૨ John 1:1",
+			"૨ योहन 1:1",
+			"૨. yOhanaH 1:1",
+			"૨. yohanaḥ 1:1",
+			"૨. yōhanaḥ 1:1",
+			"૨. یوہَنَح 1:1",
+			"૨. யோஹந​: 1:1",
+			"૨. ယောဟနး 1:1",
+			"૨. योहनः 1:1",
+			"૨. যোহনঃ 1:1",
+			"૨. ਯੋਹਨਃ 1:1",
+			"૨. યોહનઃ 1:1",
+			"૨. ଯୋହନଃ 1:1",
+			"૨. யோஹந: 1:1",
+			"૨. యోహనః 1:1",
+			"૨. ಯೋಹನಃ 1:1",
+			"૨. യോഹനഃ 1:1",
+			"૨. යෝහනඃ 1:1",
+			"૨. โยหน: 1:1",
+			"૨. ཡོཧནཿ 1:1",
+			"૨. យោហនះ 1:1",
+			"૨. John 1:1",
+			"૨. योहन 1:1",
+			"୨ yOhanaH 1:1",
+			"୨ yohanaḥ 1:1",
+			"୨ yōhanaḥ 1:1",
+			"୨ یوہَنَح 1:1",
+			"୨ யோஹந​: 1:1",
+			"୨ ယောဟနး 1:1",
+			"୨ योहनः 1:1",
+			"୨ যোহনঃ 1:1",
+			"୨ ਯੋਹਨਃ 1:1",
+			"୨ યોહનઃ 1:1",
+			"୨ ଯୋହନଃ 1:1",
+			"୨ யோஹந: 1:1",
+			"୨ యోహనః 1:1",
+			"୨ ಯೋಹನಃ 1:1",
+			"୨ യോഹനഃ 1:1",
+			"୨ යෝහනඃ 1:1",
+			"୨ โยหน: 1:1",
+			"୨ ཡོཧནཿ 1:1",
+			"୨ យោហនះ 1:1",
+			"୨ John 1:1",
+			"୨ योहन 1:1",
+			"୨. yOhanaH 1:1",
+			"୨. yohanaḥ 1:1",
+			"୨. yōhanaḥ 1:1",
+			"୨. یوہَنَح 1:1",
+			"୨. யோஹந​: 1:1",
+			"୨. ယောဟနး 1:1",
+			"୨. योहनः 1:1",
+			"୨. যোহনঃ 1:1",
+			"୨. ਯੋਹਨਃ 1:1",
+			"୨. યોહનઃ 1:1",
+			"୨. ଯୋହନଃ 1:1",
+			"୨. யோஹந: 1:1",
+			"୨. యోహనః 1:1",
+			"୨. ಯೋಹನಃ 1:1",
+			"୨. യോഹനഃ 1:1",
+			"୨. යෝහනඃ 1:1",
+			"୨. โยหน: 1:1",
+			"୨. ཡོཧནཿ 1:1",
+			"୨. យោហនះ 1:1",
+			"୨. John 1:1",
+			"୨. योहन 1:1",
+			"೨ yOhanaH 1:1",
+			"೨ yohanaḥ 1:1",
+			"೨ yōhanaḥ 1:1",
+			"೨ یوہَنَح 1:1",
+			"೨ யோஹந​: 1:1",
+			"೨ ယောဟနး 1:1",
+			"೨ योहनः 1:1",
+			"೨ যোহনঃ 1:1",
+			"೨ ਯੋਹਨਃ 1:1",
+			"೨ યોહનઃ 1:1",
+			"೨ ଯୋହନଃ 1:1",
+			"೨ யோஹந: 1:1",
+			"೨ యోహనః 1:1",
+			"೨ ಯೋಹನಃ 1:1",
+			"೨ യോഹനഃ 1:1",
+			"೨ යෝහනඃ 1:1",
+			"೨ โยหน: 1:1",
+			"೨ ཡོཧནཿ 1:1",
+			"೨ យោហនះ 1:1",
+			"೨ John 1:1",
+			"೨ योहन 1:1",
+			"೨. yOhanaH 1:1",
+			"೨. yohanaḥ 1:1",
+			"೨. yōhanaḥ 1:1",
+			"೨. یوہَنَح 1:1",
+			"೨. யோஹந​: 1:1",
+			"೨. ယောဟနး 1:1",
+			"೨. योहनः 1:1",
+			"೨. যোহনঃ 1:1",
+			"೨. ਯੋਹਨਃ 1:1",
+			"೨. યોહનઃ 1:1",
+			"೨. ଯୋହନଃ 1:1",
+			"೨. யோஹந: 1:1",
+			"೨. యోహనః 1:1",
+			"೨. ಯೋಹನಃ 1:1",
+			"೨. യോഹനഃ 1:1",
+			"೨. යෝහනඃ 1:1",
+			"೨. โยหน: 1:1",
+			"೨. ཡོཧནཿ 1:1",
+			"೨. យោហនះ 1:1",
+			"೨. John 1:1",
+			"೨. योहन 1:1",
+			"๒ yOhanaH 1:1",
+			"๒ yohanaḥ 1:1",
+			"๒ yōhanaḥ 1:1",
+			"๒ یوہَنَح 1:1",
+			"๒ யோஹந​: 1:1",
+			"๒ ယောဟနး 1:1",
+			"๒ योहनः 1:1",
+			"๒ যোহনঃ 1:1",
+			"๒ ਯੋਹਨਃ 1:1",
+			"๒ યોહનઃ 1:1",
+			"๒ ଯୋହନଃ 1:1",
+			"๒ யோஹந: 1:1",
+			"๒ యోహనః 1:1",
+			"๒ ಯೋಹನಃ 1:1",
+			"๒ യോഹനഃ 1:1",
+			"๒ යෝහනඃ 1:1",
+			"๒ โยหน: 1:1",
+			"๒ ཡོཧནཿ 1:1",
+			"๒ យោហនះ 1:1",
+			"๒ John 1:1",
+			"๒ योहन 1:1",
+			"๒. yOhanaH 1:1",
+			"๒. yohanaḥ 1:1",
+			"๒. yōhanaḥ 1:1",
+			"๒. یوہَنَح 1:1",
+			"๒. யோஹந​: 1:1",
+			"๒. ယောဟနး 1:1",
+			"๒. योहनः 1:1",
+			"๒. যোহনঃ 1:1",
+			"๒. ਯੋਹਨਃ 1:1",
+			"๒. યોહનઃ 1:1",
+			"๒. ଯୋହନଃ 1:1",
+			"๒. யோஹந: 1:1",
+			"๒. యోహనః 1:1",
+			"๒. ಯೋಹನಃ 1:1",
+			"๒. യോഹനഃ 1:1",
+			"๒. යෝහනඃ 1:1",
+			"๒. โยหน: 1:1",
+			"๒. ཡོཧནཿ 1:1",
+			"๒. យោហនះ 1:1",
+			"๒. John 1:1",
+			"๒. योहन 1:1",
+			"༢ yOhanaH 1:1",
+			"༢ yohanaḥ 1:1",
+			"༢ yōhanaḥ 1:1",
+			"༢ یوہَنَح 1:1",
+			"༢ யோஹந​: 1:1",
+			"༢ ယောဟနး 1:1",
+			"༢ योहनः 1:1",
+			"༢ যোহনঃ 1:1",
+			"༢ ਯੋਹਨਃ 1:1",
+			"༢ યોહનઃ 1:1",
+			"༢ ଯୋହନଃ 1:1",
+			"༢ யோஹந: 1:1",
+			"༢ యోహనః 1:1",
+			"༢ ಯೋಹನಃ 1:1",
+			"༢ യോഹനഃ 1:1",
+			"༢ යෝහනඃ 1:1",
+			"༢ โยหน: 1:1",
+			"༢ ཡོཧནཿ 1:1",
+			"༢ យោហនះ 1:1",
+			"༢ John 1:1",
+			"༢ योहन 1:1",
+			"༢. yOhanaH 1:1",
+			"༢. yohanaḥ 1:1",
+			"༢. yōhanaḥ 1:1",
+			"༢. یوہَنَح 1:1",
+			"༢. யோஹந​: 1:1",
+			"༢. ယောဟနး 1:1",
+			"༢. योहनः 1:1",
+			"༢. যোহনঃ 1:1",
+			"༢. ਯੋਹਨਃ 1:1",
+			"༢. યોહનઃ 1:1",
+			"༢. ଯୋହନଃ 1:1",
+			"༢. யோஹந: 1:1",
+			"༢. యోహనః 1:1",
+			"༢. ಯೋಹನಃ 1:1",
+			"༢. യോഹനഃ 1:1",
+			"༢. යෝහනඃ 1:1",
+			"༢. โยหน: 1:1",
+			"༢. ཡོཧནཿ 1:1",
+			"༢. យោហនះ 1:1",
+			"༢. John 1:1",
+			"༢. योहन 1:1",
+			"၂ yOhanaH 1:1",
+			"၂ yohanaḥ 1:1",
+			"၂ yōhanaḥ 1:1",
+			"၂ یوہَنَح 1:1",
+			"၂ யோஹந​: 1:1",
+			"၂ ယောဟနး 1:1",
+			"၂ योहनः 1:1",
+			"၂ যোহনঃ 1:1",
+			"၂ ਯੋਹਨਃ 1:1",
+			"၂ યોહનઃ 1:1",
+			"၂ ଯୋହନଃ 1:1",
+			"၂ யோஹந: 1:1",
+			"၂ యోహనః 1:1",
+			"၂ ಯೋಹನಃ 1:1",
+			"၂ യോഹനഃ 1:1",
+			"၂ යෝහනඃ 1:1",
+			"၂ โยหน: 1:1",
+			"၂ ཡོཧནཿ 1:1",
+			"၂ យោហនះ 1:1",
+			"၂ John 1:1",
+			"၂ योहन 1:1",
+			"၂. yOhanaH 1:1",
+			"၂. yohanaḥ 1:1",
+			"၂. yōhanaḥ 1:1",
+			"၂. یوہَنَح 1:1",
+			"၂. யோஹந​: 1:1",
+			"၂. ယောဟနး 1:1",
+			"၂. योहनः 1:1",
+			"၂. যোহনঃ 1:1",
+			"၂. ਯੋਹਨਃ 1:1",
+			"၂. યોહનઃ 1:1",
+			"၂. ଯୋହନଃ 1:1",
+			"၂. யோஹந: 1:1",
+			"၂. యోహనః 1:1",
+			"၂. ಯೋಹನಃ 1:1",
+			"၂. യോഹനഃ 1:1",
+			"၂. යෝහනඃ 1:1",
+			"၂. โยหน: 1:1",
+			"၂. ཡོཧནཿ 1:1",
+			"၂. យោហនះ 1:1",
+			"၂. John 1:1",
+			"၂. योहन 1:1",
+			"២ yOhanaH 1:1",
+			"២ yohanaḥ 1:1",
+			"២ yōhanaḥ 1:1",
+			"២ یوہَنَح 1:1",
+			"២ யோஹந​: 1:1",
+			"២ ယောဟနး 1:1",
+			"២ योहनः 1:1",
+			"២ যোহনঃ 1:1",
+			"២ ਯੋਹਨਃ 1:1",
+			"២ યોહનઃ 1:1",
+			"២ ଯୋହନଃ 1:1",
+			"២ யோஹந: 1:1",
+			"២ యోహనః 1:1",
+			"២ ಯೋಹನಃ 1:1",
+			"២ യോഹനഃ 1:1",
+			"២ යෝහනඃ 1:1",
+			"២ โยหน: 1:1",
+			"២ ཡོཧནཿ 1:1",
+			"២ យោហនះ 1:1",
+			"២ John 1:1",
+			"២ योहन 1:1",
+			"២. yOhanaH 1:1",
+			"២. yohanaḥ 1:1",
+			"២. yōhanaḥ 1:1",
+			"២. یوہَنَح 1:1",
+			"២. யோஹந​: 1:1",
+			"២. ယောဟနး 1:1",
+			"២. योहनः 1:1",
+			"២. যোহনঃ 1:1",
+			"២. ਯੋਹਨਃ 1:1",
+			"២. યોહનઃ 1:1",
+			"២. ଯୋହନଃ 1:1",
+			"២. யோஹந: 1:1",
+			"២. యోహనః 1:1",
+			"២. ಯೋಹನಃ 1:1",
+			"២. യോഹനഃ 1:1",
+			"២. යෝහනඃ 1:1",
+			"២. โยหน: 1:1",
+			"២. ཡོཧནཿ 1:1",
+			"២. យោហនះ 1:1",
+			"២. John 1:1",
+			"២. योहन 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book John (san)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: John (san)", () => {
 		expect(p.parse("यूहन्‍नः 1:1").osis()).toEqual("John.1.1");
@@ -1148,6 +2365,7 @@ describe("Localized book John (san)", () => {
 		expect(p.parse("ਯੋਹਨਃ 1:1").osis()).toEqual("John.1.1");
 		expect(p.parse("યોહનઃ 1:1").osis()).toEqual("John.1.1");
 		expect(p.parse("ଯୋହନଃ 1:1").osis()).toEqual("John.1.1");
+		expect(p.parse("யோஹந: 1:1").osis()).toEqual("John.1.1");
 		expect(p.parse("యోహనః 1:1").osis()).toEqual("John.1.1");
 		expect(p.parse("ಯೋಹನಃ 1:1").osis()).toEqual("John.1.1");
 		expect(p.parse("യോഹനഃ 1:1").osis()).toEqual("John.1.1");
@@ -1158,12 +2376,41 @@ describe("Localized book John (san)", () => {
 		expect(p.parse("John 1:1").osis()).toEqual("John.1.1");
 		expect(p.parse("यूह 1:1").osis()).toEqual("John.1.1");
 	});
+	it("should report the position of the whole reference: John (san)", () => {
+		const samples = [
+			"यूहन्‍नः 1:1",
+			"yOhanaH 1:1",
+			"yohanaḥ 1:1",
+			"yōhanaḥ 1:1",
+			"یوہَنَح 1:1",
+			"யோஹந​: 1:1",
+			"ယောဟနး 1:1",
+			"योहनः 1:1",
+			"যোহনঃ 1:1",
+			"ਯੋਹਨਃ 1:1",
+			"યોહનઃ 1:1",
+			"ଯୋହନଃ 1:1",
+			"யோஹந: 1:1",
+			"యోహనః 1:1",
+			"ಯೋಹನಃ 1:1",
+			"യോഹനഃ 1:1",
+			"යෝහනඃ 1:1",
+			"โยหน: 1:1",
+			"ཡོཧནཿ 1:1",
+			"យោហនះ 1:1",
+			"John 1:1",
+			"यूह 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Acts (san)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Acts (san)", () => {
 		expect(p.parse("ப்ரேரிதா​: 1:1").osis()).toEqual("Acts.1.1");
@@ -1176,6 +2423,7 @@ describe("Localized book Acts (san)", () => {
 		expect(p.parse("ਪ੍ਰੇਰਿਤਾਃ 1:1").osis()).toEqual("Acts.1.1");
 		expect(p.parse("પ્રેરિતાઃ 1:1").osis()).toEqual("Acts.1.1");
 		expect(p.parse("ପ୍ରେରିତାଃ 1:1").osis()).toEqual("Acts.1.1");
+		expect(p.parse("ப்ரேரிதா: 1:1").osis()).toEqual("Acts.1.1");
 		expect(p.parse("ప్రేరితాః 1:1").osis()).toEqual("Acts.1.1");
 		expect(p.parse("ಪ್ರೇರಿತಾಃ 1:1").osis()).toEqual("Acts.1.1");
 		expect(p.parse("പ്രേരിതാഃ 1:1").osis()).toEqual("Acts.1.1");
@@ -1190,12 +2438,43 @@ describe("Localized book Acts (san)", () => {
 		expect(p.parse("प्रेरि 1:1").osis()).toEqual("Acts.1.1");
 		expect(p.parse("Acts 1:1").osis()).toEqual("Acts.1.1");
 	});
+	it("should report the position of the whole reference: Acts (san)", () => {
+		const samples = [
+			"ப்ரேரிதா​: 1:1",
+			"ප්‍රේරිතාඃ 1:1",
+			"preritaaḥ 1:1",
+			"پْریرِتاح 1:1",
+			"प्रेरिताः 1:1",
+			"প্রেরিতাঃ 1:1",
+			"প্ৰেৰিতাঃ 1:1",
+			"ਪ੍ਰੇਰਿਤਾਃ 1:1",
+			"પ્રેરિતાઃ 1:1",
+			"ପ୍ରେରିତାଃ 1:1",
+			"ப்ரேரிதா: 1:1",
+			"ప్రేరితాః 1:1",
+			"ಪ್ರೇರಿತಾಃ 1:1",
+			"പ്രേരിതാഃ 1:1",
+			"เปฺรริตา: 1:1",
+			"ប្រេរិតាះ 1:1",
+			"PrEritAH 1:1",
+			"preritāḥ 1:1",
+			"prēritāḥ 1:1",
+			"प्रेरिता 1:1",
+			"པྲེརིཏཱཿ 1:1",
+			"ပြေရိတား 1:1",
+			"प्रेरि 1:1",
+			"Acts 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Rom (san)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Rom (san)", () => {
 		expect(p.parse("romi.naḥ 1:1").osis()).toEqual("Rom.1.1");
@@ -1212,6 +2491,7 @@ describe("Localized book Rom (san)", () => {
 		expect(p.parse("ਰੋਮਿਣਃ 1:1").osis()).toEqual("Rom.1.1");
 		expect(p.parse("રોમિણઃ 1:1").osis()).toEqual("Rom.1.1");
 		expect(p.parse("ରୋମିଣଃ 1:1").osis()).toEqual("Rom.1.1");
+		expect(p.parse("ரோமிண: 1:1").osis()).toEqual("Rom.1.1");
 		expect(p.parse("రోమిణః 1:1").osis()).toEqual("Rom.1.1");
 		expect(p.parse("ರೋಮಿಣಃ 1:1").osis()).toEqual("Rom.1.1");
 		expect(p.parse("രോമിണഃ 1:1").osis()).toEqual("Rom.1.1");
@@ -1221,12 +2501,42 @@ describe("Localized book Rom (san)", () => {
 		expect(p.parse("រោមិណះ 1:1").osis()).toEqual("Rom.1.1");
 		expect(p.parse("रोमनग 1:1").osis()).toEqual("Rom.1.1");
 	});
+	it("should report the position of the whole reference: Rom (san)", () => {
+		const samples = [
+			"romi.naḥ 1:1",
+			"rOmiNaH 1:1",
+			"romiṇaḥ 1:1",
+			"rōmiṇaḥ 1:1",
+			"رومِنَح 1:1",
+			"ரோமிண​: 1:1",
+			"ရောမိဏး 1:1",
+			"Romans 1:1",
+			"रोमिणः 1:1",
+			"রোমিণঃ 1:1",
+			"ৰোমিণঃ 1:1",
+			"ਰੋਮਿਣਃ 1:1",
+			"રોમિણઃ 1:1",
+			"ରୋମିଣଃ 1:1",
+			"ரோமிண: 1:1",
+			"రోమిణః 1:1",
+			"ರೋಮಿಣಃ 1:1",
+			"രോമിണഃ 1:1",
+			"රෝමිණඃ 1:1",
+			"โรมิณ: 1:1",
+			"རོམིཎཿ 1:1",
+			"រោមិណះ 1:1",
+			"रोमनग 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book 1Cor (san)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: 1Cor (san)", () => {
 		expect(p.parse("1 کَرِنْتھِنَح 1:1").osis()).toEqual("1Cor.1.1");
@@ -1235,6 +2545,7 @@ describe("Localized book 1Cor (san)", () => {
 		expect(p.parse("1 karinthinaḥ 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("1 कुरिन्‍थुसन 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("1 கரிந்தி²ந​: 1:1").osis()).toEqual("1Cor.1.1");
+		expect(p.parse("1 கரிந்தி²ந: 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("1 करिन्थिनः 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("1 করিন্থিনঃ 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("1 কৰিন্থিনঃ 1:1").osis()).toEqual("1Cor.1.1");
@@ -1255,6 +2566,7 @@ describe("Localized book 1Cor (san)", () => {
 		expect(p.parse("1. karinthinaḥ 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("1. कुरिन्‍थुसन 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("1. கரிந்தி²ந​: 1:1").osis()).toEqual("1Cor.1.1");
+		expect(p.parse("1. கரிந்தி²ந: 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("1. करिन्थिनः 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("1. করিন্থিনঃ 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("1. কৰিন্থিনঃ 1:1").osis()).toEqual("1Cor.1.1");
@@ -1275,6 +2587,7 @@ describe("Localized book 1Cor (san)", () => {
 		expect(p.parse("۱ karinthinaḥ 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("۱ कुरिन्‍थुसन 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("۱ கரிந்தி²ந​: 1:1").osis()).toEqual("1Cor.1.1");
+		expect(p.parse("۱ கரிந்தி²ந: 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("۱ करिन्थिनः 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("۱ করিন্থিনঃ 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("۱ কৰিন্থিনঃ 1:1").osis()).toEqual("1Cor.1.1");
@@ -1295,6 +2608,7 @@ describe("Localized book 1Cor (san)", () => {
 		expect(p.parse("۱. karinthinaḥ 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("۱. कुरिन्‍थुसन 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("۱. கரிந்தி²ந​: 1:1").osis()).toEqual("1Cor.1.1");
+		expect(p.parse("۱. கரிந்தி²ந: 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("۱. करिन्थिनः 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("۱. করিন্থিনঃ 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("۱. কৰিন্থিনঃ 1:1").osis()).toEqual("1Cor.1.1");
@@ -1315,6 +2629,7 @@ describe("Localized book 1Cor (san)", () => {
 		expect(p.parse("१ karinthinaḥ 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("१ कुरिन्‍थुसन 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("१ கரிந்தி²ந​: 1:1").osis()).toEqual("1Cor.1.1");
+		expect(p.parse("१ கரிந்தி²ந: 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("१ करिन्थिनः 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("१ করিন্থিনঃ 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("१ কৰিন্থিনঃ 1:1").osis()).toEqual("1Cor.1.1");
@@ -1335,6 +2650,7 @@ describe("Localized book 1Cor (san)", () => {
 		expect(p.parse("१. karinthinaḥ 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("१. कुरिन्‍थुसन 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("१. கரிந்தி²ந​: 1:1").osis()).toEqual("1Cor.1.1");
+		expect(p.parse("१. கரிந்தி²ந: 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("१. करिन्थिनः 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("१. করিন্থিনঃ 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("१. কৰিন্থিনঃ 1:1").osis()).toEqual("1Cor.1.1");
@@ -1355,6 +2671,7 @@ describe("Localized book 1Cor (san)", () => {
 		expect(p.parse("১ karinthinaḥ 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("১ कुरिन्‍थुसन 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("১ கரிந்தி²ந​: 1:1").osis()).toEqual("1Cor.1.1");
+		expect(p.parse("১ கரிந்தி²ந: 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("১ करिन्थिनः 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("১ করিন্থিনঃ 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("১ কৰিন্থিনঃ 1:1").osis()).toEqual("1Cor.1.1");
@@ -1375,6 +2692,7 @@ describe("Localized book 1Cor (san)", () => {
 		expect(p.parse("১. karinthinaḥ 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("১. कुरिन्‍थुसन 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("১. கரிந்தி²ந​: 1:1").osis()).toEqual("1Cor.1.1");
+		expect(p.parse("১. கரிந்தி²ந: 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("১. करिन्थिनः 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("১. করিন্থিনঃ 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("১. কৰিন্থিনঃ 1:1").osis()).toEqual("1Cor.1.1");
@@ -1395,6 +2713,7 @@ describe("Localized book 1Cor (san)", () => {
 		expect(p.parse("੧ karinthinaḥ 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("੧ कुरिन्‍थुसन 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("੧ கரிந்தி²ந​: 1:1").osis()).toEqual("1Cor.1.1");
+		expect(p.parse("੧ கரிந்தி²ந: 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("੧ करिन्थिनः 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("੧ করিন্থিনঃ 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("੧ কৰিন্থিনঃ 1:1").osis()).toEqual("1Cor.1.1");
@@ -1415,6 +2734,7 @@ describe("Localized book 1Cor (san)", () => {
 		expect(p.parse("੧. karinthinaḥ 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("੧. कुरिन्‍थुसन 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("੧. கரிந்தி²ந​: 1:1").osis()).toEqual("1Cor.1.1");
+		expect(p.parse("੧. கரிந்தி²ந: 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("੧. करिन्थिनः 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("੧. করিন্থিনঃ 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("੧. কৰিন্থিনঃ 1:1").osis()).toEqual("1Cor.1.1");
@@ -1435,6 +2755,7 @@ describe("Localized book 1Cor (san)", () => {
 		expect(p.parse("૧ karinthinaḥ 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("૧ कुरिन्‍थुसन 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("૧ கரிந்தி²ந​: 1:1").osis()).toEqual("1Cor.1.1");
+		expect(p.parse("૧ கரிந்தி²ந: 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("૧ करिन्थिनः 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("૧ করিন্থিনঃ 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("૧ কৰিন্থিনঃ 1:1").osis()).toEqual("1Cor.1.1");
@@ -1455,6 +2776,7 @@ describe("Localized book 1Cor (san)", () => {
 		expect(p.parse("૧. karinthinaḥ 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("૧. कुरिन्‍थुसन 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("૧. கரிந்தி²ந​: 1:1").osis()).toEqual("1Cor.1.1");
+		expect(p.parse("૧. கரிந்தி²ந: 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("૧. करिन्थिनः 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("૧. করিন্থিনঃ 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("૧. কৰিন্থিনঃ 1:1").osis()).toEqual("1Cor.1.1");
@@ -1475,6 +2797,7 @@ describe("Localized book 1Cor (san)", () => {
 		expect(p.parse("୧ karinthinaḥ 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("୧ कुरिन्‍थुसन 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("୧ கரிந்தி²ந​: 1:1").osis()).toEqual("1Cor.1.1");
+		expect(p.parse("୧ கரிந்தி²ந: 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("୧ करिन्थिनः 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("୧ করিন্থিনঃ 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("୧ কৰিন্থিনঃ 1:1").osis()).toEqual("1Cor.1.1");
@@ -1495,6 +2818,7 @@ describe("Localized book 1Cor (san)", () => {
 		expect(p.parse("୧. karinthinaḥ 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("୧. कुरिन्‍थुसन 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("୧. கரிந்தி²ந​: 1:1").osis()).toEqual("1Cor.1.1");
+		expect(p.parse("୧. கரிந்தி²ந: 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("୧. करिन्थिनः 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("୧. করিন্থিনঃ 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("୧. কৰিন্থিনঃ 1:1").osis()).toEqual("1Cor.1.1");
@@ -1515,6 +2839,7 @@ describe("Localized book 1Cor (san)", () => {
 		expect(p.parse("೧ karinthinaḥ 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("೧ कुरिन्‍थुसन 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("೧ கரிந்தி²ந​: 1:1").osis()).toEqual("1Cor.1.1");
+		expect(p.parse("೧ கரிந்தி²ந: 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("೧ करिन्थिनः 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("೧ করিন্থিনঃ 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("೧ কৰিন্থিনঃ 1:1").osis()).toEqual("1Cor.1.1");
@@ -1535,6 +2860,7 @@ describe("Localized book 1Cor (san)", () => {
 		expect(p.parse("೧. karinthinaḥ 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("೧. कुरिन्‍थुसन 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("೧. கரிந்தி²ந​: 1:1").osis()).toEqual("1Cor.1.1");
+		expect(p.parse("೧. கரிந்தி²ந: 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("೧. करिन्थिनः 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("೧. করিন্থিনঃ 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("೧. কৰিন্থিনঃ 1:1").osis()).toEqual("1Cor.1.1");
@@ -1555,6 +2881,7 @@ describe("Localized book 1Cor (san)", () => {
 		expect(p.parse("๑ karinthinaḥ 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("๑ कुरिन्‍थुसन 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("๑ கரிந்தி²ந​: 1:1").osis()).toEqual("1Cor.1.1");
+		expect(p.parse("๑ கரிந்தி²ந: 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("๑ करिन्थिनः 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("๑ করিন্থিনঃ 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("๑ কৰিন্থিনঃ 1:1").osis()).toEqual("1Cor.1.1");
@@ -1575,6 +2902,7 @@ describe("Localized book 1Cor (san)", () => {
 		expect(p.parse("๑. karinthinaḥ 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("๑. कुरिन्‍थुसन 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("๑. கரிந்தி²ந​: 1:1").osis()).toEqual("1Cor.1.1");
+		expect(p.parse("๑. கரிந்தி²ந: 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("๑. करिन्थिनः 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("๑. করিন্থিনঃ 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("๑. কৰিন্থিনঃ 1:1").osis()).toEqual("1Cor.1.1");
@@ -1595,6 +2923,7 @@ describe("Localized book 1Cor (san)", () => {
 		expect(p.parse("༡ karinthinaḥ 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("༡ कुरिन्‍थुसन 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("༡ கரிந்தி²ந​: 1:1").osis()).toEqual("1Cor.1.1");
+		expect(p.parse("༡ கரிந்தி²ந: 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("༡ करिन्थिनः 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("༡ করিন্থিনঃ 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("༡ কৰিন্থিনঃ 1:1").osis()).toEqual("1Cor.1.1");
@@ -1615,6 +2944,7 @@ describe("Localized book 1Cor (san)", () => {
 		expect(p.parse("༡. karinthinaḥ 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("༡. कुरिन्‍थुसन 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("༡. கரிந்தி²ந​: 1:1").osis()).toEqual("1Cor.1.1");
+		expect(p.parse("༡. கரிந்தி²ந: 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("༡. करिन्थिनः 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("༡. করিন্থিনঃ 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("༡. কৰিন্থিনঃ 1:1").osis()).toEqual("1Cor.1.1");
@@ -1635,6 +2965,7 @@ describe("Localized book 1Cor (san)", () => {
 		expect(p.parse("၁ karinthinaḥ 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("၁ कुरिन्‍थुसन 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("၁ கரிந்தி²ந​: 1:1").osis()).toEqual("1Cor.1.1");
+		expect(p.parse("၁ கரிந்தி²ந: 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("၁ करिन्थिनः 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("၁ করিন্থিনঃ 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("၁ কৰিন্থিনঃ 1:1").osis()).toEqual("1Cor.1.1");
@@ -1655,6 +2986,7 @@ describe("Localized book 1Cor (san)", () => {
 		expect(p.parse("၁. karinthinaḥ 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("၁. कुरिन्‍थुसन 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("၁. கரிந்தி²ந​: 1:1").osis()).toEqual("1Cor.1.1");
+		expect(p.parse("၁. கரிந்தி²ந: 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("၁. करिन्थिनः 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("၁. করিন্থিনঃ 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("၁. কৰিন্থিনঃ 1:1").osis()).toEqual("1Cor.1.1");
@@ -1675,6 +3007,7 @@ describe("Localized book 1Cor (san)", () => {
 		expect(p.parse("១ karinthinaḥ 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("១ कुरिन्‍थुसन 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("១ கரிந்தி²ந​: 1:1").osis()).toEqual("1Cor.1.1");
+		expect(p.parse("១ கரிந்தி²ந: 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("១ करिन्थिनः 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("១ করিন্থিনঃ 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("១ কৰিন্থিনঃ 1:1").osis()).toEqual("1Cor.1.1");
@@ -1695,6 +3028,7 @@ describe("Localized book 1Cor (san)", () => {
 		expect(p.parse("១. karinthinaḥ 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("១. कुरिन्‍थुसन 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("១. கரிந்தி²ந​: 1:1").osis()).toEqual("1Cor.1.1");
+		expect(p.parse("១. கரிந்தி²ந: 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("១. करिन्थिनः 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("១. করিন্থিনঃ 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("១. কৰিন্থিনঃ 1:1").osis()).toEqual("1Cor.1.1");
@@ -1710,12 +3044,523 @@ describe("Localized book 1Cor (san)", () => {
 		expect(p.parse("១. ករិន្ថិនះ 1:1").osis()).toEqual("1Cor.1.1");
 		expect(p.parse("១. ཀརིནྠིནཿ 1:1").osis()).toEqual("1Cor.1.1");
 	});
+	it("should report the position of the whole reference: 1Cor (san)", () => {
+		const samples = [
+			"1 کَرِنْتھِنَح 1:1",
+			"1 Corinthians 1:1",
+			"1 karinthinaH 1:1",
+			"1 karinthinaḥ 1:1",
+			"1 कुरिन्‍थुसन 1:1",
+			"1 கரிந்தி²ந​: 1:1",
+			"1 கரிந்தி²ந: 1:1",
+			"1 करिन्थिनः 1:1",
+			"1 করিন্থিনঃ 1:1",
+			"1 কৰিন্থিনঃ 1:1",
+			"1 ਕਰਿਨ੍ਥਿਨਃ 1:1",
+			"1 કરિન્થિનઃ 1:1",
+			"1 କରିନ୍ଥିନଃ 1:1",
+			"1 కరిన్థినః 1:1",
+			"1 ಕರಿನ್ಥಿನಃ 1:1",
+			"1 കരിന്ഥിനഃ 1:1",
+			"1 කරින්ථිනඃ 1:1",
+			"1 กรินฺถิน: 1:1",
+			"1 ကရိန္ထိနး 1:1",
+			"1 ករិន្ថិនះ 1:1",
+			"1 ཀརིནྠིནཿ 1:1",
+			"1. کَرِنْتھِنَح 1:1",
+			"1. Corinthians 1:1",
+			"1. karinthinaH 1:1",
+			"1. karinthinaḥ 1:1",
+			"1. कुरिन्‍थुसन 1:1",
+			"1. கரிந்தி²ந​: 1:1",
+			"1. கரிந்தி²ந: 1:1",
+			"1. करिन्थिनः 1:1",
+			"1. করিন্থিনঃ 1:1",
+			"1. কৰিন্থিনঃ 1:1",
+			"1. ਕਰਿਨ੍ਥਿਨਃ 1:1",
+			"1. કરિન્થિનઃ 1:1",
+			"1. କରିନ୍ଥିନଃ 1:1",
+			"1. కరిన్థినః 1:1",
+			"1. ಕರಿನ್ಥಿನಃ 1:1",
+			"1. കരിന്ഥിനഃ 1:1",
+			"1. කරින්ථිනඃ 1:1",
+			"1. กรินฺถิน: 1:1",
+			"1. ကရိန္ထိနး 1:1",
+			"1. ករិន្ថិនះ 1:1",
+			"1. ཀརིནྠིནཿ 1:1",
+			"۱ کَرِنْتھِنَح 1:1",
+			"۱ Corinthians 1:1",
+			"۱ karinthinaH 1:1",
+			"۱ karinthinaḥ 1:1",
+			"۱ कुरिन्‍थुसन 1:1",
+			"۱ கரிந்தி²ந​: 1:1",
+			"۱ கரிந்தி²ந: 1:1",
+			"۱ करिन्थिनः 1:1",
+			"۱ করিন্থিনঃ 1:1",
+			"۱ কৰিন্থিনঃ 1:1",
+			"۱ ਕਰਿਨ੍ਥਿਨਃ 1:1",
+			"۱ કરિન્થિનઃ 1:1",
+			"۱ କରିନ୍ଥିନଃ 1:1",
+			"۱ కరిన్థినః 1:1",
+			"۱ ಕರಿನ್ಥಿನಃ 1:1",
+			"۱ കരിന്ഥിനഃ 1:1",
+			"۱ කරින්ථිනඃ 1:1",
+			"۱ กรินฺถิน: 1:1",
+			"۱ ကရိန္ထိနး 1:1",
+			"۱ ករិន្ថិនះ 1:1",
+			"۱ ཀརིནྠིནཿ 1:1",
+			"۱. کَرِنْتھِنَح 1:1",
+			"۱. Corinthians 1:1",
+			"۱. karinthinaH 1:1",
+			"۱. karinthinaḥ 1:1",
+			"۱. कुरिन्‍थुसन 1:1",
+			"۱. கரிந்தி²ந​: 1:1",
+			"۱. கரிந்தி²ந: 1:1",
+			"۱. करिन्थिनः 1:1",
+			"۱. করিন্থিনঃ 1:1",
+			"۱. কৰিন্থিনঃ 1:1",
+			"۱. ਕਰਿਨ੍ਥਿਨਃ 1:1",
+			"۱. કરિન્થિનઃ 1:1",
+			"۱. କରିନ୍ଥିନଃ 1:1",
+			"۱. కరిన్థినః 1:1",
+			"۱. ಕರಿನ್ಥಿನಃ 1:1",
+			"۱. കരിന്ഥിനഃ 1:1",
+			"۱. කරින්ථිනඃ 1:1",
+			"۱. กรินฺถิน: 1:1",
+			"۱. ကရိန္ထိနး 1:1",
+			"۱. ករិន្ថិនះ 1:1",
+			"۱. ཀརིནྠིནཿ 1:1",
+			"१ کَرِنْتھِنَح 1:1",
+			"१ Corinthians 1:1",
+			"१ karinthinaH 1:1",
+			"१ karinthinaḥ 1:1",
+			"१ कुरिन्‍थुसन 1:1",
+			"१ கரிந்தி²ந​: 1:1",
+			"१ கரிந்தி²ந: 1:1",
+			"१ करिन्थिनः 1:1",
+			"१ করিন্থিনঃ 1:1",
+			"१ কৰিন্থিনঃ 1:1",
+			"१ ਕਰਿਨ੍ਥਿਨਃ 1:1",
+			"१ કરિન્થિનઃ 1:1",
+			"१ କରିନ୍ଥିନଃ 1:1",
+			"१ కరిన్థినః 1:1",
+			"१ ಕರಿನ್ಥಿನಃ 1:1",
+			"१ കരിന്ഥിനഃ 1:1",
+			"१ කරින්ථිනඃ 1:1",
+			"१ กรินฺถิน: 1:1",
+			"१ ကရိန္ထိနး 1:1",
+			"१ ករិន្ថិនះ 1:1",
+			"१ ཀརིནྠིནཿ 1:1",
+			"१. کَرِنْتھِنَح 1:1",
+			"१. Corinthians 1:1",
+			"१. karinthinaH 1:1",
+			"१. karinthinaḥ 1:1",
+			"१. कुरिन्‍थुसन 1:1",
+			"१. கரிந்தி²ந​: 1:1",
+			"१. கரிந்தி²ந: 1:1",
+			"१. करिन्थिनः 1:1",
+			"१. করিন্থিনঃ 1:1",
+			"१. কৰিন্থিনঃ 1:1",
+			"१. ਕਰਿਨ੍ਥਿਨਃ 1:1",
+			"१. કરિન્થિનઃ 1:1",
+			"१. କରିନ୍ଥିନଃ 1:1",
+			"१. కరిన్థినః 1:1",
+			"१. ಕರಿನ್ಥಿನಃ 1:1",
+			"१. കരിന്ഥിനഃ 1:1",
+			"१. කරින්ථිනඃ 1:1",
+			"१. กรินฺถิน: 1:1",
+			"१. ကရိန္ထိနး 1:1",
+			"१. ករិន្ថិនះ 1:1",
+			"१. ཀརིནྠིནཿ 1:1",
+			"১ کَرِنْتھِنَح 1:1",
+			"১ Corinthians 1:1",
+			"১ karinthinaH 1:1",
+			"১ karinthinaḥ 1:1",
+			"১ कुरिन्‍थुसन 1:1",
+			"১ கரிந்தி²ந​: 1:1",
+			"১ கரிந்தி²ந: 1:1",
+			"১ करिन्थिनः 1:1",
+			"১ করিন্থিনঃ 1:1",
+			"১ কৰিন্থিনঃ 1:1",
+			"১ ਕਰਿਨ੍ਥਿਨਃ 1:1",
+			"১ કરિન્થિનઃ 1:1",
+			"১ କରିନ୍ଥିନଃ 1:1",
+			"১ కరిన్థినః 1:1",
+			"১ ಕರಿನ್ಥಿನಃ 1:1",
+			"১ കരിന്ഥിനഃ 1:1",
+			"১ කරින්ථිනඃ 1:1",
+			"১ กรินฺถิน: 1:1",
+			"১ ကရိန္ထိနး 1:1",
+			"১ ករិន្ថិនះ 1:1",
+			"১ ཀརིནྠིནཿ 1:1",
+			"১. کَرِنْتھِنَح 1:1",
+			"১. Corinthians 1:1",
+			"১. karinthinaH 1:1",
+			"১. karinthinaḥ 1:1",
+			"১. कुरिन्‍थुसन 1:1",
+			"১. கரிந்தி²ந​: 1:1",
+			"১. கரிந்தி²ந: 1:1",
+			"১. करिन्थिनः 1:1",
+			"১. করিন্থিনঃ 1:1",
+			"১. কৰিন্থিনঃ 1:1",
+			"১. ਕਰਿਨ੍ਥਿਨਃ 1:1",
+			"১. કરિન્થિનઃ 1:1",
+			"১. କରିନ୍ଥିନଃ 1:1",
+			"১. కరిన్థినః 1:1",
+			"১. ಕರಿನ್ಥಿನಃ 1:1",
+			"১. കരിന്ഥിനഃ 1:1",
+			"১. කරින්ථිනඃ 1:1",
+			"১. กรินฺถิน: 1:1",
+			"১. ကရိန္ထိနး 1:1",
+			"১. ករិន្ថិនះ 1:1",
+			"১. ཀརིནྠིནཿ 1:1",
+			"੧ کَرِنْتھِنَح 1:1",
+			"੧ Corinthians 1:1",
+			"੧ karinthinaH 1:1",
+			"੧ karinthinaḥ 1:1",
+			"੧ कुरिन्‍थुसन 1:1",
+			"੧ கரிந்தி²ந​: 1:1",
+			"੧ கரிந்தி²ந: 1:1",
+			"੧ करिन्थिनः 1:1",
+			"੧ করিন্থিনঃ 1:1",
+			"੧ কৰিন্থিনঃ 1:1",
+			"੧ ਕਰਿਨ੍ਥਿਨਃ 1:1",
+			"੧ કરિન્થિનઃ 1:1",
+			"੧ କରିନ୍ଥିନଃ 1:1",
+			"੧ కరిన్థినః 1:1",
+			"੧ ಕರಿನ್ಥಿನಃ 1:1",
+			"੧ കരിന്ഥിനഃ 1:1",
+			"੧ කරින්ථිනඃ 1:1",
+			"੧ กรินฺถิน: 1:1",
+			"੧ ကရိန္ထိနး 1:1",
+			"੧ ករិន្ថិនះ 1:1",
+			"੧ ཀརིནྠིནཿ 1:1",
+			"੧. کَرِنْتھِنَح 1:1",
+			"੧. Corinthians 1:1",
+			"੧. karinthinaH 1:1",
+			"੧. karinthinaḥ 1:1",
+			"੧. कुरिन्‍थुसन 1:1",
+			"੧. கரிந்தி²ந​: 1:1",
+			"੧. கரிந்தி²ந: 1:1",
+			"੧. करिन्थिनः 1:1",
+			"੧. করিন্থিনঃ 1:1",
+			"੧. কৰিন্থিনঃ 1:1",
+			"੧. ਕਰਿਨ੍ਥਿਨਃ 1:1",
+			"੧. કરિન્થિનઃ 1:1",
+			"੧. କରିନ୍ଥିନଃ 1:1",
+			"੧. కరిన్థినః 1:1",
+			"੧. ಕರಿನ್ಥಿನಃ 1:1",
+			"੧. കരിന്ഥിനഃ 1:1",
+			"੧. කරින්ථිනඃ 1:1",
+			"੧. กรินฺถิน: 1:1",
+			"੧. ကရိန္ထိနး 1:1",
+			"੧. ករិន្ថិនះ 1:1",
+			"੧. ཀརིནྠིནཿ 1:1",
+			"૧ کَرِنْتھِنَح 1:1",
+			"૧ Corinthians 1:1",
+			"૧ karinthinaH 1:1",
+			"૧ karinthinaḥ 1:1",
+			"૧ कुरिन्‍थुसन 1:1",
+			"૧ கரிந்தி²ந​: 1:1",
+			"૧ கரிந்தி²ந: 1:1",
+			"૧ करिन्थिनः 1:1",
+			"૧ করিন্থিনঃ 1:1",
+			"૧ কৰিন্থিনঃ 1:1",
+			"૧ ਕਰਿਨ੍ਥਿਨਃ 1:1",
+			"૧ કરિન્થિનઃ 1:1",
+			"૧ କରିନ୍ଥିନଃ 1:1",
+			"૧ కరిన్థినః 1:1",
+			"૧ ಕರಿನ್ಥಿನಃ 1:1",
+			"૧ കരിന്ഥിനഃ 1:1",
+			"૧ කරින්ථිනඃ 1:1",
+			"૧ กรินฺถิน: 1:1",
+			"૧ ကရိန္ထိနး 1:1",
+			"૧ ករិន្ថិនះ 1:1",
+			"૧ ཀརིནྠིནཿ 1:1",
+			"૧. کَرِنْتھِنَح 1:1",
+			"૧. Corinthians 1:1",
+			"૧. karinthinaH 1:1",
+			"૧. karinthinaḥ 1:1",
+			"૧. कुरिन्‍थुसन 1:1",
+			"૧. கரிந்தி²ந​: 1:1",
+			"૧. கரிந்தி²ந: 1:1",
+			"૧. करिन्थिनः 1:1",
+			"૧. করিন্থিনঃ 1:1",
+			"૧. কৰিন্থিনঃ 1:1",
+			"૧. ਕਰਿਨ੍ਥਿਨਃ 1:1",
+			"૧. કરિન્થિનઃ 1:1",
+			"૧. କରିନ୍ଥିନଃ 1:1",
+			"૧. కరిన్థినః 1:1",
+			"૧. ಕರಿನ್ಥಿನಃ 1:1",
+			"૧. കരിന്ഥിനഃ 1:1",
+			"૧. කරින්ථිනඃ 1:1",
+			"૧. กรินฺถิน: 1:1",
+			"૧. ကရိန္ထိနး 1:1",
+			"૧. ករិន្ថិនះ 1:1",
+			"૧. ཀརིནྠིནཿ 1:1",
+			"୧ کَرِنْتھِنَح 1:1",
+			"୧ Corinthians 1:1",
+			"୧ karinthinaH 1:1",
+			"୧ karinthinaḥ 1:1",
+			"୧ कुरिन्‍थुसन 1:1",
+			"୧ கரிந்தி²ந​: 1:1",
+			"୧ கரிந்தி²ந: 1:1",
+			"୧ करिन्थिनः 1:1",
+			"୧ করিন্থিনঃ 1:1",
+			"୧ কৰিন্থিনঃ 1:1",
+			"୧ ਕਰਿਨ੍ਥਿਨਃ 1:1",
+			"୧ કરિન્થિનઃ 1:1",
+			"୧ କରିନ୍ଥିନଃ 1:1",
+			"୧ కరిన్థినః 1:1",
+			"୧ ಕರಿನ್ಥಿನಃ 1:1",
+			"୧ കരിന്ഥിനഃ 1:1",
+			"୧ කරින්ථිනඃ 1:1",
+			"୧ กรินฺถิน: 1:1",
+			"୧ ကရိန္ထိနး 1:1",
+			"୧ ករិន្ថិនះ 1:1",
+			"୧ ཀརིནྠིནཿ 1:1",
+			"୧. کَرِنْتھِنَح 1:1",
+			"୧. Corinthians 1:1",
+			"୧. karinthinaH 1:1",
+			"୧. karinthinaḥ 1:1",
+			"୧. कुरिन्‍थुसन 1:1",
+			"୧. கரிந்தி²ந​: 1:1",
+			"୧. கரிந்தி²ந: 1:1",
+			"୧. करिन्थिनः 1:1",
+			"୧. করিন্থিনঃ 1:1",
+			"୧. কৰিন্থিনঃ 1:1",
+			"୧. ਕਰਿਨ੍ਥਿਨਃ 1:1",
+			"୧. કરિન્થિનઃ 1:1",
+			"୧. କରିନ୍ଥିନଃ 1:1",
+			"୧. కరిన్థినః 1:1",
+			"୧. ಕರಿನ್ಥಿನಃ 1:1",
+			"୧. കരിന്ഥിനഃ 1:1",
+			"୧. කරින්ථිනඃ 1:1",
+			"୧. กรินฺถิน: 1:1",
+			"୧. ကရိန္ထိနး 1:1",
+			"୧. ករិន្ថិនះ 1:1",
+			"୧. ཀརིནྠིནཿ 1:1",
+			"೧ کَرِنْتھِنَح 1:1",
+			"೧ Corinthians 1:1",
+			"೧ karinthinaH 1:1",
+			"೧ karinthinaḥ 1:1",
+			"೧ कुरिन्‍थुसन 1:1",
+			"೧ கரிந்தி²ந​: 1:1",
+			"೧ கரிந்தி²ந: 1:1",
+			"೧ करिन्थिनः 1:1",
+			"೧ করিন্থিনঃ 1:1",
+			"೧ কৰিন্থিনঃ 1:1",
+			"೧ ਕਰਿਨ੍ਥਿਨਃ 1:1",
+			"೧ કરિન્થિનઃ 1:1",
+			"೧ କରିନ୍ଥିନଃ 1:1",
+			"೧ కరిన్థినః 1:1",
+			"೧ ಕರಿನ್ಥಿನಃ 1:1",
+			"೧ കരിന്ഥിനഃ 1:1",
+			"೧ කරින්ථිනඃ 1:1",
+			"೧ กรินฺถิน: 1:1",
+			"೧ ကရိန္ထိနး 1:1",
+			"೧ ករិន្ថិនះ 1:1",
+			"೧ ཀརིནྠིནཿ 1:1",
+			"೧. کَرِنْتھِنَح 1:1",
+			"೧. Corinthians 1:1",
+			"೧. karinthinaH 1:1",
+			"೧. karinthinaḥ 1:1",
+			"೧. कुरिन्‍थुसन 1:1",
+			"೧. கரிந்தி²ந​: 1:1",
+			"೧. கரிந்தி²ந: 1:1",
+			"೧. करिन्थिनः 1:1",
+			"೧. করিন্থিনঃ 1:1",
+			"೧. কৰিন্থিনঃ 1:1",
+			"೧. ਕਰਿਨ੍ਥਿਨਃ 1:1",
+			"೧. કરિન્થિનઃ 1:1",
+			"೧. କରିନ୍ଥିନଃ 1:1",
+			"೧. కరిన్థినః 1:1",
+			"೧. ಕರಿನ್ಥಿನಃ 1:1",
+			"೧. കരിന്ഥിനഃ 1:1",
+			"೧. කරින්ථිනඃ 1:1",
+			"೧. กรินฺถิน: 1:1",
+			"೧. ကရိန္ထိနး 1:1",
+			"೧. ករិន្ថិនះ 1:1",
+			"೧. ཀརིནྠིནཿ 1:1",
+			"๑ کَرِنْتھِنَح 1:1",
+			"๑ Corinthians 1:1",
+			"๑ karinthinaH 1:1",
+			"๑ karinthinaḥ 1:1",
+			"๑ कुरिन्‍थुसन 1:1",
+			"๑ கரிந்தி²ந​: 1:1",
+			"๑ கரிந்தி²ந: 1:1",
+			"๑ करिन्थिनः 1:1",
+			"๑ করিন্থিনঃ 1:1",
+			"๑ কৰিন্থিনঃ 1:1",
+			"๑ ਕਰਿਨ੍ਥਿਨਃ 1:1",
+			"๑ કરિન્થિનઃ 1:1",
+			"๑ କରିନ୍ଥିନଃ 1:1",
+			"๑ కరిన్థినః 1:1",
+			"๑ ಕರಿನ್ಥಿನಃ 1:1",
+			"๑ കരിന്ഥിനഃ 1:1",
+			"๑ කරින්ථිනඃ 1:1",
+			"๑ กรินฺถิน: 1:1",
+			"๑ ကရိန္ထိနး 1:1",
+			"๑ ករិន្ថិនះ 1:1",
+			"๑ ཀརིནྠིནཿ 1:1",
+			"๑. کَرِنْتھِنَح 1:1",
+			"๑. Corinthians 1:1",
+			"๑. karinthinaH 1:1",
+			"๑. karinthinaḥ 1:1",
+			"๑. कुरिन्‍थुसन 1:1",
+			"๑. கரிந்தி²ந​: 1:1",
+			"๑. கரிந்தி²ந: 1:1",
+			"๑. करिन्थिनः 1:1",
+			"๑. করিন্থিনঃ 1:1",
+			"๑. কৰিন্থিনঃ 1:1",
+			"๑. ਕਰਿਨ੍ਥਿਨਃ 1:1",
+			"๑. કરિન્થિનઃ 1:1",
+			"๑. କରିନ୍ଥିନଃ 1:1",
+			"๑. కరిన్థినః 1:1",
+			"๑. ಕರಿನ್ಥಿನಃ 1:1",
+			"๑. കരിന്ഥിനഃ 1:1",
+			"๑. කරින්ථිනඃ 1:1",
+			"๑. กรินฺถิน: 1:1",
+			"๑. ကရိန္ထိနး 1:1",
+			"๑. ករិន្ថិនះ 1:1",
+			"๑. ཀརིནྠིནཿ 1:1",
+			"༡ کَرِنْتھِنَح 1:1",
+			"༡ Corinthians 1:1",
+			"༡ karinthinaH 1:1",
+			"༡ karinthinaḥ 1:1",
+			"༡ कुरिन्‍थुसन 1:1",
+			"༡ கரிந்தி²ந​: 1:1",
+			"༡ கரிந்தி²ந: 1:1",
+			"༡ करिन्थिनः 1:1",
+			"༡ করিন্থিনঃ 1:1",
+			"༡ কৰিন্থিনঃ 1:1",
+			"༡ ਕਰਿਨ੍ਥਿਨਃ 1:1",
+			"༡ કરિન્થિનઃ 1:1",
+			"༡ କରିନ୍ଥିନଃ 1:1",
+			"༡ కరిన్థినః 1:1",
+			"༡ ಕರಿನ್ಥಿನಃ 1:1",
+			"༡ കരിന്ഥിനഃ 1:1",
+			"༡ කරින්ථිනඃ 1:1",
+			"༡ กรินฺถิน: 1:1",
+			"༡ ကရိန္ထိနး 1:1",
+			"༡ ករិន្ថិនះ 1:1",
+			"༡ ཀརིནྠིནཿ 1:1",
+			"༡. کَرِنْتھِنَح 1:1",
+			"༡. Corinthians 1:1",
+			"༡. karinthinaH 1:1",
+			"༡. karinthinaḥ 1:1",
+			"༡. कुरिन्‍थुसन 1:1",
+			"༡. கரிந்தி²ந​: 1:1",
+			"༡. கரிந்தி²ந: 1:1",
+			"༡. करिन्थिनः 1:1",
+			"༡. করিন্থিনঃ 1:1",
+			"༡. কৰিন্থিনঃ 1:1",
+			"༡. ਕਰਿਨ੍ਥਿਨਃ 1:1",
+			"༡. કરિન્થિનઃ 1:1",
+			"༡. କରିନ୍ଥିନଃ 1:1",
+			"༡. కరిన్థినః 1:1",
+			"༡. ಕರಿನ್ಥಿನಃ 1:1",
+			"༡. കരിന്ഥിനഃ 1:1",
+			"༡. කරින්ථිනඃ 1:1",
+			"༡. กรินฺถิน: 1:1",
+			"༡. ကရိန္ထိနး 1:1",
+			"༡. ករិន្ថិនះ 1:1",
+			"༡. ཀརིནྠིནཿ 1:1",
+			"၁ کَرِنْتھِنَح 1:1",
+			"၁ Corinthians 1:1",
+			"၁ karinthinaH 1:1",
+			"၁ karinthinaḥ 1:1",
+			"၁ कुरिन्‍थुसन 1:1",
+			"၁ கரிந்தி²ந​: 1:1",
+			"၁ கரிந்தி²ந: 1:1",
+			"၁ करिन्थिनः 1:1",
+			"၁ করিন্থিনঃ 1:1",
+			"၁ কৰিন্থিনঃ 1:1",
+			"၁ ਕਰਿਨ੍ਥਿਨਃ 1:1",
+			"၁ કરિન્થિનઃ 1:1",
+			"၁ କରିନ୍ଥିନଃ 1:1",
+			"၁ కరిన్థినః 1:1",
+			"၁ ಕರಿನ್ಥಿನಃ 1:1",
+			"၁ കരിന്ഥിനഃ 1:1",
+			"၁ කරින්ථිනඃ 1:1",
+			"၁ กรินฺถิน: 1:1",
+			"၁ ကရိန္ထိနး 1:1",
+			"၁ ករិន្ថិនះ 1:1",
+			"၁ ཀརིནྠིནཿ 1:1",
+			"၁. کَرِنْتھِنَح 1:1",
+			"၁. Corinthians 1:1",
+			"၁. karinthinaH 1:1",
+			"၁. karinthinaḥ 1:1",
+			"၁. कुरिन्‍थुसन 1:1",
+			"၁. கரிந்தி²ந​: 1:1",
+			"၁. கரிந்தி²ந: 1:1",
+			"၁. करिन्थिनः 1:1",
+			"၁. করিন্থিনঃ 1:1",
+			"၁. কৰিন্থিনঃ 1:1",
+			"၁. ਕਰਿਨ੍ਥਿਨਃ 1:1",
+			"၁. કરિન્થિનઃ 1:1",
+			"၁. କରିନ୍ଥିନଃ 1:1",
+			"၁. కరిన్థినః 1:1",
+			"၁. ಕರಿನ್ಥಿನಃ 1:1",
+			"၁. കരിന്ഥിനഃ 1:1",
+			"၁. කරින්ථිනඃ 1:1",
+			"၁. กรินฺถิน: 1:1",
+			"၁. ကရိန္ထိနး 1:1",
+			"၁. ករិន្ថិនះ 1:1",
+			"၁. ཀརིནྠིནཿ 1:1",
+			"១ کَرِنْتھِنَح 1:1",
+			"១ Corinthians 1:1",
+			"១ karinthinaH 1:1",
+			"១ karinthinaḥ 1:1",
+			"១ कुरिन्‍थुसन 1:1",
+			"១ கரிந்தி²ந​: 1:1",
+			"១ கரிந்தி²ந: 1:1",
+			"១ करिन्थिनः 1:1",
+			"១ করিন্থিনঃ 1:1",
+			"១ কৰিন্থিনঃ 1:1",
+			"១ ਕਰਿਨ੍ਥਿਨਃ 1:1",
+			"១ કરિન્થિનઃ 1:1",
+			"១ କରିନ୍ଥିନଃ 1:1",
+			"១ కరిన్థినః 1:1",
+			"១ ಕರಿನ್ಥಿನಃ 1:1",
+			"១ കരിന്ഥിനഃ 1:1",
+			"១ කරින්ථිනඃ 1:1",
+			"១ กรินฺถิน: 1:1",
+			"១ ကရိန္ထိနး 1:1",
+			"១ ករិន្ថិនះ 1:1",
+			"១ ཀརིནྠིནཿ 1:1",
+			"១. کَرِنْتھِنَح 1:1",
+			"១. Corinthians 1:1",
+			"១. karinthinaH 1:1",
+			"១. karinthinaḥ 1:1",
+			"១. कुरिन्‍थुसन 1:1",
+			"១. கரிந்தி²ந​: 1:1",
+			"១. கரிந்தி²ந: 1:1",
+			"១. करिन्थिनः 1:1",
+			"១. করিন্থিনঃ 1:1",
+			"១. কৰিন্থিনঃ 1:1",
+			"១. ਕਰਿਨ੍ਥਿਨਃ 1:1",
+			"១. કરિન્થિનઃ 1:1",
+			"១. କରିନ୍ଥିନଃ 1:1",
+			"១. కరిన్థినః 1:1",
+			"១. ಕರಿನ್ಥಿನಃ 1:1",
+			"១. കരിന്ഥിനഃ 1:1",
+			"១. කරින්ථිනඃ 1:1",
+			"១. กรินฺถิน: 1:1",
+			"១. ကရိန္ထိနး 1:1",
+			"១. ករិន្ថិនះ 1:1",
+			"១. ཀརིནྠིནཿ 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book 2Cor (san)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: 2Cor (san)", () => {
 		expect(p.parse("2 کَرِنْتھِنَح 1:1").osis()).toEqual("2Cor.1.1");
@@ -1724,6 +3569,7 @@ describe("Localized book 2Cor (san)", () => {
 		expect(p.parse("2 karinthinaḥ 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("2 कुरिन्‍थुसन 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("2 கரிந்தி²ந​: 1:1").osis()).toEqual("2Cor.1.1");
+		expect(p.parse("2 கரிந்தி²ந: 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("2 करिन्थिनः 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("2 করিন্থিনঃ 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("2 কৰিন্থিনঃ 1:1").osis()).toEqual("2Cor.1.1");
@@ -1744,6 +3590,7 @@ describe("Localized book 2Cor (san)", () => {
 		expect(p.parse("2. karinthinaḥ 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("2. कुरिन्‍थुसन 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("2. கரிந்தி²ந​: 1:1").osis()).toEqual("2Cor.1.1");
+		expect(p.parse("2. கரிந்தி²ந: 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("2. करिन्थिनः 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("2. করিন্থিনঃ 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("2. কৰিন্থিনঃ 1:1").osis()).toEqual("2Cor.1.1");
@@ -1764,6 +3611,7 @@ describe("Localized book 2Cor (san)", () => {
 		expect(p.parse("۲ karinthinaḥ 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("۲ कुरिन्‍थुसन 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("۲ கரிந்தி²ந​: 1:1").osis()).toEqual("2Cor.1.1");
+		expect(p.parse("۲ கரிந்தி²ந: 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("۲ करिन्थिनः 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("۲ করিন্থিনঃ 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("۲ কৰিন্থিনঃ 1:1").osis()).toEqual("2Cor.1.1");
@@ -1784,6 +3632,7 @@ describe("Localized book 2Cor (san)", () => {
 		expect(p.parse("۲. karinthinaḥ 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("۲. कुरिन्‍थुसन 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("۲. கரிந்தி²ந​: 1:1").osis()).toEqual("2Cor.1.1");
+		expect(p.parse("۲. கரிந்தி²ந: 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("۲. करिन्थिनः 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("۲. করিন্থিনঃ 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("۲. কৰিন্থিনঃ 1:1").osis()).toEqual("2Cor.1.1");
@@ -1804,6 +3653,7 @@ describe("Localized book 2Cor (san)", () => {
 		expect(p.parse("२ karinthinaḥ 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("२ कुरिन्‍थुसन 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("२ கரிந்தி²ந​: 1:1").osis()).toEqual("2Cor.1.1");
+		expect(p.parse("२ கரிந்தி²ந: 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("२ करिन्थिनः 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("२ করিন্থিনঃ 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("२ কৰিন্থিনঃ 1:1").osis()).toEqual("2Cor.1.1");
@@ -1824,6 +3674,7 @@ describe("Localized book 2Cor (san)", () => {
 		expect(p.parse("२. karinthinaḥ 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("२. कुरिन्‍थुसन 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("२. கரிந்தி²ந​: 1:1").osis()).toEqual("2Cor.1.1");
+		expect(p.parse("२. கரிந்தி²ந: 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("२. करिन्थिनः 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("२. করিন্থিনঃ 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("२. কৰিন্থিনঃ 1:1").osis()).toEqual("2Cor.1.1");
@@ -1844,6 +3695,7 @@ describe("Localized book 2Cor (san)", () => {
 		expect(p.parse("২ karinthinaḥ 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("২ कुरिन्‍थुसन 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("২ கரிந்தி²ந​: 1:1").osis()).toEqual("2Cor.1.1");
+		expect(p.parse("২ கரிந்தி²ந: 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("২ करिन्थिनः 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("২ করিন্থিনঃ 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("২ কৰিন্থিনঃ 1:1").osis()).toEqual("2Cor.1.1");
@@ -1864,6 +3716,7 @@ describe("Localized book 2Cor (san)", () => {
 		expect(p.parse("২. karinthinaḥ 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("২. कुरिन्‍थुसन 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("২. கரிந்தி²ந​: 1:1").osis()).toEqual("2Cor.1.1");
+		expect(p.parse("২. கரிந்தி²ந: 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("২. करिन्थिनः 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("২. করিন্থিনঃ 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("২. কৰিন্থিনঃ 1:1").osis()).toEqual("2Cor.1.1");
@@ -1884,6 +3737,7 @@ describe("Localized book 2Cor (san)", () => {
 		expect(p.parse("੨ karinthinaḥ 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("੨ कुरिन्‍थुसन 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("੨ கரிந்தி²ந​: 1:1").osis()).toEqual("2Cor.1.1");
+		expect(p.parse("੨ கரிந்தி²ந: 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("੨ करिन्थिनः 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("੨ করিন্থিনঃ 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("੨ কৰিন্থিনঃ 1:1").osis()).toEqual("2Cor.1.1");
@@ -1904,6 +3758,7 @@ describe("Localized book 2Cor (san)", () => {
 		expect(p.parse("੨. karinthinaḥ 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("੨. कुरिन्‍थुसन 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("੨. கரிந்தி²ந​: 1:1").osis()).toEqual("2Cor.1.1");
+		expect(p.parse("੨. கரிந்தி²ந: 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("੨. करिन्थिनः 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("੨. করিন্থিনঃ 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("੨. কৰিন্থিনঃ 1:1").osis()).toEqual("2Cor.1.1");
@@ -1924,6 +3779,7 @@ describe("Localized book 2Cor (san)", () => {
 		expect(p.parse("૨ karinthinaḥ 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("૨ कुरिन्‍थुसन 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("૨ கரிந்தி²ந​: 1:1").osis()).toEqual("2Cor.1.1");
+		expect(p.parse("૨ கரிந்தி²ந: 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("૨ करिन्थिनः 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("૨ করিন্থিনঃ 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("૨ কৰিন্থিনঃ 1:1").osis()).toEqual("2Cor.1.1");
@@ -1944,6 +3800,7 @@ describe("Localized book 2Cor (san)", () => {
 		expect(p.parse("૨. karinthinaḥ 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("૨. कुरिन्‍थुसन 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("૨. கரிந்தி²ந​: 1:1").osis()).toEqual("2Cor.1.1");
+		expect(p.parse("૨. கரிந்தி²ந: 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("૨. करिन्थिनः 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("૨. করিন্থিনঃ 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("૨. কৰিন্থিনঃ 1:1").osis()).toEqual("2Cor.1.1");
@@ -1964,6 +3821,7 @@ describe("Localized book 2Cor (san)", () => {
 		expect(p.parse("୨ karinthinaḥ 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("୨ कुरिन्‍थुसन 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("୨ கரிந்தி²ந​: 1:1").osis()).toEqual("2Cor.1.1");
+		expect(p.parse("୨ கரிந்தி²ந: 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("୨ करिन्थिनः 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("୨ করিন্থিনঃ 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("୨ কৰিন্থিনঃ 1:1").osis()).toEqual("2Cor.1.1");
@@ -1984,6 +3842,7 @@ describe("Localized book 2Cor (san)", () => {
 		expect(p.parse("୨. karinthinaḥ 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("୨. कुरिन्‍थुसन 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("୨. கரிந்தி²ந​: 1:1").osis()).toEqual("2Cor.1.1");
+		expect(p.parse("୨. கரிந்தி²ந: 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("୨. करिन्थिनः 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("୨. করিন্থিনঃ 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("୨. কৰিন্থিনঃ 1:1").osis()).toEqual("2Cor.1.1");
@@ -2004,6 +3863,7 @@ describe("Localized book 2Cor (san)", () => {
 		expect(p.parse("೨ karinthinaḥ 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("೨ कुरिन्‍थुसन 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("೨ கரிந்தி²ந​: 1:1").osis()).toEqual("2Cor.1.1");
+		expect(p.parse("೨ கரிந்தி²ந: 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("೨ करिन्थिनः 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("೨ করিন্থিনঃ 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("೨ কৰিন্থিনঃ 1:1").osis()).toEqual("2Cor.1.1");
@@ -2024,6 +3884,7 @@ describe("Localized book 2Cor (san)", () => {
 		expect(p.parse("೨. karinthinaḥ 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("೨. कुरिन्‍थुसन 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("೨. கரிந்தி²ந​: 1:1").osis()).toEqual("2Cor.1.1");
+		expect(p.parse("೨. கரிந்தி²ந: 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("೨. करिन्थिनः 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("೨. করিন্থিনঃ 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("೨. কৰিন্থিনঃ 1:1").osis()).toEqual("2Cor.1.1");
@@ -2044,6 +3905,7 @@ describe("Localized book 2Cor (san)", () => {
 		expect(p.parse("๒ karinthinaḥ 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("๒ कुरिन्‍थुसन 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("๒ கரிந்தி²ந​: 1:1").osis()).toEqual("2Cor.1.1");
+		expect(p.parse("๒ கரிந்தி²ந: 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("๒ करिन्थिनः 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("๒ করিন্থিনঃ 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("๒ কৰিন্থিনঃ 1:1").osis()).toEqual("2Cor.1.1");
@@ -2064,6 +3926,7 @@ describe("Localized book 2Cor (san)", () => {
 		expect(p.parse("๒. karinthinaḥ 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("๒. कुरिन्‍थुसन 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("๒. கரிந்தி²ந​: 1:1").osis()).toEqual("2Cor.1.1");
+		expect(p.parse("๒. கரிந்தி²ந: 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("๒. करिन्थिनः 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("๒. করিন্থিনঃ 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("๒. কৰিন্থিনঃ 1:1").osis()).toEqual("2Cor.1.1");
@@ -2084,6 +3947,7 @@ describe("Localized book 2Cor (san)", () => {
 		expect(p.parse("༢ karinthinaḥ 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("༢ कुरिन्‍थुसन 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("༢ கரிந்தி²ந​: 1:1").osis()).toEqual("2Cor.1.1");
+		expect(p.parse("༢ கரிந்தி²ந: 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("༢ करिन्थिनः 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("༢ করিন্থিনঃ 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("༢ কৰিন্থিনঃ 1:1").osis()).toEqual("2Cor.1.1");
@@ -2104,6 +3968,7 @@ describe("Localized book 2Cor (san)", () => {
 		expect(p.parse("༢. karinthinaḥ 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("༢. कुरिन्‍थुसन 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("༢. கரிந்தி²ந​: 1:1").osis()).toEqual("2Cor.1.1");
+		expect(p.parse("༢. கரிந்தி²ந: 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("༢. करिन्थिनः 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("༢. করিন্থিনঃ 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("༢. কৰিন্থিনঃ 1:1").osis()).toEqual("2Cor.1.1");
@@ -2124,6 +3989,7 @@ describe("Localized book 2Cor (san)", () => {
 		expect(p.parse("၂ karinthinaḥ 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("၂ कुरिन्‍थुसन 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("၂ கரிந்தி²ந​: 1:1").osis()).toEqual("2Cor.1.1");
+		expect(p.parse("၂ கரிந்தி²ந: 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("၂ करिन्थिनः 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("၂ করিন্থিনঃ 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("၂ কৰিন্থিনঃ 1:1").osis()).toEqual("2Cor.1.1");
@@ -2144,6 +4010,7 @@ describe("Localized book 2Cor (san)", () => {
 		expect(p.parse("၂. karinthinaḥ 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("၂. कुरिन्‍थुसन 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("၂. கரிந்தி²ந​: 1:1").osis()).toEqual("2Cor.1.1");
+		expect(p.parse("၂. கரிந்தி²ந: 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("၂. करिन्थिनः 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("၂. করিন্থিনঃ 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("၂. কৰিন্থিনঃ 1:1").osis()).toEqual("2Cor.1.1");
@@ -2164,6 +4031,7 @@ describe("Localized book 2Cor (san)", () => {
 		expect(p.parse("២ karinthinaḥ 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("២ कुरिन्‍थुसन 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("២ கரிந்தி²ந​: 1:1").osis()).toEqual("2Cor.1.1");
+		expect(p.parse("២ கரிந்தி²ந: 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("២ करिन्थिनः 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("២ করিন্থিনঃ 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("២ কৰিন্থিনঃ 1:1").osis()).toEqual("2Cor.1.1");
@@ -2184,6 +4052,7 @@ describe("Localized book 2Cor (san)", () => {
 		expect(p.parse("២. karinthinaḥ 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("២. कुरिन्‍थुसन 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("២. கரிந்தி²ந​: 1:1").osis()).toEqual("2Cor.1.1");
+		expect(p.parse("២. கரிந்தி²ந: 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("២. करिन्थिनः 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("២. করিন্থিনঃ 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("២. কৰিন্থিনঃ 1:1").osis()).toEqual("2Cor.1.1");
@@ -2199,12 +4068,523 @@ describe("Localized book 2Cor (san)", () => {
 		expect(p.parse("២. ករិន្ថិនះ 1:1").osis()).toEqual("2Cor.1.1");
 		expect(p.parse("២. ཀརིནྠིནཿ 1:1").osis()).toEqual("2Cor.1.1");
 	});
+	it("should report the position of the whole reference: 2Cor (san)", () => {
+		const samples = [
+			"2 کَرِنْتھِنَح 1:1",
+			"2 Corinthians 1:1",
+			"2 karinthinaH 1:1",
+			"2 karinthinaḥ 1:1",
+			"2 कुरिन्‍थुसन 1:1",
+			"2 கரிந்தி²ந​: 1:1",
+			"2 கரிந்தி²ந: 1:1",
+			"2 करिन्थिनः 1:1",
+			"2 করিন্থিনঃ 1:1",
+			"2 কৰিন্থিনঃ 1:1",
+			"2 ਕਰਿਨ੍ਥਿਨਃ 1:1",
+			"2 કરિન્થિનઃ 1:1",
+			"2 କରିନ୍ଥିନଃ 1:1",
+			"2 కరిన్థినః 1:1",
+			"2 ಕರಿನ್ಥಿನಃ 1:1",
+			"2 കരിന്ഥിനഃ 1:1",
+			"2 කරින්ථිනඃ 1:1",
+			"2 กรินฺถิน: 1:1",
+			"2 ကရိန္ထိနး 1:1",
+			"2 ករិន្ថិនះ 1:1",
+			"2 ཀརིནྠིནཿ 1:1",
+			"2. کَرِنْتھِنَح 1:1",
+			"2. Corinthians 1:1",
+			"2. karinthinaH 1:1",
+			"2. karinthinaḥ 1:1",
+			"2. कुरिन्‍थुसन 1:1",
+			"2. கரிந்தி²ந​: 1:1",
+			"2. கரிந்தி²ந: 1:1",
+			"2. करिन्थिनः 1:1",
+			"2. করিন্থিনঃ 1:1",
+			"2. কৰিন্থিনঃ 1:1",
+			"2. ਕਰਿਨ੍ਥਿਨਃ 1:1",
+			"2. કરિન્થિનઃ 1:1",
+			"2. କରିନ୍ଥିନଃ 1:1",
+			"2. కరిన్థినః 1:1",
+			"2. ಕರಿನ್ಥಿನಃ 1:1",
+			"2. കരിന്ഥിനഃ 1:1",
+			"2. කරින්ථිනඃ 1:1",
+			"2. กรินฺถิน: 1:1",
+			"2. ကရိန္ထိနး 1:1",
+			"2. ករិន្ថិនះ 1:1",
+			"2. ཀརིནྠིནཿ 1:1",
+			"۲ کَرِنْتھِنَح 1:1",
+			"۲ Corinthians 1:1",
+			"۲ karinthinaH 1:1",
+			"۲ karinthinaḥ 1:1",
+			"۲ कुरिन्‍थुसन 1:1",
+			"۲ கரிந்தி²ந​: 1:1",
+			"۲ கரிந்தி²ந: 1:1",
+			"۲ करिन्थिनः 1:1",
+			"۲ করিন্থিনঃ 1:1",
+			"۲ কৰিন্থিনঃ 1:1",
+			"۲ ਕਰਿਨ੍ਥਿਨਃ 1:1",
+			"۲ કરિન્થિનઃ 1:1",
+			"۲ କରିନ୍ଥିନଃ 1:1",
+			"۲ కరిన్థినః 1:1",
+			"۲ ಕರಿನ್ಥಿನಃ 1:1",
+			"۲ കരിന്ഥിനഃ 1:1",
+			"۲ කරින්ථිනඃ 1:1",
+			"۲ กรินฺถิน: 1:1",
+			"۲ ကရိန္ထိနး 1:1",
+			"۲ ករិន្ថិនះ 1:1",
+			"۲ ཀརིནྠིནཿ 1:1",
+			"۲. کَرِنْتھِنَح 1:1",
+			"۲. Corinthians 1:1",
+			"۲. karinthinaH 1:1",
+			"۲. karinthinaḥ 1:1",
+			"۲. कुरिन्‍थुसन 1:1",
+			"۲. கரிந்தி²ந​: 1:1",
+			"۲. கரிந்தி²ந: 1:1",
+			"۲. करिन्थिनः 1:1",
+			"۲. করিন্থিনঃ 1:1",
+			"۲. কৰিন্থিনঃ 1:1",
+			"۲. ਕਰਿਨ੍ਥਿਨਃ 1:1",
+			"۲. કરિન્થિનઃ 1:1",
+			"۲. କରିନ୍ଥିନଃ 1:1",
+			"۲. కరిన్థినః 1:1",
+			"۲. ಕರಿನ್ಥಿನಃ 1:1",
+			"۲. കരിന്ഥിനഃ 1:1",
+			"۲. කරින්ථිනඃ 1:1",
+			"۲. กรินฺถิน: 1:1",
+			"۲. ကရိန္ထိနး 1:1",
+			"۲. ករិន្ថិនះ 1:1",
+			"۲. ཀརིནྠིནཿ 1:1",
+			"२ کَرِنْتھِنَح 1:1",
+			"२ Corinthians 1:1",
+			"२ karinthinaH 1:1",
+			"२ karinthinaḥ 1:1",
+			"२ कुरिन्‍थुसन 1:1",
+			"२ கரிந்தி²ந​: 1:1",
+			"२ கரிந்தி²ந: 1:1",
+			"२ करिन्थिनः 1:1",
+			"२ করিন্থিনঃ 1:1",
+			"२ কৰিন্থিনঃ 1:1",
+			"२ ਕਰਿਨ੍ਥਿਨਃ 1:1",
+			"२ કરિન્થિનઃ 1:1",
+			"२ କରିନ୍ଥିନଃ 1:1",
+			"२ కరిన్థినః 1:1",
+			"२ ಕರಿನ್ಥಿನಃ 1:1",
+			"२ കരിന്ഥിനഃ 1:1",
+			"२ කරින්ථිනඃ 1:1",
+			"२ กรินฺถิน: 1:1",
+			"२ ကရိန္ထိနး 1:1",
+			"२ ករិន្ថិនះ 1:1",
+			"२ ཀརིནྠིནཿ 1:1",
+			"२. کَرِنْتھِنَح 1:1",
+			"२. Corinthians 1:1",
+			"२. karinthinaH 1:1",
+			"२. karinthinaḥ 1:1",
+			"२. कुरिन्‍थुसन 1:1",
+			"२. கரிந்தி²ந​: 1:1",
+			"२. கரிந்தி²ந: 1:1",
+			"२. करिन्थिनः 1:1",
+			"२. করিন্থিনঃ 1:1",
+			"२. কৰিন্থিনঃ 1:1",
+			"२. ਕਰਿਨ੍ਥਿਨਃ 1:1",
+			"२. કરિન્થિનઃ 1:1",
+			"२. କରିନ୍ଥିନଃ 1:1",
+			"२. కరిన్థినః 1:1",
+			"२. ಕರಿನ್ಥಿನಃ 1:1",
+			"२. കരിന്ഥിനഃ 1:1",
+			"२. කරින්ථිනඃ 1:1",
+			"२. กรินฺถิน: 1:1",
+			"२. ကရိန္ထိနး 1:1",
+			"२. ករិន្ថិនះ 1:1",
+			"२. ཀརིནྠིནཿ 1:1",
+			"২ کَرِنْتھِنَح 1:1",
+			"২ Corinthians 1:1",
+			"২ karinthinaH 1:1",
+			"২ karinthinaḥ 1:1",
+			"২ कुरिन्‍थुसन 1:1",
+			"২ கரிந்தி²ந​: 1:1",
+			"২ கரிந்தி²ந: 1:1",
+			"২ करिन्थिनः 1:1",
+			"২ করিন্থিনঃ 1:1",
+			"২ কৰিন্থিনঃ 1:1",
+			"২ ਕਰਿਨ੍ਥਿਨਃ 1:1",
+			"২ કરિન્થિનઃ 1:1",
+			"২ କରିନ୍ଥିନଃ 1:1",
+			"২ కరిన్థినః 1:1",
+			"২ ಕರಿನ್ಥಿನಃ 1:1",
+			"২ കരിന്ഥിനഃ 1:1",
+			"২ කරින්ථිනඃ 1:1",
+			"২ กรินฺถิน: 1:1",
+			"২ ကရိန္ထိနး 1:1",
+			"২ ករិន្ថិនះ 1:1",
+			"২ ཀརིནྠིནཿ 1:1",
+			"২. کَرِنْتھِنَح 1:1",
+			"২. Corinthians 1:1",
+			"২. karinthinaH 1:1",
+			"২. karinthinaḥ 1:1",
+			"২. कुरिन्‍थुसन 1:1",
+			"২. கரிந்தி²ந​: 1:1",
+			"২. கரிந்தி²ந: 1:1",
+			"২. करिन्थिनः 1:1",
+			"২. করিন্থিনঃ 1:1",
+			"২. কৰিন্থিনঃ 1:1",
+			"২. ਕਰਿਨ੍ਥਿਨਃ 1:1",
+			"২. કરિન્થિનઃ 1:1",
+			"২. କରିନ୍ଥିନଃ 1:1",
+			"২. కరిన్థినః 1:1",
+			"২. ಕರಿನ್ಥಿನಃ 1:1",
+			"২. കരിന്ഥിനഃ 1:1",
+			"২. කරින්ථිනඃ 1:1",
+			"২. กรินฺถิน: 1:1",
+			"২. ကရိန္ထိနး 1:1",
+			"২. ករិន្ថិនះ 1:1",
+			"২. ཀརིནྠིནཿ 1:1",
+			"੨ کَرِنْتھِنَح 1:1",
+			"੨ Corinthians 1:1",
+			"੨ karinthinaH 1:1",
+			"੨ karinthinaḥ 1:1",
+			"੨ कुरिन्‍थुसन 1:1",
+			"੨ கரிந்தி²ந​: 1:1",
+			"੨ கரிந்தி²ந: 1:1",
+			"੨ करिन्थिनः 1:1",
+			"੨ করিন্থিনঃ 1:1",
+			"੨ কৰিন্থিনঃ 1:1",
+			"੨ ਕਰਿਨ੍ਥਿਨਃ 1:1",
+			"੨ કરિન્થિનઃ 1:1",
+			"੨ କରିନ୍ଥିନଃ 1:1",
+			"੨ కరిన్థినః 1:1",
+			"੨ ಕರಿನ್ಥಿನಃ 1:1",
+			"੨ കരിന്ഥിനഃ 1:1",
+			"੨ කරින්ථිනඃ 1:1",
+			"੨ กรินฺถิน: 1:1",
+			"੨ ကရိန္ထိနး 1:1",
+			"੨ ករិន្ថិនះ 1:1",
+			"੨ ཀརིནྠིནཿ 1:1",
+			"੨. کَرِنْتھِنَح 1:1",
+			"੨. Corinthians 1:1",
+			"੨. karinthinaH 1:1",
+			"੨. karinthinaḥ 1:1",
+			"੨. कुरिन्‍थुसन 1:1",
+			"੨. கரிந்தி²ந​: 1:1",
+			"੨. கரிந்தி²ந: 1:1",
+			"੨. करिन्थिनः 1:1",
+			"੨. করিন্থিনঃ 1:1",
+			"੨. কৰিন্থিনঃ 1:1",
+			"੨. ਕਰਿਨ੍ਥਿਨਃ 1:1",
+			"੨. કરિન્થિનઃ 1:1",
+			"੨. କରିନ୍ଥିନଃ 1:1",
+			"੨. కరిన్థినః 1:1",
+			"੨. ಕರಿನ್ಥಿನಃ 1:1",
+			"੨. കരിന്ഥിനഃ 1:1",
+			"੨. කරින්ථිනඃ 1:1",
+			"੨. กรินฺถิน: 1:1",
+			"੨. ကရိန္ထိနး 1:1",
+			"੨. ករិន្ថិនះ 1:1",
+			"੨. ཀརིནྠིནཿ 1:1",
+			"૨ کَرِنْتھِنَح 1:1",
+			"૨ Corinthians 1:1",
+			"૨ karinthinaH 1:1",
+			"૨ karinthinaḥ 1:1",
+			"૨ कुरिन्‍थुसन 1:1",
+			"૨ கரிந்தி²ந​: 1:1",
+			"૨ கரிந்தி²ந: 1:1",
+			"૨ करिन्थिनः 1:1",
+			"૨ করিন্থিনঃ 1:1",
+			"૨ কৰিন্থিনঃ 1:1",
+			"૨ ਕਰਿਨ੍ਥਿਨਃ 1:1",
+			"૨ કરિન્થિનઃ 1:1",
+			"૨ କରିନ୍ଥିନଃ 1:1",
+			"૨ కరిన్థినః 1:1",
+			"૨ ಕರಿನ್ಥಿನಃ 1:1",
+			"૨ കരിന്ഥിനഃ 1:1",
+			"૨ කරින්ථිනඃ 1:1",
+			"૨ กรินฺถิน: 1:1",
+			"૨ ကရိန္ထိနး 1:1",
+			"૨ ករិន្ថិនះ 1:1",
+			"૨ ཀརིནྠིནཿ 1:1",
+			"૨. کَرِنْتھِنَح 1:1",
+			"૨. Corinthians 1:1",
+			"૨. karinthinaH 1:1",
+			"૨. karinthinaḥ 1:1",
+			"૨. कुरिन्‍थुसन 1:1",
+			"૨. கரிந்தி²ந​: 1:1",
+			"૨. கரிந்தி²ந: 1:1",
+			"૨. करिन्थिनः 1:1",
+			"૨. করিন্থিনঃ 1:1",
+			"૨. কৰিন্থিনঃ 1:1",
+			"૨. ਕਰਿਨ੍ਥਿਨਃ 1:1",
+			"૨. કરિન્થિનઃ 1:1",
+			"૨. କରିନ୍ଥିନଃ 1:1",
+			"૨. కరిన్థినః 1:1",
+			"૨. ಕರಿನ್ಥಿನಃ 1:1",
+			"૨. കരിന്ഥിനഃ 1:1",
+			"૨. කරින්ථිනඃ 1:1",
+			"૨. กรินฺถิน: 1:1",
+			"૨. ကရိန္ထိနး 1:1",
+			"૨. ករិន្ថិនះ 1:1",
+			"૨. ཀརིནྠིནཿ 1:1",
+			"୨ کَرِنْتھِنَح 1:1",
+			"୨ Corinthians 1:1",
+			"୨ karinthinaH 1:1",
+			"୨ karinthinaḥ 1:1",
+			"୨ कुरिन्‍थुसन 1:1",
+			"୨ கரிந்தி²ந​: 1:1",
+			"୨ கரிந்தி²ந: 1:1",
+			"୨ करिन्थिनः 1:1",
+			"୨ করিন্থিনঃ 1:1",
+			"୨ কৰিন্থিনঃ 1:1",
+			"୨ ਕਰਿਨ੍ਥਿਨਃ 1:1",
+			"୨ કરિન્થિનઃ 1:1",
+			"୨ କରିନ୍ଥିନଃ 1:1",
+			"୨ కరిన్థినః 1:1",
+			"୨ ಕರಿನ್ಥಿನಃ 1:1",
+			"୨ കരിന്ഥിനഃ 1:1",
+			"୨ කරින්ථිනඃ 1:1",
+			"୨ กรินฺถิน: 1:1",
+			"୨ ကရိန္ထိနး 1:1",
+			"୨ ករិន្ថិនះ 1:1",
+			"୨ ཀརིནྠིནཿ 1:1",
+			"୨. کَرِنْتھِنَح 1:1",
+			"୨. Corinthians 1:1",
+			"୨. karinthinaH 1:1",
+			"୨. karinthinaḥ 1:1",
+			"୨. कुरिन्‍थुसन 1:1",
+			"୨. கரிந்தி²ந​: 1:1",
+			"୨. கரிந்தி²ந: 1:1",
+			"୨. करिन्थिनः 1:1",
+			"୨. করিন্থিনঃ 1:1",
+			"୨. কৰিন্থিনঃ 1:1",
+			"୨. ਕਰਿਨ੍ਥਿਨਃ 1:1",
+			"୨. કરિન્થિનઃ 1:1",
+			"୨. କରିନ୍ଥିନଃ 1:1",
+			"୨. కరిన్థినః 1:1",
+			"୨. ಕರಿನ್ಥಿನಃ 1:1",
+			"୨. കരിന്ഥിനഃ 1:1",
+			"୨. කරින්ථිනඃ 1:1",
+			"୨. กรินฺถิน: 1:1",
+			"୨. ကရိန္ထိနး 1:1",
+			"୨. ករិន្ថិនះ 1:1",
+			"୨. ཀརིནྠིནཿ 1:1",
+			"೨ کَرِنْتھِنَح 1:1",
+			"೨ Corinthians 1:1",
+			"೨ karinthinaH 1:1",
+			"೨ karinthinaḥ 1:1",
+			"೨ कुरिन्‍थुसन 1:1",
+			"೨ கரிந்தி²ந​: 1:1",
+			"೨ கரிந்தி²ந: 1:1",
+			"೨ करिन्थिनः 1:1",
+			"೨ করিন্থিনঃ 1:1",
+			"೨ কৰিন্থিনঃ 1:1",
+			"೨ ਕਰਿਨ੍ਥਿਨਃ 1:1",
+			"೨ કરિન્થિનઃ 1:1",
+			"೨ କରିନ୍ଥିନଃ 1:1",
+			"೨ కరిన్థినః 1:1",
+			"೨ ಕರಿನ್ಥಿನಃ 1:1",
+			"೨ കരിന്ഥിനഃ 1:1",
+			"೨ කරින්ථිනඃ 1:1",
+			"೨ กรินฺถิน: 1:1",
+			"೨ ကရိန္ထိနး 1:1",
+			"೨ ករិន្ថិនះ 1:1",
+			"೨ ཀརིནྠིནཿ 1:1",
+			"೨. کَرِنْتھِنَح 1:1",
+			"೨. Corinthians 1:1",
+			"೨. karinthinaH 1:1",
+			"೨. karinthinaḥ 1:1",
+			"೨. कुरिन्‍थुसन 1:1",
+			"೨. கரிந்தி²ந​: 1:1",
+			"೨. கரிந்தி²ந: 1:1",
+			"೨. करिन्थिनः 1:1",
+			"೨. করিন্থিনঃ 1:1",
+			"೨. কৰিন্থিনঃ 1:1",
+			"೨. ਕਰਿਨ੍ਥਿਨਃ 1:1",
+			"೨. કરિન્થિનઃ 1:1",
+			"೨. କରିନ୍ଥିନଃ 1:1",
+			"೨. కరిన్థినః 1:1",
+			"೨. ಕರಿನ್ಥಿನಃ 1:1",
+			"೨. കരിന്ഥിനഃ 1:1",
+			"೨. කරින්ථිනඃ 1:1",
+			"೨. กรินฺถิน: 1:1",
+			"೨. ကရိန္ထိနး 1:1",
+			"೨. ករិន្ថិនះ 1:1",
+			"೨. ཀརིནྠིནཿ 1:1",
+			"๒ کَرِنْتھِنَح 1:1",
+			"๒ Corinthians 1:1",
+			"๒ karinthinaH 1:1",
+			"๒ karinthinaḥ 1:1",
+			"๒ कुरिन्‍थुसन 1:1",
+			"๒ கரிந்தி²ந​: 1:1",
+			"๒ கரிந்தி²ந: 1:1",
+			"๒ करिन्थिनः 1:1",
+			"๒ করিন্থিনঃ 1:1",
+			"๒ কৰিন্থিনঃ 1:1",
+			"๒ ਕਰਿਨ੍ਥਿਨਃ 1:1",
+			"๒ કરિન્થિનઃ 1:1",
+			"๒ କରିନ୍ଥିନଃ 1:1",
+			"๒ కరిన్థినః 1:1",
+			"๒ ಕರಿನ್ಥಿನಃ 1:1",
+			"๒ കരിന്ഥിനഃ 1:1",
+			"๒ කරින්ථිනඃ 1:1",
+			"๒ กรินฺถิน: 1:1",
+			"๒ ကရိန္ထိနး 1:1",
+			"๒ ករិន្ថិនះ 1:1",
+			"๒ ཀརིནྠིནཿ 1:1",
+			"๒. کَرِنْتھِنَح 1:1",
+			"๒. Corinthians 1:1",
+			"๒. karinthinaH 1:1",
+			"๒. karinthinaḥ 1:1",
+			"๒. कुरिन्‍थुसन 1:1",
+			"๒. கரிந்தி²ந​: 1:1",
+			"๒. கரிந்தி²ந: 1:1",
+			"๒. करिन्थिनः 1:1",
+			"๒. করিন্থিনঃ 1:1",
+			"๒. কৰিন্থিনঃ 1:1",
+			"๒. ਕਰਿਨ੍ਥਿਨਃ 1:1",
+			"๒. કરિન્થિનઃ 1:1",
+			"๒. କରିନ୍ଥିନଃ 1:1",
+			"๒. కరిన్థినః 1:1",
+			"๒. ಕರಿನ್ಥಿನಃ 1:1",
+			"๒. കരിന്ഥിനഃ 1:1",
+			"๒. කරින්ථිනඃ 1:1",
+			"๒. กรินฺถิน: 1:1",
+			"๒. ကရိန္ထိနး 1:1",
+			"๒. ករិន្ថិនះ 1:1",
+			"๒. ཀརིནྠིནཿ 1:1",
+			"༢ کَرِنْتھِنَح 1:1",
+			"༢ Corinthians 1:1",
+			"༢ karinthinaH 1:1",
+			"༢ karinthinaḥ 1:1",
+			"༢ कुरिन्‍थुसन 1:1",
+			"༢ கரிந்தி²ந​: 1:1",
+			"༢ கரிந்தி²ந: 1:1",
+			"༢ करिन्थिनः 1:1",
+			"༢ করিন্থিনঃ 1:1",
+			"༢ কৰিন্থিনঃ 1:1",
+			"༢ ਕਰਿਨ੍ਥਿਨਃ 1:1",
+			"༢ કરિન્થિનઃ 1:1",
+			"༢ କରିନ୍ଥିନଃ 1:1",
+			"༢ కరిన్థినః 1:1",
+			"༢ ಕರಿನ್ಥಿನಃ 1:1",
+			"༢ കരിന്ഥിനഃ 1:1",
+			"༢ කරින්ථිනඃ 1:1",
+			"༢ กรินฺถิน: 1:1",
+			"༢ ကရိန္ထိနး 1:1",
+			"༢ ករិន្ថិនះ 1:1",
+			"༢ ཀརིནྠིནཿ 1:1",
+			"༢. کَرِنْتھِنَح 1:1",
+			"༢. Corinthians 1:1",
+			"༢. karinthinaH 1:1",
+			"༢. karinthinaḥ 1:1",
+			"༢. कुरिन्‍थुसन 1:1",
+			"༢. கரிந்தி²ந​: 1:1",
+			"༢. கரிந்தி²ந: 1:1",
+			"༢. करिन्थिनः 1:1",
+			"༢. করিন্থিনঃ 1:1",
+			"༢. কৰিন্থিনঃ 1:1",
+			"༢. ਕਰਿਨ੍ਥਿਨਃ 1:1",
+			"༢. કરિન્થિનઃ 1:1",
+			"༢. କରିନ୍ଥିନଃ 1:1",
+			"༢. కరిన్థినః 1:1",
+			"༢. ಕರಿನ್ಥಿನಃ 1:1",
+			"༢. കരിന്ഥിനഃ 1:1",
+			"༢. කරින්ථිනඃ 1:1",
+			"༢. กรินฺถิน: 1:1",
+			"༢. ကရိန္ထိနး 1:1",
+			"༢. ករិន្ថិនះ 1:1",
+			"༢. ཀརིནྠིནཿ 1:1",
+			"၂ کَرِنْتھِنَح 1:1",
+			"၂ Corinthians 1:1",
+			"၂ karinthinaH 1:1",
+			"၂ karinthinaḥ 1:1",
+			"၂ कुरिन्‍थुसन 1:1",
+			"၂ கரிந்தி²ந​: 1:1",
+			"၂ கரிந்தி²ந: 1:1",
+			"၂ करिन्थिनः 1:1",
+			"၂ করিন্থিনঃ 1:1",
+			"၂ কৰিন্থিনঃ 1:1",
+			"၂ ਕਰਿਨ੍ਥਿਨਃ 1:1",
+			"၂ કરિન્થિનઃ 1:1",
+			"၂ କରିନ୍ଥିନଃ 1:1",
+			"၂ కరిన్థినః 1:1",
+			"၂ ಕರಿನ್ಥಿನಃ 1:1",
+			"၂ കരിന്ഥിനഃ 1:1",
+			"၂ කරින්ථිනඃ 1:1",
+			"၂ กรินฺถิน: 1:1",
+			"၂ ကရိန္ထိနး 1:1",
+			"၂ ករិន្ថិនះ 1:1",
+			"၂ ཀརིནྠིནཿ 1:1",
+			"၂. کَرِنْتھِنَح 1:1",
+			"၂. Corinthians 1:1",
+			"၂. karinthinaH 1:1",
+			"၂. karinthinaḥ 1:1",
+			"၂. कुरिन्‍थुसन 1:1",
+			"၂. கரிந்தி²ந​: 1:1",
+			"၂. கரிந்தி²ந: 1:1",
+			"၂. करिन्थिनः 1:1",
+			"၂. করিন্থিনঃ 1:1",
+			"၂. কৰিন্থিনঃ 1:1",
+			"၂. ਕਰਿਨ੍ਥਿਨਃ 1:1",
+			"၂. કરિન્થિનઃ 1:1",
+			"၂. କରିନ୍ଥିନଃ 1:1",
+			"၂. కరిన్థినః 1:1",
+			"၂. ಕರಿನ್ಥಿನಃ 1:1",
+			"၂. കരിന്ഥിനഃ 1:1",
+			"၂. කරින්ථිනඃ 1:1",
+			"၂. กรินฺถิน: 1:1",
+			"၂. ကရိန္ထိနး 1:1",
+			"၂. ករិន្ថិនះ 1:1",
+			"၂. ཀརིནྠིནཿ 1:1",
+			"២ کَرِنْتھِنَح 1:1",
+			"២ Corinthians 1:1",
+			"២ karinthinaH 1:1",
+			"២ karinthinaḥ 1:1",
+			"២ कुरिन्‍थुसन 1:1",
+			"២ கரிந்தி²ந​: 1:1",
+			"២ கரிந்தி²ந: 1:1",
+			"២ करिन्थिनः 1:1",
+			"២ করিন্থিনঃ 1:1",
+			"២ কৰিন্থিনঃ 1:1",
+			"២ ਕਰਿਨ੍ਥਿਨਃ 1:1",
+			"២ કરિન્થિનઃ 1:1",
+			"២ କରିନ୍ଥିନଃ 1:1",
+			"២ కరిన్థినః 1:1",
+			"២ ಕರಿನ್ಥಿನಃ 1:1",
+			"២ കരിന്ഥിനഃ 1:1",
+			"២ කරින්ථිනඃ 1:1",
+			"២ กรินฺถิน: 1:1",
+			"២ ကရိန္ထိနး 1:1",
+			"២ ករិន្ថិនះ 1:1",
+			"២ ཀརིནྠིནཿ 1:1",
+			"២. کَرِنْتھِنَح 1:1",
+			"២. Corinthians 1:1",
+			"២. karinthinaH 1:1",
+			"២. karinthinaḥ 1:1",
+			"២. कुरिन्‍थुसन 1:1",
+			"២. கரிந்தி²ந​: 1:1",
+			"២. கரிந்தி²ந: 1:1",
+			"២. करिन्थिनः 1:1",
+			"២. করিন্থিনঃ 1:1",
+			"២. কৰিন্থিনঃ 1:1",
+			"២. ਕਰਿਨ੍ਥਿਨਃ 1:1",
+			"២. કરિન્થિનઃ 1:1",
+			"២. କରିନ୍ଥିନଃ 1:1",
+			"២. కరిన్థినః 1:1",
+			"២. ಕರಿನ್ಥಿನಃ 1:1",
+			"២. കരിന്ഥിനഃ 1:1",
+			"២. කරින්ථිනඃ 1:1",
+			"២. กรินฺถิน: 1:1",
+			"២. ကရိန္ထိနး 1:1",
+			"២. ករិន្ថិនះ 1:1",
+			"២. ཀརིནྠིནཿ 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Col (san)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Col (san)", () => {
 		expect(p.parse("Colossians 1:1").osis()).toEqual("Col.1.1");
@@ -2218,6 +4598,7 @@ describe("Localized book Col (san)", () => {
 		expect(p.parse("ਕਲਸਿਨਃ 1:1").osis()).toEqual("Col.1.1");
 		expect(p.parse("કલસિનઃ 1:1").osis()).toEqual("Col.1.1");
 		expect(p.parse("କଲସିନଃ 1:1").osis()).toEqual("Col.1.1");
+		expect(p.parse("கலஸிந: 1:1").osis()).toEqual("Col.1.1");
 		expect(p.parse("కలసినః 1:1").osis()).toEqual("Col.1.1");
 		expect(p.parse("ಕಲಸಿನಃ 1:1").osis()).toEqual("Col.1.1");
 		expect(p.parse("കലസിനഃ 1:1").osis()).toEqual("Col.1.1");
@@ -2227,12 +4608,39 @@ describe("Localized book Col (san)", () => {
 		expect(p.parse("ကလသိနး 1:1").osis()).toEqual("Col.1.1");
 		expect(p.parse("កលសិនះ 1:1").osis()).toEqual("Col.1.1");
 	});
+	it("should report the position of the whole reference: Col (san)", () => {
+		const samples = [
+			"Colossians 1:1",
+			"कुलुस्‍सेन 1:1",
+			"kalasinaH 1:1",
+			"kalasinaḥ 1:1",
+			"کَلَسِنَح 1:1",
+			"கலஸிந​: 1:1",
+			"कलसिनः 1:1",
+			"কলসিনঃ 1:1",
+			"ਕਲਸਿਨਃ 1:1",
+			"કલસિનઃ 1:1",
+			"କଲସିନଃ 1:1",
+			"கலஸிந: 1:1",
+			"కలసినః 1:1",
+			"ಕಲಸಿನಃ 1:1",
+			"കലസിനഃ 1:1",
+			"කලසිනඃ 1:1",
+			"กลสิน: 1:1",
+			"ཀལསིནཿ 1:1",
+			"ကလသိနး 1:1",
+			"កលសិនះ 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Gal (san)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Gal (san)", () => {
 		expect(p.parse("gaalaatinaḥ 1:1").osis()).toEqual("Gal.1.1");
@@ -2241,6 +4649,7 @@ describe("Localized book Gal (san)", () => {
 		expect(p.parse("gAlAtinaH 1:1").osis()).toEqual("Gal.1.1");
 		expect(p.parse("gālātinaḥ 1:1").osis()).toEqual("Gal.1.1");
 		expect(p.parse("گالاتِنَح 1:1").osis()).toEqual("Gal.1.1");
+		expect(p.parse("கா³லாதிந: 1:1").osis()).toEqual("Gal.1.1");
 		expect(p.parse("गालातिनः 1:1").osis()).toEqual("Gal.1.1");
 		expect(p.parse("গালাতিনঃ 1:1").osis()).toEqual("Gal.1.1");
 		expect(p.parse("ਗਾਲਾਤਿਨਃ 1:1").osis()).toEqual("Gal.1.1");
@@ -2256,12 +4665,40 @@ describe("Localized book Gal (san)", () => {
 		expect(p.parse("គាលាតិនះ 1:1").osis()).toEqual("Gal.1.1");
 		expect(p.parse("गलातिया 1:1").osis()).toEqual("Gal.1.1");
 	});
+	it("should report the position of the whole reference: Gal (san)", () => {
+		const samples = [
+			"gaalaatinaḥ 1:1",
+			"கா³லாதிந​: 1:1",
+			"Galatians 1:1",
+			"gAlAtinaH 1:1",
+			"gālātinaḥ 1:1",
+			"گالاتِنَح 1:1",
+			"கா³லாதிந: 1:1",
+			"गालातिनः 1:1",
+			"গালাতিনঃ 1:1",
+			"ਗਾਲਾਤਿਨਃ 1:1",
+			"ગાલાતિનઃ 1:1",
+			"ଗାଲାତିନଃ 1:1",
+			"గాలాతినః 1:1",
+			"ಗಾಲಾತಿನಃ 1:1",
+			"ഗാലാതിനഃ 1:1",
+			"ගාලාතිනඃ 1:1",
+			"คาลาติน: 1:1",
+			"གཱལཱཏིནཿ 1:1",
+			"ဂါလာတိနး 1:1",
+			"គាលាតិនះ 1:1",
+			"गलातिया 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Eph (san)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Eph (san)", () => {
 		expect(p.parse("iphiShiNaH 1:1").osis()).toEqual("Eph.1.1");
@@ -2272,6 +4709,7 @@ describe("Localized book Eph (san)", () => {
 		expect(p.parse("iphiṣiṇaḥ 1:1").osis()).toEqual("Eph.1.1");
 		expect(p.parse("ਇਫਿਸ਼਼ਿਣਃ 1:1").osis()).toEqual("Eph.1.1");
 		expect(p.parse("இபி²ஷிண​: 1:1").osis()).toEqual("Eph.1.1");
+		expect(p.parse("இபி²ஷிண: 1:1").osis()).toEqual("Eph.1.1");
 		expect(p.parse("อิผิษิณ: 1:1").osis()).toEqual("Eph.1.1");
 		expect(p.parse("ཨིཕིཥིཎཿ 1:1").osis()).toEqual("Eph.1.1");
 		expect(p.parse("इफिषिणः 1:1").osis()).toEqual("Eph.1.1");
@@ -2286,12 +4724,41 @@ describe("Localized book Eph (san)", () => {
 		expect(p.parse("ဣဖိၐိဏး 1:1").osis()).toEqual("Eph.1.1");
 		expect(p.parse("ឥផិឞិណះ 1:1").osis()).toEqual("Eph.1.1");
 	});
+	it("should report the position of the whole reference: Eph (san)", () => {
+		const samples = [
+			"iphiShiNaH 1:1",
+			"iphiṣi.naḥ 1:1",
+			"اِپھِشِنَح 1:1",
+			"Ephesians 1:1",
+			"iphiSiNaH 1:1",
+			"iphiṣiṇaḥ 1:1",
+			"ਇਫਿਸ਼਼ਿਣਃ 1:1",
+			"இபி²ஷிண​: 1:1",
+			"இபி²ஷிண: 1:1",
+			"อิผิษิณ: 1:1",
+			"ཨིཕིཥིཎཿ 1:1",
+			"इफिषिणः 1:1",
+			"इफिसुसन 1:1",
+			"ইফিষিণঃ 1:1",
+			"ઇફિષિણઃ 1:1",
+			"ଇଫିଷିଣଃ 1:1",
+			"ఇఫిషిణః 1:1",
+			"ಇಫಿಷಿಣಃ 1:1",
+			"ഇഫിഷിണഃ 1:1",
+			"ඉඵිෂිණඃ 1:1",
+			"ဣဖိၐိဏး 1:1",
+			"ឥផិឞិណះ 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Phil (san)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Phil (san)", () => {
 		expect(p.parse("Philippians 1:1").osis()).toEqual("Phil.1.1");
@@ -2300,6 +4767,7 @@ describe("Localized book Phil (san)", () => {
 		expect(p.parse("پھِلِپِنَح 1:1").osis()).toEqual("Phil.1.1");
 		expect(p.parse("फिलिप्‍पीन 1:1").osis()).toEqual("Phil.1.1");
 		expect(p.parse("பி²லிபிந​: 1:1").osis()).toEqual("Phil.1.1");
+		expect(p.parse("பி²லிபிந: 1:1").osis()).toEqual("Phil.1.1");
 		expect(p.parse("फिलिपिनः 1:1").osis()).toEqual("Phil.1.1");
 		expect(p.parse("ফিলিপিনঃ 1:1").osis()).toEqual("Phil.1.1");
 		expect(p.parse("ਫਿਲਿਪਿਨਃ 1:1").osis()).toEqual("Phil.1.1");
@@ -2314,12 +4782,39 @@ describe("Localized book Phil (san)", () => {
 		expect(p.parse("ဖိလိပိနး 1:1").osis()).toEqual("Phil.1.1");
 		expect(p.parse("ផិលិបិនះ 1:1").osis()).toEqual("Phil.1.1");
 	});
+	it("should report the position of the whole reference: Phil (san)", () => {
+		const samples = [
+			"Philippians 1:1",
+			"philipinaH 1:1",
+			"philipinaḥ 1:1",
+			"پھِلِپِنَح 1:1",
+			"फिलिप्‍पीन 1:1",
+			"பி²லிபிந​: 1:1",
+			"பி²லிபிந: 1:1",
+			"फिलिपिनः 1:1",
+			"ফিলিপিনঃ 1:1",
+			"ਫਿਲਿਪਿਨਃ 1:1",
+			"ફિલિપિનઃ 1:1",
+			"ଫିଲିପିନଃ 1:1",
+			"ఫిలిపినః 1:1",
+			"ಫಿಲಿಪಿನಃ 1:1",
+			"ഫിലിപിനഃ 1:1",
+			"ඵිලිපිනඃ 1:1",
+			"ผิลิปิน: 1:1",
+			"ཕིལིཔིནཿ 1:1",
+			"ဖိလိပိနး 1:1",
+			"ផិលិបិនះ 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book 1Thess (san)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: 1Thess (san)", () => {
 		expect(p.parse("1 thiṣalaniikinaḥ 1:1").osis()).toEqual("1Thess.1.1");
@@ -2331,6 +4826,7 @@ describe("Localized book 1Thess (san)", () => {
 		expect(p.parse("1 थिस्‍सलुनीकेन 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("1 ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("1 தி²ஷலநீகிந​: 1:1").osis()).toEqual("1Thess.1.1");
+		expect(p.parse("1 தி²ஷலநீகிந: 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("1 ཐིཥལནཱིཀིནཿ 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("1 थिषलनीकिनः 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("1 থিষলনীকিনঃ 1:1").osis()).toEqual("1Thess.1.1");
@@ -2352,6 +4848,7 @@ describe("Localized book 1Thess (san)", () => {
 		expect(p.parse("1. थिस्‍सलुनीकेन 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("1. ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("1. தி²ஷலநீகிந​: 1:1").osis()).toEqual("1Thess.1.1");
+		expect(p.parse("1. தி²ஷலநீகிந: 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("1. ཐིཥལནཱིཀིནཿ 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("1. थिषलनीकिनः 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("1. থিষলনীকিনঃ 1:1").osis()).toEqual("1Thess.1.1");
@@ -2373,6 +4870,7 @@ describe("Localized book 1Thess (san)", () => {
 		expect(p.parse("۱ थिस्‍सलुनीकेन 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("۱ ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("۱ தி²ஷலநீகிந​: 1:1").osis()).toEqual("1Thess.1.1");
+		expect(p.parse("۱ தி²ஷலநீகிந: 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("۱ ཐིཥལནཱིཀིནཿ 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("۱ थिषलनीकिनः 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("۱ থিষলনীকিনঃ 1:1").osis()).toEqual("1Thess.1.1");
@@ -2394,6 +4892,7 @@ describe("Localized book 1Thess (san)", () => {
 		expect(p.parse("۱. थिस्‍सलुनीकेन 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("۱. ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("۱. தி²ஷலநீகிந​: 1:1").osis()).toEqual("1Thess.1.1");
+		expect(p.parse("۱. தி²ஷலநீகிந: 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("۱. ཐིཥལནཱིཀིནཿ 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("۱. थिषलनीकिनः 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("۱. থিষলনীকিনঃ 1:1").osis()).toEqual("1Thess.1.1");
@@ -2415,6 +4914,7 @@ describe("Localized book 1Thess (san)", () => {
 		expect(p.parse("१ थिस्‍सलुनीकेन 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("१ ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("१ தி²ஷலநீகிந​: 1:1").osis()).toEqual("1Thess.1.1");
+		expect(p.parse("१ தி²ஷலநீகிந: 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("१ ཐིཥལནཱིཀིནཿ 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("१ थिषलनीकिनः 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("१ থিষলনীকিনঃ 1:1").osis()).toEqual("1Thess.1.1");
@@ -2436,6 +4936,7 @@ describe("Localized book 1Thess (san)", () => {
 		expect(p.parse("१. थिस्‍सलुनीकेन 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("१. ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("१. தி²ஷலநீகிந​: 1:1").osis()).toEqual("1Thess.1.1");
+		expect(p.parse("१. தி²ஷலநீகிந: 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("१. ཐིཥལནཱིཀིནཿ 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("१. थिषलनीकिनः 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("१. থিষলনীকিনঃ 1:1").osis()).toEqual("1Thess.1.1");
@@ -2457,6 +4958,7 @@ describe("Localized book 1Thess (san)", () => {
 		expect(p.parse("১ थिस्‍सलुनीकेन 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("১ ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("১ தி²ஷலநீகிந​: 1:1").osis()).toEqual("1Thess.1.1");
+		expect(p.parse("১ தி²ஷலநீகிந: 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("১ ཐིཥལནཱིཀིནཿ 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("১ थिषलनीकिनः 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("১ থিষলনীকিনঃ 1:1").osis()).toEqual("1Thess.1.1");
@@ -2478,6 +4980,7 @@ describe("Localized book 1Thess (san)", () => {
 		expect(p.parse("১. थिस्‍सलुनीकेन 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("১. ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("১. தி²ஷலநீகிந​: 1:1").osis()).toEqual("1Thess.1.1");
+		expect(p.parse("১. தி²ஷலநீகிந: 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("১. ཐིཥལནཱིཀིནཿ 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("১. थिषलनीकिनः 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("১. থিষলনীকিনঃ 1:1").osis()).toEqual("1Thess.1.1");
@@ -2499,6 +5002,7 @@ describe("Localized book 1Thess (san)", () => {
 		expect(p.parse("੧ थिस्‍सलुनीकेन 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("੧ ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("੧ தி²ஷலநீகிந​: 1:1").osis()).toEqual("1Thess.1.1");
+		expect(p.parse("੧ தி²ஷலநீகிந: 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("੧ ཐིཥལནཱིཀིནཿ 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("੧ थिषलनीकिनः 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("੧ থিষলনীকিনঃ 1:1").osis()).toEqual("1Thess.1.1");
@@ -2520,6 +5024,7 @@ describe("Localized book 1Thess (san)", () => {
 		expect(p.parse("੧. थिस्‍सलुनीकेन 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("੧. ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("੧. தி²ஷலநீகிந​: 1:1").osis()).toEqual("1Thess.1.1");
+		expect(p.parse("੧. தி²ஷலநீகிந: 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("੧. ཐིཥལནཱིཀིནཿ 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("੧. थिषलनीकिनः 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("੧. থিষলনীকিনঃ 1:1").osis()).toEqual("1Thess.1.1");
@@ -2541,6 +5046,7 @@ describe("Localized book 1Thess (san)", () => {
 		expect(p.parse("૧ थिस्‍सलुनीकेन 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("૧ ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("૧ தி²ஷலநீகிந​: 1:1").osis()).toEqual("1Thess.1.1");
+		expect(p.parse("૧ தி²ஷலநீகிந: 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("૧ ཐིཥལནཱིཀིནཿ 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("૧ थिषलनीकिनः 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("૧ থিষলনীকিনঃ 1:1").osis()).toEqual("1Thess.1.1");
@@ -2562,6 +5068,7 @@ describe("Localized book 1Thess (san)", () => {
 		expect(p.parse("૧. थिस्‍सलुनीकेन 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("૧. ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("૧. தி²ஷலநீகிந​: 1:1").osis()).toEqual("1Thess.1.1");
+		expect(p.parse("૧. தி²ஷலநீகிந: 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("૧. ཐིཥལནཱིཀིནཿ 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("૧. थिषलनीकिनः 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("૧. থিষলনীকিনঃ 1:1").osis()).toEqual("1Thess.1.1");
@@ -2583,6 +5090,7 @@ describe("Localized book 1Thess (san)", () => {
 		expect(p.parse("୧ थिस्‍सलुनीकेन 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("୧ ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("୧ தி²ஷலநீகிந​: 1:1").osis()).toEqual("1Thess.1.1");
+		expect(p.parse("୧ தி²ஷலநீகிந: 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("୧ ཐིཥལནཱིཀིནཿ 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("୧ थिषलनीकिनः 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("୧ থিষলনীকিনঃ 1:1").osis()).toEqual("1Thess.1.1");
@@ -2604,6 +5112,7 @@ describe("Localized book 1Thess (san)", () => {
 		expect(p.parse("୧. थिस्‍सलुनीकेन 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("୧. ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("୧. தி²ஷலநீகிந​: 1:1").osis()).toEqual("1Thess.1.1");
+		expect(p.parse("୧. தி²ஷலநீகிந: 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("୧. ཐིཥལནཱིཀིནཿ 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("୧. थिषलनीकिनः 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("୧. থিষলনীকিনঃ 1:1").osis()).toEqual("1Thess.1.1");
@@ -2625,6 +5134,7 @@ describe("Localized book 1Thess (san)", () => {
 		expect(p.parse("೧ थिस्‍सलुनीकेन 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("೧ ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("೧ தி²ஷலநீகிந​: 1:1").osis()).toEqual("1Thess.1.1");
+		expect(p.parse("೧ தி²ஷலநீகிந: 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("೧ ཐིཥལནཱིཀིནཿ 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("೧ थिषलनीकिनः 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("೧ থিষলনীকিনঃ 1:1").osis()).toEqual("1Thess.1.1");
@@ -2646,6 +5156,7 @@ describe("Localized book 1Thess (san)", () => {
 		expect(p.parse("೧. थिस्‍सलुनीकेन 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("೧. ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("೧. தி²ஷலநீகிந​: 1:1").osis()).toEqual("1Thess.1.1");
+		expect(p.parse("೧. தி²ஷலநீகிந: 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("೧. ཐིཥལནཱིཀིནཿ 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("೧. थिषलनीकिनः 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("೧. থিষলনীকিনঃ 1:1").osis()).toEqual("1Thess.1.1");
@@ -2667,6 +5178,7 @@ describe("Localized book 1Thess (san)", () => {
 		expect(p.parse("๑ थिस्‍सलुनीकेन 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("๑ ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("๑ தி²ஷலநீகிந​: 1:1").osis()).toEqual("1Thess.1.1");
+		expect(p.parse("๑ தி²ஷலநீகிந: 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("๑ ཐིཥལནཱིཀིནཿ 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("๑ थिषलनीकिनः 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("๑ থিষলনীকিনঃ 1:1").osis()).toEqual("1Thess.1.1");
@@ -2688,6 +5200,7 @@ describe("Localized book 1Thess (san)", () => {
 		expect(p.parse("๑. थिस्‍सलुनीकेन 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("๑. ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("๑. தி²ஷலநீகிந​: 1:1").osis()).toEqual("1Thess.1.1");
+		expect(p.parse("๑. தி²ஷலநீகிந: 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("๑. ཐིཥལནཱིཀིནཿ 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("๑. थिषलनीकिनः 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("๑. থিষলনীকিনঃ 1:1").osis()).toEqual("1Thess.1.1");
@@ -2709,6 +5222,7 @@ describe("Localized book 1Thess (san)", () => {
 		expect(p.parse("༡ थिस्‍सलुनीकेन 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("༡ ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("༡ தி²ஷலநீகிந​: 1:1").osis()).toEqual("1Thess.1.1");
+		expect(p.parse("༡ தி²ஷலநீகிந: 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("༡ ཐིཥལནཱིཀིནཿ 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("༡ थिषलनीकिनः 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("༡ থিষলনীকিনঃ 1:1").osis()).toEqual("1Thess.1.1");
@@ -2730,6 +5244,7 @@ describe("Localized book 1Thess (san)", () => {
 		expect(p.parse("༡. थिस्‍सलुनीकेन 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("༡. ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("༡. தி²ஷலநீகிந​: 1:1").osis()).toEqual("1Thess.1.1");
+		expect(p.parse("༡. தி²ஷலநீகிந: 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("༡. ཐིཥལནཱིཀིནཿ 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("༡. थिषलनीकिनः 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("༡. থিষলনীকিনঃ 1:1").osis()).toEqual("1Thess.1.1");
@@ -2751,6 +5266,7 @@ describe("Localized book 1Thess (san)", () => {
 		expect(p.parse("၁ थिस्‍सलुनीकेन 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("၁ ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("၁ தி²ஷலநீகிந​: 1:1").osis()).toEqual("1Thess.1.1");
+		expect(p.parse("၁ தி²ஷலநீகிந: 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("၁ ཐིཥལནཱིཀིནཿ 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("၁ थिषलनीकिनः 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("၁ থিষলনীকিনঃ 1:1").osis()).toEqual("1Thess.1.1");
@@ -2772,6 +5288,7 @@ describe("Localized book 1Thess (san)", () => {
 		expect(p.parse("၁. थिस्‍सलुनीकेन 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("၁. ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("၁. தி²ஷலநீகிந​: 1:1").osis()).toEqual("1Thess.1.1");
+		expect(p.parse("၁. தி²ஷலநீகிந: 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("၁. ཐིཥལནཱིཀིནཿ 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("၁. थिषलनीकिनः 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("၁. থিষলনীকিনঃ 1:1").osis()).toEqual("1Thess.1.1");
@@ -2793,6 +5310,7 @@ describe("Localized book 1Thess (san)", () => {
 		expect(p.parse("១ थिस्‍सलुनीकेन 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("១ ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("១ தி²ஷலநீகிந​: 1:1").osis()).toEqual("1Thess.1.1");
+		expect(p.parse("១ தி²ஷலநீகிந: 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("១ ཐིཥལནཱིཀིནཿ 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("១ थिषलनीकिनः 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("១ থিষলনীকিনঃ 1:1").osis()).toEqual("1Thess.1.1");
@@ -2814,6 +5332,7 @@ describe("Localized book 1Thess (san)", () => {
 		expect(p.parse("១. थिस्‍सलुनीकेन 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("១. ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("១. தி²ஷலநீகிந​: 1:1").osis()).toEqual("1Thess.1.1");
+		expect(p.parse("១. தி²ஷலநீகிந: 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("១. ཐིཥལནཱིཀིནཿ 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("១. थिषलनीकिनः 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("១. থিষলনীকিনঃ 1:1").osis()).toEqual("1Thess.1.1");
@@ -2827,12 +5346,547 @@ describe("Localized book 1Thess (san)", () => {
 		expect(p.parse("១. ထိၐလနီကိနး 1:1").osis()).toEqual("1Thess.1.1");
 		expect(p.parse("១. ថិឞលនីកិនះ 1:1").osis()).toEqual("1Thess.1.1");
 	});
+	it("should report the position of the whole reference: 1Thess (san)", () => {
+		const samples = [
+			"1 thiṣalaniikinaḥ 1:1",
+			"1 thiShalanIkinaH 1:1",
+			"1 تھِشَلَنِیکِنَح 1:1",
+			"1 thiSalanIkinaH 1:1",
+			"1 thiṣalanīkinaḥ 1:1",
+			"1 Thessalonians 1:1",
+			"1 थिस्‍सलुनीकेन 1:1",
+			"1 ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1",
+			"1 தி²ஷலநீகிந​: 1:1",
+			"1 தி²ஷலநீகிந: 1:1",
+			"1 ཐིཥལནཱིཀིནཿ 1:1",
+			"1 थिषलनीकिनः 1:1",
+			"1 থিষলনীকিনঃ 1:1",
+			"1 થિષલનીકિનઃ 1:1",
+			"1 ଥିଷଲନୀକିନଃ 1:1",
+			"1 థిషలనీకినః 1:1",
+			"1 ಥಿಷಲನೀಕಿನಃ 1:1",
+			"1 ഥിഷലനീകിനഃ 1:1",
+			"1 ථිෂලනීකිනඃ 1:1",
+			"1 ถิษลนีกิน: 1:1",
+			"1 ထိၐလနီကိနး 1:1",
+			"1 ថិឞលនីកិនះ 1:1",
+			"1. thiṣalaniikinaḥ 1:1",
+			"1. thiShalanIkinaH 1:1",
+			"1. تھِشَلَنِیکِنَح 1:1",
+			"1. thiSalanIkinaH 1:1",
+			"1. thiṣalanīkinaḥ 1:1",
+			"1. Thessalonians 1:1",
+			"1. थिस्‍सलुनीकेन 1:1",
+			"1. ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1",
+			"1. தி²ஷலநீகிந​: 1:1",
+			"1. தி²ஷலநீகிந: 1:1",
+			"1. ཐིཥལནཱིཀིནཿ 1:1",
+			"1. थिषलनीकिनः 1:1",
+			"1. থিষলনীকিনঃ 1:1",
+			"1. થિષલનીકિનઃ 1:1",
+			"1. ଥିଷଲନୀକିନଃ 1:1",
+			"1. థిషలనీకినః 1:1",
+			"1. ಥಿಷಲನೀಕಿನಃ 1:1",
+			"1. ഥിഷലനീകിനഃ 1:1",
+			"1. ථිෂලනීකිනඃ 1:1",
+			"1. ถิษลนีกิน: 1:1",
+			"1. ထိၐလနီကိနး 1:1",
+			"1. ថិឞលនីកិនះ 1:1",
+			"۱ thiṣalaniikinaḥ 1:1",
+			"۱ thiShalanIkinaH 1:1",
+			"۱ تھِشَلَنِیکِنَح 1:1",
+			"۱ thiSalanIkinaH 1:1",
+			"۱ thiṣalanīkinaḥ 1:1",
+			"۱ Thessalonians 1:1",
+			"۱ थिस्‍सलुनीकेन 1:1",
+			"۱ ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1",
+			"۱ தி²ஷலநீகிந​: 1:1",
+			"۱ தி²ஷலநீகிந: 1:1",
+			"۱ ཐིཥལནཱིཀིནཿ 1:1",
+			"۱ थिषलनीकिनः 1:1",
+			"۱ থিষলনীকিনঃ 1:1",
+			"۱ થિષલનીકિનઃ 1:1",
+			"۱ ଥିଷଲନୀକିନଃ 1:1",
+			"۱ థిషలనీకినః 1:1",
+			"۱ ಥಿಷಲನೀಕಿನಃ 1:1",
+			"۱ ഥിഷലനീകിനഃ 1:1",
+			"۱ ථිෂලනීකිනඃ 1:1",
+			"۱ ถิษลนีกิน: 1:1",
+			"۱ ထိၐလနီကိနး 1:1",
+			"۱ ថិឞលនីកិនះ 1:1",
+			"۱. thiṣalaniikinaḥ 1:1",
+			"۱. thiShalanIkinaH 1:1",
+			"۱. تھِشَلَنِیکِنَح 1:1",
+			"۱. thiSalanIkinaH 1:1",
+			"۱. thiṣalanīkinaḥ 1:1",
+			"۱. Thessalonians 1:1",
+			"۱. थिस्‍सलुनीकेन 1:1",
+			"۱. ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1",
+			"۱. தி²ஷலநீகிந​: 1:1",
+			"۱. தி²ஷலநீகிந: 1:1",
+			"۱. ཐིཥལནཱིཀིནཿ 1:1",
+			"۱. थिषलनीकिनः 1:1",
+			"۱. থিষলনীকিনঃ 1:1",
+			"۱. થિષલનીકિનઃ 1:1",
+			"۱. ଥିଷଲନୀକିନଃ 1:1",
+			"۱. థిషలనీకినః 1:1",
+			"۱. ಥಿಷಲನೀಕಿನಃ 1:1",
+			"۱. ഥിഷലനീകിനഃ 1:1",
+			"۱. ථිෂලනීකිනඃ 1:1",
+			"۱. ถิษลนีกิน: 1:1",
+			"۱. ထိၐလနီကိနး 1:1",
+			"۱. ថិឞលនីកិនះ 1:1",
+			"१ thiṣalaniikinaḥ 1:1",
+			"१ thiShalanIkinaH 1:1",
+			"१ تھِشَلَنِیکِنَح 1:1",
+			"१ thiSalanIkinaH 1:1",
+			"१ thiṣalanīkinaḥ 1:1",
+			"१ Thessalonians 1:1",
+			"१ थिस्‍सलुनीकेन 1:1",
+			"१ ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1",
+			"१ தி²ஷலநீகிந​: 1:1",
+			"१ தி²ஷலநீகிந: 1:1",
+			"१ ཐིཥལནཱིཀིནཿ 1:1",
+			"१ थिषलनीकिनः 1:1",
+			"१ থিষলনীকিনঃ 1:1",
+			"१ થિષલનીકિનઃ 1:1",
+			"१ ଥିଷଲନୀକିନଃ 1:1",
+			"१ థిషలనీకినః 1:1",
+			"१ ಥಿಷಲನೀಕಿನಃ 1:1",
+			"१ ഥിഷലനീകിനഃ 1:1",
+			"१ ථිෂලනීකිනඃ 1:1",
+			"१ ถิษลนีกิน: 1:1",
+			"१ ထိၐလနီကိနး 1:1",
+			"१ ថិឞលនីកិនះ 1:1",
+			"१. thiṣalaniikinaḥ 1:1",
+			"१. thiShalanIkinaH 1:1",
+			"१. تھِشَلَنِیکِنَح 1:1",
+			"१. thiSalanIkinaH 1:1",
+			"१. thiṣalanīkinaḥ 1:1",
+			"१. Thessalonians 1:1",
+			"१. थिस्‍सलुनीकेन 1:1",
+			"१. ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1",
+			"१. தி²ஷலநீகிந​: 1:1",
+			"१. தி²ஷலநீகிந: 1:1",
+			"१. ཐིཥལནཱིཀིནཿ 1:1",
+			"१. थिषलनीकिनः 1:1",
+			"१. থিষলনীকিনঃ 1:1",
+			"१. થિષલનીકિનઃ 1:1",
+			"१. ଥିଷଲନୀକିନଃ 1:1",
+			"१. థిషలనీకినః 1:1",
+			"१. ಥಿಷಲನೀಕಿನಃ 1:1",
+			"१. ഥിഷലനീകിനഃ 1:1",
+			"१. ථිෂලනීකිනඃ 1:1",
+			"१. ถิษลนีกิน: 1:1",
+			"१. ထိၐလနီကိနး 1:1",
+			"१. ថិឞលនីកិនះ 1:1",
+			"১ thiṣalaniikinaḥ 1:1",
+			"১ thiShalanIkinaH 1:1",
+			"১ تھِشَلَنِیکِنَح 1:1",
+			"১ thiSalanIkinaH 1:1",
+			"১ thiṣalanīkinaḥ 1:1",
+			"১ Thessalonians 1:1",
+			"১ थिस्‍सलुनीकेन 1:1",
+			"১ ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1",
+			"১ தி²ஷலநீகிந​: 1:1",
+			"১ தி²ஷலநீகிந: 1:1",
+			"১ ཐིཥལནཱིཀིནཿ 1:1",
+			"১ थिषलनीकिनः 1:1",
+			"১ থিষলনীকিনঃ 1:1",
+			"১ થિષલનીકિનઃ 1:1",
+			"১ ଥିଷଲନୀକିନଃ 1:1",
+			"১ థిషలనీకినః 1:1",
+			"১ ಥಿಷಲನೀಕಿನಃ 1:1",
+			"১ ഥിഷലനീകിനഃ 1:1",
+			"১ ථිෂලනීකිනඃ 1:1",
+			"১ ถิษลนีกิน: 1:1",
+			"১ ထိၐလနီကိနး 1:1",
+			"১ ថិឞលនីកិនះ 1:1",
+			"১. thiṣalaniikinaḥ 1:1",
+			"১. thiShalanIkinaH 1:1",
+			"১. تھِشَلَنِیکِنَح 1:1",
+			"১. thiSalanIkinaH 1:1",
+			"১. thiṣalanīkinaḥ 1:1",
+			"১. Thessalonians 1:1",
+			"১. थिस्‍सलुनीकेन 1:1",
+			"১. ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1",
+			"১. தி²ஷலநீகிந​: 1:1",
+			"১. தி²ஷலநீகிந: 1:1",
+			"১. ཐིཥལནཱིཀིནཿ 1:1",
+			"১. थिषलनीकिनः 1:1",
+			"১. থিষলনীকিনঃ 1:1",
+			"১. થિષલનીકિનઃ 1:1",
+			"১. ଥିଷଲନୀକିନଃ 1:1",
+			"১. థిషలనీకినః 1:1",
+			"১. ಥಿಷಲನೀಕಿನಃ 1:1",
+			"১. ഥിഷലനീകിനഃ 1:1",
+			"১. ථිෂලනීකිනඃ 1:1",
+			"১. ถิษลนีกิน: 1:1",
+			"১. ထိၐလနီကိနး 1:1",
+			"১. ថិឞលនីកិនះ 1:1",
+			"੧ thiṣalaniikinaḥ 1:1",
+			"੧ thiShalanIkinaH 1:1",
+			"੧ تھِشَلَنِیکِنَح 1:1",
+			"੧ thiSalanIkinaH 1:1",
+			"੧ thiṣalanīkinaḥ 1:1",
+			"੧ Thessalonians 1:1",
+			"੧ थिस्‍सलुनीकेन 1:1",
+			"੧ ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1",
+			"੧ தி²ஷலநீகிந​: 1:1",
+			"੧ தி²ஷலநீகிந: 1:1",
+			"੧ ཐིཥལནཱིཀིནཿ 1:1",
+			"੧ थिषलनीकिनः 1:1",
+			"੧ থিষলনীকিনঃ 1:1",
+			"੧ થિષલનીકિનઃ 1:1",
+			"੧ ଥିଷଲନୀକିନଃ 1:1",
+			"੧ థిషలనీకినః 1:1",
+			"੧ ಥಿಷಲನೀಕಿನಃ 1:1",
+			"੧ ഥിഷലനീകിനഃ 1:1",
+			"੧ ථිෂලනීකිනඃ 1:1",
+			"੧ ถิษลนีกิน: 1:1",
+			"੧ ထိၐလနီကိနး 1:1",
+			"੧ ថិឞលនីកិនះ 1:1",
+			"੧. thiṣalaniikinaḥ 1:1",
+			"੧. thiShalanIkinaH 1:1",
+			"੧. تھِشَلَنِیکِنَح 1:1",
+			"੧. thiSalanIkinaH 1:1",
+			"੧. thiṣalanīkinaḥ 1:1",
+			"੧. Thessalonians 1:1",
+			"੧. थिस्‍सलुनीकेन 1:1",
+			"੧. ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1",
+			"੧. தி²ஷலநீகிந​: 1:1",
+			"੧. தி²ஷலநீகிந: 1:1",
+			"੧. ཐིཥལནཱིཀིནཿ 1:1",
+			"੧. थिषलनीकिनः 1:1",
+			"੧. থিষলনীকিনঃ 1:1",
+			"੧. થિષલનીકિનઃ 1:1",
+			"੧. ଥିଷଲନୀକିନଃ 1:1",
+			"੧. థిషలనీకినః 1:1",
+			"੧. ಥಿಷಲನೀಕಿನಃ 1:1",
+			"੧. ഥിഷലനീകിനഃ 1:1",
+			"੧. ථිෂලනීකිනඃ 1:1",
+			"੧. ถิษลนีกิน: 1:1",
+			"੧. ထိၐလနီကိနး 1:1",
+			"੧. ថិឞលនីកិនះ 1:1",
+			"૧ thiṣalaniikinaḥ 1:1",
+			"૧ thiShalanIkinaH 1:1",
+			"૧ تھِشَلَنِیکِنَح 1:1",
+			"૧ thiSalanIkinaH 1:1",
+			"૧ thiṣalanīkinaḥ 1:1",
+			"૧ Thessalonians 1:1",
+			"૧ थिस्‍सलुनीकेन 1:1",
+			"૧ ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1",
+			"૧ தி²ஷலநீகிந​: 1:1",
+			"૧ தி²ஷலநீகிந: 1:1",
+			"૧ ཐིཥལནཱིཀིནཿ 1:1",
+			"૧ थिषलनीकिनः 1:1",
+			"૧ থিষলনীকিনঃ 1:1",
+			"૧ થિષલનીકિનઃ 1:1",
+			"૧ ଥିଷଲନୀକିନଃ 1:1",
+			"૧ థిషలనీకినః 1:1",
+			"૧ ಥಿಷಲನೀಕಿನಃ 1:1",
+			"૧ ഥിഷലനീകിനഃ 1:1",
+			"૧ ථිෂලනීකිනඃ 1:1",
+			"૧ ถิษลนีกิน: 1:1",
+			"૧ ထိၐလနီကိနး 1:1",
+			"૧ ថិឞលនីកិនះ 1:1",
+			"૧. thiṣalaniikinaḥ 1:1",
+			"૧. thiShalanIkinaH 1:1",
+			"૧. تھِشَلَنِیکِنَح 1:1",
+			"૧. thiSalanIkinaH 1:1",
+			"૧. thiṣalanīkinaḥ 1:1",
+			"૧. Thessalonians 1:1",
+			"૧. थिस्‍सलुनीकेन 1:1",
+			"૧. ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1",
+			"૧. தி²ஷலநீகிந​: 1:1",
+			"૧. தி²ஷலநீகிந: 1:1",
+			"૧. ཐིཥལནཱིཀིནཿ 1:1",
+			"૧. थिषलनीकिनः 1:1",
+			"૧. থিষলনীকিনঃ 1:1",
+			"૧. થિષલનીકિનઃ 1:1",
+			"૧. ଥିଷଲନୀକିନଃ 1:1",
+			"૧. థిషలనీకినః 1:1",
+			"૧. ಥಿಷಲನೀಕಿನಃ 1:1",
+			"૧. ഥിഷലനീകിനഃ 1:1",
+			"૧. ථිෂලනීකිනඃ 1:1",
+			"૧. ถิษลนีกิน: 1:1",
+			"૧. ထိၐလနီကိနး 1:1",
+			"૧. ថិឞលនីកិនះ 1:1",
+			"୧ thiṣalaniikinaḥ 1:1",
+			"୧ thiShalanIkinaH 1:1",
+			"୧ تھِشَلَنِیکِنَح 1:1",
+			"୧ thiSalanIkinaH 1:1",
+			"୧ thiṣalanīkinaḥ 1:1",
+			"୧ Thessalonians 1:1",
+			"୧ थिस्‍सलुनीकेन 1:1",
+			"୧ ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1",
+			"୧ தி²ஷலநீகிந​: 1:1",
+			"୧ தி²ஷலநீகிந: 1:1",
+			"୧ ཐིཥལནཱིཀིནཿ 1:1",
+			"୧ थिषलनीकिनः 1:1",
+			"୧ থিষলনীকিনঃ 1:1",
+			"୧ થિષલનીકિનઃ 1:1",
+			"୧ ଥିଷଲନୀକିନଃ 1:1",
+			"୧ థిషలనీకినః 1:1",
+			"୧ ಥಿಷಲನೀಕಿನಃ 1:1",
+			"୧ ഥിഷലനീകിനഃ 1:1",
+			"୧ ථිෂලනීකිනඃ 1:1",
+			"୧ ถิษลนีกิน: 1:1",
+			"୧ ထိၐလနီကိနး 1:1",
+			"୧ ថិឞលនីកិនះ 1:1",
+			"୧. thiṣalaniikinaḥ 1:1",
+			"୧. thiShalanIkinaH 1:1",
+			"୧. تھِشَلَنِیکِنَح 1:1",
+			"୧. thiSalanIkinaH 1:1",
+			"୧. thiṣalanīkinaḥ 1:1",
+			"୧. Thessalonians 1:1",
+			"୧. थिस्‍सलुनीकेन 1:1",
+			"୧. ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1",
+			"୧. தி²ஷலநீகிந​: 1:1",
+			"୧. தி²ஷலநீகிந: 1:1",
+			"୧. ཐིཥལནཱིཀིནཿ 1:1",
+			"୧. थिषलनीकिनः 1:1",
+			"୧. থিষলনীকিনঃ 1:1",
+			"୧. થિષલનીકિનઃ 1:1",
+			"୧. ଥିଷଲନୀକିନଃ 1:1",
+			"୧. థిషలనీకినః 1:1",
+			"୧. ಥಿಷಲನೀಕಿನಃ 1:1",
+			"୧. ഥിഷലനീകിനഃ 1:1",
+			"୧. ථිෂලනීකිනඃ 1:1",
+			"୧. ถิษลนีกิน: 1:1",
+			"୧. ထိၐလနီကိနး 1:1",
+			"୧. ថិឞលនីកិនះ 1:1",
+			"೧ thiṣalaniikinaḥ 1:1",
+			"೧ thiShalanIkinaH 1:1",
+			"೧ تھِشَلَنِیکِنَح 1:1",
+			"೧ thiSalanIkinaH 1:1",
+			"೧ thiṣalanīkinaḥ 1:1",
+			"೧ Thessalonians 1:1",
+			"೧ थिस्‍सलुनीकेन 1:1",
+			"೧ ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1",
+			"೧ தி²ஷலநீகிந​: 1:1",
+			"೧ தி²ஷலநீகிந: 1:1",
+			"೧ ཐིཥལནཱིཀིནཿ 1:1",
+			"೧ थिषलनीकिनः 1:1",
+			"೧ থিষলনীকিনঃ 1:1",
+			"೧ થિષલનીકિનઃ 1:1",
+			"೧ ଥିଷଲନୀକିନଃ 1:1",
+			"೧ థిషలనీకినః 1:1",
+			"೧ ಥಿಷಲನೀಕಿನಃ 1:1",
+			"೧ ഥിഷലനീകിനഃ 1:1",
+			"೧ ථිෂලනීකිනඃ 1:1",
+			"೧ ถิษลนีกิน: 1:1",
+			"೧ ထိၐလနီကိနး 1:1",
+			"೧ ថិឞលនីកិនះ 1:1",
+			"೧. thiṣalaniikinaḥ 1:1",
+			"೧. thiShalanIkinaH 1:1",
+			"೧. تھِشَلَنِیکِنَح 1:1",
+			"೧. thiSalanIkinaH 1:1",
+			"೧. thiṣalanīkinaḥ 1:1",
+			"೧. Thessalonians 1:1",
+			"೧. थिस्‍सलुनीकेन 1:1",
+			"೧. ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1",
+			"೧. தி²ஷலநீகிந​: 1:1",
+			"೧. தி²ஷலநீகிந: 1:1",
+			"೧. ཐིཥལནཱིཀིནཿ 1:1",
+			"೧. थिषलनीकिनः 1:1",
+			"೧. থিষলনীকিনঃ 1:1",
+			"೧. થિષલનીકિનઃ 1:1",
+			"೧. ଥିଷଲନୀକିନଃ 1:1",
+			"೧. థిషలనీకినః 1:1",
+			"೧. ಥಿಷಲನೀಕಿನಃ 1:1",
+			"೧. ഥിഷലനീകിനഃ 1:1",
+			"೧. ථිෂලනීකිනඃ 1:1",
+			"೧. ถิษลนีกิน: 1:1",
+			"೧. ထိၐလနီကိနး 1:1",
+			"೧. ថិឞលនីកិនះ 1:1",
+			"๑ thiṣalaniikinaḥ 1:1",
+			"๑ thiShalanIkinaH 1:1",
+			"๑ تھِشَلَنِیکِنَح 1:1",
+			"๑ thiSalanIkinaH 1:1",
+			"๑ thiṣalanīkinaḥ 1:1",
+			"๑ Thessalonians 1:1",
+			"๑ थिस्‍सलुनीकेन 1:1",
+			"๑ ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1",
+			"๑ தி²ஷலநீகிந​: 1:1",
+			"๑ தி²ஷலநீகிந: 1:1",
+			"๑ ཐིཥལནཱིཀིནཿ 1:1",
+			"๑ थिषलनीकिनः 1:1",
+			"๑ থিষলনীকিনঃ 1:1",
+			"๑ થિષલનીકિનઃ 1:1",
+			"๑ ଥିଷଲନୀକିନଃ 1:1",
+			"๑ థిషలనీకినః 1:1",
+			"๑ ಥಿಷಲನೀಕಿನಃ 1:1",
+			"๑ ഥിഷലനീകിനഃ 1:1",
+			"๑ ථිෂලනීකිනඃ 1:1",
+			"๑ ถิษลนีกิน: 1:1",
+			"๑ ထိၐလနီကိနး 1:1",
+			"๑ ថិឞលនីកិនះ 1:1",
+			"๑. thiṣalaniikinaḥ 1:1",
+			"๑. thiShalanIkinaH 1:1",
+			"๑. تھِشَلَنِیکِنَح 1:1",
+			"๑. thiSalanIkinaH 1:1",
+			"๑. thiṣalanīkinaḥ 1:1",
+			"๑. Thessalonians 1:1",
+			"๑. थिस्‍सलुनीकेन 1:1",
+			"๑. ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1",
+			"๑. தி²ஷலநீகிந​: 1:1",
+			"๑. தி²ஷலநீகிந: 1:1",
+			"๑. ཐིཥལནཱིཀིནཿ 1:1",
+			"๑. थिषलनीकिनः 1:1",
+			"๑. থিষলনীকিনঃ 1:1",
+			"๑. થિષલનીકિનઃ 1:1",
+			"๑. ଥିଷଲନୀକିନଃ 1:1",
+			"๑. థిషలనీకినః 1:1",
+			"๑. ಥಿಷಲನೀಕಿನಃ 1:1",
+			"๑. ഥിഷലനീകിനഃ 1:1",
+			"๑. ථිෂලනීකිනඃ 1:1",
+			"๑. ถิษลนีกิน: 1:1",
+			"๑. ထိၐလနီကိနး 1:1",
+			"๑. ថិឞលនីកិនះ 1:1",
+			"༡ thiṣalaniikinaḥ 1:1",
+			"༡ thiShalanIkinaH 1:1",
+			"༡ تھِشَلَنِیکِنَح 1:1",
+			"༡ thiSalanIkinaH 1:1",
+			"༡ thiṣalanīkinaḥ 1:1",
+			"༡ Thessalonians 1:1",
+			"༡ थिस्‍सलुनीकेन 1:1",
+			"༡ ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1",
+			"༡ தி²ஷலநீகிந​: 1:1",
+			"༡ தி²ஷலநீகிந: 1:1",
+			"༡ ཐིཥལནཱིཀིནཿ 1:1",
+			"༡ थिषलनीकिनः 1:1",
+			"༡ থিষলনীকিনঃ 1:1",
+			"༡ થિષલનીકિનઃ 1:1",
+			"༡ ଥିଷଲନୀକିନଃ 1:1",
+			"༡ థిషలనీకినః 1:1",
+			"༡ ಥಿಷಲನೀಕಿನಃ 1:1",
+			"༡ ഥിഷലനീകിനഃ 1:1",
+			"༡ ථිෂලනීකිනඃ 1:1",
+			"༡ ถิษลนีกิน: 1:1",
+			"༡ ထိၐလနီကိနး 1:1",
+			"༡ ថិឞលនីកិនះ 1:1",
+			"༡. thiṣalaniikinaḥ 1:1",
+			"༡. thiShalanIkinaH 1:1",
+			"༡. تھِشَلَنِیکِنَح 1:1",
+			"༡. thiSalanIkinaH 1:1",
+			"༡. thiṣalanīkinaḥ 1:1",
+			"༡. Thessalonians 1:1",
+			"༡. थिस्‍सलुनीकेन 1:1",
+			"༡. ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1",
+			"༡. தி²ஷலநீகிந​: 1:1",
+			"༡. தி²ஷலநீகிந: 1:1",
+			"༡. ཐིཥལནཱིཀིནཿ 1:1",
+			"༡. थिषलनीकिनः 1:1",
+			"༡. থিষলনীকিনঃ 1:1",
+			"༡. થિષલનીકિનઃ 1:1",
+			"༡. ଥିଷଲନୀକିନଃ 1:1",
+			"༡. థిషలనీకినః 1:1",
+			"༡. ಥಿಷಲನೀಕಿನಃ 1:1",
+			"༡. ഥിഷലനീകിനഃ 1:1",
+			"༡. ථිෂලනීකිනඃ 1:1",
+			"༡. ถิษลนีกิน: 1:1",
+			"༡. ထိၐလနီကိနး 1:1",
+			"༡. ថិឞលនីកិនះ 1:1",
+			"၁ thiṣalaniikinaḥ 1:1",
+			"၁ thiShalanIkinaH 1:1",
+			"၁ تھِشَلَنِیکِنَح 1:1",
+			"၁ thiSalanIkinaH 1:1",
+			"၁ thiṣalanīkinaḥ 1:1",
+			"၁ Thessalonians 1:1",
+			"၁ थिस्‍सलुनीकेन 1:1",
+			"၁ ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1",
+			"၁ தி²ஷலநீகிந​: 1:1",
+			"၁ தி²ஷலநீகிந: 1:1",
+			"၁ ཐིཥལནཱིཀིནཿ 1:1",
+			"၁ थिषलनीकिनः 1:1",
+			"၁ থিষলনীকিনঃ 1:1",
+			"၁ થિષલનીકિનઃ 1:1",
+			"၁ ଥିଷଲନୀକିନଃ 1:1",
+			"၁ థిషలనీకినః 1:1",
+			"၁ ಥಿಷಲನೀಕಿನಃ 1:1",
+			"၁ ഥിഷലനീകിനഃ 1:1",
+			"၁ ථිෂලනීකිනඃ 1:1",
+			"၁ ถิษลนีกิน: 1:1",
+			"၁ ထိၐလနီကိနး 1:1",
+			"၁ ថិឞលនីកិនះ 1:1",
+			"၁. thiṣalaniikinaḥ 1:1",
+			"၁. thiShalanIkinaH 1:1",
+			"၁. تھِشَلَنِیکِنَح 1:1",
+			"၁. thiSalanIkinaH 1:1",
+			"၁. thiṣalanīkinaḥ 1:1",
+			"၁. Thessalonians 1:1",
+			"၁. थिस्‍सलुनीकेन 1:1",
+			"၁. ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1",
+			"၁. தி²ஷலநீகிந​: 1:1",
+			"၁. தி²ஷலநீகிந: 1:1",
+			"၁. ཐིཥལནཱིཀིནཿ 1:1",
+			"၁. थिषलनीकिनः 1:1",
+			"၁. থিষলনীকিনঃ 1:1",
+			"၁. થિષલનીકિનઃ 1:1",
+			"၁. ଥିଷଲନୀକିନଃ 1:1",
+			"၁. థిషలనీకినః 1:1",
+			"၁. ಥಿಷಲನೀಕಿನಃ 1:1",
+			"၁. ഥിഷലനീകിനഃ 1:1",
+			"၁. ථිෂලනීකිනඃ 1:1",
+			"၁. ถิษลนีกิน: 1:1",
+			"၁. ထိၐလနီကိနး 1:1",
+			"၁. ថិឞលនីកិនះ 1:1",
+			"១ thiṣalaniikinaḥ 1:1",
+			"១ thiShalanIkinaH 1:1",
+			"១ تھِشَلَنِیکِنَح 1:1",
+			"១ thiSalanIkinaH 1:1",
+			"១ thiṣalanīkinaḥ 1:1",
+			"១ Thessalonians 1:1",
+			"១ थिस्‍सलुनीकेन 1:1",
+			"១ ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1",
+			"១ தி²ஷலநீகிந​: 1:1",
+			"១ தி²ஷலநீகிந: 1:1",
+			"១ ཐིཥལནཱིཀིནཿ 1:1",
+			"១ थिषलनीकिनः 1:1",
+			"១ থিষলনীকিনঃ 1:1",
+			"១ થિષલનીકિનઃ 1:1",
+			"១ ଥିଷଲନୀକିନଃ 1:1",
+			"១ థిషలనీకినః 1:1",
+			"១ ಥಿಷಲನೀಕಿನಃ 1:1",
+			"១ ഥിഷലനീകിനഃ 1:1",
+			"១ ථිෂලනීකිනඃ 1:1",
+			"១ ถิษลนีกิน: 1:1",
+			"១ ထိၐလနီကိနး 1:1",
+			"១ ថិឞលនីកិនះ 1:1",
+			"១. thiṣalaniikinaḥ 1:1",
+			"១. thiShalanIkinaH 1:1",
+			"១. تھِشَلَنِیکِنَح 1:1",
+			"១. thiSalanIkinaH 1:1",
+			"១. thiṣalanīkinaḥ 1:1",
+			"១. Thessalonians 1:1",
+			"១. थिस्‍सलुनीकेन 1:1",
+			"១. ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1",
+			"១. தி²ஷலநீகிந​: 1:1",
+			"១. தி²ஷலநீகிந: 1:1",
+			"១. ཐིཥལནཱིཀིནཿ 1:1",
+			"១. थिषलनीकिनः 1:1",
+			"១. থিষলনীকিনঃ 1:1",
+			"១. થિષલનીકિનઃ 1:1",
+			"១. ଥିଷଲନୀକିନଃ 1:1",
+			"១. థిషలనీకినః 1:1",
+			"១. ಥಿಷಲನೀಕಿನಃ 1:1",
+			"១. ഥിഷലനീകിനഃ 1:1",
+			"១. ථිෂලනීකිනඃ 1:1",
+			"១. ถิษลนีกิน: 1:1",
+			"១. ထိၐလနီကိနး 1:1",
+			"១. ថិឞលនីកិនះ 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book 2Thess (san)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: 2Thess (san)", () => {
 		expect(p.parse("2 thiṣalaniikinaḥ 1:1").osis()).toEqual("2Thess.1.1");
@@ -2844,6 +5898,7 @@ describe("Localized book 2Thess (san)", () => {
 		expect(p.parse("2 थिस्‍सलुनीकेन 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("2 ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("2 தி²ஷலநீகிந​: 1:1").osis()).toEqual("2Thess.1.1");
+		expect(p.parse("2 தி²ஷலநீகிந: 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("2 ཐིཥལནཱིཀིནཿ 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("2 थिषलनीकिनः 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("2 থিষলনীকিনঃ 1:1").osis()).toEqual("2Thess.1.1");
@@ -2865,6 +5920,7 @@ describe("Localized book 2Thess (san)", () => {
 		expect(p.parse("2. थिस्‍सलुनीकेन 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("2. ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("2. தி²ஷலநீகிந​: 1:1").osis()).toEqual("2Thess.1.1");
+		expect(p.parse("2. தி²ஷலநீகிந: 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("2. ཐིཥལནཱིཀིནཿ 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("2. थिषलनीकिनः 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("2. থিষলনীকিনঃ 1:1").osis()).toEqual("2Thess.1.1");
@@ -2886,6 +5942,7 @@ describe("Localized book 2Thess (san)", () => {
 		expect(p.parse("۲ थिस्‍सलुनीकेन 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("۲ ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("۲ தி²ஷலநீகிந​: 1:1").osis()).toEqual("2Thess.1.1");
+		expect(p.parse("۲ தி²ஷலநீகிந: 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("۲ ཐིཥལནཱིཀིནཿ 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("۲ थिषलनीकिनः 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("۲ থিষলনীকিনঃ 1:1").osis()).toEqual("2Thess.1.1");
@@ -2907,6 +5964,7 @@ describe("Localized book 2Thess (san)", () => {
 		expect(p.parse("۲. थिस्‍सलुनीकेन 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("۲. ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("۲. தி²ஷலநீகிந​: 1:1").osis()).toEqual("2Thess.1.1");
+		expect(p.parse("۲. தி²ஷலநீகிந: 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("۲. ཐིཥལནཱིཀིནཿ 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("۲. थिषलनीकिनः 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("۲. থিষলনীকিনঃ 1:1").osis()).toEqual("2Thess.1.1");
@@ -2928,6 +5986,7 @@ describe("Localized book 2Thess (san)", () => {
 		expect(p.parse("२ थिस्‍सलुनीकेन 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("२ ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("२ தி²ஷலநீகிந​: 1:1").osis()).toEqual("2Thess.1.1");
+		expect(p.parse("२ தி²ஷலநீகிந: 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("२ ཐིཥལནཱིཀིནཿ 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("२ थिषलनीकिनः 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("२ থিষলনীকিনঃ 1:1").osis()).toEqual("2Thess.1.1");
@@ -2949,6 +6008,7 @@ describe("Localized book 2Thess (san)", () => {
 		expect(p.parse("२. थिस्‍सलुनीकेन 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("२. ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("२. தி²ஷலநீகிந​: 1:1").osis()).toEqual("2Thess.1.1");
+		expect(p.parse("२. தி²ஷலநீகிந: 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("२. ཐིཥལནཱིཀིནཿ 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("२. थिषलनीकिनः 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("२. থিষলনীকিনঃ 1:1").osis()).toEqual("2Thess.1.1");
@@ -2970,6 +6030,7 @@ describe("Localized book 2Thess (san)", () => {
 		expect(p.parse("২ थिस्‍सलुनीकेन 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("২ ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("২ தி²ஷலநீகிந​: 1:1").osis()).toEqual("2Thess.1.1");
+		expect(p.parse("২ தி²ஷலநீகிந: 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("২ ཐིཥལནཱིཀིནཿ 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("২ थिषलनीकिनः 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("২ থিষলনীকিনঃ 1:1").osis()).toEqual("2Thess.1.1");
@@ -2991,6 +6052,7 @@ describe("Localized book 2Thess (san)", () => {
 		expect(p.parse("২. थिस्‍सलुनीकेन 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("২. ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("২. தி²ஷலநீகிந​: 1:1").osis()).toEqual("2Thess.1.1");
+		expect(p.parse("২. தி²ஷலநீகிந: 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("২. ཐིཥལནཱིཀིནཿ 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("২. थिषलनीकिनः 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("২. থিষলনীকিনঃ 1:1").osis()).toEqual("2Thess.1.1");
@@ -3012,6 +6074,7 @@ describe("Localized book 2Thess (san)", () => {
 		expect(p.parse("੨ थिस्‍सलुनीकेन 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("੨ ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("੨ தி²ஷலநீகிந​: 1:1").osis()).toEqual("2Thess.1.1");
+		expect(p.parse("੨ தி²ஷலநீகிந: 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("੨ ཐིཥལནཱིཀིནཿ 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("੨ थिषलनीकिनः 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("੨ থিষলনীকিনঃ 1:1").osis()).toEqual("2Thess.1.1");
@@ -3033,6 +6096,7 @@ describe("Localized book 2Thess (san)", () => {
 		expect(p.parse("੨. थिस्‍सलुनीकेन 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("੨. ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("੨. தி²ஷலநீகிந​: 1:1").osis()).toEqual("2Thess.1.1");
+		expect(p.parse("੨. தி²ஷலநீகிந: 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("੨. ཐིཥལནཱིཀིནཿ 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("੨. थिषलनीकिनः 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("੨. থিষলনীকিনঃ 1:1").osis()).toEqual("2Thess.1.1");
@@ -3054,6 +6118,7 @@ describe("Localized book 2Thess (san)", () => {
 		expect(p.parse("૨ थिस्‍सलुनीकेन 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("૨ ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("૨ தி²ஷலநீகிந​: 1:1").osis()).toEqual("2Thess.1.1");
+		expect(p.parse("૨ தி²ஷலநீகிந: 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("૨ ཐིཥལནཱིཀིནཿ 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("૨ थिषलनीकिनः 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("૨ থিষলনীকিনঃ 1:1").osis()).toEqual("2Thess.1.1");
@@ -3075,6 +6140,7 @@ describe("Localized book 2Thess (san)", () => {
 		expect(p.parse("૨. थिस्‍सलुनीकेन 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("૨. ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("૨. தி²ஷலநீகிந​: 1:1").osis()).toEqual("2Thess.1.1");
+		expect(p.parse("૨. தி²ஷலநீகிந: 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("૨. ཐིཥལནཱིཀིནཿ 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("૨. थिषलनीकिनः 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("૨. থিষলনীকিনঃ 1:1").osis()).toEqual("2Thess.1.1");
@@ -3096,6 +6162,7 @@ describe("Localized book 2Thess (san)", () => {
 		expect(p.parse("୨ थिस्‍सलुनीकेन 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("୨ ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("୨ தி²ஷலநீகிந​: 1:1").osis()).toEqual("2Thess.1.1");
+		expect(p.parse("୨ தி²ஷலநீகிந: 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("୨ ཐིཥལནཱིཀིནཿ 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("୨ थिषलनीकिनः 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("୨ থিষলনীকিনঃ 1:1").osis()).toEqual("2Thess.1.1");
@@ -3117,6 +6184,7 @@ describe("Localized book 2Thess (san)", () => {
 		expect(p.parse("୨. थिस्‍सलुनीकेन 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("୨. ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("୨. தி²ஷலநீகிந​: 1:1").osis()).toEqual("2Thess.1.1");
+		expect(p.parse("୨. தி²ஷலநீகிந: 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("୨. ཐིཥལནཱིཀིནཿ 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("୨. थिषलनीकिनः 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("୨. থিষলনীকিনঃ 1:1").osis()).toEqual("2Thess.1.1");
@@ -3138,6 +6206,7 @@ describe("Localized book 2Thess (san)", () => {
 		expect(p.parse("೨ थिस्‍सलुनीकेन 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("೨ ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("೨ தி²ஷலநீகிந​: 1:1").osis()).toEqual("2Thess.1.1");
+		expect(p.parse("೨ தி²ஷலநீகிந: 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("೨ ཐིཥལནཱིཀིནཿ 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("೨ थिषलनीकिनः 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("೨ থিষলনীকিনঃ 1:1").osis()).toEqual("2Thess.1.1");
@@ -3159,6 +6228,7 @@ describe("Localized book 2Thess (san)", () => {
 		expect(p.parse("೨. थिस्‍सलुनीकेन 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("೨. ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("೨. தி²ஷலநீகிந​: 1:1").osis()).toEqual("2Thess.1.1");
+		expect(p.parse("೨. தி²ஷலநீகிந: 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("೨. ཐིཥལནཱིཀིནཿ 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("೨. थिषलनीकिनः 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("೨. থিষলনীকিনঃ 1:1").osis()).toEqual("2Thess.1.1");
@@ -3180,6 +6250,7 @@ describe("Localized book 2Thess (san)", () => {
 		expect(p.parse("๒ थिस्‍सलुनीकेन 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("๒ ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("๒ தி²ஷலநீகிந​: 1:1").osis()).toEqual("2Thess.1.1");
+		expect(p.parse("๒ தி²ஷலநீகிந: 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("๒ ཐིཥལནཱིཀིནཿ 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("๒ थिषलनीकिनः 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("๒ থিষলনীকিনঃ 1:1").osis()).toEqual("2Thess.1.1");
@@ -3201,6 +6272,7 @@ describe("Localized book 2Thess (san)", () => {
 		expect(p.parse("๒. थिस्‍सलुनीकेन 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("๒. ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("๒. தி²ஷலநீகிந​: 1:1").osis()).toEqual("2Thess.1.1");
+		expect(p.parse("๒. தி²ஷலநீகிந: 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("๒. ཐིཥལནཱིཀིནཿ 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("๒. थिषलनीकिनः 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("๒. থিষলনীকিনঃ 1:1").osis()).toEqual("2Thess.1.1");
@@ -3222,6 +6294,7 @@ describe("Localized book 2Thess (san)", () => {
 		expect(p.parse("༢ थिस्‍सलुनीकेन 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("༢ ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("༢ தி²ஷலநீகிந​: 1:1").osis()).toEqual("2Thess.1.1");
+		expect(p.parse("༢ தி²ஷலநீகிந: 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("༢ ཐིཥལནཱིཀིནཿ 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("༢ थिषलनीकिनः 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("༢ থিষলনীকিনঃ 1:1").osis()).toEqual("2Thess.1.1");
@@ -3243,6 +6316,7 @@ describe("Localized book 2Thess (san)", () => {
 		expect(p.parse("༢. थिस्‍सलुनीकेन 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("༢. ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("༢. தி²ஷலநீகிந​: 1:1").osis()).toEqual("2Thess.1.1");
+		expect(p.parse("༢. தி²ஷலநீகிந: 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("༢. ཐིཥལནཱིཀིནཿ 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("༢. थिषलनीकिनः 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("༢. থিষলনীকিনঃ 1:1").osis()).toEqual("2Thess.1.1");
@@ -3264,6 +6338,7 @@ describe("Localized book 2Thess (san)", () => {
 		expect(p.parse("၂ थिस्‍सलुनीकेन 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("၂ ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("၂ தி²ஷலநீகிந​: 1:1").osis()).toEqual("2Thess.1.1");
+		expect(p.parse("၂ தி²ஷலநீகிந: 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("၂ ཐིཥལནཱིཀིནཿ 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("၂ थिषलनीकिनः 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("၂ থিষলনীকিনঃ 1:1").osis()).toEqual("2Thess.1.1");
@@ -3285,6 +6360,7 @@ describe("Localized book 2Thess (san)", () => {
 		expect(p.parse("၂. थिस्‍सलुनीकेन 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("၂. ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("၂. தி²ஷலநீகிந​: 1:1").osis()).toEqual("2Thess.1.1");
+		expect(p.parse("၂. தி²ஷலநீகிந: 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("၂. ཐིཥལནཱིཀིནཿ 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("၂. थिषलनीकिनः 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("၂. থিষলনীকিনঃ 1:1").osis()).toEqual("2Thess.1.1");
@@ -3306,6 +6382,7 @@ describe("Localized book 2Thess (san)", () => {
 		expect(p.parse("២ थिस्‍सलुनीकेन 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("២ ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("២ தி²ஷலநீகிந​: 1:1").osis()).toEqual("2Thess.1.1");
+		expect(p.parse("២ தி²ஷலநீகிந: 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("២ ཐིཥལནཱིཀིནཿ 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("២ थिषलनीकिनः 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("២ থিষলনীকিনঃ 1:1").osis()).toEqual("2Thess.1.1");
@@ -3327,6 +6404,7 @@ describe("Localized book 2Thess (san)", () => {
 		expect(p.parse("២. थिस्‍सलुनीकेन 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("២. ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("២. தி²ஷலநீகிந​: 1:1").osis()).toEqual("2Thess.1.1");
+		expect(p.parse("២. தி²ஷலநீகிந: 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("២. ཐིཥལནཱིཀིནཿ 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("២. थिषलनीकिनः 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("២. থিষলনীকিনঃ 1:1").osis()).toEqual("2Thess.1.1");
@@ -3340,12 +6418,547 @@ describe("Localized book 2Thess (san)", () => {
 		expect(p.parse("២. ထိၐလနီကိနး 1:1").osis()).toEqual("2Thess.1.1");
 		expect(p.parse("២. ថិឞលនីកិនះ 1:1").osis()).toEqual("2Thess.1.1");
 	});
+	it("should report the position of the whole reference: 2Thess (san)", () => {
+		const samples = [
+			"2 thiṣalaniikinaḥ 1:1",
+			"2 thiShalanIkinaH 1:1",
+			"2 تھِشَلَنِیکِنَح 1:1",
+			"2 thiSalanIkinaH 1:1",
+			"2 thiṣalanīkinaḥ 1:1",
+			"2 Thessalonians 1:1",
+			"2 थिस्‍सलुनीकेन 1:1",
+			"2 ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1",
+			"2 தி²ஷலநீகிந​: 1:1",
+			"2 தி²ஷலநீகிந: 1:1",
+			"2 ཐིཥལནཱིཀིནཿ 1:1",
+			"2 थिषलनीकिनः 1:1",
+			"2 থিষলনীকিনঃ 1:1",
+			"2 થિષલનીકિનઃ 1:1",
+			"2 ଥିଷଲନୀକିନଃ 1:1",
+			"2 థిషలనీకినః 1:1",
+			"2 ಥಿಷಲನೀಕಿನಃ 1:1",
+			"2 ഥിഷലനീകിനഃ 1:1",
+			"2 ථිෂලනීකිනඃ 1:1",
+			"2 ถิษลนีกิน: 1:1",
+			"2 ထိၐလနီကိနး 1:1",
+			"2 ថិឞលនីកិនះ 1:1",
+			"2. thiṣalaniikinaḥ 1:1",
+			"2. thiShalanIkinaH 1:1",
+			"2. تھِشَلَنِیکِنَح 1:1",
+			"2. thiSalanIkinaH 1:1",
+			"2. thiṣalanīkinaḥ 1:1",
+			"2. Thessalonians 1:1",
+			"2. थिस्‍सलुनीकेन 1:1",
+			"2. ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1",
+			"2. தி²ஷலநீகிந​: 1:1",
+			"2. தி²ஷலநீகிந: 1:1",
+			"2. ཐིཥལནཱིཀིནཿ 1:1",
+			"2. थिषलनीकिनः 1:1",
+			"2. থিষলনীকিনঃ 1:1",
+			"2. થિષલનીકિનઃ 1:1",
+			"2. ଥିଷଲନୀକିନଃ 1:1",
+			"2. థిషలనీకినః 1:1",
+			"2. ಥಿಷಲನೀಕಿನಃ 1:1",
+			"2. ഥിഷലനീകിനഃ 1:1",
+			"2. ථිෂලනීකිනඃ 1:1",
+			"2. ถิษลนีกิน: 1:1",
+			"2. ထိၐလနီကိနး 1:1",
+			"2. ថិឞលនីកិនះ 1:1",
+			"۲ thiṣalaniikinaḥ 1:1",
+			"۲ thiShalanIkinaH 1:1",
+			"۲ تھِشَلَنِیکِنَح 1:1",
+			"۲ thiSalanIkinaH 1:1",
+			"۲ thiṣalanīkinaḥ 1:1",
+			"۲ Thessalonians 1:1",
+			"۲ थिस्‍सलुनीकेन 1:1",
+			"۲ ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1",
+			"۲ தி²ஷலநீகிந​: 1:1",
+			"۲ தி²ஷலநீகிந: 1:1",
+			"۲ ཐིཥལནཱིཀིནཿ 1:1",
+			"۲ थिषलनीकिनः 1:1",
+			"۲ থিষলনীকিনঃ 1:1",
+			"۲ થિષલનીકિનઃ 1:1",
+			"۲ ଥିଷଲନୀକିନଃ 1:1",
+			"۲ థిషలనీకినః 1:1",
+			"۲ ಥಿಷಲನೀಕಿನಃ 1:1",
+			"۲ ഥിഷലനീകിനഃ 1:1",
+			"۲ ථිෂලනීකිනඃ 1:1",
+			"۲ ถิษลนีกิน: 1:1",
+			"۲ ထိၐလနီကိနး 1:1",
+			"۲ ថិឞលនីកិនះ 1:1",
+			"۲. thiṣalaniikinaḥ 1:1",
+			"۲. thiShalanIkinaH 1:1",
+			"۲. تھِشَلَنِیکِنَح 1:1",
+			"۲. thiSalanIkinaH 1:1",
+			"۲. thiṣalanīkinaḥ 1:1",
+			"۲. Thessalonians 1:1",
+			"۲. थिस्‍सलुनीकेन 1:1",
+			"۲. ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1",
+			"۲. தி²ஷலநீகிந​: 1:1",
+			"۲. தி²ஷலநீகிந: 1:1",
+			"۲. ཐིཥལནཱིཀིནཿ 1:1",
+			"۲. थिषलनीकिनः 1:1",
+			"۲. থিষলনীকিনঃ 1:1",
+			"۲. થિષલનીકિનઃ 1:1",
+			"۲. ଥିଷଲନୀକିନଃ 1:1",
+			"۲. థిషలనీకినః 1:1",
+			"۲. ಥಿಷಲನೀಕಿನಃ 1:1",
+			"۲. ഥിഷലനീകിനഃ 1:1",
+			"۲. ථිෂලනීකිනඃ 1:1",
+			"۲. ถิษลนีกิน: 1:1",
+			"۲. ထိၐလနီကိနး 1:1",
+			"۲. ថិឞលនីកិនះ 1:1",
+			"२ thiṣalaniikinaḥ 1:1",
+			"२ thiShalanIkinaH 1:1",
+			"२ تھِشَلَنِیکِنَح 1:1",
+			"२ thiSalanIkinaH 1:1",
+			"२ thiṣalanīkinaḥ 1:1",
+			"२ Thessalonians 1:1",
+			"२ थिस्‍सलुनीकेन 1:1",
+			"२ ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1",
+			"२ தி²ஷலநீகிந​: 1:1",
+			"२ தி²ஷலநீகிந: 1:1",
+			"२ ཐིཥལནཱིཀིནཿ 1:1",
+			"२ थिषलनीकिनः 1:1",
+			"२ থিষলনীকিনঃ 1:1",
+			"२ થિષલનીકિનઃ 1:1",
+			"२ ଥିଷଲନୀକିନଃ 1:1",
+			"२ థిషలనీకినః 1:1",
+			"२ ಥಿಷಲನೀಕಿನಃ 1:1",
+			"२ ഥിഷലനീകിനഃ 1:1",
+			"२ ථිෂලනීකිනඃ 1:1",
+			"२ ถิษลนีกิน: 1:1",
+			"२ ထိၐလနီကိနး 1:1",
+			"२ ថិឞលនីកិនះ 1:1",
+			"२. thiṣalaniikinaḥ 1:1",
+			"२. thiShalanIkinaH 1:1",
+			"२. تھِشَلَنِیکِنَح 1:1",
+			"२. thiSalanIkinaH 1:1",
+			"२. thiṣalanīkinaḥ 1:1",
+			"२. Thessalonians 1:1",
+			"२. थिस्‍सलुनीकेन 1:1",
+			"२. ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1",
+			"२. தி²ஷலநீகிந​: 1:1",
+			"२. தி²ஷலநீகிந: 1:1",
+			"२. ཐིཥལནཱིཀིནཿ 1:1",
+			"२. थिषलनीकिनः 1:1",
+			"२. থিষলনীকিনঃ 1:1",
+			"२. થિષલનીકિનઃ 1:1",
+			"२. ଥିଷଲନୀକିନଃ 1:1",
+			"२. థిషలనీకినః 1:1",
+			"२. ಥಿಷಲನೀಕಿನಃ 1:1",
+			"२. ഥിഷലനീകിനഃ 1:1",
+			"२. ථිෂලනීකිනඃ 1:1",
+			"२. ถิษลนีกิน: 1:1",
+			"२. ထိၐလနီကိနး 1:1",
+			"२. ថិឞលនីកិនះ 1:1",
+			"২ thiṣalaniikinaḥ 1:1",
+			"২ thiShalanIkinaH 1:1",
+			"২ تھِشَلَنِیکِنَح 1:1",
+			"২ thiSalanIkinaH 1:1",
+			"২ thiṣalanīkinaḥ 1:1",
+			"২ Thessalonians 1:1",
+			"২ थिस्‍सलुनीकेन 1:1",
+			"২ ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1",
+			"২ தி²ஷலநீகிந​: 1:1",
+			"২ தி²ஷலநீகிந: 1:1",
+			"২ ཐིཥལནཱིཀིནཿ 1:1",
+			"২ थिषलनीकिनः 1:1",
+			"২ থিষলনীকিনঃ 1:1",
+			"২ થિષલનીકિનઃ 1:1",
+			"২ ଥିଷଲନୀକିନଃ 1:1",
+			"২ థిషలనీకినః 1:1",
+			"২ ಥಿಷಲನೀಕಿನಃ 1:1",
+			"২ ഥിഷലനീകിനഃ 1:1",
+			"২ ථිෂලනීකිනඃ 1:1",
+			"২ ถิษลนีกิน: 1:1",
+			"২ ထိၐလနီကိနး 1:1",
+			"২ ថិឞលនីកិនះ 1:1",
+			"২. thiṣalaniikinaḥ 1:1",
+			"২. thiShalanIkinaH 1:1",
+			"২. تھِشَلَنِیکِنَح 1:1",
+			"২. thiSalanIkinaH 1:1",
+			"২. thiṣalanīkinaḥ 1:1",
+			"২. Thessalonians 1:1",
+			"২. थिस्‍सलुनीकेन 1:1",
+			"২. ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1",
+			"২. தி²ஷலநீகிந​: 1:1",
+			"২. தி²ஷலநீகிந: 1:1",
+			"২. ཐིཥལནཱིཀིནཿ 1:1",
+			"২. थिषलनीकिनः 1:1",
+			"২. থিষলনীকিনঃ 1:1",
+			"২. થિષલનીકિનઃ 1:1",
+			"২. ଥିଷଲନୀକିନଃ 1:1",
+			"২. థిషలనీకినః 1:1",
+			"২. ಥಿಷಲನೀಕಿನಃ 1:1",
+			"২. ഥിഷലനീകിനഃ 1:1",
+			"২. ථිෂලනීකිනඃ 1:1",
+			"২. ถิษลนีกิน: 1:1",
+			"২. ထိၐလနီကိနး 1:1",
+			"২. ថិឞលនីកិនះ 1:1",
+			"੨ thiṣalaniikinaḥ 1:1",
+			"੨ thiShalanIkinaH 1:1",
+			"੨ تھِشَلَنِیکِنَح 1:1",
+			"੨ thiSalanIkinaH 1:1",
+			"੨ thiṣalanīkinaḥ 1:1",
+			"੨ Thessalonians 1:1",
+			"੨ थिस्‍सलुनीकेन 1:1",
+			"੨ ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1",
+			"੨ தி²ஷலநீகிந​: 1:1",
+			"੨ தி²ஷலநீகிந: 1:1",
+			"੨ ཐིཥལནཱིཀིནཿ 1:1",
+			"੨ थिषलनीकिनः 1:1",
+			"੨ থিষলনীকিনঃ 1:1",
+			"੨ થિષલનીકિનઃ 1:1",
+			"੨ ଥିଷଲନୀକିନଃ 1:1",
+			"੨ థిషలనీకినః 1:1",
+			"੨ ಥಿಷಲನೀಕಿನಃ 1:1",
+			"੨ ഥിഷലനീകിനഃ 1:1",
+			"੨ ථිෂලනීකිනඃ 1:1",
+			"੨ ถิษลนีกิน: 1:1",
+			"੨ ထိၐလနီကိနး 1:1",
+			"੨ ថិឞលនីកិនះ 1:1",
+			"੨. thiṣalaniikinaḥ 1:1",
+			"੨. thiShalanIkinaH 1:1",
+			"੨. تھِشَلَنِیکِنَح 1:1",
+			"੨. thiSalanIkinaH 1:1",
+			"੨. thiṣalanīkinaḥ 1:1",
+			"੨. Thessalonians 1:1",
+			"੨. थिस्‍सलुनीकेन 1:1",
+			"੨. ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1",
+			"੨. தி²ஷலநீகிந​: 1:1",
+			"੨. தி²ஷலநீகிந: 1:1",
+			"੨. ཐིཥལནཱིཀིནཿ 1:1",
+			"੨. थिषलनीकिनः 1:1",
+			"੨. থিষলনীকিনঃ 1:1",
+			"੨. થિષલનીકિનઃ 1:1",
+			"੨. ଥିଷଲନୀକିନଃ 1:1",
+			"੨. థిషలనీకినః 1:1",
+			"੨. ಥಿಷಲನೀಕಿನಃ 1:1",
+			"੨. ഥിഷലനീകിനഃ 1:1",
+			"੨. ථිෂලනීකිනඃ 1:1",
+			"੨. ถิษลนีกิน: 1:1",
+			"੨. ထိၐလနီကိနး 1:1",
+			"੨. ថិឞលនីកិនះ 1:1",
+			"૨ thiṣalaniikinaḥ 1:1",
+			"૨ thiShalanIkinaH 1:1",
+			"૨ تھِشَلَنِیکِنَح 1:1",
+			"૨ thiSalanIkinaH 1:1",
+			"૨ thiṣalanīkinaḥ 1:1",
+			"૨ Thessalonians 1:1",
+			"૨ थिस्‍सलुनीकेन 1:1",
+			"૨ ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1",
+			"૨ தி²ஷலநீகிந​: 1:1",
+			"૨ தி²ஷலநீகிந: 1:1",
+			"૨ ཐིཥལནཱིཀིནཿ 1:1",
+			"૨ थिषलनीकिनः 1:1",
+			"૨ থিষলনীকিনঃ 1:1",
+			"૨ થિષલનીકિનઃ 1:1",
+			"૨ ଥିଷଲନୀକିନଃ 1:1",
+			"૨ థిషలనీకినః 1:1",
+			"૨ ಥಿಷಲನೀಕಿನಃ 1:1",
+			"૨ ഥിഷലനീകിനഃ 1:1",
+			"૨ ථිෂලනීකිනඃ 1:1",
+			"૨ ถิษลนีกิน: 1:1",
+			"૨ ထိၐလနီကိနး 1:1",
+			"૨ ថិឞលនីកិនះ 1:1",
+			"૨. thiṣalaniikinaḥ 1:1",
+			"૨. thiShalanIkinaH 1:1",
+			"૨. تھِشَلَنِیکِنَح 1:1",
+			"૨. thiSalanIkinaH 1:1",
+			"૨. thiṣalanīkinaḥ 1:1",
+			"૨. Thessalonians 1:1",
+			"૨. थिस्‍सलुनीकेन 1:1",
+			"૨. ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1",
+			"૨. தி²ஷலநீகிந​: 1:1",
+			"૨. தி²ஷலநீகிந: 1:1",
+			"૨. ཐིཥལནཱིཀིནཿ 1:1",
+			"૨. थिषलनीकिनः 1:1",
+			"૨. থিষলনীকিনঃ 1:1",
+			"૨. થિષલનીકિનઃ 1:1",
+			"૨. ଥିଷଲନୀକିନଃ 1:1",
+			"૨. థిషలనీకినః 1:1",
+			"૨. ಥಿಷಲನೀಕಿನಃ 1:1",
+			"૨. ഥിഷലനീകിനഃ 1:1",
+			"૨. ථිෂලනීකිනඃ 1:1",
+			"૨. ถิษลนีกิน: 1:1",
+			"૨. ထိၐလနီကိနး 1:1",
+			"૨. ថិឞលនីកិនះ 1:1",
+			"୨ thiṣalaniikinaḥ 1:1",
+			"୨ thiShalanIkinaH 1:1",
+			"୨ تھِشَلَنِیکِنَح 1:1",
+			"୨ thiSalanIkinaH 1:1",
+			"୨ thiṣalanīkinaḥ 1:1",
+			"୨ Thessalonians 1:1",
+			"୨ थिस्‍सलुनीकेन 1:1",
+			"୨ ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1",
+			"୨ தி²ஷலநீகிந​: 1:1",
+			"୨ தி²ஷலநீகிந: 1:1",
+			"୨ ཐིཥལནཱིཀིནཿ 1:1",
+			"୨ थिषलनीकिनः 1:1",
+			"୨ থিষলনীকিনঃ 1:1",
+			"୨ થિષલનીકિનઃ 1:1",
+			"୨ ଥିଷଲନୀକିନଃ 1:1",
+			"୨ థిషలనీకినః 1:1",
+			"୨ ಥಿಷಲನೀಕಿನಃ 1:1",
+			"୨ ഥിഷലനീകിനഃ 1:1",
+			"୨ ථිෂලනීකිනඃ 1:1",
+			"୨ ถิษลนีกิน: 1:1",
+			"୨ ထိၐလနီကိနး 1:1",
+			"୨ ថិឞលនីកិនះ 1:1",
+			"୨. thiṣalaniikinaḥ 1:1",
+			"୨. thiShalanIkinaH 1:1",
+			"୨. تھِشَلَنِیکِنَح 1:1",
+			"୨. thiSalanIkinaH 1:1",
+			"୨. thiṣalanīkinaḥ 1:1",
+			"୨. Thessalonians 1:1",
+			"୨. थिस्‍सलुनीकेन 1:1",
+			"୨. ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1",
+			"୨. தி²ஷலநீகிந​: 1:1",
+			"୨. தி²ஷலநீகிந: 1:1",
+			"୨. ཐིཥལནཱིཀིནཿ 1:1",
+			"୨. थिषलनीकिनः 1:1",
+			"୨. থিষলনীকিনঃ 1:1",
+			"୨. થિષલનીકિનઃ 1:1",
+			"୨. ଥିଷଲନୀକିନଃ 1:1",
+			"୨. థిషలనీకినః 1:1",
+			"୨. ಥಿಷಲನೀಕಿನಃ 1:1",
+			"୨. ഥിഷലനീകിനഃ 1:1",
+			"୨. ථිෂලනීකිනඃ 1:1",
+			"୨. ถิษลนีกิน: 1:1",
+			"୨. ထိၐလနီကိနး 1:1",
+			"୨. ថិឞលនីកិនះ 1:1",
+			"೨ thiṣalaniikinaḥ 1:1",
+			"೨ thiShalanIkinaH 1:1",
+			"೨ تھِشَلَنِیکِنَح 1:1",
+			"೨ thiSalanIkinaH 1:1",
+			"೨ thiṣalanīkinaḥ 1:1",
+			"೨ Thessalonians 1:1",
+			"೨ थिस्‍सलुनीकेन 1:1",
+			"೨ ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1",
+			"೨ தி²ஷலநீகிந​: 1:1",
+			"೨ தி²ஷலநீகிந: 1:1",
+			"೨ ཐིཥལནཱིཀིནཿ 1:1",
+			"೨ थिषलनीकिनः 1:1",
+			"೨ থিষলনীকিনঃ 1:1",
+			"೨ થિષલનીકિનઃ 1:1",
+			"೨ ଥିଷଲନୀକିନଃ 1:1",
+			"೨ థిషలనీకినః 1:1",
+			"೨ ಥಿಷಲನೀಕಿನಃ 1:1",
+			"೨ ഥിഷലനീകിനഃ 1:1",
+			"೨ ථිෂලනීකිනඃ 1:1",
+			"೨ ถิษลนีกิน: 1:1",
+			"೨ ထိၐလနီကိနး 1:1",
+			"೨ ថិឞលនីកិនះ 1:1",
+			"೨. thiṣalaniikinaḥ 1:1",
+			"೨. thiShalanIkinaH 1:1",
+			"೨. تھِشَلَنِیکِنَح 1:1",
+			"೨. thiSalanIkinaH 1:1",
+			"೨. thiṣalanīkinaḥ 1:1",
+			"೨. Thessalonians 1:1",
+			"೨. थिस्‍सलुनीकेन 1:1",
+			"೨. ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1",
+			"೨. தி²ஷலநீகிந​: 1:1",
+			"೨. தி²ஷலநீகிந: 1:1",
+			"೨. ཐིཥལནཱིཀིནཿ 1:1",
+			"೨. थिषलनीकिनः 1:1",
+			"೨. থিষলনীকিনঃ 1:1",
+			"೨. થિષલનીકિનઃ 1:1",
+			"೨. ଥିଷଲନୀକିନଃ 1:1",
+			"೨. థిషలనీకినః 1:1",
+			"೨. ಥಿಷಲನೀಕಿನಃ 1:1",
+			"೨. ഥിഷലനീകിനഃ 1:1",
+			"೨. ථිෂලනීකිනඃ 1:1",
+			"೨. ถิษลนีกิน: 1:1",
+			"೨. ထိၐလနီကိနး 1:1",
+			"೨. ថិឞលនីកិនះ 1:1",
+			"๒ thiṣalaniikinaḥ 1:1",
+			"๒ thiShalanIkinaH 1:1",
+			"๒ تھِشَلَنِیکِنَح 1:1",
+			"๒ thiSalanIkinaH 1:1",
+			"๒ thiṣalanīkinaḥ 1:1",
+			"๒ Thessalonians 1:1",
+			"๒ थिस्‍सलुनीकेन 1:1",
+			"๒ ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1",
+			"๒ தி²ஷலநீகிந​: 1:1",
+			"๒ தி²ஷலநீகிந: 1:1",
+			"๒ ཐིཥལནཱིཀིནཿ 1:1",
+			"๒ थिषलनीकिनः 1:1",
+			"๒ থিষলনীকিনঃ 1:1",
+			"๒ થિષલનીકિનઃ 1:1",
+			"๒ ଥିଷଲନୀକିନଃ 1:1",
+			"๒ థిషలనీకినః 1:1",
+			"๒ ಥಿಷಲನೀಕಿನಃ 1:1",
+			"๒ ഥിഷലനീകിനഃ 1:1",
+			"๒ ථිෂලනීකිනඃ 1:1",
+			"๒ ถิษลนีกิน: 1:1",
+			"๒ ထိၐလနီကိနး 1:1",
+			"๒ ថិឞលនីកិនះ 1:1",
+			"๒. thiṣalaniikinaḥ 1:1",
+			"๒. thiShalanIkinaH 1:1",
+			"๒. تھِشَلَنِیکِنَح 1:1",
+			"๒. thiSalanIkinaH 1:1",
+			"๒. thiṣalanīkinaḥ 1:1",
+			"๒. Thessalonians 1:1",
+			"๒. थिस्‍सलुनीकेन 1:1",
+			"๒. ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1",
+			"๒. தி²ஷலநீகிந​: 1:1",
+			"๒. தி²ஷலநீகிந: 1:1",
+			"๒. ཐིཥལནཱིཀིནཿ 1:1",
+			"๒. थिषलनीकिनः 1:1",
+			"๒. থিষলনীকিনঃ 1:1",
+			"๒. થિષલનીકિનઃ 1:1",
+			"๒. ଥିଷଲନୀକିନଃ 1:1",
+			"๒. థిషలనీకినః 1:1",
+			"๒. ಥಿಷಲನೀಕಿನಃ 1:1",
+			"๒. ഥിഷലനീകിനഃ 1:1",
+			"๒. ථිෂලනීකිනඃ 1:1",
+			"๒. ถิษลนีกิน: 1:1",
+			"๒. ထိၐလနီကိနး 1:1",
+			"๒. ថិឞលនីកិនះ 1:1",
+			"༢ thiṣalaniikinaḥ 1:1",
+			"༢ thiShalanIkinaH 1:1",
+			"༢ تھِشَلَنِیکِنَح 1:1",
+			"༢ thiSalanIkinaH 1:1",
+			"༢ thiṣalanīkinaḥ 1:1",
+			"༢ Thessalonians 1:1",
+			"༢ थिस्‍सलुनीकेन 1:1",
+			"༢ ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1",
+			"༢ தி²ஷலநீகிந​: 1:1",
+			"༢ தி²ஷலநீகிந: 1:1",
+			"༢ ཐིཥལནཱིཀིནཿ 1:1",
+			"༢ थिषलनीकिनः 1:1",
+			"༢ থিষলনীকিনঃ 1:1",
+			"༢ થિષલનીકિનઃ 1:1",
+			"༢ ଥିଷଲନୀକିନଃ 1:1",
+			"༢ థిషలనీకినః 1:1",
+			"༢ ಥಿಷಲನೀಕಿನಃ 1:1",
+			"༢ ഥിഷലനീകിനഃ 1:1",
+			"༢ ථිෂලනීකිනඃ 1:1",
+			"༢ ถิษลนีกิน: 1:1",
+			"༢ ထိၐလနီကိနး 1:1",
+			"༢ ថិឞលនីកិនះ 1:1",
+			"༢. thiṣalaniikinaḥ 1:1",
+			"༢. thiShalanIkinaH 1:1",
+			"༢. تھِشَلَنِیکِنَح 1:1",
+			"༢. thiSalanIkinaH 1:1",
+			"༢. thiṣalanīkinaḥ 1:1",
+			"༢. Thessalonians 1:1",
+			"༢. थिस्‍सलुनीकेन 1:1",
+			"༢. ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1",
+			"༢. தி²ஷலநீகிந​: 1:1",
+			"༢. தி²ஷலநீகிந: 1:1",
+			"༢. ཐིཥལནཱིཀིནཿ 1:1",
+			"༢. थिषलनीकिनः 1:1",
+			"༢. থিষলনীকিনঃ 1:1",
+			"༢. થિષલનીકિનઃ 1:1",
+			"༢. ଥିଷଲନୀକିନଃ 1:1",
+			"༢. థిషలనీకినః 1:1",
+			"༢. ಥಿಷಲನೀಕಿನಃ 1:1",
+			"༢. ഥിഷലനീകിനഃ 1:1",
+			"༢. ථිෂලනීකිනඃ 1:1",
+			"༢. ถิษลนีกิน: 1:1",
+			"༢. ထိၐလနီကိနး 1:1",
+			"༢. ថិឞលនីកិនះ 1:1",
+			"၂ thiṣalaniikinaḥ 1:1",
+			"၂ thiShalanIkinaH 1:1",
+			"၂ تھِشَلَنِیکِنَح 1:1",
+			"၂ thiSalanIkinaH 1:1",
+			"၂ thiṣalanīkinaḥ 1:1",
+			"၂ Thessalonians 1:1",
+			"၂ थिस्‍सलुनीकेन 1:1",
+			"၂ ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1",
+			"၂ தி²ஷலநீகிந​: 1:1",
+			"၂ தி²ஷலநீகிந: 1:1",
+			"၂ ཐིཥལནཱིཀིནཿ 1:1",
+			"၂ थिषलनीकिनः 1:1",
+			"၂ থিষলনীকিনঃ 1:1",
+			"၂ થિષલનીકિનઃ 1:1",
+			"၂ ଥିଷଲନୀକିନଃ 1:1",
+			"၂ థిషలనీకినః 1:1",
+			"၂ ಥಿಷಲನೀಕಿನಃ 1:1",
+			"၂ ഥിഷലനീകിനഃ 1:1",
+			"၂ ථිෂලනීකිනඃ 1:1",
+			"၂ ถิษลนีกิน: 1:1",
+			"၂ ထိၐလနီကိနး 1:1",
+			"၂ ថិឞលនីកិនះ 1:1",
+			"၂. thiṣalaniikinaḥ 1:1",
+			"၂. thiShalanIkinaH 1:1",
+			"၂. تھِشَلَنِیکِنَح 1:1",
+			"၂. thiSalanIkinaH 1:1",
+			"၂. thiṣalanīkinaḥ 1:1",
+			"၂. Thessalonians 1:1",
+			"၂. थिस्‍सलुनीकेन 1:1",
+			"၂. ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1",
+			"၂. தி²ஷலநீகிந​: 1:1",
+			"၂. தி²ஷலநீகிந: 1:1",
+			"၂. ཐིཥལནཱིཀིནཿ 1:1",
+			"၂. थिषलनीकिनः 1:1",
+			"၂. থিষলনীকিনঃ 1:1",
+			"၂. થિષલનીકિનઃ 1:1",
+			"၂. ଥିଷଲନୀକିନଃ 1:1",
+			"၂. థిషలనీకినః 1:1",
+			"၂. ಥಿಷಲನೀಕಿನಃ 1:1",
+			"၂. ഥിഷലനീകിനഃ 1:1",
+			"၂. ථිෂලනීකිනඃ 1:1",
+			"၂. ถิษลนีกิน: 1:1",
+			"၂. ထိၐလနီကိနး 1:1",
+			"၂. ថិឞលនីកិនះ 1:1",
+			"២ thiṣalaniikinaḥ 1:1",
+			"២ thiShalanIkinaH 1:1",
+			"២ تھِشَلَنِیکِنَح 1:1",
+			"២ thiSalanIkinaH 1:1",
+			"២ thiṣalanīkinaḥ 1:1",
+			"២ Thessalonians 1:1",
+			"២ थिस्‍सलुनीकेन 1:1",
+			"២ ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1",
+			"២ தி²ஷலநீகிந​: 1:1",
+			"២ தி²ஷலநீகிந: 1:1",
+			"២ ཐིཥལནཱིཀིནཿ 1:1",
+			"២ थिषलनीकिनः 1:1",
+			"២ থিষলনীকিনঃ 1:1",
+			"២ થિષલનીકિનઃ 1:1",
+			"២ ଥିଷଲନୀକିନଃ 1:1",
+			"២ థిషలనీకినః 1:1",
+			"២ ಥಿಷಲನೀಕಿನಃ 1:1",
+			"២ ഥിഷലനീകിനഃ 1:1",
+			"២ ථිෂලනීකිනඃ 1:1",
+			"២ ถิษลนีกิน: 1:1",
+			"២ ထိၐလနီကိနး 1:1",
+			"២ ថិឞលនីកិនះ 1:1",
+			"២. thiṣalaniikinaḥ 1:1",
+			"២. thiShalanIkinaH 1:1",
+			"២. تھِشَلَنِیکِنَح 1:1",
+			"២. thiSalanIkinaH 1:1",
+			"២. thiṣalanīkinaḥ 1:1",
+			"២. Thessalonians 1:1",
+			"២. थिस्‍सलुनीकेन 1:1",
+			"២. ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1",
+			"២. தி²ஷலநீகிந​: 1:1",
+			"២. தி²ஷலநீகிந: 1:1",
+			"២. ཐིཥལནཱིཀིནཿ 1:1",
+			"២. थिषलनीकिनः 1:1",
+			"២. থিষলনীকিনঃ 1:1",
+			"២. થિષલનીકિનઃ 1:1",
+			"២. ଥିଷଲନୀକିନଃ 1:1",
+			"២. థిషలనీకినః 1:1",
+			"២. ಥಿಷಲನೀಕಿನಃ 1:1",
+			"២. ഥിഷലനീകിനഃ 1:1",
+			"២. ථිෂලනීකිනඃ 1:1",
+			"២. ถิษลนีกิน: 1:1",
+			"២. ထိၐလနီကိနး 1:1",
+			"២. ថិឞលនីកិនះ 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book 1Tim (san)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: 1Tim (san)", () => {
 		expect(p.parse("1 tiimathiyaḥ 1:1").osis()).toEqual("1Tim.1.1");
@@ -3353,6 +6966,7 @@ describe("Localized book 1Tim (san)", () => {
 		expect(p.parse("1 tImathiyaH 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("1 tīmathiyaḥ 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("1 தீமதி²ய​: 1:1").osis()).toEqual("1Tim.1.1");
+		expect(p.parse("1 தீமதி²ய: 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("1 ཏཱིམཐིཡཿ 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("1 Timothy 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("1 तिमोथिन 1:1").osis()).toEqual("1Tim.1.1");
@@ -3373,6 +6987,7 @@ describe("Localized book 1Tim (san)", () => {
 		expect(p.parse("1. tImathiyaH 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("1. tīmathiyaḥ 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("1. தீமதி²ய​: 1:1").osis()).toEqual("1Tim.1.1");
+		expect(p.parse("1. தீமதி²ய: 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("1. ཏཱིམཐིཡཿ 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("1. Timothy 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("1. तिमोथिन 1:1").osis()).toEqual("1Tim.1.1");
@@ -3393,6 +7008,7 @@ describe("Localized book 1Tim (san)", () => {
 		expect(p.parse("۱ tImathiyaH 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("۱ tīmathiyaḥ 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("۱ தீமதி²ய​: 1:1").osis()).toEqual("1Tim.1.1");
+		expect(p.parse("۱ தீமதி²ய: 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("۱ ཏཱིམཐིཡཿ 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("۱ Timothy 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("۱ तिमोथिन 1:1").osis()).toEqual("1Tim.1.1");
@@ -3413,6 +7029,7 @@ describe("Localized book 1Tim (san)", () => {
 		expect(p.parse("۱. tImathiyaH 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("۱. tīmathiyaḥ 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("۱. தீமதி²ய​: 1:1").osis()).toEqual("1Tim.1.1");
+		expect(p.parse("۱. தீமதி²ய: 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("۱. ཏཱིམཐིཡཿ 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("۱. Timothy 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("۱. तिमोथिन 1:1").osis()).toEqual("1Tim.1.1");
@@ -3433,6 +7050,7 @@ describe("Localized book 1Tim (san)", () => {
 		expect(p.parse("१ tImathiyaH 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("१ tīmathiyaḥ 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("१ தீமதி²ய​: 1:1").osis()).toEqual("1Tim.1.1");
+		expect(p.parse("१ தீமதி²ய: 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("१ ཏཱིམཐིཡཿ 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("१ Timothy 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("१ तिमोथिन 1:1").osis()).toEqual("1Tim.1.1");
@@ -3453,6 +7071,7 @@ describe("Localized book 1Tim (san)", () => {
 		expect(p.parse("१. tImathiyaH 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("१. tīmathiyaḥ 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("१. தீமதி²ய​: 1:1").osis()).toEqual("1Tim.1.1");
+		expect(p.parse("१. தீமதி²ய: 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("१. ཏཱིམཐིཡཿ 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("१. Timothy 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("१. तिमोथिन 1:1").osis()).toEqual("1Tim.1.1");
@@ -3473,6 +7092,7 @@ describe("Localized book 1Tim (san)", () => {
 		expect(p.parse("১ tImathiyaH 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("১ tīmathiyaḥ 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("১ தீமதி²ய​: 1:1").osis()).toEqual("1Tim.1.1");
+		expect(p.parse("১ தீமதி²ய: 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("১ ཏཱིམཐིཡཿ 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("১ Timothy 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("১ तिमोथिन 1:1").osis()).toEqual("1Tim.1.1");
@@ -3493,6 +7113,7 @@ describe("Localized book 1Tim (san)", () => {
 		expect(p.parse("১. tImathiyaH 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("১. tīmathiyaḥ 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("১. தீமதி²ய​: 1:1").osis()).toEqual("1Tim.1.1");
+		expect(p.parse("১. தீமதி²ய: 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("১. ཏཱིམཐིཡཿ 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("১. Timothy 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("১. तिमोथिन 1:1").osis()).toEqual("1Tim.1.1");
@@ -3513,6 +7134,7 @@ describe("Localized book 1Tim (san)", () => {
 		expect(p.parse("੧ tImathiyaH 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("੧ tīmathiyaḥ 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("੧ தீமதி²ய​: 1:1").osis()).toEqual("1Tim.1.1");
+		expect(p.parse("੧ தீமதி²ய: 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("੧ ཏཱིམཐིཡཿ 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("੧ Timothy 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("੧ तिमोथिन 1:1").osis()).toEqual("1Tim.1.1");
@@ -3533,6 +7155,7 @@ describe("Localized book 1Tim (san)", () => {
 		expect(p.parse("੧. tImathiyaH 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("੧. tīmathiyaḥ 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("੧. தீமதி²ய​: 1:1").osis()).toEqual("1Tim.1.1");
+		expect(p.parse("੧. தீமதி²ய: 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("੧. ཏཱིམཐིཡཿ 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("੧. Timothy 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("੧. तिमोथिन 1:1").osis()).toEqual("1Tim.1.1");
@@ -3553,6 +7176,7 @@ describe("Localized book 1Tim (san)", () => {
 		expect(p.parse("૧ tImathiyaH 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("૧ tīmathiyaḥ 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("૧ தீமதி²ய​: 1:1").osis()).toEqual("1Tim.1.1");
+		expect(p.parse("૧ தீமதி²ய: 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("૧ ཏཱིམཐིཡཿ 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("૧ Timothy 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("૧ तिमोथिन 1:1").osis()).toEqual("1Tim.1.1");
@@ -3573,6 +7197,7 @@ describe("Localized book 1Tim (san)", () => {
 		expect(p.parse("૧. tImathiyaH 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("૧. tīmathiyaḥ 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("૧. தீமதி²ய​: 1:1").osis()).toEqual("1Tim.1.1");
+		expect(p.parse("૧. தீமதி²ய: 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("૧. ཏཱིམཐིཡཿ 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("૧. Timothy 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("૧. तिमोथिन 1:1").osis()).toEqual("1Tim.1.1");
@@ -3593,6 +7218,7 @@ describe("Localized book 1Tim (san)", () => {
 		expect(p.parse("୧ tImathiyaH 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("୧ tīmathiyaḥ 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("୧ தீமதி²ய​: 1:1").osis()).toEqual("1Tim.1.1");
+		expect(p.parse("୧ தீமதி²ய: 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("୧ ཏཱིམཐིཡཿ 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("୧ Timothy 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("୧ तिमोथिन 1:1").osis()).toEqual("1Tim.1.1");
@@ -3613,6 +7239,7 @@ describe("Localized book 1Tim (san)", () => {
 		expect(p.parse("୧. tImathiyaH 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("୧. tīmathiyaḥ 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("୧. தீமதி²ய​: 1:1").osis()).toEqual("1Tim.1.1");
+		expect(p.parse("୧. தீமதி²ய: 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("୧. ཏཱིམཐིཡཿ 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("୧. Timothy 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("୧. तिमोथिन 1:1").osis()).toEqual("1Tim.1.1");
@@ -3633,6 +7260,7 @@ describe("Localized book 1Tim (san)", () => {
 		expect(p.parse("೧ tImathiyaH 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("೧ tīmathiyaḥ 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("೧ தீமதி²ய​: 1:1").osis()).toEqual("1Tim.1.1");
+		expect(p.parse("೧ தீமதி²ய: 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("೧ ཏཱིམཐིཡཿ 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("೧ Timothy 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("೧ तिमोथिन 1:1").osis()).toEqual("1Tim.1.1");
@@ -3653,6 +7281,7 @@ describe("Localized book 1Tim (san)", () => {
 		expect(p.parse("೧. tImathiyaH 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("೧. tīmathiyaḥ 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("೧. தீமதி²ய​: 1:1").osis()).toEqual("1Tim.1.1");
+		expect(p.parse("೧. தீமதி²ய: 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("೧. ཏཱིམཐིཡཿ 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("೧. Timothy 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("೧. तिमोथिन 1:1").osis()).toEqual("1Tim.1.1");
@@ -3673,6 +7302,7 @@ describe("Localized book 1Tim (san)", () => {
 		expect(p.parse("๑ tImathiyaH 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("๑ tīmathiyaḥ 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("๑ தீமதி²ய​: 1:1").osis()).toEqual("1Tim.1.1");
+		expect(p.parse("๑ தீமதி²ய: 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("๑ ཏཱིམཐིཡཿ 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("๑ Timothy 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("๑ तिमोथिन 1:1").osis()).toEqual("1Tim.1.1");
@@ -3693,6 +7323,7 @@ describe("Localized book 1Tim (san)", () => {
 		expect(p.parse("๑. tImathiyaH 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("๑. tīmathiyaḥ 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("๑. தீமதி²ய​: 1:1").osis()).toEqual("1Tim.1.1");
+		expect(p.parse("๑. தீமதி²ய: 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("๑. ཏཱིམཐིཡཿ 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("๑. Timothy 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("๑. तिमोथिन 1:1").osis()).toEqual("1Tim.1.1");
@@ -3713,6 +7344,7 @@ describe("Localized book 1Tim (san)", () => {
 		expect(p.parse("༡ tImathiyaH 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("༡ tīmathiyaḥ 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("༡ தீமதி²ய​: 1:1").osis()).toEqual("1Tim.1.1");
+		expect(p.parse("༡ தீமதி²ய: 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("༡ ཏཱིམཐིཡཿ 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("༡ Timothy 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("༡ तिमोथिन 1:1").osis()).toEqual("1Tim.1.1");
@@ -3733,6 +7365,7 @@ describe("Localized book 1Tim (san)", () => {
 		expect(p.parse("༡. tImathiyaH 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("༡. tīmathiyaḥ 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("༡. தீமதி²ய​: 1:1").osis()).toEqual("1Tim.1.1");
+		expect(p.parse("༡. தீமதி²ய: 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("༡. ཏཱིམཐིཡཿ 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("༡. Timothy 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("༡. तिमोथिन 1:1").osis()).toEqual("1Tim.1.1");
@@ -3753,6 +7386,7 @@ describe("Localized book 1Tim (san)", () => {
 		expect(p.parse("၁ tImathiyaH 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("၁ tīmathiyaḥ 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("၁ தீமதி²ய​: 1:1").osis()).toEqual("1Tim.1.1");
+		expect(p.parse("၁ தீமதி²ய: 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("၁ ཏཱིམཐིཡཿ 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("၁ Timothy 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("၁ तिमोथिन 1:1").osis()).toEqual("1Tim.1.1");
@@ -3773,6 +7407,7 @@ describe("Localized book 1Tim (san)", () => {
 		expect(p.parse("၁. tImathiyaH 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("၁. tīmathiyaḥ 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("၁. தீமதி²ய​: 1:1").osis()).toEqual("1Tim.1.1");
+		expect(p.parse("၁. தீமதி²ய: 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("၁. ཏཱིམཐིཡཿ 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("၁. Timothy 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("၁. तिमोथिन 1:1").osis()).toEqual("1Tim.1.1");
@@ -3793,6 +7428,7 @@ describe("Localized book 1Tim (san)", () => {
 		expect(p.parse("១ tImathiyaH 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("១ tīmathiyaḥ 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("១ தீமதி²ய​: 1:1").osis()).toEqual("1Tim.1.1");
+		expect(p.parse("១ தீமதி²ய: 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("១ ཏཱིམཐིཡཿ 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("១ Timothy 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("១ तिमोथिन 1:1").osis()).toEqual("1Tim.1.1");
@@ -3813,6 +7449,7 @@ describe("Localized book 1Tim (san)", () => {
 		expect(p.parse("១. tImathiyaH 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("១. tīmathiyaḥ 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("១. தீமதி²ய​: 1:1").osis()).toEqual("1Tim.1.1");
+		expect(p.parse("១. தீமதி²ய: 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("១. ཏཱིམཐིཡཿ 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("១. Timothy 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("១. तिमोथिन 1:1").osis()).toEqual("1Tim.1.1");
@@ -3829,12 +7466,523 @@ describe("Localized book 1Tim (san)", () => {
 		expect(p.parse("១. တီမထိယး 1:1").osis()).toEqual("1Tim.1.1");
 		expect(p.parse("១. តីមថិយះ 1:1").osis()).toEqual("1Tim.1.1");
 	});
+	it("should report the position of the whole reference: 1Tim (san)", () => {
+		const samples = [
+			"1 tiimathiyaḥ 1:1",
+			"1 تِیمَتھِیَح 1:1",
+			"1 tImathiyaH 1:1",
+			"1 tīmathiyaḥ 1:1",
+			"1 தீமதி²ய​: 1:1",
+			"1 தீமதி²ய: 1:1",
+			"1 ཏཱིམཐིཡཿ 1:1",
+			"1 Timothy 1:1",
+			"1 तिमोथिन 1:1",
+			"1 तीमथियः 1:1",
+			"1 তীমথিযঃ 1:1",
+			"1 ਤੀਮਥਿਯਃ 1:1",
+			"1 તીમથિયઃ 1:1",
+			"1 ତୀମଥିଯଃ 1:1",
+			"1 తీమథియః 1:1",
+			"1 ತೀಮಥಿಯಃ 1:1",
+			"1 തീമഥിയഃ 1:1",
+			"1 තීමථියඃ 1:1",
+			"1 ตีมถิย: 1:1",
+			"1 တီမထိယး 1:1",
+			"1 តីមថិយះ 1:1",
+			"1. tiimathiyaḥ 1:1",
+			"1. تِیمَتھِیَح 1:1",
+			"1. tImathiyaH 1:1",
+			"1. tīmathiyaḥ 1:1",
+			"1. தீமதி²ய​: 1:1",
+			"1. தீமதி²ய: 1:1",
+			"1. ཏཱིམཐིཡཿ 1:1",
+			"1. Timothy 1:1",
+			"1. तिमोथिन 1:1",
+			"1. तीमथियः 1:1",
+			"1. তীমথিযঃ 1:1",
+			"1. ਤੀਮਥਿਯਃ 1:1",
+			"1. તીમથિયઃ 1:1",
+			"1. ତୀମଥିଯଃ 1:1",
+			"1. తీమథియః 1:1",
+			"1. ತೀಮಥಿಯಃ 1:1",
+			"1. തീമഥിയഃ 1:1",
+			"1. තීමථියඃ 1:1",
+			"1. ตีมถิย: 1:1",
+			"1. တီမထိယး 1:1",
+			"1. តីមថិយះ 1:1",
+			"۱ tiimathiyaḥ 1:1",
+			"۱ تِیمَتھِیَح 1:1",
+			"۱ tImathiyaH 1:1",
+			"۱ tīmathiyaḥ 1:1",
+			"۱ தீமதி²ய​: 1:1",
+			"۱ தீமதி²ய: 1:1",
+			"۱ ཏཱིམཐིཡཿ 1:1",
+			"۱ Timothy 1:1",
+			"۱ तिमोथिन 1:1",
+			"۱ तीमथियः 1:1",
+			"۱ তীমথিযঃ 1:1",
+			"۱ ਤੀਮਥਿਯਃ 1:1",
+			"۱ તીમથિયઃ 1:1",
+			"۱ ତୀମଥିଯଃ 1:1",
+			"۱ తీమథియః 1:1",
+			"۱ ತೀಮಥಿಯಃ 1:1",
+			"۱ തീമഥിയഃ 1:1",
+			"۱ තීමථියඃ 1:1",
+			"۱ ตีมถิย: 1:1",
+			"۱ တီမထိယး 1:1",
+			"۱ តីមថិយះ 1:1",
+			"۱. tiimathiyaḥ 1:1",
+			"۱. تِیمَتھِیَح 1:1",
+			"۱. tImathiyaH 1:1",
+			"۱. tīmathiyaḥ 1:1",
+			"۱. தீமதி²ய​: 1:1",
+			"۱. தீமதி²ய: 1:1",
+			"۱. ཏཱིམཐིཡཿ 1:1",
+			"۱. Timothy 1:1",
+			"۱. तिमोथिन 1:1",
+			"۱. तीमथियः 1:1",
+			"۱. তীমথিযঃ 1:1",
+			"۱. ਤੀਮਥਿਯਃ 1:1",
+			"۱. તીમથિયઃ 1:1",
+			"۱. ତୀମଥିଯଃ 1:1",
+			"۱. తీమథియః 1:1",
+			"۱. ತೀಮಥಿಯಃ 1:1",
+			"۱. തീമഥിയഃ 1:1",
+			"۱. තීමථියඃ 1:1",
+			"۱. ตีมถิย: 1:1",
+			"۱. တီမထိယး 1:1",
+			"۱. តីមថិយះ 1:1",
+			"१ tiimathiyaḥ 1:1",
+			"१ تِیمَتھِیَح 1:1",
+			"१ tImathiyaH 1:1",
+			"१ tīmathiyaḥ 1:1",
+			"१ தீமதி²ய​: 1:1",
+			"१ தீமதி²ய: 1:1",
+			"१ ཏཱིམཐིཡཿ 1:1",
+			"१ Timothy 1:1",
+			"१ तिमोथिन 1:1",
+			"१ तीमथियः 1:1",
+			"१ তীমথিযঃ 1:1",
+			"१ ਤੀਮਥਿਯਃ 1:1",
+			"१ તીમથિયઃ 1:1",
+			"१ ତୀମଥିଯଃ 1:1",
+			"१ తీమథియః 1:1",
+			"१ ತೀಮಥಿಯಃ 1:1",
+			"१ തീമഥിയഃ 1:1",
+			"१ තීමථියඃ 1:1",
+			"१ ตีมถิย: 1:1",
+			"१ တီမထိယး 1:1",
+			"१ តីមថិយះ 1:1",
+			"१. tiimathiyaḥ 1:1",
+			"१. تِیمَتھِیَح 1:1",
+			"१. tImathiyaH 1:1",
+			"१. tīmathiyaḥ 1:1",
+			"१. தீமதி²ய​: 1:1",
+			"१. தீமதி²ய: 1:1",
+			"१. ཏཱིམཐིཡཿ 1:1",
+			"१. Timothy 1:1",
+			"१. तिमोथिन 1:1",
+			"१. तीमथियः 1:1",
+			"१. তীমথিযঃ 1:1",
+			"१. ਤੀਮਥਿਯਃ 1:1",
+			"१. તીમથિયઃ 1:1",
+			"१. ତୀମଥିଯଃ 1:1",
+			"१. తీమథియః 1:1",
+			"१. ತೀಮಥಿಯಃ 1:1",
+			"१. തീമഥിയഃ 1:1",
+			"१. තීමථියඃ 1:1",
+			"१. ตีมถิย: 1:1",
+			"१. တီမထိယး 1:1",
+			"१. តីមថិយះ 1:1",
+			"১ tiimathiyaḥ 1:1",
+			"১ تِیمَتھِیَح 1:1",
+			"১ tImathiyaH 1:1",
+			"১ tīmathiyaḥ 1:1",
+			"১ தீமதி²ய​: 1:1",
+			"১ தீமதி²ய: 1:1",
+			"১ ཏཱིམཐིཡཿ 1:1",
+			"১ Timothy 1:1",
+			"১ तिमोथिन 1:1",
+			"১ तीमथियः 1:1",
+			"১ তীমথিযঃ 1:1",
+			"১ ਤੀਮਥਿਯਃ 1:1",
+			"১ તીમથિયઃ 1:1",
+			"১ ତୀମଥିଯଃ 1:1",
+			"১ తీమథియః 1:1",
+			"১ ತೀಮಥಿಯಃ 1:1",
+			"১ തീമഥിയഃ 1:1",
+			"১ තීමථියඃ 1:1",
+			"১ ตีมถิย: 1:1",
+			"১ တီမထိယး 1:1",
+			"১ តីមថិយះ 1:1",
+			"১. tiimathiyaḥ 1:1",
+			"১. تِیمَتھِیَح 1:1",
+			"১. tImathiyaH 1:1",
+			"১. tīmathiyaḥ 1:1",
+			"১. தீமதி²ய​: 1:1",
+			"১. தீமதி²ய: 1:1",
+			"১. ཏཱིམཐིཡཿ 1:1",
+			"১. Timothy 1:1",
+			"১. तिमोथिन 1:1",
+			"১. तीमथियः 1:1",
+			"১. তীমথিযঃ 1:1",
+			"১. ਤੀਮਥਿਯਃ 1:1",
+			"১. તીમથિયઃ 1:1",
+			"১. ତୀମଥିଯଃ 1:1",
+			"১. తీమథియః 1:1",
+			"১. ತೀಮಥಿಯಃ 1:1",
+			"১. തീമഥിയഃ 1:1",
+			"১. තීමථියඃ 1:1",
+			"১. ตีมถิย: 1:1",
+			"১. တီမထိယး 1:1",
+			"১. តីមថិយះ 1:1",
+			"੧ tiimathiyaḥ 1:1",
+			"੧ تِیمَتھِیَح 1:1",
+			"੧ tImathiyaH 1:1",
+			"੧ tīmathiyaḥ 1:1",
+			"੧ தீமதி²ய​: 1:1",
+			"੧ தீமதி²ய: 1:1",
+			"੧ ཏཱིམཐིཡཿ 1:1",
+			"੧ Timothy 1:1",
+			"੧ तिमोथिन 1:1",
+			"੧ तीमथियः 1:1",
+			"੧ তীমথিযঃ 1:1",
+			"੧ ਤੀਮਥਿਯਃ 1:1",
+			"੧ તીમથિયઃ 1:1",
+			"੧ ତୀମଥିଯଃ 1:1",
+			"੧ తీమథియః 1:1",
+			"੧ ತೀಮಥಿಯಃ 1:1",
+			"੧ തീമഥിയഃ 1:1",
+			"੧ තීමථියඃ 1:1",
+			"੧ ตีมถิย: 1:1",
+			"੧ တီမထိယး 1:1",
+			"੧ តីមថិយះ 1:1",
+			"੧. tiimathiyaḥ 1:1",
+			"੧. تِیمَتھِیَح 1:1",
+			"੧. tImathiyaH 1:1",
+			"੧. tīmathiyaḥ 1:1",
+			"੧. தீமதி²ய​: 1:1",
+			"੧. தீமதி²ய: 1:1",
+			"੧. ཏཱིམཐིཡཿ 1:1",
+			"੧. Timothy 1:1",
+			"੧. तिमोथिन 1:1",
+			"੧. तीमथियः 1:1",
+			"੧. তীমথিযঃ 1:1",
+			"੧. ਤੀਮਥਿਯਃ 1:1",
+			"੧. તીમથિયઃ 1:1",
+			"੧. ତୀମଥିଯଃ 1:1",
+			"੧. తీమథియః 1:1",
+			"੧. ತೀಮಥಿಯಃ 1:1",
+			"੧. തീമഥിയഃ 1:1",
+			"੧. තීමථියඃ 1:1",
+			"੧. ตีมถิย: 1:1",
+			"੧. တီမထိယး 1:1",
+			"੧. តីមថិយះ 1:1",
+			"૧ tiimathiyaḥ 1:1",
+			"૧ تِیمَتھِیَح 1:1",
+			"૧ tImathiyaH 1:1",
+			"૧ tīmathiyaḥ 1:1",
+			"૧ தீமதி²ய​: 1:1",
+			"૧ தீமதி²ய: 1:1",
+			"૧ ཏཱིམཐིཡཿ 1:1",
+			"૧ Timothy 1:1",
+			"૧ तिमोथिन 1:1",
+			"૧ तीमथियः 1:1",
+			"૧ তীমথিযঃ 1:1",
+			"૧ ਤੀਮਥਿਯਃ 1:1",
+			"૧ તીમથિયઃ 1:1",
+			"૧ ତୀମଥିଯଃ 1:1",
+			"૧ తీమథియః 1:1",
+			"૧ ತೀಮಥಿಯಃ 1:1",
+			"૧ തീമഥിയഃ 1:1",
+			"૧ තීමථියඃ 1:1",
+			"૧ ตีมถิย: 1:1",
+			"૧ တီမထိယး 1:1",
+			"૧ តីមថិយះ 1:1",
+			"૧. tiimathiyaḥ 1:1",
+			"૧. تِیمَتھِیَح 1:1",
+			"૧. tImathiyaH 1:1",
+			"૧. tīmathiyaḥ 1:1",
+			"૧. தீமதி²ய​: 1:1",
+			"૧. தீமதி²ய: 1:1",
+			"૧. ཏཱིམཐིཡཿ 1:1",
+			"૧. Timothy 1:1",
+			"૧. तिमोथिन 1:1",
+			"૧. तीमथियः 1:1",
+			"૧. তীমথিযঃ 1:1",
+			"૧. ਤੀਮਥਿਯਃ 1:1",
+			"૧. તીમથિયઃ 1:1",
+			"૧. ତୀମଥିଯଃ 1:1",
+			"૧. తీమథియః 1:1",
+			"૧. ತೀಮಥಿಯಃ 1:1",
+			"૧. തീമഥിയഃ 1:1",
+			"૧. තීමථියඃ 1:1",
+			"૧. ตีมถิย: 1:1",
+			"૧. တီမထိယး 1:1",
+			"૧. តីមថិយះ 1:1",
+			"୧ tiimathiyaḥ 1:1",
+			"୧ تِیمَتھِیَح 1:1",
+			"୧ tImathiyaH 1:1",
+			"୧ tīmathiyaḥ 1:1",
+			"୧ தீமதி²ய​: 1:1",
+			"୧ தீமதி²ய: 1:1",
+			"୧ ཏཱིམཐིཡཿ 1:1",
+			"୧ Timothy 1:1",
+			"୧ तिमोथिन 1:1",
+			"୧ तीमथियः 1:1",
+			"୧ তীমথিযঃ 1:1",
+			"୧ ਤੀਮਥਿਯਃ 1:1",
+			"୧ તીમથિયઃ 1:1",
+			"୧ ତୀମଥିଯଃ 1:1",
+			"୧ తీమథియః 1:1",
+			"୧ ತೀಮಥಿಯಃ 1:1",
+			"୧ തീമഥിയഃ 1:1",
+			"୧ තීමථියඃ 1:1",
+			"୧ ตีมถิย: 1:1",
+			"୧ တီမထိယး 1:1",
+			"୧ តីមថិយះ 1:1",
+			"୧. tiimathiyaḥ 1:1",
+			"୧. تِیمَتھِیَح 1:1",
+			"୧. tImathiyaH 1:1",
+			"୧. tīmathiyaḥ 1:1",
+			"୧. தீமதி²ய​: 1:1",
+			"୧. தீமதி²ய: 1:1",
+			"୧. ཏཱིམཐིཡཿ 1:1",
+			"୧. Timothy 1:1",
+			"୧. तिमोथिन 1:1",
+			"୧. तीमथियः 1:1",
+			"୧. তীমথিযঃ 1:1",
+			"୧. ਤੀਮਥਿਯਃ 1:1",
+			"୧. તીમથિયઃ 1:1",
+			"୧. ତୀମଥିଯଃ 1:1",
+			"୧. తీమథియః 1:1",
+			"୧. ತೀಮಥಿಯಃ 1:1",
+			"୧. തീമഥിയഃ 1:1",
+			"୧. තීමථියඃ 1:1",
+			"୧. ตีมถิย: 1:1",
+			"୧. တီမထိယး 1:1",
+			"୧. តីមថិយះ 1:1",
+			"೧ tiimathiyaḥ 1:1",
+			"೧ تِیمَتھِیَح 1:1",
+			"೧ tImathiyaH 1:1",
+			"೧ tīmathiyaḥ 1:1",
+			"೧ தீமதி²ய​: 1:1",
+			"೧ தீமதி²ய: 1:1",
+			"೧ ཏཱིམཐིཡཿ 1:1",
+			"೧ Timothy 1:1",
+			"೧ तिमोथिन 1:1",
+			"೧ तीमथियः 1:1",
+			"೧ তীমথিযঃ 1:1",
+			"೧ ਤੀਮਥਿਯਃ 1:1",
+			"೧ તીમથિયઃ 1:1",
+			"೧ ତୀମଥିଯଃ 1:1",
+			"೧ తీమథియః 1:1",
+			"೧ ತೀಮಥಿಯಃ 1:1",
+			"೧ തീമഥിയഃ 1:1",
+			"೧ තීමථියඃ 1:1",
+			"೧ ตีมถิย: 1:1",
+			"೧ တီမထိယး 1:1",
+			"೧ តីមថិយះ 1:1",
+			"೧. tiimathiyaḥ 1:1",
+			"೧. تِیمَتھِیَح 1:1",
+			"೧. tImathiyaH 1:1",
+			"೧. tīmathiyaḥ 1:1",
+			"೧. தீமதி²ய​: 1:1",
+			"೧. தீமதி²ய: 1:1",
+			"೧. ཏཱིམཐིཡཿ 1:1",
+			"೧. Timothy 1:1",
+			"೧. तिमोथिन 1:1",
+			"೧. तीमथियः 1:1",
+			"೧. তীমথিযঃ 1:1",
+			"೧. ਤੀਮਥਿਯਃ 1:1",
+			"೧. તીમથિયઃ 1:1",
+			"೧. ତୀମଥିଯଃ 1:1",
+			"೧. తీమథియః 1:1",
+			"೧. ತೀಮಥಿಯಃ 1:1",
+			"೧. തീമഥിയഃ 1:1",
+			"೧. තීමථියඃ 1:1",
+			"೧. ตีมถิย: 1:1",
+			"೧. တီမထိယး 1:1",
+			"೧. តីមថិយះ 1:1",
+			"๑ tiimathiyaḥ 1:1",
+			"๑ تِیمَتھِیَح 1:1",
+			"๑ tImathiyaH 1:1",
+			"๑ tīmathiyaḥ 1:1",
+			"๑ தீமதி²ய​: 1:1",
+			"๑ தீமதி²ய: 1:1",
+			"๑ ཏཱིམཐིཡཿ 1:1",
+			"๑ Timothy 1:1",
+			"๑ तिमोथिन 1:1",
+			"๑ तीमथियः 1:1",
+			"๑ তীমথিযঃ 1:1",
+			"๑ ਤੀਮਥਿਯਃ 1:1",
+			"๑ તીમથિયઃ 1:1",
+			"๑ ତୀମଥିଯଃ 1:1",
+			"๑ తీమథియః 1:1",
+			"๑ ತೀಮಥಿಯಃ 1:1",
+			"๑ തീമഥിയഃ 1:1",
+			"๑ තීමථියඃ 1:1",
+			"๑ ตีมถิย: 1:1",
+			"๑ တီမထိယး 1:1",
+			"๑ តីមថិយះ 1:1",
+			"๑. tiimathiyaḥ 1:1",
+			"๑. تِیمَتھِیَح 1:1",
+			"๑. tImathiyaH 1:1",
+			"๑. tīmathiyaḥ 1:1",
+			"๑. தீமதி²ய​: 1:1",
+			"๑. தீமதி²ய: 1:1",
+			"๑. ཏཱིམཐིཡཿ 1:1",
+			"๑. Timothy 1:1",
+			"๑. तिमोथिन 1:1",
+			"๑. तीमथियः 1:1",
+			"๑. তীমথিযঃ 1:1",
+			"๑. ਤੀਮਥਿਯਃ 1:1",
+			"๑. તીમથિયઃ 1:1",
+			"๑. ତୀମଥିଯଃ 1:1",
+			"๑. తీమథియః 1:1",
+			"๑. ತೀಮಥಿಯಃ 1:1",
+			"๑. തീമഥിയഃ 1:1",
+			"๑. තීමථියඃ 1:1",
+			"๑. ตีมถิย: 1:1",
+			"๑. တီမထိယး 1:1",
+			"๑. តីមថិយះ 1:1",
+			"༡ tiimathiyaḥ 1:1",
+			"༡ تِیمَتھِیَح 1:1",
+			"༡ tImathiyaH 1:1",
+			"༡ tīmathiyaḥ 1:1",
+			"༡ தீமதி²ய​: 1:1",
+			"༡ தீமதி²ய: 1:1",
+			"༡ ཏཱིམཐིཡཿ 1:1",
+			"༡ Timothy 1:1",
+			"༡ तिमोथिन 1:1",
+			"༡ तीमथियः 1:1",
+			"༡ তীমথিযঃ 1:1",
+			"༡ ਤੀਮਥਿਯਃ 1:1",
+			"༡ તીમથિયઃ 1:1",
+			"༡ ତୀମଥିଯଃ 1:1",
+			"༡ తీమథియః 1:1",
+			"༡ ತೀಮಥಿಯಃ 1:1",
+			"༡ തീമഥിയഃ 1:1",
+			"༡ තීමථියඃ 1:1",
+			"༡ ตีมถิย: 1:1",
+			"༡ တီမထိယး 1:1",
+			"༡ តីមថិយះ 1:1",
+			"༡. tiimathiyaḥ 1:1",
+			"༡. تِیمَتھِیَح 1:1",
+			"༡. tImathiyaH 1:1",
+			"༡. tīmathiyaḥ 1:1",
+			"༡. தீமதி²ய​: 1:1",
+			"༡. தீமதி²ய: 1:1",
+			"༡. ཏཱིམཐིཡཿ 1:1",
+			"༡. Timothy 1:1",
+			"༡. तिमोथिन 1:1",
+			"༡. तीमथियः 1:1",
+			"༡. তীমথিযঃ 1:1",
+			"༡. ਤੀਮਥਿਯਃ 1:1",
+			"༡. તીમથિયઃ 1:1",
+			"༡. ତୀମଥିଯଃ 1:1",
+			"༡. తీమథియః 1:1",
+			"༡. ತೀಮಥಿಯಃ 1:1",
+			"༡. തീമഥിയഃ 1:1",
+			"༡. තීමථියඃ 1:1",
+			"༡. ตีมถิย: 1:1",
+			"༡. တီမထိယး 1:1",
+			"༡. តីមថិយះ 1:1",
+			"၁ tiimathiyaḥ 1:1",
+			"၁ تِیمَتھِیَح 1:1",
+			"၁ tImathiyaH 1:1",
+			"၁ tīmathiyaḥ 1:1",
+			"၁ தீமதி²ய​: 1:1",
+			"၁ தீமதி²ய: 1:1",
+			"၁ ཏཱིམཐིཡཿ 1:1",
+			"၁ Timothy 1:1",
+			"၁ तिमोथिन 1:1",
+			"၁ तीमथियः 1:1",
+			"၁ তীমথিযঃ 1:1",
+			"၁ ਤੀਮਥਿਯਃ 1:1",
+			"၁ તીમથિયઃ 1:1",
+			"၁ ତୀମଥିଯଃ 1:1",
+			"၁ తీమథియః 1:1",
+			"၁ ತೀಮಥಿಯಃ 1:1",
+			"၁ തീമഥിയഃ 1:1",
+			"၁ තීමථියඃ 1:1",
+			"၁ ตีมถิย: 1:1",
+			"၁ တီမထိယး 1:1",
+			"၁ តីមថិយះ 1:1",
+			"၁. tiimathiyaḥ 1:1",
+			"၁. تِیمَتھِیَح 1:1",
+			"၁. tImathiyaH 1:1",
+			"၁. tīmathiyaḥ 1:1",
+			"၁. தீமதி²ய​: 1:1",
+			"၁. தீமதி²ய: 1:1",
+			"၁. ཏཱིམཐིཡཿ 1:1",
+			"၁. Timothy 1:1",
+			"၁. तिमोथिन 1:1",
+			"၁. तीमथियः 1:1",
+			"၁. তীমথিযঃ 1:1",
+			"၁. ਤੀਮਥਿਯਃ 1:1",
+			"၁. તીમથિયઃ 1:1",
+			"၁. ତୀମଥିଯଃ 1:1",
+			"၁. తీమథియః 1:1",
+			"၁. ತೀಮಥಿಯಃ 1:1",
+			"၁. തീമഥിയഃ 1:1",
+			"၁. තීමථියඃ 1:1",
+			"၁. ตีมถิย: 1:1",
+			"၁. တီမထိယး 1:1",
+			"၁. តីមថិយះ 1:1",
+			"១ tiimathiyaḥ 1:1",
+			"១ تِیمَتھِیَح 1:1",
+			"១ tImathiyaH 1:1",
+			"១ tīmathiyaḥ 1:1",
+			"១ தீமதி²ய​: 1:1",
+			"១ தீமதி²ய: 1:1",
+			"១ ཏཱིམཐིཡཿ 1:1",
+			"១ Timothy 1:1",
+			"១ तिमोथिन 1:1",
+			"១ तीमथियः 1:1",
+			"១ তীমথিযঃ 1:1",
+			"១ ਤੀਮਥਿਯਃ 1:1",
+			"១ તીમથિયઃ 1:1",
+			"១ ତୀମଥିଯଃ 1:1",
+			"១ తీమథియః 1:1",
+			"១ ತೀಮಥಿಯಃ 1:1",
+			"១ തീമഥിയഃ 1:1",
+			"១ තීමථියඃ 1:1",
+			"១ ตีมถิย: 1:1",
+			"១ တီမထိယး 1:1",
+			"១ តីមថិយះ 1:1",
+			"១. tiimathiyaḥ 1:1",
+			"១. تِیمَتھِیَح 1:1",
+			"១. tImathiyaH 1:1",
+			"១. tīmathiyaḥ 1:1",
+			"១. தீமதி²ய​: 1:1",
+			"១. தீமதி²ய: 1:1",
+			"១. ཏཱིམཐིཡཿ 1:1",
+			"១. Timothy 1:1",
+			"១. तिमोथिन 1:1",
+			"១. तीमथियः 1:1",
+			"១. তীমথিযঃ 1:1",
+			"១. ਤੀਮਥਿਯਃ 1:1",
+			"១. તીમથિયઃ 1:1",
+			"១. ତୀମଥିଯଃ 1:1",
+			"១. తీమథియః 1:1",
+			"១. ತೀಮಥಿಯಃ 1:1",
+			"១. തീമഥിയഃ 1:1",
+			"១. තීමථියඃ 1:1",
+			"១. ตีมถิย: 1:1",
+			"១. တီမထိယး 1:1",
+			"១. តីមថិយះ 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book 2Tim (san)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: 2Tim (san)", () => {
 		expect(p.parse("2 tiimathiyaḥ 1:1").osis()).toEqual("2Tim.1.1");
@@ -3842,6 +7990,7 @@ describe("Localized book 2Tim (san)", () => {
 		expect(p.parse("2 tImathiyaH 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("2 tīmathiyaḥ 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("2 தீமதி²ய​: 1:1").osis()).toEqual("2Tim.1.1");
+		expect(p.parse("2 தீமதி²ய: 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("2 ཏཱིམཐིཡཿ 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("2 Timothy 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("2 तिमोथिन 1:1").osis()).toEqual("2Tim.1.1");
@@ -3862,6 +8011,7 @@ describe("Localized book 2Tim (san)", () => {
 		expect(p.parse("2. tImathiyaH 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("2. tīmathiyaḥ 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("2. தீமதி²ய​: 1:1").osis()).toEqual("2Tim.1.1");
+		expect(p.parse("2. தீமதி²ய: 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("2. ཏཱིམཐིཡཿ 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("2. Timothy 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("2. तिमोथिन 1:1").osis()).toEqual("2Tim.1.1");
@@ -3882,6 +8032,7 @@ describe("Localized book 2Tim (san)", () => {
 		expect(p.parse("۲ tImathiyaH 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("۲ tīmathiyaḥ 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("۲ தீமதி²ய​: 1:1").osis()).toEqual("2Tim.1.1");
+		expect(p.parse("۲ தீமதி²ய: 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("۲ ཏཱིམཐིཡཿ 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("۲ Timothy 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("۲ तिमोथिन 1:1").osis()).toEqual("2Tim.1.1");
@@ -3902,6 +8053,7 @@ describe("Localized book 2Tim (san)", () => {
 		expect(p.parse("۲. tImathiyaH 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("۲. tīmathiyaḥ 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("۲. தீமதி²ய​: 1:1").osis()).toEqual("2Tim.1.1");
+		expect(p.parse("۲. தீமதி²ய: 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("۲. ཏཱིམཐིཡཿ 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("۲. Timothy 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("۲. तिमोथिन 1:1").osis()).toEqual("2Tim.1.1");
@@ -3922,6 +8074,7 @@ describe("Localized book 2Tim (san)", () => {
 		expect(p.parse("२ tImathiyaH 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("२ tīmathiyaḥ 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("२ தீமதி²ய​: 1:1").osis()).toEqual("2Tim.1.1");
+		expect(p.parse("२ தீமதி²ய: 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("२ ཏཱིམཐིཡཿ 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("२ Timothy 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("२ तिमोथिन 1:1").osis()).toEqual("2Tim.1.1");
@@ -3942,6 +8095,7 @@ describe("Localized book 2Tim (san)", () => {
 		expect(p.parse("२. tImathiyaH 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("२. tīmathiyaḥ 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("२. தீமதி²ய​: 1:1").osis()).toEqual("2Tim.1.1");
+		expect(p.parse("२. தீமதி²ய: 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("२. ཏཱིམཐིཡཿ 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("२. Timothy 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("२. तिमोथिन 1:1").osis()).toEqual("2Tim.1.1");
@@ -3962,6 +8116,7 @@ describe("Localized book 2Tim (san)", () => {
 		expect(p.parse("২ tImathiyaH 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("২ tīmathiyaḥ 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("২ தீமதி²ய​: 1:1").osis()).toEqual("2Tim.1.1");
+		expect(p.parse("২ தீமதி²ய: 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("২ ཏཱིམཐིཡཿ 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("২ Timothy 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("২ तिमोथिन 1:1").osis()).toEqual("2Tim.1.1");
@@ -3982,6 +8137,7 @@ describe("Localized book 2Tim (san)", () => {
 		expect(p.parse("২. tImathiyaH 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("২. tīmathiyaḥ 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("২. தீமதி²ய​: 1:1").osis()).toEqual("2Tim.1.1");
+		expect(p.parse("২. தீமதி²ய: 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("২. ཏཱིམཐིཡཿ 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("২. Timothy 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("২. तिमोथिन 1:1").osis()).toEqual("2Tim.1.1");
@@ -4002,6 +8158,7 @@ describe("Localized book 2Tim (san)", () => {
 		expect(p.parse("੨ tImathiyaH 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("੨ tīmathiyaḥ 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("੨ தீமதி²ய​: 1:1").osis()).toEqual("2Tim.1.1");
+		expect(p.parse("੨ தீமதி²ய: 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("੨ ཏཱིམཐིཡཿ 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("੨ Timothy 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("੨ तिमोथिन 1:1").osis()).toEqual("2Tim.1.1");
@@ -4022,6 +8179,7 @@ describe("Localized book 2Tim (san)", () => {
 		expect(p.parse("੨. tImathiyaH 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("੨. tīmathiyaḥ 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("੨. தீமதி²ய​: 1:1").osis()).toEqual("2Tim.1.1");
+		expect(p.parse("੨. தீமதி²ய: 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("੨. ཏཱིམཐིཡཿ 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("੨. Timothy 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("੨. तिमोथिन 1:1").osis()).toEqual("2Tim.1.1");
@@ -4042,6 +8200,7 @@ describe("Localized book 2Tim (san)", () => {
 		expect(p.parse("૨ tImathiyaH 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("૨ tīmathiyaḥ 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("૨ தீமதி²ய​: 1:1").osis()).toEqual("2Tim.1.1");
+		expect(p.parse("૨ தீமதி²ய: 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("૨ ཏཱིམཐིཡཿ 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("૨ Timothy 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("૨ तिमोथिन 1:1").osis()).toEqual("2Tim.1.1");
@@ -4062,6 +8221,7 @@ describe("Localized book 2Tim (san)", () => {
 		expect(p.parse("૨. tImathiyaH 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("૨. tīmathiyaḥ 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("૨. தீமதி²ய​: 1:1").osis()).toEqual("2Tim.1.1");
+		expect(p.parse("૨. தீமதி²ய: 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("૨. ཏཱིམཐིཡཿ 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("૨. Timothy 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("૨. तिमोथिन 1:1").osis()).toEqual("2Tim.1.1");
@@ -4082,6 +8242,7 @@ describe("Localized book 2Tim (san)", () => {
 		expect(p.parse("୨ tImathiyaH 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("୨ tīmathiyaḥ 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("୨ தீமதி²ய​: 1:1").osis()).toEqual("2Tim.1.1");
+		expect(p.parse("୨ தீமதி²ய: 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("୨ ཏཱིམཐིཡཿ 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("୨ Timothy 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("୨ तिमोथिन 1:1").osis()).toEqual("2Tim.1.1");
@@ -4102,6 +8263,7 @@ describe("Localized book 2Tim (san)", () => {
 		expect(p.parse("୨. tImathiyaH 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("୨. tīmathiyaḥ 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("୨. தீமதி²ய​: 1:1").osis()).toEqual("2Tim.1.1");
+		expect(p.parse("୨. தீமதி²ய: 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("୨. ཏཱིམཐིཡཿ 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("୨. Timothy 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("୨. तिमोथिन 1:1").osis()).toEqual("2Tim.1.1");
@@ -4122,6 +8284,7 @@ describe("Localized book 2Tim (san)", () => {
 		expect(p.parse("೨ tImathiyaH 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("೨ tīmathiyaḥ 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("೨ தீமதி²ய​: 1:1").osis()).toEqual("2Tim.1.1");
+		expect(p.parse("೨ தீமதி²ய: 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("೨ ཏཱིམཐིཡཿ 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("೨ Timothy 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("೨ तिमोथिन 1:1").osis()).toEqual("2Tim.1.1");
@@ -4142,6 +8305,7 @@ describe("Localized book 2Tim (san)", () => {
 		expect(p.parse("೨. tImathiyaH 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("೨. tīmathiyaḥ 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("೨. தீமதி²ய​: 1:1").osis()).toEqual("2Tim.1.1");
+		expect(p.parse("೨. தீமதி²ய: 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("೨. ཏཱིམཐིཡཿ 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("೨. Timothy 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("೨. तिमोथिन 1:1").osis()).toEqual("2Tim.1.1");
@@ -4162,6 +8326,7 @@ describe("Localized book 2Tim (san)", () => {
 		expect(p.parse("๒ tImathiyaH 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("๒ tīmathiyaḥ 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("๒ தீமதி²ய​: 1:1").osis()).toEqual("2Tim.1.1");
+		expect(p.parse("๒ தீமதி²ய: 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("๒ ཏཱིམཐིཡཿ 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("๒ Timothy 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("๒ तिमोथिन 1:1").osis()).toEqual("2Tim.1.1");
@@ -4182,6 +8347,7 @@ describe("Localized book 2Tim (san)", () => {
 		expect(p.parse("๒. tImathiyaH 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("๒. tīmathiyaḥ 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("๒. தீமதி²ய​: 1:1").osis()).toEqual("2Tim.1.1");
+		expect(p.parse("๒. தீமதி²ய: 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("๒. ཏཱིམཐིཡཿ 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("๒. Timothy 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("๒. तिमोथिन 1:1").osis()).toEqual("2Tim.1.1");
@@ -4202,6 +8368,7 @@ describe("Localized book 2Tim (san)", () => {
 		expect(p.parse("༢ tImathiyaH 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("༢ tīmathiyaḥ 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("༢ தீமதி²ய​: 1:1").osis()).toEqual("2Tim.1.1");
+		expect(p.parse("༢ தீமதி²ய: 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("༢ ཏཱིམཐིཡཿ 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("༢ Timothy 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("༢ तिमोथिन 1:1").osis()).toEqual("2Tim.1.1");
@@ -4222,6 +8389,7 @@ describe("Localized book 2Tim (san)", () => {
 		expect(p.parse("༢. tImathiyaH 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("༢. tīmathiyaḥ 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("༢. தீமதி²ய​: 1:1").osis()).toEqual("2Tim.1.1");
+		expect(p.parse("༢. தீமதி²ய: 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("༢. ཏཱིམཐིཡཿ 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("༢. Timothy 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("༢. तिमोथिन 1:1").osis()).toEqual("2Tim.1.1");
@@ -4242,6 +8410,7 @@ describe("Localized book 2Tim (san)", () => {
 		expect(p.parse("၂ tImathiyaH 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("၂ tīmathiyaḥ 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("၂ தீமதி²ய​: 1:1").osis()).toEqual("2Tim.1.1");
+		expect(p.parse("၂ தீமதி²ய: 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("၂ ཏཱིམཐིཡཿ 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("၂ Timothy 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("၂ तिमोथिन 1:1").osis()).toEqual("2Tim.1.1");
@@ -4262,6 +8431,7 @@ describe("Localized book 2Tim (san)", () => {
 		expect(p.parse("၂. tImathiyaH 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("၂. tīmathiyaḥ 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("၂. தீமதி²ய​: 1:1").osis()).toEqual("2Tim.1.1");
+		expect(p.parse("၂. தீமதி²ய: 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("၂. ཏཱིམཐིཡཿ 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("၂. Timothy 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("၂. तिमोथिन 1:1").osis()).toEqual("2Tim.1.1");
@@ -4282,6 +8452,7 @@ describe("Localized book 2Tim (san)", () => {
 		expect(p.parse("២ tImathiyaH 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("២ tīmathiyaḥ 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("២ தீமதி²ய​: 1:1").osis()).toEqual("2Tim.1.1");
+		expect(p.parse("២ தீமதி²ய: 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("២ ཏཱིམཐིཡཿ 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("២ Timothy 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("២ तिमोथिन 1:1").osis()).toEqual("2Tim.1.1");
@@ -4302,6 +8473,7 @@ describe("Localized book 2Tim (san)", () => {
 		expect(p.parse("២. tImathiyaH 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("២. tīmathiyaḥ 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("២. தீமதி²ய​: 1:1").osis()).toEqual("2Tim.1.1");
+		expect(p.parse("២. தீமதி²ய: 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("២. ཏཱིམཐིཡཿ 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("២. Timothy 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("២. तिमोथिन 1:1").osis()).toEqual("2Tim.1.1");
@@ -4318,12 +8490,523 @@ describe("Localized book 2Tim (san)", () => {
 		expect(p.parse("២. တီမထိယး 1:1").osis()).toEqual("2Tim.1.1");
 		expect(p.parse("២. តីមថិយះ 1:1").osis()).toEqual("2Tim.1.1");
 	});
+	it("should report the position of the whole reference: 2Tim (san)", () => {
+		const samples = [
+			"2 tiimathiyaḥ 1:1",
+			"2 تِیمَتھِیَح 1:1",
+			"2 tImathiyaH 1:1",
+			"2 tīmathiyaḥ 1:1",
+			"2 தீமதி²ய​: 1:1",
+			"2 தீமதி²ய: 1:1",
+			"2 ཏཱིམཐིཡཿ 1:1",
+			"2 Timothy 1:1",
+			"2 तिमोथिन 1:1",
+			"2 तीमथियः 1:1",
+			"2 তীমথিযঃ 1:1",
+			"2 ਤੀਮਥਿਯਃ 1:1",
+			"2 તીમથિયઃ 1:1",
+			"2 ତୀମଥିଯଃ 1:1",
+			"2 తీమథియః 1:1",
+			"2 ತೀಮಥಿಯಃ 1:1",
+			"2 തീമഥിയഃ 1:1",
+			"2 තීමථියඃ 1:1",
+			"2 ตีมถิย: 1:1",
+			"2 တီမထိယး 1:1",
+			"2 តីមថិយះ 1:1",
+			"2. tiimathiyaḥ 1:1",
+			"2. تِیمَتھِیَح 1:1",
+			"2. tImathiyaH 1:1",
+			"2. tīmathiyaḥ 1:1",
+			"2. தீமதி²ய​: 1:1",
+			"2. தீமதி²ய: 1:1",
+			"2. ཏཱིམཐིཡཿ 1:1",
+			"2. Timothy 1:1",
+			"2. तिमोथिन 1:1",
+			"2. तीमथियः 1:1",
+			"2. তীমথিযঃ 1:1",
+			"2. ਤੀਮਥਿਯਃ 1:1",
+			"2. તીમથિયઃ 1:1",
+			"2. ତୀମଥିଯଃ 1:1",
+			"2. తీమథియః 1:1",
+			"2. ತೀಮಥಿಯಃ 1:1",
+			"2. തീമഥിയഃ 1:1",
+			"2. තීමථියඃ 1:1",
+			"2. ตีมถิย: 1:1",
+			"2. တီမထိယး 1:1",
+			"2. តីមថិយះ 1:1",
+			"۲ tiimathiyaḥ 1:1",
+			"۲ تِیمَتھِیَح 1:1",
+			"۲ tImathiyaH 1:1",
+			"۲ tīmathiyaḥ 1:1",
+			"۲ தீமதி²ய​: 1:1",
+			"۲ தீமதி²ய: 1:1",
+			"۲ ཏཱིམཐིཡཿ 1:1",
+			"۲ Timothy 1:1",
+			"۲ तिमोथिन 1:1",
+			"۲ तीमथियः 1:1",
+			"۲ তীমথিযঃ 1:1",
+			"۲ ਤੀਮਥਿਯਃ 1:1",
+			"۲ તીમથિયઃ 1:1",
+			"۲ ତୀମଥିଯଃ 1:1",
+			"۲ తీమథియః 1:1",
+			"۲ ತೀಮಥಿಯಃ 1:1",
+			"۲ തീമഥിയഃ 1:1",
+			"۲ තීමථියඃ 1:1",
+			"۲ ตีมถิย: 1:1",
+			"۲ တီမထိယး 1:1",
+			"۲ តីមថិយះ 1:1",
+			"۲. tiimathiyaḥ 1:1",
+			"۲. تِیمَتھِیَح 1:1",
+			"۲. tImathiyaH 1:1",
+			"۲. tīmathiyaḥ 1:1",
+			"۲. தீமதி²ய​: 1:1",
+			"۲. தீமதி²ய: 1:1",
+			"۲. ཏཱིམཐིཡཿ 1:1",
+			"۲. Timothy 1:1",
+			"۲. तिमोथिन 1:1",
+			"۲. तीमथियः 1:1",
+			"۲. তীমথিযঃ 1:1",
+			"۲. ਤੀਮਥਿਯਃ 1:1",
+			"۲. તીમથિયઃ 1:1",
+			"۲. ତୀମଥିଯଃ 1:1",
+			"۲. తీమథియః 1:1",
+			"۲. ತೀಮಥಿಯಃ 1:1",
+			"۲. തീമഥിയഃ 1:1",
+			"۲. තීමථියඃ 1:1",
+			"۲. ตีมถิย: 1:1",
+			"۲. တီမထိယး 1:1",
+			"۲. តីមថិយះ 1:1",
+			"२ tiimathiyaḥ 1:1",
+			"२ تِیمَتھِیَح 1:1",
+			"२ tImathiyaH 1:1",
+			"२ tīmathiyaḥ 1:1",
+			"२ தீமதி²ய​: 1:1",
+			"२ தீமதி²ய: 1:1",
+			"२ ཏཱིམཐིཡཿ 1:1",
+			"२ Timothy 1:1",
+			"२ तिमोथिन 1:1",
+			"२ तीमथियः 1:1",
+			"२ তীমথিযঃ 1:1",
+			"२ ਤੀਮਥਿਯਃ 1:1",
+			"२ તીમથિયઃ 1:1",
+			"२ ତୀମଥିଯଃ 1:1",
+			"२ తీమథియః 1:1",
+			"२ ತೀಮಥಿಯಃ 1:1",
+			"२ തീമഥിയഃ 1:1",
+			"२ තීමථියඃ 1:1",
+			"२ ตีมถิย: 1:1",
+			"२ တီမထိယး 1:1",
+			"२ តីមថិយះ 1:1",
+			"२. tiimathiyaḥ 1:1",
+			"२. تِیمَتھِیَح 1:1",
+			"२. tImathiyaH 1:1",
+			"२. tīmathiyaḥ 1:1",
+			"२. தீமதி²ய​: 1:1",
+			"२. தீமதி²ய: 1:1",
+			"२. ཏཱིམཐིཡཿ 1:1",
+			"२. Timothy 1:1",
+			"२. तिमोथिन 1:1",
+			"२. तीमथियः 1:1",
+			"२. তীমথিযঃ 1:1",
+			"२. ਤੀਮਥਿਯਃ 1:1",
+			"२. તીમથિયઃ 1:1",
+			"२. ତୀମଥିଯଃ 1:1",
+			"२. తీమథియః 1:1",
+			"२. ತೀಮಥಿಯಃ 1:1",
+			"२. തീമഥിയഃ 1:1",
+			"२. තීමථියඃ 1:1",
+			"२. ตีมถิย: 1:1",
+			"२. တီမထိယး 1:1",
+			"२. តីមថិយះ 1:1",
+			"২ tiimathiyaḥ 1:1",
+			"২ تِیمَتھِیَح 1:1",
+			"২ tImathiyaH 1:1",
+			"২ tīmathiyaḥ 1:1",
+			"২ தீமதி²ய​: 1:1",
+			"২ தீமதி²ய: 1:1",
+			"২ ཏཱིམཐིཡཿ 1:1",
+			"২ Timothy 1:1",
+			"২ तिमोथिन 1:1",
+			"২ तीमथियः 1:1",
+			"২ তীমথিযঃ 1:1",
+			"২ ਤੀਮਥਿਯਃ 1:1",
+			"২ તીમથિયઃ 1:1",
+			"২ ତୀମଥିଯଃ 1:1",
+			"২ తీమథియః 1:1",
+			"২ ತೀಮಥಿಯಃ 1:1",
+			"২ തീമഥിയഃ 1:1",
+			"২ තීමථියඃ 1:1",
+			"২ ตีมถิย: 1:1",
+			"২ တီမထိယး 1:1",
+			"২ តីមថិយះ 1:1",
+			"২. tiimathiyaḥ 1:1",
+			"২. تِیمَتھِیَح 1:1",
+			"২. tImathiyaH 1:1",
+			"২. tīmathiyaḥ 1:1",
+			"২. தீமதி²ய​: 1:1",
+			"২. தீமதி²ய: 1:1",
+			"২. ཏཱིམཐིཡཿ 1:1",
+			"২. Timothy 1:1",
+			"২. तिमोथिन 1:1",
+			"২. तीमथियः 1:1",
+			"২. তীমথিযঃ 1:1",
+			"২. ਤੀਮਥਿਯਃ 1:1",
+			"২. તીમથિયઃ 1:1",
+			"২. ତୀମଥିଯଃ 1:1",
+			"২. తీమథియః 1:1",
+			"২. ತೀಮಥಿಯಃ 1:1",
+			"২. തീമഥിയഃ 1:1",
+			"২. තීමථියඃ 1:1",
+			"২. ตีมถิย: 1:1",
+			"২. တီမထိယး 1:1",
+			"২. តីមថិយះ 1:1",
+			"੨ tiimathiyaḥ 1:1",
+			"੨ تِیمَتھِیَح 1:1",
+			"੨ tImathiyaH 1:1",
+			"੨ tīmathiyaḥ 1:1",
+			"੨ தீமதி²ய​: 1:1",
+			"੨ தீமதி²ய: 1:1",
+			"੨ ཏཱིམཐིཡཿ 1:1",
+			"੨ Timothy 1:1",
+			"੨ तिमोथिन 1:1",
+			"੨ तीमथियः 1:1",
+			"੨ তীমথিযঃ 1:1",
+			"੨ ਤੀਮਥਿਯਃ 1:1",
+			"੨ તીમથિયઃ 1:1",
+			"੨ ତୀମଥିଯଃ 1:1",
+			"੨ తీమథియః 1:1",
+			"੨ ತೀಮಥಿಯಃ 1:1",
+			"੨ തീമഥിയഃ 1:1",
+			"੨ තීමථියඃ 1:1",
+			"੨ ตีมถิย: 1:1",
+			"੨ တီမထိယး 1:1",
+			"੨ តីមថិយះ 1:1",
+			"੨. tiimathiyaḥ 1:1",
+			"੨. تِیمَتھِیَح 1:1",
+			"੨. tImathiyaH 1:1",
+			"੨. tīmathiyaḥ 1:1",
+			"੨. தீமதி²ய​: 1:1",
+			"੨. தீமதி²ய: 1:1",
+			"੨. ཏཱིམཐིཡཿ 1:1",
+			"੨. Timothy 1:1",
+			"੨. तिमोथिन 1:1",
+			"੨. तीमथियः 1:1",
+			"੨. তীমথিযঃ 1:1",
+			"੨. ਤੀਮਥਿਯਃ 1:1",
+			"੨. તીમથિયઃ 1:1",
+			"੨. ତୀମଥିଯଃ 1:1",
+			"੨. తీమథియః 1:1",
+			"੨. ತೀಮಥಿಯಃ 1:1",
+			"੨. തീമഥിയഃ 1:1",
+			"੨. තීමථියඃ 1:1",
+			"੨. ตีมถิย: 1:1",
+			"੨. တီမထိယး 1:1",
+			"੨. តីមថិយះ 1:1",
+			"૨ tiimathiyaḥ 1:1",
+			"૨ تِیمَتھِیَح 1:1",
+			"૨ tImathiyaH 1:1",
+			"૨ tīmathiyaḥ 1:1",
+			"૨ தீமதி²ய​: 1:1",
+			"૨ தீமதி²ய: 1:1",
+			"૨ ཏཱིམཐིཡཿ 1:1",
+			"૨ Timothy 1:1",
+			"૨ तिमोथिन 1:1",
+			"૨ तीमथियः 1:1",
+			"૨ তীমথিযঃ 1:1",
+			"૨ ਤੀਮਥਿਯਃ 1:1",
+			"૨ તીમથિયઃ 1:1",
+			"૨ ତୀମଥିଯଃ 1:1",
+			"૨ తీమథియః 1:1",
+			"૨ ತೀಮಥಿಯಃ 1:1",
+			"૨ തീമഥിയഃ 1:1",
+			"૨ තීමථියඃ 1:1",
+			"૨ ตีมถิย: 1:1",
+			"૨ တီမထိယး 1:1",
+			"૨ តីមថិយះ 1:1",
+			"૨. tiimathiyaḥ 1:1",
+			"૨. تِیمَتھِیَح 1:1",
+			"૨. tImathiyaH 1:1",
+			"૨. tīmathiyaḥ 1:1",
+			"૨. தீமதி²ய​: 1:1",
+			"૨. தீமதி²ய: 1:1",
+			"૨. ཏཱིམཐིཡཿ 1:1",
+			"૨. Timothy 1:1",
+			"૨. तिमोथिन 1:1",
+			"૨. तीमथियः 1:1",
+			"૨. তীমথিযঃ 1:1",
+			"૨. ਤੀਮਥਿਯਃ 1:1",
+			"૨. તીમથિયઃ 1:1",
+			"૨. ତୀମଥିଯଃ 1:1",
+			"૨. తీమథియః 1:1",
+			"૨. ತೀಮಥಿಯಃ 1:1",
+			"૨. തീമഥിയഃ 1:1",
+			"૨. තීමථියඃ 1:1",
+			"૨. ตีมถิย: 1:1",
+			"૨. တီမထိယး 1:1",
+			"૨. តីមថិយះ 1:1",
+			"୨ tiimathiyaḥ 1:1",
+			"୨ تِیمَتھِیَح 1:1",
+			"୨ tImathiyaH 1:1",
+			"୨ tīmathiyaḥ 1:1",
+			"୨ தீமதி²ய​: 1:1",
+			"୨ தீமதி²ய: 1:1",
+			"୨ ཏཱིམཐིཡཿ 1:1",
+			"୨ Timothy 1:1",
+			"୨ तिमोथिन 1:1",
+			"୨ तीमथियः 1:1",
+			"୨ তীমথিযঃ 1:1",
+			"୨ ਤੀਮਥਿਯਃ 1:1",
+			"୨ તીમથિયઃ 1:1",
+			"୨ ତୀମଥିଯଃ 1:1",
+			"୨ తీమథియః 1:1",
+			"୨ ತೀಮಥಿಯಃ 1:1",
+			"୨ തീമഥിയഃ 1:1",
+			"୨ තීමථියඃ 1:1",
+			"୨ ตีมถิย: 1:1",
+			"୨ တီမထိယး 1:1",
+			"୨ តីមថិយះ 1:1",
+			"୨. tiimathiyaḥ 1:1",
+			"୨. تِیمَتھِیَح 1:1",
+			"୨. tImathiyaH 1:1",
+			"୨. tīmathiyaḥ 1:1",
+			"୨. தீமதி²ய​: 1:1",
+			"୨. தீமதி²ய: 1:1",
+			"୨. ཏཱིམཐིཡཿ 1:1",
+			"୨. Timothy 1:1",
+			"୨. तिमोथिन 1:1",
+			"୨. तीमथियः 1:1",
+			"୨. তীমথিযঃ 1:1",
+			"୨. ਤੀਮਥਿਯਃ 1:1",
+			"୨. તીમથિયઃ 1:1",
+			"୨. ତୀମଥିଯଃ 1:1",
+			"୨. తీమథియః 1:1",
+			"୨. ತೀಮಥಿಯಃ 1:1",
+			"୨. തീമഥിയഃ 1:1",
+			"୨. තීමථියඃ 1:1",
+			"୨. ตีมถิย: 1:1",
+			"୨. တီမထိယး 1:1",
+			"୨. តីមថិយះ 1:1",
+			"೨ tiimathiyaḥ 1:1",
+			"೨ تِیمَتھِیَح 1:1",
+			"೨ tImathiyaH 1:1",
+			"೨ tīmathiyaḥ 1:1",
+			"೨ தீமதி²ய​: 1:1",
+			"೨ தீமதி²ய: 1:1",
+			"೨ ཏཱིམཐིཡཿ 1:1",
+			"೨ Timothy 1:1",
+			"೨ तिमोथिन 1:1",
+			"೨ तीमथियः 1:1",
+			"೨ তীমথিযঃ 1:1",
+			"೨ ਤੀਮਥਿਯਃ 1:1",
+			"೨ તીમથિયઃ 1:1",
+			"೨ ତୀମଥିଯଃ 1:1",
+			"೨ తీమథియః 1:1",
+			"೨ ತೀಮಥಿಯಃ 1:1",
+			"೨ തീമഥിയഃ 1:1",
+			"೨ තීමථියඃ 1:1",
+			"೨ ตีมถิย: 1:1",
+			"೨ တီမထိယး 1:1",
+			"೨ តីមថិយះ 1:1",
+			"೨. tiimathiyaḥ 1:1",
+			"೨. تِیمَتھِیَح 1:1",
+			"೨. tImathiyaH 1:1",
+			"೨. tīmathiyaḥ 1:1",
+			"೨. தீமதி²ய​: 1:1",
+			"೨. தீமதி²ய: 1:1",
+			"೨. ཏཱིམཐིཡཿ 1:1",
+			"೨. Timothy 1:1",
+			"೨. तिमोथिन 1:1",
+			"೨. तीमथियः 1:1",
+			"೨. তীমথিযঃ 1:1",
+			"೨. ਤੀਮਥਿਯਃ 1:1",
+			"೨. તીમથિયઃ 1:1",
+			"೨. ତୀମଥିଯଃ 1:1",
+			"೨. తీమథియః 1:1",
+			"೨. ತೀಮಥಿಯಃ 1:1",
+			"೨. തീമഥിയഃ 1:1",
+			"೨. තීමථියඃ 1:1",
+			"೨. ตีมถิย: 1:1",
+			"೨. တီမထိယး 1:1",
+			"೨. តីមថិយះ 1:1",
+			"๒ tiimathiyaḥ 1:1",
+			"๒ تِیمَتھِیَح 1:1",
+			"๒ tImathiyaH 1:1",
+			"๒ tīmathiyaḥ 1:1",
+			"๒ தீமதி²ய​: 1:1",
+			"๒ தீமதி²ய: 1:1",
+			"๒ ཏཱིམཐིཡཿ 1:1",
+			"๒ Timothy 1:1",
+			"๒ तिमोथिन 1:1",
+			"๒ तीमथियः 1:1",
+			"๒ তীমথিযঃ 1:1",
+			"๒ ਤੀਮਥਿਯਃ 1:1",
+			"๒ તીમથિયઃ 1:1",
+			"๒ ତୀମଥିଯଃ 1:1",
+			"๒ తీమథియః 1:1",
+			"๒ ತೀಮಥಿಯಃ 1:1",
+			"๒ തീമഥിയഃ 1:1",
+			"๒ තීමථියඃ 1:1",
+			"๒ ตีมถิย: 1:1",
+			"๒ တီမထိယး 1:1",
+			"๒ តីមថិយះ 1:1",
+			"๒. tiimathiyaḥ 1:1",
+			"๒. تِیمَتھِیَح 1:1",
+			"๒. tImathiyaH 1:1",
+			"๒. tīmathiyaḥ 1:1",
+			"๒. தீமதி²ய​: 1:1",
+			"๒. தீமதி²ய: 1:1",
+			"๒. ཏཱིམཐིཡཿ 1:1",
+			"๒. Timothy 1:1",
+			"๒. तिमोथिन 1:1",
+			"๒. तीमथियः 1:1",
+			"๒. তীমথিযঃ 1:1",
+			"๒. ਤੀਮਥਿਯਃ 1:1",
+			"๒. તીમથિયઃ 1:1",
+			"๒. ତୀମଥିଯଃ 1:1",
+			"๒. తీమథియః 1:1",
+			"๒. ತೀಮಥಿಯಃ 1:1",
+			"๒. തീമഥിയഃ 1:1",
+			"๒. තීමථියඃ 1:1",
+			"๒. ตีมถิย: 1:1",
+			"๒. တီမထိယး 1:1",
+			"๒. តីមថិយះ 1:1",
+			"༢ tiimathiyaḥ 1:1",
+			"༢ تِیمَتھِیَح 1:1",
+			"༢ tImathiyaH 1:1",
+			"༢ tīmathiyaḥ 1:1",
+			"༢ தீமதி²ய​: 1:1",
+			"༢ தீமதி²ய: 1:1",
+			"༢ ཏཱིམཐིཡཿ 1:1",
+			"༢ Timothy 1:1",
+			"༢ तिमोथिन 1:1",
+			"༢ तीमथियः 1:1",
+			"༢ তীমথিযঃ 1:1",
+			"༢ ਤੀਮਥਿਯਃ 1:1",
+			"༢ તીમથિયઃ 1:1",
+			"༢ ତୀମଥିଯଃ 1:1",
+			"༢ తీమథియః 1:1",
+			"༢ ತೀಮಥಿಯಃ 1:1",
+			"༢ തീമഥിയഃ 1:1",
+			"༢ තීමථියඃ 1:1",
+			"༢ ตีมถิย: 1:1",
+			"༢ တီမထိယး 1:1",
+			"༢ តីមថិយះ 1:1",
+			"༢. tiimathiyaḥ 1:1",
+			"༢. تِیمَتھِیَح 1:1",
+			"༢. tImathiyaH 1:1",
+			"༢. tīmathiyaḥ 1:1",
+			"༢. தீமதி²ய​: 1:1",
+			"༢. தீமதி²ய: 1:1",
+			"༢. ཏཱིམཐིཡཿ 1:1",
+			"༢. Timothy 1:1",
+			"༢. तिमोथिन 1:1",
+			"༢. तीमथियः 1:1",
+			"༢. তীমথিযঃ 1:1",
+			"༢. ਤੀਮਥਿਯਃ 1:1",
+			"༢. તીમથિયઃ 1:1",
+			"༢. ତୀମଥିଯଃ 1:1",
+			"༢. తీమథియః 1:1",
+			"༢. ತೀಮಥಿಯಃ 1:1",
+			"༢. തീമഥിയഃ 1:1",
+			"༢. තීමථියඃ 1:1",
+			"༢. ตีมถิย: 1:1",
+			"༢. တီမထိယး 1:1",
+			"༢. តីមថិយះ 1:1",
+			"၂ tiimathiyaḥ 1:1",
+			"၂ تِیمَتھِیَح 1:1",
+			"၂ tImathiyaH 1:1",
+			"၂ tīmathiyaḥ 1:1",
+			"၂ தீமதி²ய​: 1:1",
+			"၂ தீமதி²ய: 1:1",
+			"၂ ཏཱིམཐིཡཿ 1:1",
+			"၂ Timothy 1:1",
+			"၂ तिमोथिन 1:1",
+			"၂ तीमथियः 1:1",
+			"၂ তীমথিযঃ 1:1",
+			"၂ ਤੀਮਥਿਯਃ 1:1",
+			"၂ તીમથિયઃ 1:1",
+			"၂ ତୀମଥିଯଃ 1:1",
+			"၂ తీమథియః 1:1",
+			"၂ ತೀಮಥಿಯಃ 1:1",
+			"၂ തീമഥിയഃ 1:1",
+			"၂ තීමථියඃ 1:1",
+			"၂ ตีมถิย: 1:1",
+			"၂ တီမထိယး 1:1",
+			"၂ តីមថិយះ 1:1",
+			"၂. tiimathiyaḥ 1:1",
+			"၂. تِیمَتھِیَح 1:1",
+			"၂. tImathiyaH 1:1",
+			"၂. tīmathiyaḥ 1:1",
+			"၂. தீமதி²ய​: 1:1",
+			"၂. தீமதி²ய: 1:1",
+			"၂. ཏཱིམཐིཡཿ 1:1",
+			"၂. Timothy 1:1",
+			"၂. तिमोथिन 1:1",
+			"၂. तीमथियः 1:1",
+			"၂. তীমথিযঃ 1:1",
+			"၂. ਤੀਮਥਿਯਃ 1:1",
+			"၂. તીમથિયઃ 1:1",
+			"၂. ତୀମଥିଯଃ 1:1",
+			"၂. తీమథియః 1:1",
+			"၂. ತೀಮಥಿಯಃ 1:1",
+			"၂. തീമഥിയഃ 1:1",
+			"၂. තීමථියඃ 1:1",
+			"၂. ตีมถิย: 1:1",
+			"၂. တီမထိယး 1:1",
+			"၂. តីមថិយះ 1:1",
+			"២ tiimathiyaḥ 1:1",
+			"២ تِیمَتھِیَح 1:1",
+			"២ tImathiyaH 1:1",
+			"២ tīmathiyaḥ 1:1",
+			"២ தீமதி²ய​: 1:1",
+			"២ தீமதி²ய: 1:1",
+			"២ ཏཱིམཐིཡཿ 1:1",
+			"២ Timothy 1:1",
+			"២ तिमोथिन 1:1",
+			"២ तीमथियः 1:1",
+			"២ তীমথিযঃ 1:1",
+			"២ ਤੀਮਥਿਯਃ 1:1",
+			"២ તીમથિયઃ 1:1",
+			"២ ତୀମଥିଯଃ 1:1",
+			"២ తీమథియః 1:1",
+			"២ ತೀಮಥಿಯಃ 1:1",
+			"២ തീമഥിയഃ 1:1",
+			"២ තීමථියඃ 1:1",
+			"២ ตีมถิย: 1:1",
+			"២ တီမထိယး 1:1",
+			"២ តីមថិយះ 1:1",
+			"២. tiimathiyaḥ 1:1",
+			"២. تِیمَتھِیَح 1:1",
+			"២. tImathiyaH 1:1",
+			"២. tīmathiyaḥ 1:1",
+			"២. தீமதி²ய​: 1:1",
+			"២. தீமதி²ய: 1:1",
+			"២. ཏཱིམཐིཡཿ 1:1",
+			"២. Timothy 1:1",
+			"២. तिमोथिन 1:1",
+			"២. तीमथियः 1:1",
+			"២. তীমথিযঃ 1:1",
+			"២. ਤੀਮਥਿਯਃ 1:1",
+			"២. તીમથિયઃ 1:1",
+			"២. ତୀମଥିଯଃ 1:1",
+			"២. తీమథియః 1:1",
+			"២. ತೀಮಥಿಯಃ 1:1",
+			"២. തീമഥിയഃ 1:1",
+			"២. තීමථියඃ 1:1",
+			"២. ตีมถิย: 1:1",
+			"២. တီမထိယး 1:1",
+			"២. តីមថិយះ 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Titus (san)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Titus (san)", () => {
 		expect(p.parse("tiitaḥ 1:1").osis()).toEqual("Titus.1.1");
@@ -4339,6 +9022,7 @@ describe("Localized book Titus (san)", () => {
 		expect(p.parse("ਤੀਤਃ 1:1").osis()).toEqual("Titus.1.1");
 		expect(p.parse("તીતઃ 1:1").osis()).toEqual("Titus.1.1");
 		expect(p.parse("ତୀତଃ 1:1").osis()).toEqual("Titus.1.1");
+		expect(p.parse("தீத: 1:1").osis()).toEqual("Titus.1.1");
 		expect(p.parse("తీతః 1:1").osis()).toEqual("Titus.1.1");
 		expect(p.parse("ತೀತಃ 1:1").osis()).toEqual("Titus.1.1");
 		expect(p.parse("തീതഃ 1:1").osis()).toEqual("Titus.1.1");
@@ -4347,12 +9031,40 @@ describe("Localized book Titus (san)", () => {
 		expect(p.parse("တီတး 1:1").osis()).toEqual("Titus.1.1");
 		expect(p.parse("តីតះ 1:1").osis()).toEqual("Titus.1.1");
 	});
+	it("should report the position of the whole reference: Titus (san)", () => {
+		const samples = [
+			"tiitaḥ 1:1",
+			"تِیتَح 1:1",
+			"tItaH 1:1",
+			"tītaḥ 1:1",
+			"Titus 1:1",
+			"तीतुस 1:1",
+			"தீத​: 1:1",
+			"ཏཱིཏཿ 1:1",
+			"तीतः 1:1",
+			"তীতঃ 1:1",
+			"ਤੀਤਃ 1:1",
+			"તીતઃ 1:1",
+			"ତୀତଃ 1:1",
+			"தீத: 1:1",
+			"తీతః 1:1",
+			"ತೀತಃ 1:1",
+			"തീതഃ 1:1",
+			"තීතඃ 1:1",
+			"ตีต: 1:1",
+			"တီတး 1:1",
+			"តីតះ 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Phlm (san)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Phlm (san)", () => {
 		expect(p.parse("philOmOnaH 1:1").osis()).toEqual("Phlm.1.1");
@@ -4361,6 +9073,7 @@ describe("Localized book Phlm (san)", () => {
 		expect(p.parse("پھِلومونَح 1:1").osis()).toEqual("Phlm.1.1");
 		expect(p.parse("பி²லோமோந​: 1:1").osis()).toEqual("Phlm.1.1");
 		expect(p.parse("ဖိလောမောနး 1:1").osis()).toEqual("Phlm.1.1");
+		expect(p.parse("பி²லோமோந: 1:1").osis()).toEqual("Phlm.1.1");
 		expect(p.parse("Philemon 1:1").osis()).toEqual("Phlm.1.1");
 		expect(p.parse("फिलोमोनः 1:1").osis()).toEqual("Phlm.1.1");
 		expect(p.parse("ফিলোমোনঃ 1:1").osis()).toEqual("Phlm.1.1");
@@ -4376,18 +9089,47 @@ describe("Localized book Phlm (san)", () => {
 		expect(p.parse("ផិលោមោនះ 1:1").osis()).toEqual("Phlm.1.1");
 		expect(p.parse("फिलेमोन 1:1").osis()).toEqual("Phlm.1.1");
 	});
+	it("should report the position of the whole reference: Phlm (san)", () => {
+		const samples = [
+			"philOmOnaH 1:1",
+			"philomonaḥ 1:1",
+			"philōmōnaḥ 1:1",
+			"پھِلومونَح 1:1",
+			"பி²லோமோந​: 1:1",
+			"ဖိလောမောနး 1:1",
+			"பி²லோமோந: 1:1",
+			"Philemon 1:1",
+			"फिलोमोनः 1:1",
+			"ফিলোমোনঃ 1:1",
+			"ਫਿਲੋਮੋਨਃ 1:1",
+			"ફિલોમોનઃ 1:1",
+			"ଫିଲୋମୋନଃ 1:1",
+			"ఫిలోమోనః 1:1",
+			"ಫಿಲೋಮೋನಃ 1:1",
+			"ഫിലോമോനഃ 1:1",
+			"ඵිලෝමෝනඃ 1:1",
+			"ผิโลโมน: 1:1",
+			"ཕིལོམོནཿ 1:1",
+			"ផិលោមោនះ 1:1",
+			"फिलेमोन 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Heb (san)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Heb (san)", () => {
 		expect(p.parse("اِبْرِنَح 1:1").osis()).toEqual("Heb.1.1");
 		expect(p.parse("इब्राणिना 1:1").osis()).toEqual("Heb.1.1");
 		expect(p.parse("இப்³ரிண​: 1:1").osis()).toEqual("Heb.1.1");
 		expect(p.parse("ibri.naḥ 1:1").osis()).toEqual("Heb.1.1");
+		expect(p.parse("இப்³ரிண: 1:1").osis()).toEqual("Heb.1.1");
 		expect(p.parse("ඉබ්‍රිණඃ 1:1").osis()).toEqual("Heb.1.1");
 		expect(p.parse("อิพฺริณ: 1:1").osis()).toEqual("Heb.1.1");
 		expect(p.parse("Hebrews 1:1").osis()).toEqual("Heb.1.1");
@@ -4406,12 +9148,41 @@ describe("Localized book Heb (san)", () => {
 		expect(p.parse("ឥព្រិណះ 1:1").osis()).toEqual("Heb.1.1");
 		expect(p.parse("ဣဗြိဏး 1:1").osis()).toEqual("Heb.1.1");
 	});
+	it("should report the position of the whole reference: Heb (san)", () => {
+		const samples = [
+			"اِبْرِنَح 1:1",
+			"इब्राणिना 1:1",
+			"இப்³ரிண​: 1:1",
+			"ibri.naḥ 1:1",
+			"இப்³ரிண: 1:1",
+			"ඉබ්‍රිණඃ 1:1",
+			"อิพฺริณ: 1:1",
+			"Hebrews 1:1",
+			"ibriNaH 1:1",
+			"ibriṇaḥ 1:1",
+			"इब्रिणः 1:1",
+			"ইব্রিণঃ 1:1",
+			"ইব্ৰিণঃ 1:1",
+			"ਇਬ੍ਰਿਣਃ 1:1",
+			"ઇબ્રિણઃ 1:1",
+			"ଇବ୍ରିଣଃ 1:1",
+			"ఇబ్రిణః 1:1",
+			"ಇಬ್ರಿಣಃ 1:1",
+			"ഇബ്രിണഃ 1:1",
+			"ཨིབྲིཎཿ 1:1",
+			"ឥព្រិណះ 1:1",
+			"ဣဗြိဏး 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Jas (san)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Jas (san)", () => {
 		expect(p.parse("yaakuubaḥ 1:1").osis()).toEqual("Jas.1.1");
@@ -4419,6 +9190,7 @@ describe("Localized book Jas (san)", () => {
 		expect(p.parse("யாகூப³​: 1:1").osis()).toEqual("Jas.1.1");
 		expect(p.parse("yAkUbaH 1:1").osis()).toEqual("Jas.1.1");
 		expect(p.parse("yākūbaḥ 1:1").osis()).toEqual("Jas.1.1");
+		expect(p.parse("யாகூப³: 1:1").osis()).toEqual("Jas.1.1");
 		expect(p.parse("ཡཱཀཱུབཿ 1:1").osis()).toEqual("Jas.1.1");
 		expect(p.parse("याकूबः 1:1").osis()).toEqual("Jas.1.1");
 		expect(p.parse("যাকূবঃ 1:1").osis()).toEqual("Jas.1.1");
@@ -4435,12 +9207,40 @@ describe("Localized book Jas (san)", () => {
 		expect(p.parse("James 1:1").osis()).toEqual("Jas.1.1");
 		expect(p.parse("याकूब 1:1").osis()).toEqual("Jas.1.1");
 	});
+	it("should report the position of the whole reference: Jas (san)", () => {
+		const samples = [
+			"yaakuubaḥ 1:1",
+			"یاکُوبَح 1:1",
+			"யாகூப³​: 1:1",
+			"yAkUbaH 1:1",
+			"yākūbaḥ 1:1",
+			"யாகூப³: 1:1",
+			"ཡཱཀཱུབཿ 1:1",
+			"याकूबः 1:1",
+			"যাকূবঃ 1:1",
+			"ਯਾਕੂਬਃ 1:1",
+			"યાકૂબઃ 1:1",
+			"ଯାକୂବଃ 1:1",
+			"యాకూబః 1:1",
+			"ಯಾಕೂಬಃ 1:1",
+			"യാകൂബഃ 1:1",
+			"යාකූබඃ 1:1",
+			"ยากูพ: 1:1",
+			"ယာကူဗး 1:1",
+			"យាកូពះ 1:1",
+			"James 1:1",
+			"याकूब 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book 1Pet (san)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: 1Pet (san)", () => {
 		expect(p.parse("1 pitaraH 1:1").osis()).toEqual("1Pet.1.1");
@@ -4454,6 +9254,7 @@ describe("Localized book 1Pet (san)", () => {
 		expect(p.parse("1 ਪਿਤਰਃ 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("1 પિતરઃ 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("1 ପିତରଃ 1:1").osis()).toEqual("1Pet.1.1");
+		expect(p.parse("1 பிதர: 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("1 పితరః 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("1 ಪಿತರಃ 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("1 പിതരഃ 1:1").osis()).toEqual("1Pet.1.1");
@@ -4474,6 +9275,7 @@ describe("Localized book 1Pet (san)", () => {
 		expect(p.parse("1. ਪਿਤਰਃ 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("1. પિતરઃ 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("1. ପିତରଃ 1:1").osis()).toEqual("1Pet.1.1");
+		expect(p.parse("1. பிதர: 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("1. పితరః 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("1. ಪಿತರಃ 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("1. പിതരഃ 1:1").osis()).toEqual("1Pet.1.1");
@@ -4494,6 +9296,7 @@ describe("Localized book 1Pet (san)", () => {
 		expect(p.parse("۱ ਪਿਤਰਃ 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("۱ પિતરઃ 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("۱ ପିତରଃ 1:1").osis()).toEqual("1Pet.1.1");
+		expect(p.parse("۱ பிதர: 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("۱ పితరః 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("۱ ಪಿತರಃ 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("۱ പിതരഃ 1:1").osis()).toEqual("1Pet.1.1");
@@ -4514,6 +9317,7 @@ describe("Localized book 1Pet (san)", () => {
 		expect(p.parse("۱. ਪਿਤਰਃ 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("۱. પિતરઃ 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("۱. ପିତରଃ 1:1").osis()).toEqual("1Pet.1.1");
+		expect(p.parse("۱. பிதர: 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("۱. పితరః 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("۱. ಪಿತರಃ 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("۱. പിതരഃ 1:1").osis()).toEqual("1Pet.1.1");
@@ -4534,6 +9338,7 @@ describe("Localized book 1Pet (san)", () => {
 		expect(p.parse("१ ਪਿਤਰਃ 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("१ પિતરઃ 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("१ ପିତରଃ 1:1").osis()).toEqual("1Pet.1.1");
+		expect(p.parse("१ பிதர: 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("१ పితరః 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("१ ಪಿತರಃ 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("१ പിതരഃ 1:1").osis()).toEqual("1Pet.1.1");
@@ -4554,6 +9359,7 @@ describe("Localized book 1Pet (san)", () => {
 		expect(p.parse("१. ਪਿਤਰਃ 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("१. પિતરઃ 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("१. ପିତରଃ 1:1").osis()).toEqual("1Pet.1.1");
+		expect(p.parse("१. பிதர: 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("१. పితరః 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("१. ಪಿತರಃ 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("१. പിതരഃ 1:1").osis()).toEqual("1Pet.1.1");
@@ -4574,6 +9380,7 @@ describe("Localized book 1Pet (san)", () => {
 		expect(p.parse("১ ਪਿਤਰਃ 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("১ પિતરઃ 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("১ ପିତରଃ 1:1").osis()).toEqual("1Pet.1.1");
+		expect(p.parse("১ பிதர: 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("১ పితరః 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("১ ಪಿತರಃ 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("১ പിതരഃ 1:1").osis()).toEqual("1Pet.1.1");
@@ -4594,6 +9401,7 @@ describe("Localized book 1Pet (san)", () => {
 		expect(p.parse("১. ਪਿਤਰਃ 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("১. પિતરઃ 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("১. ପିତରଃ 1:1").osis()).toEqual("1Pet.1.1");
+		expect(p.parse("১. பிதர: 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("১. పితరః 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("১. ಪಿತರಃ 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("১. പിതരഃ 1:1").osis()).toEqual("1Pet.1.1");
@@ -4614,6 +9422,7 @@ describe("Localized book 1Pet (san)", () => {
 		expect(p.parse("੧ ਪਿਤਰਃ 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("੧ પિતરઃ 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("੧ ପିତରଃ 1:1").osis()).toEqual("1Pet.1.1");
+		expect(p.parse("੧ பிதர: 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("੧ పితరః 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("੧ ಪಿತರಃ 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("੧ പിതരഃ 1:1").osis()).toEqual("1Pet.1.1");
@@ -4634,6 +9443,7 @@ describe("Localized book 1Pet (san)", () => {
 		expect(p.parse("੧. ਪਿਤਰਃ 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("੧. પિતરઃ 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("੧. ପିତରଃ 1:1").osis()).toEqual("1Pet.1.1");
+		expect(p.parse("੧. பிதர: 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("੧. పితరః 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("੧. ಪಿತರಃ 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("੧. പിതരഃ 1:1").osis()).toEqual("1Pet.1.1");
@@ -4654,6 +9464,7 @@ describe("Localized book 1Pet (san)", () => {
 		expect(p.parse("૧ ਪਿਤਰਃ 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("૧ પિતરઃ 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("૧ ପିତରଃ 1:1").osis()).toEqual("1Pet.1.1");
+		expect(p.parse("૧ பிதர: 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("૧ పితరః 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("૧ ಪಿತರಃ 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("૧ പിതരഃ 1:1").osis()).toEqual("1Pet.1.1");
@@ -4674,6 +9485,7 @@ describe("Localized book 1Pet (san)", () => {
 		expect(p.parse("૧. ਪਿਤਰਃ 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("૧. પિતરઃ 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("૧. ପିତରଃ 1:1").osis()).toEqual("1Pet.1.1");
+		expect(p.parse("૧. பிதர: 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("૧. పితరః 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("૧. ಪಿತರಃ 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("૧. പിതരഃ 1:1").osis()).toEqual("1Pet.1.1");
@@ -4694,6 +9506,7 @@ describe("Localized book 1Pet (san)", () => {
 		expect(p.parse("୧ ਪਿਤਰਃ 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("୧ પિતરઃ 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("୧ ପିତରଃ 1:1").osis()).toEqual("1Pet.1.1");
+		expect(p.parse("୧ பிதர: 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("୧ పితరః 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("୧ ಪಿತರಃ 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("୧ പിതരഃ 1:1").osis()).toEqual("1Pet.1.1");
@@ -4714,6 +9527,7 @@ describe("Localized book 1Pet (san)", () => {
 		expect(p.parse("୧. ਪਿਤਰਃ 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("୧. પિતરઃ 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("୧. ପିତରଃ 1:1").osis()).toEqual("1Pet.1.1");
+		expect(p.parse("୧. பிதர: 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("୧. పితరః 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("୧. ಪಿತರಃ 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("୧. പിതരഃ 1:1").osis()).toEqual("1Pet.1.1");
@@ -4734,6 +9548,7 @@ describe("Localized book 1Pet (san)", () => {
 		expect(p.parse("೧ ਪਿਤਰਃ 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("೧ પિતરઃ 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("೧ ପିତରଃ 1:1").osis()).toEqual("1Pet.1.1");
+		expect(p.parse("೧ பிதர: 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("೧ పితరః 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("೧ ಪಿತರಃ 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("೧ പിതരഃ 1:1").osis()).toEqual("1Pet.1.1");
@@ -4754,6 +9569,7 @@ describe("Localized book 1Pet (san)", () => {
 		expect(p.parse("೧. ਪਿਤਰਃ 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("೧. પિતરઃ 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("೧. ପିତରଃ 1:1").osis()).toEqual("1Pet.1.1");
+		expect(p.parse("೧. பிதர: 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("೧. పితరః 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("೧. ಪಿತರಃ 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("೧. പിതരഃ 1:1").osis()).toEqual("1Pet.1.1");
@@ -4774,6 +9590,7 @@ describe("Localized book 1Pet (san)", () => {
 		expect(p.parse("๑ ਪਿਤਰਃ 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("๑ પિતરઃ 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("๑ ପିତରଃ 1:1").osis()).toEqual("1Pet.1.1");
+		expect(p.parse("๑ பிதர: 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("๑ పితరః 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("๑ ಪಿತರಃ 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("๑ പിതരഃ 1:1").osis()).toEqual("1Pet.1.1");
@@ -4794,6 +9611,7 @@ describe("Localized book 1Pet (san)", () => {
 		expect(p.parse("๑. ਪਿਤਰਃ 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("๑. પિતરઃ 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("๑. ପିତରଃ 1:1").osis()).toEqual("1Pet.1.1");
+		expect(p.parse("๑. பிதர: 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("๑. పితరః 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("๑. ಪಿತರಃ 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("๑. പിതരഃ 1:1").osis()).toEqual("1Pet.1.1");
@@ -4814,6 +9632,7 @@ describe("Localized book 1Pet (san)", () => {
 		expect(p.parse("༡ ਪਿਤਰਃ 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("༡ પિતરઃ 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("༡ ପିତରଃ 1:1").osis()).toEqual("1Pet.1.1");
+		expect(p.parse("༡ பிதர: 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("༡ పితరః 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("༡ ಪಿತರಃ 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("༡ പിതരഃ 1:1").osis()).toEqual("1Pet.1.1");
@@ -4834,6 +9653,7 @@ describe("Localized book 1Pet (san)", () => {
 		expect(p.parse("༡. ਪਿਤਰਃ 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("༡. પિતરઃ 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("༡. ପିତରଃ 1:1").osis()).toEqual("1Pet.1.1");
+		expect(p.parse("༡. பிதர: 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("༡. పితరః 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("༡. ಪಿತರಃ 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("༡. പിതരഃ 1:1").osis()).toEqual("1Pet.1.1");
@@ -4854,6 +9674,7 @@ describe("Localized book 1Pet (san)", () => {
 		expect(p.parse("၁ ਪਿਤਰਃ 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("၁ પિતરઃ 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("၁ ପିତରଃ 1:1").osis()).toEqual("1Pet.1.1");
+		expect(p.parse("၁ பிதர: 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("၁ పితరః 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("၁ ಪಿತರಃ 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("၁ പിതരഃ 1:1").osis()).toEqual("1Pet.1.1");
@@ -4874,6 +9695,7 @@ describe("Localized book 1Pet (san)", () => {
 		expect(p.parse("၁. ਪਿਤਰਃ 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("၁. પિતરઃ 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("၁. ପିତରଃ 1:1").osis()).toEqual("1Pet.1.1");
+		expect(p.parse("၁. பிதர: 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("၁. పితరః 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("၁. ಪಿತರಃ 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("၁. പിതരഃ 1:1").osis()).toEqual("1Pet.1.1");
@@ -4894,6 +9716,7 @@ describe("Localized book 1Pet (san)", () => {
 		expect(p.parse("១ ਪਿਤਰਃ 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("១ પિતરઃ 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("១ ପିତରଃ 1:1").osis()).toEqual("1Pet.1.1");
+		expect(p.parse("១ பிதர: 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("១ పితరః 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("១ ಪಿತರಃ 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("១ പിതരഃ 1:1").osis()).toEqual("1Pet.1.1");
@@ -4914,6 +9737,7 @@ describe("Localized book 1Pet (san)", () => {
 		expect(p.parse("១. ਪਿਤਰਃ 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("១. પિતરઃ 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("១. ପିତରଃ 1:1").osis()).toEqual("1Pet.1.1");
+		expect(p.parse("១. பிதர: 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("១. పితరః 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("១. ಪಿತರಃ 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("១. പിതരഃ 1:1").osis()).toEqual("1Pet.1.1");
@@ -4924,12 +9748,523 @@ describe("Localized book 1Pet (san)", () => {
 		expect(p.parse("១. បិតរះ 1:1").osis()).toEqual("1Pet.1.1");
 		expect(p.parse("១. पतरस 1:1").osis()).toEqual("1Pet.1.1");
 	});
+	it("should report the position of the whole reference: 1Pet (san)", () => {
+		const samples = [
+			"1 pitaraH 1:1",
+			"1 pitaraḥ 1:1",
+			"1 پِتَرَح 1:1",
+			"1 பிதர​: 1:1",
+			"1 Peter 1:1",
+			"1 पितरः 1:1",
+			"1 পিতরঃ 1:1",
+			"1 পিতৰঃ 1:1",
+			"1 ਪਿਤਰਃ 1:1",
+			"1 પિતરઃ 1:1",
+			"1 ପିତରଃ 1:1",
+			"1 பிதர: 1:1",
+			"1 పితరః 1:1",
+			"1 ಪಿತರಃ 1:1",
+			"1 പിതരഃ 1:1",
+			"1 පිතරඃ 1:1",
+			"1 ปิตร: 1:1",
+			"1 པིཏརཿ 1:1",
+			"1 ပိတရး 1:1",
+			"1 បិតរះ 1:1",
+			"1 पतरस 1:1",
+			"1. pitaraH 1:1",
+			"1. pitaraḥ 1:1",
+			"1. پِتَرَح 1:1",
+			"1. பிதர​: 1:1",
+			"1. Peter 1:1",
+			"1. पितरः 1:1",
+			"1. পিতরঃ 1:1",
+			"1. পিতৰঃ 1:1",
+			"1. ਪਿਤਰਃ 1:1",
+			"1. પિતરઃ 1:1",
+			"1. ପିତରଃ 1:1",
+			"1. பிதர: 1:1",
+			"1. పితరః 1:1",
+			"1. ಪಿತರಃ 1:1",
+			"1. പിതരഃ 1:1",
+			"1. පිතරඃ 1:1",
+			"1. ปิตร: 1:1",
+			"1. པིཏརཿ 1:1",
+			"1. ပိတရး 1:1",
+			"1. បិតរះ 1:1",
+			"1. पतरस 1:1",
+			"۱ pitaraH 1:1",
+			"۱ pitaraḥ 1:1",
+			"۱ پِتَرَح 1:1",
+			"۱ பிதர​: 1:1",
+			"۱ Peter 1:1",
+			"۱ पितरः 1:1",
+			"۱ পিতরঃ 1:1",
+			"۱ পিতৰঃ 1:1",
+			"۱ ਪਿਤਰਃ 1:1",
+			"۱ પિતરઃ 1:1",
+			"۱ ପିତରଃ 1:1",
+			"۱ பிதர: 1:1",
+			"۱ పితరః 1:1",
+			"۱ ಪಿತರಃ 1:1",
+			"۱ പിതരഃ 1:1",
+			"۱ පිතරඃ 1:1",
+			"۱ ปิตร: 1:1",
+			"۱ པིཏརཿ 1:1",
+			"۱ ပိတရး 1:1",
+			"۱ បិតរះ 1:1",
+			"۱ पतरस 1:1",
+			"۱. pitaraH 1:1",
+			"۱. pitaraḥ 1:1",
+			"۱. پِتَرَح 1:1",
+			"۱. பிதர​: 1:1",
+			"۱. Peter 1:1",
+			"۱. पितरः 1:1",
+			"۱. পিতরঃ 1:1",
+			"۱. পিতৰঃ 1:1",
+			"۱. ਪਿਤਰਃ 1:1",
+			"۱. પિતરઃ 1:1",
+			"۱. ପିତରଃ 1:1",
+			"۱. பிதர: 1:1",
+			"۱. పితరః 1:1",
+			"۱. ಪಿತರಃ 1:1",
+			"۱. പിതരഃ 1:1",
+			"۱. පිතරඃ 1:1",
+			"۱. ปิตร: 1:1",
+			"۱. པིཏརཿ 1:1",
+			"۱. ပိတရး 1:1",
+			"۱. បិតរះ 1:1",
+			"۱. पतरस 1:1",
+			"१ pitaraH 1:1",
+			"१ pitaraḥ 1:1",
+			"१ پِتَرَح 1:1",
+			"१ பிதர​: 1:1",
+			"१ Peter 1:1",
+			"१ पितरः 1:1",
+			"१ পিতরঃ 1:1",
+			"१ পিতৰঃ 1:1",
+			"१ ਪਿਤਰਃ 1:1",
+			"१ પિતરઃ 1:1",
+			"१ ପିତରଃ 1:1",
+			"१ பிதர: 1:1",
+			"१ పితరః 1:1",
+			"१ ಪಿತರಃ 1:1",
+			"१ പിതരഃ 1:1",
+			"१ පිතරඃ 1:1",
+			"१ ปิตร: 1:1",
+			"१ པིཏརཿ 1:1",
+			"१ ပိတရး 1:1",
+			"१ បិតរះ 1:1",
+			"१ पतरस 1:1",
+			"१. pitaraH 1:1",
+			"१. pitaraḥ 1:1",
+			"१. پِتَرَح 1:1",
+			"१. பிதர​: 1:1",
+			"१. Peter 1:1",
+			"१. पितरः 1:1",
+			"१. পিতরঃ 1:1",
+			"१. পিতৰঃ 1:1",
+			"१. ਪਿਤਰਃ 1:1",
+			"१. પિતરઃ 1:1",
+			"१. ପିତରଃ 1:1",
+			"१. பிதர: 1:1",
+			"१. పితరః 1:1",
+			"१. ಪಿತರಃ 1:1",
+			"१. പിതരഃ 1:1",
+			"१. පිතරඃ 1:1",
+			"१. ปิตร: 1:1",
+			"१. པིཏརཿ 1:1",
+			"१. ပိတရး 1:1",
+			"१. បិតរះ 1:1",
+			"१. पतरस 1:1",
+			"১ pitaraH 1:1",
+			"১ pitaraḥ 1:1",
+			"১ پِتَرَح 1:1",
+			"১ பிதர​: 1:1",
+			"১ Peter 1:1",
+			"১ पितरः 1:1",
+			"১ পিতরঃ 1:1",
+			"১ পিতৰঃ 1:1",
+			"১ ਪਿਤਰਃ 1:1",
+			"১ પિતરઃ 1:1",
+			"১ ପିତରଃ 1:1",
+			"১ பிதர: 1:1",
+			"১ పితరః 1:1",
+			"১ ಪಿತರಃ 1:1",
+			"১ പിതരഃ 1:1",
+			"১ පිතරඃ 1:1",
+			"১ ปิตร: 1:1",
+			"১ པིཏརཿ 1:1",
+			"১ ပိတရး 1:1",
+			"১ បិតរះ 1:1",
+			"১ पतरस 1:1",
+			"১. pitaraH 1:1",
+			"১. pitaraḥ 1:1",
+			"১. پِتَرَح 1:1",
+			"১. பிதர​: 1:1",
+			"১. Peter 1:1",
+			"১. पितरः 1:1",
+			"১. পিতরঃ 1:1",
+			"১. পিতৰঃ 1:1",
+			"১. ਪਿਤਰਃ 1:1",
+			"১. પિતરઃ 1:1",
+			"১. ପିତରଃ 1:1",
+			"১. பிதர: 1:1",
+			"১. పితరః 1:1",
+			"১. ಪಿತರಃ 1:1",
+			"১. പിതരഃ 1:1",
+			"১. පිතරඃ 1:1",
+			"১. ปิตร: 1:1",
+			"১. པིཏརཿ 1:1",
+			"১. ပိတရး 1:1",
+			"১. បិតរះ 1:1",
+			"১. पतरस 1:1",
+			"੧ pitaraH 1:1",
+			"੧ pitaraḥ 1:1",
+			"੧ پِتَرَح 1:1",
+			"੧ பிதர​: 1:1",
+			"੧ Peter 1:1",
+			"੧ पितरः 1:1",
+			"੧ পিতরঃ 1:1",
+			"੧ পিতৰঃ 1:1",
+			"੧ ਪਿਤਰਃ 1:1",
+			"੧ પિતરઃ 1:1",
+			"੧ ପିତରଃ 1:1",
+			"੧ பிதர: 1:1",
+			"੧ పితరః 1:1",
+			"੧ ಪಿತರಃ 1:1",
+			"੧ പിതരഃ 1:1",
+			"੧ පිතරඃ 1:1",
+			"੧ ปิตร: 1:1",
+			"੧ པིཏརཿ 1:1",
+			"੧ ပိတရး 1:1",
+			"੧ បិតរះ 1:1",
+			"੧ पतरस 1:1",
+			"੧. pitaraH 1:1",
+			"੧. pitaraḥ 1:1",
+			"੧. پِتَرَح 1:1",
+			"੧. பிதர​: 1:1",
+			"੧. Peter 1:1",
+			"੧. पितरः 1:1",
+			"੧. পিতরঃ 1:1",
+			"੧. পিতৰঃ 1:1",
+			"੧. ਪਿਤਰਃ 1:1",
+			"੧. પિતરઃ 1:1",
+			"੧. ପିତରଃ 1:1",
+			"੧. பிதர: 1:1",
+			"੧. పితరః 1:1",
+			"੧. ಪಿತರಃ 1:1",
+			"੧. പിതരഃ 1:1",
+			"੧. පිතරඃ 1:1",
+			"੧. ปิตร: 1:1",
+			"੧. པིཏརཿ 1:1",
+			"੧. ပိတရး 1:1",
+			"੧. បិតរះ 1:1",
+			"੧. पतरस 1:1",
+			"૧ pitaraH 1:1",
+			"૧ pitaraḥ 1:1",
+			"૧ پِتَرَح 1:1",
+			"૧ பிதர​: 1:1",
+			"૧ Peter 1:1",
+			"૧ पितरः 1:1",
+			"૧ পিতরঃ 1:1",
+			"૧ পিতৰঃ 1:1",
+			"૧ ਪਿਤਰਃ 1:1",
+			"૧ પિતરઃ 1:1",
+			"૧ ପିତରଃ 1:1",
+			"૧ பிதர: 1:1",
+			"૧ పితరః 1:1",
+			"૧ ಪಿತರಃ 1:1",
+			"૧ പിതരഃ 1:1",
+			"૧ පිතරඃ 1:1",
+			"૧ ปิตร: 1:1",
+			"૧ པིཏརཿ 1:1",
+			"૧ ပိတရး 1:1",
+			"૧ បិតរះ 1:1",
+			"૧ पतरस 1:1",
+			"૧. pitaraH 1:1",
+			"૧. pitaraḥ 1:1",
+			"૧. پِتَرَح 1:1",
+			"૧. பிதர​: 1:1",
+			"૧. Peter 1:1",
+			"૧. पितरः 1:1",
+			"૧. পিতরঃ 1:1",
+			"૧. পিতৰঃ 1:1",
+			"૧. ਪਿਤਰਃ 1:1",
+			"૧. પિતરઃ 1:1",
+			"૧. ପିତରଃ 1:1",
+			"૧. பிதர: 1:1",
+			"૧. పితరః 1:1",
+			"૧. ಪಿತರಃ 1:1",
+			"૧. പിതരഃ 1:1",
+			"૧. පිතරඃ 1:1",
+			"૧. ปิตร: 1:1",
+			"૧. པིཏརཿ 1:1",
+			"૧. ပိတရး 1:1",
+			"૧. បិតរះ 1:1",
+			"૧. पतरस 1:1",
+			"୧ pitaraH 1:1",
+			"୧ pitaraḥ 1:1",
+			"୧ پِتَرَح 1:1",
+			"୧ பிதர​: 1:1",
+			"୧ Peter 1:1",
+			"୧ पितरः 1:1",
+			"୧ পিতরঃ 1:1",
+			"୧ পিতৰঃ 1:1",
+			"୧ ਪਿਤਰਃ 1:1",
+			"୧ પિતરઃ 1:1",
+			"୧ ପିତରଃ 1:1",
+			"୧ பிதர: 1:1",
+			"୧ పితరః 1:1",
+			"୧ ಪಿತರಃ 1:1",
+			"୧ പിതരഃ 1:1",
+			"୧ පිතරඃ 1:1",
+			"୧ ปิตร: 1:1",
+			"୧ པིཏརཿ 1:1",
+			"୧ ပိတရး 1:1",
+			"୧ បិតរះ 1:1",
+			"୧ पतरस 1:1",
+			"୧. pitaraH 1:1",
+			"୧. pitaraḥ 1:1",
+			"୧. پِتَرَح 1:1",
+			"୧. பிதர​: 1:1",
+			"୧. Peter 1:1",
+			"୧. पितरः 1:1",
+			"୧. পিতরঃ 1:1",
+			"୧. পিতৰঃ 1:1",
+			"୧. ਪਿਤਰਃ 1:1",
+			"୧. પિતરઃ 1:1",
+			"୧. ପିତରଃ 1:1",
+			"୧. பிதர: 1:1",
+			"୧. పితరః 1:1",
+			"୧. ಪಿತರಃ 1:1",
+			"୧. പിതരഃ 1:1",
+			"୧. පිතරඃ 1:1",
+			"୧. ปิตร: 1:1",
+			"୧. པིཏརཿ 1:1",
+			"୧. ပိတရး 1:1",
+			"୧. បិតរះ 1:1",
+			"୧. पतरस 1:1",
+			"೧ pitaraH 1:1",
+			"೧ pitaraḥ 1:1",
+			"೧ پِتَرَح 1:1",
+			"೧ பிதர​: 1:1",
+			"೧ Peter 1:1",
+			"೧ पितरः 1:1",
+			"೧ পিতরঃ 1:1",
+			"೧ পিতৰঃ 1:1",
+			"೧ ਪਿਤਰਃ 1:1",
+			"೧ પિતરઃ 1:1",
+			"೧ ପିତରଃ 1:1",
+			"೧ பிதர: 1:1",
+			"೧ పితరః 1:1",
+			"೧ ಪಿತರಃ 1:1",
+			"೧ പിതരഃ 1:1",
+			"೧ පිතරඃ 1:1",
+			"೧ ปิตร: 1:1",
+			"೧ པིཏརཿ 1:1",
+			"೧ ပိတရး 1:1",
+			"೧ បិតរះ 1:1",
+			"೧ पतरस 1:1",
+			"೧. pitaraH 1:1",
+			"೧. pitaraḥ 1:1",
+			"೧. پِتَرَح 1:1",
+			"೧. பிதர​: 1:1",
+			"೧. Peter 1:1",
+			"೧. पितरः 1:1",
+			"೧. পিতরঃ 1:1",
+			"೧. পিতৰঃ 1:1",
+			"೧. ਪਿਤਰਃ 1:1",
+			"೧. પિતરઃ 1:1",
+			"೧. ପିତରଃ 1:1",
+			"೧. பிதர: 1:1",
+			"೧. పితరః 1:1",
+			"೧. ಪಿತರಃ 1:1",
+			"೧. പിതരഃ 1:1",
+			"೧. පිතරඃ 1:1",
+			"೧. ปิตร: 1:1",
+			"೧. པིཏརཿ 1:1",
+			"೧. ပိတရး 1:1",
+			"೧. បិតរះ 1:1",
+			"೧. पतरस 1:1",
+			"๑ pitaraH 1:1",
+			"๑ pitaraḥ 1:1",
+			"๑ پِتَرَح 1:1",
+			"๑ பிதர​: 1:1",
+			"๑ Peter 1:1",
+			"๑ पितरः 1:1",
+			"๑ পিতরঃ 1:1",
+			"๑ পিতৰঃ 1:1",
+			"๑ ਪਿਤਰਃ 1:1",
+			"๑ પિતરઃ 1:1",
+			"๑ ପିତରଃ 1:1",
+			"๑ பிதர: 1:1",
+			"๑ పితరః 1:1",
+			"๑ ಪಿತರಃ 1:1",
+			"๑ പിതരഃ 1:1",
+			"๑ පිතරඃ 1:1",
+			"๑ ปิตร: 1:1",
+			"๑ པིཏརཿ 1:1",
+			"๑ ပိတရး 1:1",
+			"๑ បិតរះ 1:1",
+			"๑ पतरस 1:1",
+			"๑. pitaraH 1:1",
+			"๑. pitaraḥ 1:1",
+			"๑. پِتَرَح 1:1",
+			"๑. பிதர​: 1:1",
+			"๑. Peter 1:1",
+			"๑. पितरः 1:1",
+			"๑. পিতরঃ 1:1",
+			"๑. পিতৰঃ 1:1",
+			"๑. ਪਿਤਰਃ 1:1",
+			"๑. પિતરઃ 1:1",
+			"๑. ପିତରଃ 1:1",
+			"๑. பிதர: 1:1",
+			"๑. పితరః 1:1",
+			"๑. ಪಿತರಃ 1:1",
+			"๑. പിതരഃ 1:1",
+			"๑. පිතරඃ 1:1",
+			"๑. ปิตร: 1:1",
+			"๑. པིཏརཿ 1:1",
+			"๑. ပိတရး 1:1",
+			"๑. បិតរះ 1:1",
+			"๑. पतरस 1:1",
+			"༡ pitaraH 1:1",
+			"༡ pitaraḥ 1:1",
+			"༡ پِتَرَح 1:1",
+			"༡ பிதர​: 1:1",
+			"༡ Peter 1:1",
+			"༡ पितरः 1:1",
+			"༡ পিতরঃ 1:1",
+			"༡ পিতৰঃ 1:1",
+			"༡ ਪਿਤਰਃ 1:1",
+			"༡ પિતરઃ 1:1",
+			"༡ ପିତରଃ 1:1",
+			"༡ பிதர: 1:1",
+			"༡ పితరః 1:1",
+			"༡ ಪಿತರಃ 1:1",
+			"༡ പിതരഃ 1:1",
+			"༡ පිතරඃ 1:1",
+			"༡ ปิตร: 1:1",
+			"༡ པིཏརཿ 1:1",
+			"༡ ပိတရး 1:1",
+			"༡ បិតរះ 1:1",
+			"༡ पतरस 1:1",
+			"༡. pitaraH 1:1",
+			"༡. pitaraḥ 1:1",
+			"༡. پِتَرَح 1:1",
+			"༡. பிதர​: 1:1",
+			"༡. Peter 1:1",
+			"༡. पितरः 1:1",
+			"༡. পিতরঃ 1:1",
+			"༡. পিতৰঃ 1:1",
+			"༡. ਪਿਤਰਃ 1:1",
+			"༡. પિતરઃ 1:1",
+			"༡. ପିତରଃ 1:1",
+			"༡. பிதர: 1:1",
+			"༡. పితరః 1:1",
+			"༡. ಪಿತರಃ 1:1",
+			"༡. പിതരഃ 1:1",
+			"༡. පිතරඃ 1:1",
+			"༡. ปิตร: 1:1",
+			"༡. པིཏརཿ 1:1",
+			"༡. ပိတရး 1:1",
+			"༡. បិតរះ 1:1",
+			"༡. पतरस 1:1",
+			"၁ pitaraH 1:1",
+			"၁ pitaraḥ 1:1",
+			"၁ پِتَرَح 1:1",
+			"၁ பிதர​: 1:1",
+			"၁ Peter 1:1",
+			"၁ पितरः 1:1",
+			"၁ পিতরঃ 1:1",
+			"၁ পিতৰঃ 1:1",
+			"၁ ਪਿਤਰਃ 1:1",
+			"၁ પિતરઃ 1:1",
+			"၁ ପିତରଃ 1:1",
+			"၁ பிதர: 1:1",
+			"၁ పితరః 1:1",
+			"၁ ಪಿತರಃ 1:1",
+			"၁ പിതരഃ 1:1",
+			"၁ පිතරඃ 1:1",
+			"၁ ปิตร: 1:1",
+			"၁ པིཏརཿ 1:1",
+			"၁ ပိတရး 1:1",
+			"၁ បិតរះ 1:1",
+			"၁ पतरस 1:1",
+			"၁. pitaraH 1:1",
+			"၁. pitaraḥ 1:1",
+			"၁. پِتَرَح 1:1",
+			"၁. பிதர​: 1:1",
+			"၁. Peter 1:1",
+			"၁. पितरः 1:1",
+			"၁. পিতরঃ 1:1",
+			"၁. পিতৰঃ 1:1",
+			"၁. ਪਿਤਰਃ 1:1",
+			"၁. પિતરઃ 1:1",
+			"၁. ପିତରଃ 1:1",
+			"၁. பிதர: 1:1",
+			"၁. పితరః 1:1",
+			"၁. ಪಿತರಃ 1:1",
+			"၁. പിതരഃ 1:1",
+			"၁. පිතරඃ 1:1",
+			"၁. ปิตร: 1:1",
+			"၁. པིཏརཿ 1:1",
+			"၁. ပိတရး 1:1",
+			"၁. បិតរះ 1:1",
+			"၁. पतरस 1:1",
+			"១ pitaraH 1:1",
+			"១ pitaraḥ 1:1",
+			"១ پِتَرَح 1:1",
+			"១ பிதர​: 1:1",
+			"១ Peter 1:1",
+			"១ पितरः 1:1",
+			"១ পিতরঃ 1:1",
+			"១ পিতৰঃ 1:1",
+			"១ ਪਿਤਰਃ 1:1",
+			"១ પિતરઃ 1:1",
+			"១ ପିତରଃ 1:1",
+			"១ பிதர: 1:1",
+			"១ పితరః 1:1",
+			"១ ಪಿತರಃ 1:1",
+			"១ പിതരഃ 1:1",
+			"១ පිතරඃ 1:1",
+			"១ ปิตร: 1:1",
+			"១ པིཏརཿ 1:1",
+			"១ ပိတရး 1:1",
+			"១ បិតរះ 1:1",
+			"១ पतरस 1:1",
+			"១. pitaraH 1:1",
+			"១. pitaraḥ 1:1",
+			"១. پِتَرَح 1:1",
+			"១. பிதர​: 1:1",
+			"១. Peter 1:1",
+			"១. पितरः 1:1",
+			"១. পিতরঃ 1:1",
+			"១. পিতৰঃ 1:1",
+			"១. ਪਿਤਰਃ 1:1",
+			"១. પિતરઃ 1:1",
+			"១. ପିତରଃ 1:1",
+			"១. பிதர: 1:1",
+			"១. పితరః 1:1",
+			"១. ಪಿತರಃ 1:1",
+			"១. പിതരഃ 1:1",
+			"១. පිතරඃ 1:1",
+			"១. ปิตร: 1:1",
+			"១. པིཏརཿ 1:1",
+			"១. ပိတရး 1:1",
+			"១. បិតរះ 1:1",
+			"១. पतरस 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book 2Pet (san)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: 2Pet (san)", () => {
 		expect(p.parse("2 pitaraH 1:1").osis()).toEqual("2Pet.1.1");
@@ -4943,6 +10278,7 @@ describe("Localized book 2Pet (san)", () => {
 		expect(p.parse("2 ਪਿਤਰਃ 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("2 પિતરઃ 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("2 ପିତରଃ 1:1").osis()).toEqual("2Pet.1.1");
+		expect(p.parse("2 பிதர: 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("2 పితరః 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("2 ಪಿತರಃ 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("2 പിതരഃ 1:1").osis()).toEqual("2Pet.1.1");
@@ -4963,6 +10299,7 @@ describe("Localized book 2Pet (san)", () => {
 		expect(p.parse("2. ਪਿਤਰਃ 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("2. પિતરઃ 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("2. ପିତରଃ 1:1").osis()).toEqual("2Pet.1.1");
+		expect(p.parse("2. பிதர: 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("2. పితరః 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("2. ಪಿತರಃ 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("2. പിതരഃ 1:1").osis()).toEqual("2Pet.1.1");
@@ -4983,6 +10320,7 @@ describe("Localized book 2Pet (san)", () => {
 		expect(p.parse("۲ ਪਿਤਰਃ 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("۲ પિતરઃ 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("۲ ପିତରଃ 1:1").osis()).toEqual("2Pet.1.1");
+		expect(p.parse("۲ பிதர: 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("۲ పితరః 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("۲ ಪಿತರಃ 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("۲ പിതരഃ 1:1").osis()).toEqual("2Pet.1.1");
@@ -5003,6 +10341,7 @@ describe("Localized book 2Pet (san)", () => {
 		expect(p.parse("۲. ਪਿਤਰਃ 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("۲. પિતરઃ 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("۲. ପିତରଃ 1:1").osis()).toEqual("2Pet.1.1");
+		expect(p.parse("۲. பிதர: 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("۲. పితరః 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("۲. ಪಿತರಃ 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("۲. പിതരഃ 1:1").osis()).toEqual("2Pet.1.1");
@@ -5023,6 +10362,7 @@ describe("Localized book 2Pet (san)", () => {
 		expect(p.parse("२ ਪਿਤਰਃ 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("२ પિતરઃ 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("२ ପିତରଃ 1:1").osis()).toEqual("2Pet.1.1");
+		expect(p.parse("२ பிதர: 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("२ పితరః 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("२ ಪಿತರಃ 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("२ പിതരഃ 1:1").osis()).toEqual("2Pet.1.1");
@@ -5043,6 +10383,7 @@ describe("Localized book 2Pet (san)", () => {
 		expect(p.parse("२. ਪਿਤਰਃ 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("२. પિતરઃ 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("२. ପିତରଃ 1:1").osis()).toEqual("2Pet.1.1");
+		expect(p.parse("२. பிதர: 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("२. పితరః 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("२. ಪಿತರಃ 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("२. പിതരഃ 1:1").osis()).toEqual("2Pet.1.1");
@@ -5063,6 +10404,7 @@ describe("Localized book 2Pet (san)", () => {
 		expect(p.parse("২ ਪਿਤਰਃ 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("২ પિતરઃ 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("২ ପିତରଃ 1:1").osis()).toEqual("2Pet.1.1");
+		expect(p.parse("২ பிதர: 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("২ పితరః 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("২ ಪಿತರಃ 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("২ പിതരഃ 1:1").osis()).toEqual("2Pet.1.1");
@@ -5083,6 +10425,7 @@ describe("Localized book 2Pet (san)", () => {
 		expect(p.parse("২. ਪਿਤਰਃ 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("২. પિતરઃ 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("২. ପିତରଃ 1:1").osis()).toEqual("2Pet.1.1");
+		expect(p.parse("২. பிதர: 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("২. పితరః 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("২. ಪಿತರಃ 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("২. പിതരഃ 1:1").osis()).toEqual("2Pet.1.1");
@@ -5103,6 +10446,7 @@ describe("Localized book 2Pet (san)", () => {
 		expect(p.parse("੨ ਪਿਤਰਃ 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("੨ પિતરઃ 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("੨ ପିତରଃ 1:1").osis()).toEqual("2Pet.1.1");
+		expect(p.parse("੨ பிதர: 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("੨ పితరః 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("੨ ಪಿತರಃ 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("੨ പിതരഃ 1:1").osis()).toEqual("2Pet.1.1");
@@ -5123,6 +10467,7 @@ describe("Localized book 2Pet (san)", () => {
 		expect(p.parse("੨. ਪਿਤਰਃ 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("੨. પિતરઃ 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("੨. ପିତରଃ 1:1").osis()).toEqual("2Pet.1.1");
+		expect(p.parse("੨. பிதர: 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("੨. పితరః 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("੨. ಪಿತರಃ 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("੨. പിതരഃ 1:1").osis()).toEqual("2Pet.1.1");
@@ -5143,6 +10488,7 @@ describe("Localized book 2Pet (san)", () => {
 		expect(p.parse("૨ ਪਿਤਰਃ 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("૨ પિતરઃ 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("૨ ପିତରଃ 1:1").osis()).toEqual("2Pet.1.1");
+		expect(p.parse("૨ பிதர: 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("૨ పితరః 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("૨ ಪಿತರಃ 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("૨ പിതരഃ 1:1").osis()).toEqual("2Pet.1.1");
@@ -5163,6 +10509,7 @@ describe("Localized book 2Pet (san)", () => {
 		expect(p.parse("૨. ਪਿਤਰਃ 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("૨. પિતરઃ 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("૨. ପିତରଃ 1:1").osis()).toEqual("2Pet.1.1");
+		expect(p.parse("૨. பிதர: 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("૨. పితరః 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("૨. ಪಿತರಃ 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("૨. പിതരഃ 1:1").osis()).toEqual("2Pet.1.1");
@@ -5183,6 +10530,7 @@ describe("Localized book 2Pet (san)", () => {
 		expect(p.parse("୨ ਪਿਤਰਃ 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("୨ પિતરઃ 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("୨ ପିତରଃ 1:1").osis()).toEqual("2Pet.1.1");
+		expect(p.parse("୨ பிதர: 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("୨ పితరః 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("୨ ಪಿತರಃ 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("୨ പിതരഃ 1:1").osis()).toEqual("2Pet.1.1");
@@ -5203,6 +10551,7 @@ describe("Localized book 2Pet (san)", () => {
 		expect(p.parse("୨. ਪਿਤਰਃ 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("୨. પિતરઃ 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("୨. ପିତରଃ 1:1").osis()).toEqual("2Pet.1.1");
+		expect(p.parse("୨. பிதர: 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("୨. పితరః 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("୨. ಪಿತರಃ 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("୨. പിതരഃ 1:1").osis()).toEqual("2Pet.1.1");
@@ -5223,6 +10572,7 @@ describe("Localized book 2Pet (san)", () => {
 		expect(p.parse("೨ ਪਿਤਰਃ 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("೨ પિતરઃ 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("೨ ପିତରଃ 1:1").osis()).toEqual("2Pet.1.1");
+		expect(p.parse("೨ பிதர: 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("೨ పితరః 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("೨ ಪಿತರಃ 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("೨ പിതരഃ 1:1").osis()).toEqual("2Pet.1.1");
@@ -5243,6 +10593,7 @@ describe("Localized book 2Pet (san)", () => {
 		expect(p.parse("೨. ਪਿਤਰਃ 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("೨. પિતરઃ 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("೨. ପିତରଃ 1:1").osis()).toEqual("2Pet.1.1");
+		expect(p.parse("೨. பிதர: 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("೨. పితరః 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("೨. ಪಿತರಃ 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("೨. പിതരഃ 1:1").osis()).toEqual("2Pet.1.1");
@@ -5263,6 +10614,7 @@ describe("Localized book 2Pet (san)", () => {
 		expect(p.parse("๒ ਪਿਤਰਃ 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("๒ પિતરઃ 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("๒ ପିତରଃ 1:1").osis()).toEqual("2Pet.1.1");
+		expect(p.parse("๒ பிதர: 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("๒ పితరః 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("๒ ಪಿತರಃ 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("๒ പിതരഃ 1:1").osis()).toEqual("2Pet.1.1");
@@ -5283,6 +10635,7 @@ describe("Localized book 2Pet (san)", () => {
 		expect(p.parse("๒. ਪਿਤਰਃ 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("๒. પિતરઃ 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("๒. ପିତରଃ 1:1").osis()).toEqual("2Pet.1.1");
+		expect(p.parse("๒. பிதர: 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("๒. పితరః 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("๒. ಪಿತರಃ 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("๒. പിതരഃ 1:1").osis()).toEqual("2Pet.1.1");
@@ -5303,6 +10656,7 @@ describe("Localized book 2Pet (san)", () => {
 		expect(p.parse("༢ ਪਿਤਰਃ 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("༢ પિતરઃ 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("༢ ପିତରଃ 1:1").osis()).toEqual("2Pet.1.1");
+		expect(p.parse("༢ பிதர: 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("༢ పితరః 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("༢ ಪಿತರಃ 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("༢ പിതരഃ 1:1").osis()).toEqual("2Pet.1.1");
@@ -5323,6 +10677,7 @@ describe("Localized book 2Pet (san)", () => {
 		expect(p.parse("༢. ਪਿਤਰਃ 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("༢. પિતરઃ 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("༢. ପିତରଃ 1:1").osis()).toEqual("2Pet.1.1");
+		expect(p.parse("༢. பிதர: 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("༢. పితరః 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("༢. ಪಿತರಃ 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("༢. പിതരഃ 1:1").osis()).toEqual("2Pet.1.1");
@@ -5343,6 +10698,7 @@ describe("Localized book 2Pet (san)", () => {
 		expect(p.parse("၂ ਪਿਤਰਃ 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("၂ પિતરઃ 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("၂ ପିତରଃ 1:1").osis()).toEqual("2Pet.1.1");
+		expect(p.parse("၂ பிதர: 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("၂ పితరః 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("၂ ಪಿತರಃ 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("၂ പിതരഃ 1:1").osis()).toEqual("2Pet.1.1");
@@ -5363,6 +10719,7 @@ describe("Localized book 2Pet (san)", () => {
 		expect(p.parse("၂. ਪਿਤਰਃ 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("၂. પિતરઃ 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("၂. ପିତରଃ 1:1").osis()).toEqual("2Pet.1.1");
+		expect(p.parse("၂. பிதர: 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("၂. పితరః 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("၂. ಪಿತರಃ 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("၂. പിതരഃ 1:1").osis()).toEqual("2Pet.1.1");
@@ -5383,6 +10740,7 @@ describe("Localized book 2Pet (san)", () => {
 		expect(p.parse("២ ਪਿਤਰਃ 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("២ પિતરઃ 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("២ ପିତରଃ 1:1").osis()).toEqual("2Pet.1.1");
+		expect(p.parse("២ பிதர: 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("២ పితరః 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("២ ಪಿತರಃ 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("២ പിതരഃ 1:1").osis()).toEqual("2Pet.1.1");
@@ -5403,6 +10761,7 @@ describe("Localized book 2Pet (san)", () => {
 		expect(p.parse("២. ਪਿਤਰਃ 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("២. પિતરઃ 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("២. ପିତରଃ 1:1").osis()).toEqual("2Pet.1.1");
+		expect(p.parse("២. பிதர: 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("២. పితరః 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("២. ಪಿತರಃ 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("២. പിതരഃ 1:1").osis()).toEqual("2Pet.1.1");
@@ -5413,17 +10772,529 @@ describe("Localized book 2Pet (san)", () => {
 		expect(p.parse("២. បិតរះ 1:1").osis()).toEqual("2Pet.1.1");
 		expect(p.parse("២. पतरस 1:1").osis()).toEqual("2Pet.1.1");
 	});
+	it("should report the position of the whole reference: 2Pet (san)", () => {
+		const samples = [
+			"2 pitaraH 1:1",
+			"2 pitaraḥ 1:1",
+			"2 پِتَرَح 1:1",
+			"2 பிதர​: 1:1",
+			"2 Peter 1:1",
+			"2 पितरः 1:1",
+			"2 পিতরঃ 1:1",
+			"2 পিতৰঃ 1:1",
+			"2 ਪਿਤਰਃ 1:1",
+			"2 પિતરઃ 1:1",
+			"2 ପିତରଃ 1:1",
+			"2 பிதர: 1:1",
+			"2 పితరః 1:1",
+			"2 ಪಿತರಃ 1:1",
+			"2 പിതരഃ 1:1",
+			"2 පිතරඃ 1:1",
+			"2 ปิตร: 1:1",
+			"2 པིཏརཿ 1:1",
+			"2 ပိတရး 1:1",
+			"2 បិតរះ 1:1",
+			"2 पतरस 1:1",
+			"2. pitaraH 1:1",
+			"2. pitaraḥ 1:1",
+			"2. پِتَرَح 1:1",
+			"2. பிதர​: 1:1",
+			"2. Peter 1:1",
+			"2. पितरः 1:1",
+			"2. পিতরঃ 1:1",
+			"2. পিতৰঃ 1:1",
+			"2. ਪਿਤਰਃ 1:1",
+			"2. પિતરઃ 1:1",
+			"2. ପିତରଃ 1:1",
+			"2. பிதர: 1:1",
+			"2. పితరః 1:1",
+			"2. ಪಿತರಃ 1:1",
+			"2. പിതരഃ 1:1",
+			"2. පිතරඃ 1:1",
+			"2. ปิตร: 1:1",
+			"2. པིཏརཿ 1:1",
+			"2. ပိတရး 1:1",
+			"2. បិតរះ 1:1",
+			"2. पतरस 1:1",
+			"۲ pitaraH 1:1",
+			"۲ pitaraḥ 1:1",
+			"۲ پِتَرَح 1:1",
+			"۲ பிதர​: 1:1",
+			"۲ Peter 1:1",
+			"۲ पितरः 1:1",
+			"۲ পিতরঃ 1:1",
+			"۲ পিতৰঃ 1:1",
+			"۲ ਪਿਤਰਃ 1:1",
+			"۲ પિતરઃ 1:1",
+			"۲ ପିତରଃ 1:1",
+			"۲ பிதர: 1:1",
+			"۲ పితరః 1:1",
+			"۲ ಪಿತರಃ 1:1",
+			"۲ പിതരഃ 1:1",
+			"۲ පිතරඃ 1:1",
+			"۲ ปิตร: 1:1",
+			"۲ པིཏརཿ 1:1",
+			"۲ ပိတရး 1:1",
+			"۲ បិតរះ 1:1",
+			"۲ पतरस 1:1",
+			"۲. pitaraH 1:1",
+			"۲. pitaraḥ 1:1",
+			"۲. پِتَرَح 1:1",
+			"۲. பிதர​: 1:1",
+			"۲. Peter 1:1",
+			"۲. पितरः 1:1",
+			"۲. পিতরঃ 1:1",
+			"۲. পিতৰঃ 1:1",
+			"۲. ਪਿਤਰਃ 1:1",
+			"۲. પિતરઃ 1:1",
+			"۲. ପିତରଃ 1:1",
+			"۲. பிதர: 1:1",
+			"۲. పితరః 1:1",
+			"۲. ಪಿತರಃ 1:1",
+			"۲. പിതരഃ 1:1",
+			"۲. පිතරඃ 1:1",
+			"۲. ปิตร: 1:1",
+			"۲. པིཏརཿ 1:1",
+			"۲. ပိတရး 1:1",
+			"۲. បិតរះ 1:1",
+			"۲. पतरस 1:1",
+			"२ pitaraH 1:1",
+			"२ pitaraḥ 1:1",
+			"२ پِتَرَح 1:1",
+			"२ பிதர​: 1:1",
+			"२ Peter 1:1",
+			"२ पितरः 1:1",
+			"२ পিতরঃ 1:1",
+			"२ পিতৰঃ 1:1",
+			"२ ਪਿਤਰਃ 1:1",
+			"२ પિતરઃ 1:1",
+			"२ ପିତରଃ 1:1",
+			"२ பிதர: 1:1",
+			"२ పితరః 1:1",
+			"२ ಪಿತರಃ 1:1",
+			"२ പിതരഃ 1:1",
+			"२ පිතරඃ 1:1",
+			"२ ปิตร: 1:1",
+			"२ པིཏརཿ 1:1",
+			"२ ပိတရး 1:1",
+			"२ បិតរះ 1:1",
+			"२ पतरस 1:1",
+			"२. pitaraH 1:1",
+			"२. pitaraḥ 1:1",
+			"२. پِتَرَح 1:1",
+			"२. பிதர​: 1:1",
+			"२. Peter 1:1",
+			"२. पितरः 1:1",
+			"२. পিতরঃ 1:1",
+			"२. পিতৰঃ 1:1",
+			"२. ਪਿਤਰਃ 1:1",
+			"२. પિતરઃ 1:1",
+			"२. ପିତରଃ 1:1",
+			"२. பிதர: 1:1",
+			"२. పితరః 1:1",
+			"२. ಪಿತರಃ 1:1",
+			"२. പിതരഃ 1:1",
+			"२. පිතරඃ 1:1",
+			"२. ปิตร: 1:1",
+			"२. པིཏརཿ 1:1",
+			"२. ပိတရး 1:1",
+			"२. បិតរះ 1:1",
+			"२. पतरस 1:1",
+			"২ pitaraH 1:1",
+			"২ pitaraḥ 1:1",
+			"২ پِتَرَح 1:1",
+			"২ பிதர​: 1:1",
+			"২ Peter 1:1",
+			"২ पितरः 1:1",
+			"২ পিতরঃ 1:1",
+			"২ পিতৰঃ 1:1",
+			"২ ਪਿਤਰਃ 1:1",
+			"২ પિતરઃ 1:1",
+			"২ ପିତରଃ 1:1",
+			"২ பிதர: 1:1",
+			"২ పితరః 1:1",
+			"২ ಪಿತರಃ 1:1",
+			"২ പിതരഃ 1:1",
+			"২ පිතරඃ 1:1",
+			"২ ปิตร: 1:1",
+			"২ པིཏརཿ 1:1",
+			"২ ပိတရး 1:1",
+			"২ បិតរះ 1:1",
+			"২ पतरस 1:1",
+			"২. pitaraH 1:1",
+			"২. pitaraḥ 1:1",
+			"২. پِتَرَح 1:1",
+			"২. பிதர​: 1:1",
+			"২. Peter 1:1",
+			"২. पितरः 1:1",
+			"২. পিতরঃ 1:1",
+			"২. পিতৰঃ 1:1",
+			"২. ਪਿਤਰਃ 1:1",
+			"২. પિતરઃ 1:1",
+			"২. ପିତରଃ 1:1",
+			"২. பிதர: 1:1",
+			"২. పితరః 1:1",
+			"২. ಪಿತರಃ 1:1",
+			"২. പിതരഃ 1:1",
+			"২. පිතරඃ 1:1",
+			"২. ปิตร: 1:1",
+			"২. པིཏརཿ 1:1",
+			"২. ပိတရး 1:1",
+			"২. បិតរះ 1:1",
+			"২. पतरस 1:1",
+			"੨ pitaraH 1:1",
+			"੨ pitaraḥ 1:1",
+			"੨ پِتَرَح 1:1",
+			"੨ பிதர​: 1:1",
+			"੨ Peter 1:1",
+			"੨ पितरः 1:1",
+			"੨ পিতরঃ 1:1",
+			"੨ পিতৰঃ 1:1",
+			"੨ ਪਿਤਰਃ 1:1",
+			"੨ પિતરઃ 1:1",
+			"੨ ପିତରଃ 1:1",
+			"੨ பிதர: 1:1",
+			"੨ పితరః 1:1",
+			"੨ ಪಿತರಃ 1:1",
+			"੨ പിതരഃ 1:1",
+			"੨ පිතරඃ 1:1",
+			"੨ ปิตร: 1:1",
+			"੨ པིཏརཿ 1:1",
+			"੨ ပိတရး 1:1",
+			"੨ បិតរះ 1:1",
+			"੨ पतरस 1:1",
+			"੨. pitaraH 1:1",
+			"੨. pitaraḥ 1:1",
+			"੨. پِتَرَح 1:1",
+			"੨. பிதர​: 1:1",
+			"੨. Peter 1:1",
+			"੨. पितरः 1:1",
+			"੨. পিতরঃ 1:1",
+			"੨. পিতৰঃ 1:1",
+			"੨. ਪਿਤਰਃ 1:1",
+			"੨. પિતરઃ 1:1",
+			"੨. ପିତରଃ 1:1",
+			"੨. பிதர: 1:1",
+			"੨. పితరః 1:1",
+			"੨. ಪಿತರಃ 1:1",
+			"੨. പിതരഃ 1:1",
+			"੨. පිතරඃ 1:1",
+			"੨. ปิตร: 1:1",
+			"੨. པིཏརཿ 1:1",
+			"੨. ပိတရး 1:1",
+			"੨. បិតរះ 1:1",
+			"੨. पतरस 1:1",
+			"૨ pitaraH 1:1",
+			"૨ pitaraḥ 1:1",
+			"૨ پِتَرَح 1:1",
+			"૨ பிதர​: 1:1",
+			"૨ Peter 1:1",
+			"૨ पितरः 1:1",
+			"૨ পিতরঃ 1:1",
+			"૨ পিতৰঃ 1:1",
+			"૨ ਪਿਤਰਃ 1:1",
+			"૨ પિતરઃ 1:1",
+			"૨ ପିତରଃ 1:1",
+			"૨ பிதர: 1:1",
+			"૨ పితరః 1:1",
+			"૨ ಪಿತರಃ 1:1",
+			"૨ പിതരഃ 1:1",
+			"૨ පිතරඃ 1:1",
+			"૨ ปิตร: 1:1",
+			"૨ པིཏརཿ 1:1",
+			"૨ ပိတရး 1:1",
+			"૨ បិតរះ 1:1",
+			"૨ पतरस 1:1",
+			"૨. pitaraH 1:1",
+			"૨. pitaraḥ 1:1",
+			"૨. پِتَرَح 1:1",
+			"૨. பிதர​: 1:1",
+			"૨. Peter 1:1",
+			"૨. पितरः 1:1",
+			"૨. পিতরঃ 1:1",
+			"૨. পিতৰঃ 1:1",
+			"૨. ਪਿਤਰਃ 1:1",
+			"૨. પિતરઃ 1:1",
+			"૨. ପିତରଃ 1:1",
+			"૨. பிதர: 1:1",
+			"૨. పితరః 1:1",
+			"૨. ಪಿತರಃ 1:1",
+			"૨. പിതരഃ 1:1",
+			"૨. පිතරඃ 1:1",
+			"૨. ปิตร: 1:1",
+			"૨. པིཏརཿ 1:1",
+			"૨. ပိတရး 1:1",
+			"૨. បិតរះ 1:1",
+			"૨. पतरस 1:1",
+			"୨ pitaraH 1:1",
+			"୨ pitaraḥ 1:1",
+			"୨ پِتَرَح 1:1",
+			"୨ பிதர​: 1:1",
+			"୨ Peter 1:1",
+			"୨ पितरः 1:1",
+			"୨ পিতরঃ 1:1",
+			"୨ পিতৰঃ 1:1",
+			"୨ ਪਿਤਰਃ 1:1",
+			"୨ પિતરઃ 1:1",
+			"୨ ପିତରଃ 1:1",
+			"୨ பிதர: 1:1",
+			"୨ పితరః 1:1",
+			"୨ ಪಿತರಃ 1:1",
+			"୨ പിതരഃ 1:1",
+			"୨ පිතරඃ 1:1",
+			"୨ ปิตร: 1:1",
+			"୨ པིཏརཿ 1:1",
+			"୨ ပိတရး 1:1",
+			"୨ បិតរះ 1:1",
+			"୨ पतरस 1:1",
+			"୨. pitaraH 1:1",
+			"୨. pitaraḥ 1:1",
+			"୨. پِتَرَح 1:1",
+			"୨. பிதர​: 1:1",
+			"୨. Peter 1:1",
+			"୨. पितरः 1:1",
+			"୨. পিতরঃ 1:1",
+			"୨. পিতৰঃ 1:1",
+			"୨. ਪਿਤਰਃ 1:1",
+			"୨. પિતરઃ 1:1",
+			"୨. ପିତରଃ 1:1",
+			"୨. பிதர: 1:1",
+			"୨. పితరః 1:1",
+			"୨. ಪಿತರಃ 1:1",
+			"୨. പിതരഃ 1:1",
+			"୨. පිතරඃ 1:1",
+			"୨. ปิตร: 1:1",
+			"୨. པིཏརཿ 1:1",
+			"୨. ပိတရး 1:1",
+			"୨. បិតរះ 1:1",
+			"୨. पतरस 1:1",
+			"೨ pitaraH 1:1",
+			"೨ pitaraḥ 1:1",
+			"೨ پِتَرَح 1:1",
+			"೨ பிதர​: 1:1",
+			"೨ Peter 1:1",
+			"೨ पितरः 1:1",
+			"೨ পিতরঃ 1:1",
+			"೨ পিতৰঃ 1:1",
+			"೨ ਪਿਤਰਃ 1:1",
+			"೨ પિતરઃ 1:1",
+			"೨ ପିତରଃ 1:1",
+			"೨ பிதர: 1:1",
+			"೨ పితరః 1:1",
+			"೨ ಪಿತರಃ 1:1",
+			"೨ പിതരഃ 1:1",
+			"೨ පිතරඃ 1:1",
+			"೨ ปิตร: 1:1",
+			"೨ པིཏརཿ 1:1",
+			"೨ ပိတရး 1:1",
+			"೨ បិតរះ 1:1",
+			"೨ पतरस 1:1",
+			"೨. pitaraH 1:1",
+			"೨. pitaraḥ 1:1",
+			"೨. پِتَرَح 1:1",
+			"೨. பிதர​: 1:1",
+			"೨. Peter 1:1",
+			"೨. पितरः 1:1",
+			"೨. পিতরঃ 1:1",
+			"೨. পিতৰঃ 1:1",
+			"೨. ਪਿਤਰਃ 1:1",
+			"೨. પિતરઃ 1:1",
+			"೨. ପିତରଃ 1:1",
+			"೨. பிதர: 1:1",
+			"೨. పితరః 1:1",
+			"೨. ಪಿತರಃ 1:1",
+			"೨. പിതരഃ 1:1",
+			"೨. පිතරඃ 1:1",
+			"೨. ปิตร: 1:1",
+			"೨. པིཏརཿ 1:1",
+			"೨. ပိတရး 1:1",
+			"೨. បិតរះ 1:1",
+			"೨. पतरस 1:1",
+			"๒ pitaraH 1:1",
+			"๒ pitaraḥ 1:1",
+			"๒ پِتَرَح 1:1",
+			"๒ பிதர​: 1:1",
+			"๒ Peter 1:1",
+			"๒ पितरः 1:1",
+			"๒ পিতরঃ 1:1",
+			"๒ পিতৰঃ 1:1",
+			"๒ ਪਿਤਰਃ 1:1",
+			"๒ પિતરઃ 1:1",
+			"๒ ପିତରଃ 1:1",
+			"๒ பிதர: 1:1",
+			"๒ పితరః 1:1",
+			"๒ ಪಿತರಃ 1:1",
+			"๒ പിതരഃ 1:1",
+			"๒ පිතරඃ 1:1",
+			"๒ ปิตร: 1:1",
+			"๒ པིཏརཿ 1:1",
+			"๒ ပိတရး 1:1",
+			"๒ បិតរះ 1:1",
+			"๒ पतरस 1:1",
+			"๒. pitaraH 1:1",
+			"๒. pitaraḥ 1:1",
+			"๒. پِتَرَح 1:1",
+			"๒. பிதர​: 1:1",
+			"๒. Peter 1:1",
+			"๒. पितरः 1:1",
+			"๒. পিতরঃ 1:1",
+			"๒. পিতৰঃ 1:1",
+			"๒. ਪਿਤਰਃ 1:1",
+			"๒. પિતરઃ 1:1",
+			"๒. ପିତରଃ 1:1",
+			"๒. பிதர: 1:1",
+			"๒. పితరః 1:1",
+			"๒. ಪಿತರಃ 1:1",
+			"๒. പിതരഃ 1:1",
+			"๒. පිතරඃ 1:1",
+			"๒. ปิตร: 1:1",
+			"๒. པིཏརཿ 1:1",
+			"๒. ပိတရး 1:1",
+			"๒. បិតរះ 1:1",
+			"๒. पतरस 1:1",
+			"༢ pitaraH 1:1",
+			"༢ pitaraḥ 1:1",
+			"༢ پِتَرَح 1:1",
+			"༢ பிதர​: 1:1",
+			"༢ Peter 1:1",
+			"༢ पितरः 1:1",
+			"༢ পিতরঃ 1:1",
+			"༢ পিতৰঃ 1:1",
+			"༢ ਪਿਤਰਃ 1:1",
+			"༢ પિતરઃ 1:1",
+			"༢ ପିତରଃ 1:1",
+			"༢ பிதர: 1:1",
+			"༢ పితరః 1:1",
+			"༢ ಪಿತರಃ 1:1",
+			"༢ പിതരഃ 1:1",
+			"༢ පිතරඃ 1:1",
+			"༢ ปิตร: 1:1",
+			"༢ པིཏརཿ 1:1",
+			"༢ ပိတရး 1:1",
+			"༢ បិតរះ 1:1",
+			"༢ पतरस 1:1",
+			"༢. pitaraH 1:1",
+			"༢. pitaraḥ 1:1",
+			"༢. پِتَرَح 1:1",
+			"༢. பிதர​: 1:1",
+			"༢. Peter 1:1",
+			"༢. पितरः 1:1",
+			"༢. পিতরঃ 1:1",
+			"༢. পিতৰঃ 1:1",
+			"༢. ਪਿਤਰਃ 1:1",
+			"༢. પિતરઃ 1:1",
+			"༢. ପିତରଃ 1:1",
+			"༢. பிதர: 1:1",
+			"༢. పితరః 1:1",
+			"༢. ಪಿತರಃ 1:1",
+			"༢. പിതരഃ 1:1",
+			"༢. පිතරඃ 1:1",
+			"༢. ปิตร: 1:1",
+			"༢. པིཏརཿ 1:1",
+			"༢. ပိတရး 1:1",
+			"༢. បិតរះ 1:1",
+			"༢. पतरस 1:1",
+			"၂ pitaraH 1:1",
+			"၂ pitaraḥ 1:1",
+			"၂ پِتَرَح 1:1",
+			"၂ பிதர​: 1:1",
+			"၂ Peter 1:1",
+			"၂ पितरः 1:1",
+			"၂ পিতরঃ 1:1",
+			"၂ পিতৰঃ 1:1",
+			"၂ ਪਿਤਰਃ 1:1",
+			"၂ પિતરઃ 1:1",
+			"၂ ପିତରଃ 1:1",
+			"၂ பிதர: 1:1",
+			"၂ పితరః 1:1",
+			"၂ ಪಿತರಃ 1:1",
+			"၂ പിതരഃ 1:1",
+			"၂ පිතරඃ 1:1",
+			"၂ ปิตร: 1:1",
+			"၂ པིཏརཿ 1:1",
+			"၂ ပိတရး 1:1",
+			"၂ បិតរះ 1:1",
+			"၂ पतरस 1:1",
+			"၂. pitaraH 1:1",
+			"၂. pitaraḥ 1:1",
+			"၂. پِتَرَح 1:1",
+			"၂. பிதர​: 1:1",
+			"၂. Peter 1:1",
+			"၂. पितरः 1:1",
+			"၂. পিতরঃ 1:1",
+			"၂. পিতৰঃ 1:1",
+			"၂. ਪਿਤਰਃ 1:1",
+			"၂. પિતરઃ 1:1",
+			"၂. ପିତରଃ 1:1",
+			"၂. பிதர: 1:1",
+			"၂. పితరః 1:1",
+			"၂. ಪಿತರಃ 1:1",
+			"၂. പിതരഃ 1:1",
+			"၂. පිතරඃ 1:1",
+			"၂. ปิตร: 1:1",
+			"၂. པིཏརཿ 1:1",
+			"၂. ပိတရး 1:1",
+			"၂. បិតរះ 1:1",
+			"၂. पतरस 1:1",
+			"២ pitaraH 1:1",
+			"២ pitaraḥ 1:1",
+			"២ پِتَرَح 1:1",
+			"២ பிதர​: 1:1",
+			"២ Peter 1:1",
+			"២ पितरः 1:1",
+			"២ পিতরঃ 1:1",
+			"២ পিতৰঃ 1:1",
+			"២ ਪਿਤਰਃ 1:1",
+			"២ પિતરઃ 1:1",
+			"២ ପିତରଃ 1:1",
+			"២ பிதர: 1:1",
+			"២ పితరః 1:1",
+			"២ ಪಿತರಃ 1:1",
+			"២ പിതരഃ 1:1",
+			"២ පිතරඃ 1:1",
+			"២ ปิตร: 1:1",
+			"២ པིཏརཿ 1:1",
+			"២ ပိတရး 1:1",
+			"២ បិតរះ 1:1",
+			"២ पतरस 1:1",
+			"២. pitaraH 1:1",
+			"២. pitaraḥ 1:1",
+			"២. پِتَرَح 1:1",
+			"២. பிதர​: 1:1",
+			"២. Peter 1:1",
+			"២. पितरः 1:1",
+			"២. পিতরঃ 1:1",
+			"២. পিতৰঃ 1:1",
+			"២. ਪਿਤਰਃ 1:1",
+			"២. પિતરઃ 1:1",
+			"២. ପିତରଃ 1:1",
+			"២. பிதர: 1:1",
+			"២. పితరః 1:1",
+			"២. ಪಿತರಃ 1:1",
+			"២. പിതരഃ 1:1",
+			"២. පිතරඃ 1:1",
+			"២. ปิตร: 1:1",
+			"២. པིཏརཿ 1:1",
+			"២. ပိတရး 1:1",
+			"២. បិតរះ 1:1",
+			"២. पतरस 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
+	});
 });
 describe("Localized book Jude (san)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book: Jude (san)", () => {
 		expect(p.parse("yihuudaaḥ 1:1").osis()).toEqual("Jude.1.1");
 		expect(p.parse("யிஹூதா³​: 1:1").osis()).toEqual("Jude.1.1");
 		expect(p.parse("یِہُوداح 1:1").osis()).toEqual("Jude.1.1");
+		expect(p.parse("யிஹூதா³: 1:1").osis()).toEqual("Jude.1.1");
 		expect(p.parse("ཡིཧཱུདཱཿ 1:1").osis()).toEqual("Jude.1.1");
 		expect(p.parse("YihUdAH 1:1").osis()).toEqual("Jude.1.1");
 		expect(p.parse("yihūdāḥ 1:1").osis()).toEqual("Jude.1.1");
@@ -5442,32 +11313,40 @@ describe("Localized book Jude (san)", () => {
 		expect(p.parse("Jude 1:1").osis()).toEqual("Jude.1.1");
 		expect(p.parse("यूदस 1:1").osis()).toEqual("Jude.1.1");
 	});
-});
-describe("Preferred book names (san)", () => {
-	let p = {}
-	beforeEach(() => {
-		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
-	});
-	it("should handle preferred book names (san)", () => {
-		expect(p.parse("੧ ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1").osis()).toEqual("1Thess.1.1");
-		expect(p.parse("༡ ཐིཥལནཱིཀིནཿ 1:1").osis()).toEqual("1Thess.1.1");
-		expect(p.parse("༡ ཏཱིམཐིཡཿ 1:1").osis()).toEqual("1Tim.1.1");
-		expect(p.parse("੨ ਥਿਸ਼਼ਲਨੀਕਿਨਃ 1:1").osis()).toEqual("2Thess.1.1");
-		expect(p.parse("༢ ཐིཥལནཱིཀིནཿ 1:1").osis()).toEqual("2Thess.1.1");
-		expect(p.parse("༢ ཏཱིམཐིཡཿ 1:1").osis()).toEqual("2Tim.1.1");
-		expect(p.parse("ਇਫਿਸ਼਼ਿਣਃ 1:1").osis()).toEqual("Eph.1.1");
-		expect(p.parse("ཡཱཀཱུབཿ 1:1").osis()).toEqual("Jas.1.1");
-		expect(p.parse("ཡིཧཱུདཱཿ 1:1").osis()).toEqual("Jude.1.1");
-		expect(p.parse("ལཱུཀཿ 1:1").osis()).toEqual("Luke.1.1");
-		expect(p.parse("ਪ੍ਰਕਾਸ਼ਿਤੰ 1:1").osis()).toEqual("Rev.1.1");
+	it("should report the position of the whole reference: Jude (san)", () => {
+		const samples = [
+			"yihuudaaḥ 1:1",
+			"யிஹூதா³​: 1:1",
+			"یِہُوداح 1:1",
+			"யிஹூதா³: 1:1",
+			"ཡིཧཱུདཱཿ 1:1",
+			"YihUdAH 1:1",
+			"yihūdāḥ 1:1",
+			"यिहूदाः 1:1",
+			"যিহূদাঃ 1:1",
+			"ਯਿਹੂਦਾਃ 1:1",
+			"યિહૂદાઃ 1:1",
+			"ଯିହୂଦାଃ 1:1",
+			"యిహూదాః 1:1",
+			"ಯಿಹೂದಾಃ 1:1",
+			"യിഹൂദാഃ 1:1",
+			"යිහූදාඃ 1:1",
+			"ยิหูทา: 1:1",
+			"ယိဟူဒါး 1:1",
+			"យិហូទាះ 1:1",
+			"Jude 1:1",
+			"यूदस 1:1",
+		];
+		for (const text of samples) {
+			expect(p.parse(text).osis_and_indices().map((found) => found.indices)).withContext(text).toEqual([[0, text.length]]);
+		}
 	});
 });
 describe("Parser helper should handle ranges (san)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle ranges (san)", () => {
 		expect(p.parse("Titus 1:1 - 2").osis()).toEqual("Titus.1.1-Titus.1.2");
@@ -5479,7 +11358,7 @@ describe("Parser helper should handle chapters (san)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle chapters (san)", () => {
 		expect(p.parse("Titus 1:1, chapter 2").osis()).toEqual("Titus.1.1,Titus.2");
@@ -5489,7 +11368,7 @@ describe("Parser helper should handle book ranges (san)", () => {
 	let p = {}
 	beforeEach(() => {
 		p = new bcv_parser(lang);
-		p.set_options({ book_alone_strategy: "ignore", book_sequence_strategy: "ignore", osis_compaction_strategy: "bc", captive_end_digits_strategy: "delete", testaments: "ona" });
+		p.set_options({"book_alone_strategy":"ignore","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona"});
 	});
 	it("should handle book ranges (san)", () => {
 		p.set_options({"book_alone_strategy":"full","book_sequence_strategy":"ignore","osis_compaction_strategy":"bc","captive_end_digits_strategy":"delete","testaments":"ona","book_range_strategy":"include"});

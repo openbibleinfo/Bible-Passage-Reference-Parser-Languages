@@ -1,12 +1,8 @@
 variables:
   first: &first
     - "1"
-    - Limbe
-    - Ombe
   second: &second
     - "2"
-    - Limbe
-    - Ombe
 books:
   - osis: Gen
     texts:
@@ -79,25 +75,26 @@ books:
     texts:
       - Na Luka
       - Luka
+  - osis: 1John
+    texts:
+      - Limbe Yoane 1
+  - osis: 2John
+    texts:
+      - Limbe Yoane 2
   - osis: 3John
     texts:
       - Limbe Yoane 3
       - 3 Yoane
-  - osis:
-      - osis: 1John
-        before: *first
-    texts:
-      - Yoane 1
-      - Yoane
-  - osis:
-      - osis: 2John
-        before: *second
-    texts:
-      - Yoane 2
-      - Yoane
   - osis: John
     texts:
       - Na Yoane
+      - Yoane
+  - osis:
+      - osis: 1John
+        before: *first
+      - osis: 2John
+        before: *second
+    texts:
       - Yoane
   - osis: Acts
     texts:
@@ -110,15 +107,16 @@ books:
   - osis:
       - osis: 1Cor
         before: *first
-    texts:
-      - Ba‐Kolinto 1
-      - Ba-Kolinto
-  - osis:
       - osis: 2Cor
         before: *second
     texts:
-      - Ba‐Kolinto 2
       - Ba-Kolinto
+  - osis: 1Cor
+    texts:
+      - Ombe Ba‐Kolinto 1
+  - osis: 2Cor
+    texts:
+      - Ombe Ba‐Kolinto 2
   - osis: Col
     texts:
       - Ba‐Kolosai
@@ -138,29 +136,29 @@ books:
   - osis:
       - osis: 1Thess
         before: *first
-    texts:
-      - Ba‐Tesalonike 1
-      - Ba-Tesalonike
-  - osis:
       - osis: 2Thess
         before: *second
     texts:
-      - Ba‐Tesalonike 2
       - Ba-Tesalonike
+  - osis: 1Thess
+    texts:
+      - Ombe Ba‐Tesalonike 1
+  - osis: 2Thess
+    texts:
+      - Ombe Ba‐Tesalonike 2
   - osis:
       - osis: 1Tim
         before: *first
+      - osis: 2Tim
+        before: *second
     texts:
       - Tim
   - osis: 1Tim
     texts:
       - Timoteo 1
-  - osis:
-      - osis: 2Tim
-        before: *second
+  - osis: 2Tim
     texts:
-      - Timoteo 2
-      - Tim
+      - Ombe Timoteo 2
   - osis: Titus
     texts:
       - Ombe Tito
@@ -180,15 +178,16 @@ books:
   - osis:
       - osis: 1Pet
         before: *first
-    texts:
-      - Petelo 1
-      - Pet
-  - osis:
       - osis: 2Pet
         before: *second
     texts:
-      - Petelo 2
       - Pet
+  - osis: 1Pet
+    texts:
+      - Limbe Petelo 1
+  - osis: 2Pet
+    texts:
+      - Limbe Petelo 2
   - osis: Jude
     texts:
       - Limbe Yuda

@@ -639,3 +639,7 @@ books:
 translations:
   - KAR
   - ERV
+tests:
+  - it: should not read a verse number as the start of the next book's name
+    text: Mózes I 1:1 Mózes I 2:2
+    osis: Gen.1.1,Gen.2.2

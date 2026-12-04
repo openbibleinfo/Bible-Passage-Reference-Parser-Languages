@@ -13,7 +13,7 @@ default:
     short: 1 Tɛsa
   1Tim:
     long: Tímoti Hesendaa Gɔlɔí
-    short: 1 Tímoti
+    short: 1 Tímoti
   2Cor:
     long: Kɔ́l̃e Gɔ́lɔi Hele Kélei
     short: 2 Kɔ́l̃e
@@ -28,7 +28,7 @@ default:
     short: 2 Tɛsalónika
   2Tim:
     long: Tímoti Gɔ́lɔi Hele Kélei
-    short: 2 Tímoti
+    short: 2 Tímoti
   3John:
     long: Njɔú Gɔ́lɔi Hawa Kélei
     short: 3 Njɔú
@@ -49,7 +49,7 @@ default:
     short: Híbulu
   Jas:
     long: Jimisí
-    short: Jimisí
+    short: Jimisí
   John:
     long: Njɔú
     short: Njɔú
@@ -70,10 +70,10 @@ default:
     short: Félepa
   Phlm:
     long: Felémo
-    short: Felémo
+    short: Felémo
   Rev:
     long: Faa Yákɛ Kɔ́lɔi
-    short: Faa Yákɛ Kɔ́lɔi
+    short: Faa Yákɛ Kɔ́lɔi
   Rom:
     long: Lóómi
     short: Lóómi

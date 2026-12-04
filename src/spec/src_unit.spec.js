@@ -34,7 +34,7 @@ describe("src contracts", () => {
 	let bookRegexps = null;
 	let translations = null;
 	let args = null;
-	let loader = null;
+	let loader, overrides = null;
 
 	beforeAll(async () => {
 		const tempRoot = join(repoRoot, ".tmp");
@@ -46,6 +46,7 @@ describe("src contracts", () => {
 		const translationsPath = await compileModule("src/translations.ts", tempDir, ["yaml"]);
 		const argsPath = await compileModule("src/args.ts", tempDir);
 		const loaderPath = await compileModule("src/loader.ts", tempDir);
+		const overridesPath = await compileModule("src/overrides.ts", tempDir, ["yaml"]);
 		await mkdir(join(tempDir, "lang"), { recursive: true });
 		await copyFile(resolve(repoRoot, "lang", "eng.js"), join(tempDir, "lang", "eng.js"));
 		await copyFile(resolve(repoRoot, "lang", "spa.js"), join(tempDir, "lang", "spa.js"));
@@ -56,6 +57,7 @@ describe("src contracts", () => {
 		translations = await import(pathToFileURL(translationsPath).href);
 		args = await import(pathToFileURL(argsPath).href);
 		loader = await import(pathToFileURL(loaderPath).href);
+		overrides = await import(pathToFileURL(overridesPath).href);
 	});
 
 	afterAll(async () => {
@@ -190,5 +192,39 @@ describe("src contracts", () => {
 		await expectAsync(loader.load_language_code("en")).toBeRejected();
 		await expectAsync(loader.load_language_code("ENG")).toBeRejected();
 		await expectAsync(loader.load_language_code(" eng ")).toBeRejected();
+	});
+
+	it("applies language overrides on top of a language file", () => {
+		const data = {
+			books: [
+				{ osis: "Gen", texts: ["Genesis"] },
+				{ osis: "Ps151", texts: ["Wrong"] },
+				{ osis: [{ osis: "1John", before: ["1"] }], texts: ["John"] }
+			],
+			options: { a: 1, b: 2 },
+			tests: [{ text: "Genesis 1", osis: "Gen.1" }]
+		};
+		overrides.applyLanguageOverrides(data, {
+			remove_books: ["Ps151"],
+			books: [{ osis: "Gen", texts: ["Gn"] }],
+			options: { b: 3 },
+			variables: { first: ["1"] },
+			tests: [{ text: "Gn 1", osis: "Gen.1" }]
+		});
+		expect(data.books).toEqual([
+			{ osis: "Gen", texts: ["Genesis"] },
+			{ osis: [{ osis: "1John", before: ["1"] }], texts: ["John"] },
+			{ osis: "Gen", texts: ["Gn"] }
+		]);
+		expect(data.options).toEqual({ a: 1, b: 3 });
+		expect(data.variables).toEqual({ first: ["1"] });
+		expect(data.tests.length).toEqual(2);
+	});
+
+	it("rejects language overrides that can't do what they say", () => {
+		expect(() => overrides.applyLanguageOverrides({ books: [] }, { book: [] }, "x.yaml")).toThrowError(/unknown key "book"/);
+		expect(() => overrides.applyLanguageOverrides({ books: [] }, { remove_books: ["Ps151"] }, "x.yaml")).toThrowError(/no entry to remove/);
+		expect(() => overrides.applyLanguageOverrides({ books: [] }, { books: {} }, "x.yaml")).toThrowError(/must be a list/);
+		expect(() => overrides.applyLanguageOverrides({ books: [] }, null)).not.toThrow();
 	});
 });

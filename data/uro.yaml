@@ -1,10 +1,8 @@
 variables:
   first: &first
     - "1"
-    - Ma
   second: &second
     - "2"
-    - Ma
 books:
   - osis: Rev
     texts:
@@ -22,6 +20,12 @@ books:
     texts:
       - Ma Luk
       - Luk
+  - osis: 1John
+    texts:
+      - Ma Jon 1
+  - osis: 2John
+    texts:
+      - Ma Jon 2
   - osis: 3John
     texts:
       - Ma Jon 3
@@ -29,14 +33,9 @@ books:
   - osis:
       - osis: 1John
         before: *first
-    texts:
-      - Jon 1
-      - Jo
-  - osis:
       - osis: 2John
         before: *second
     texts:
-      - Jon 2
       - Jo
   - osis: John
     texts:
@@ -53,15 +52,16 @@ books:
   - osis:
       - osis: 1Cor
         before: *first
-    texts:
-      - Koringäna 1
-      - Ko
-  - osis:
       - osis: 2Cor
         before: *second
     texts:
-      - Koringäna 2
       - Ko
+  - osis: 1Cor
+    texts:
+      - Ma Koringäna 1
+  - osis: 2Cor
+    texts:
+      - Ma Koringäna 2
   - osis: Col
     texts:
       - Ma Kolosiqäna
@@ -81,27 +81,29 @@ books:
   - osis:
       - osis: 1Thess
         before: *first
-    texts:
-      - Tesalonaikaqäna 1
-      - Te
-  - osis:
       - osis: 2Thess
         before: *second
     texts:
-      - Tesalonaikaqäna 2
       - Te
+  - osis: 1Thess
+    texts:
+      - Ma Tesalonaikaqäna 1
+  - osis: 2Thess
+    texts:
+      - Ma Tesalonaikaqäna 2
   - osis:
       - osis: 1Tim
         before: *first
-    texts:
-      - Timoti 1
-      - Ti
-  - osis:
       - osis: 2Tim
         before: *second
     texts:
-      - Timoti 2
       - Ti
+  - osis: 1Tim
+    texts:
+      - Ma Timoti 1
+  - osis: 2Tim
+    texts:
+      - Ma Timoti 2
   - osis: Titus
     texts:
       - Ma Taitus
@@ -121,15 +123,16 @@ books:
   - osis:
       - osis: 1Pet
         before: *first
-    texts:
-      - Pita 1
-      - Pi
-  - osis:
       - osis: 2Pet
         before: *second
     texts:
-      - Pita 2
       - Pi
+  - osis: 1Pet
+    texts:
+      - Ma Pita 1
+  - osis: 2Pet
+    texts:
+      - Ma Pita 2
   - osis: Jude
     texts:
       - Ma Jut

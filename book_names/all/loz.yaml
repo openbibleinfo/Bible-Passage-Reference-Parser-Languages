@@ -28,9 +28,6 @@
   texts:
     - Sililo
     - Sili
-- osis: EpJer
-  texts:
-    - Jeremia
 - osis: Rev
   texts:
     - Sinulo
@@ -128,7 +125,6 @@
     - Ezek
 - osis: Dan
   texts:
-    - Daniele
     - Dan
 - osis: Hos
   texts:
@@ -330,9 +326,6 @@
 - osis: 2Macc
   texts:
     - Buka ya Bubeli ya Makabaeusi
-- osis: DanGr
-  texts:
-    - Daniele
 - osis: EsthGr
   texts:
     - Dt. Estere
@@ -341,3 +334,8 @@
   texts:
     - Estere
     - Est
+- osis:
+    - Dan
+    - DanGr
+  texts:
+    - Daniele

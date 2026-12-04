@@ -1,10 +1,3 @@
-variables:
-  first: &first
-    - Ka
-    - ʻO
-  second: &second
-    - Ka
-    - ʻO
 books:
   - osis: Gen
     texts:
@@ -39,36 +32,24 @@ books:
   - osis: Isa
     texts:
       - Ka Wānana A ʻIsaia
-  - osis:
-      - osis: 1Sam
-        before: *first
+  - osis: 1Sam
     texts:
-      - Buke Mua A Samuʻela
-  - osis:
-      - osis: 2Sam
-        before: *second
+      - Ka Buke Mua A Samuʻela
+  - osis: 2Sam
     texts:
-      - Buke ʻAlua A Samuʻela
-  - osis:
-      - osis: 1Kgs
-        before: *first
+      - Ka Buke ʻAlua A Samuʻela
+  - osis: 1Kgs
     texts:
-      - Buke Mua No Nā Aliʻi
-  - osis:
-      - osis: 2Kgs
-        before: *second
+      - Ka Buke Mua No Nā Aliʻi
+  - osis: 2Kgs
     texts:
-      - Buke ʻAlua No Nā Aliʻi
-  - osis:
-      - osis: 1Chr
-        before: *first
+      - Ka Buke ʻAlua No Nā Aliʻi
+  - osis: 1Chr
     texts:
-      - Buke Mua O Ka ʻOihana Aliʻi
-  - osis:
-      - osis: 2Chr
-        before: *second
+      - Ka Buke Mua O Ka ʻOihana Aliʻi
+  - osis: 2Chr
     texts:
-      - Buke ʻAlua O Ka ʻOihana Aliʻi
+      - Ka Buke ʻAlua O Ka ʻOihana Aliʻi
   - osis: Ezra
     texts:
       - Ka Buke A ʻEzera
@@ -147,16 +128,12 @@ books:
   - osis: Luke
     texts:
       - Ka ʻEuanelio I Kākau ʻIa Ai E Luka
-  - osis:
-      - osis: 1John
-        before: *first
+  - osis: 1John
     texts:
-      - Ka ʻEpisetole Hoʻolaha Mua A Ioane
-  - osis:
-      - osis: 2John
-        before: *second
+      - ʻO Ka ʻEpisetole Hoʻolaha Mua A Ioane
+  - osis: 2John
     texts:
-      - Ka ʻEpisetole Lua A Ioane
+      - ʻO Ka ʻEpisetole Lua A Ioane
   - osis: 3John
     texts:
       - ʻO Ka ʻEpisetole Kolu A Ioane
@@ -169,16 +146,12 @@ books:
   - osis: Rom
     texts:
       - ʻO Ka ʻEpisetole A Paulo Ka Lunaʻōlelo I Ko Roma
-  - osis:
-      - osis: 1Cor
-        before: *first
+  - osis: 1Cor
     texts:
-      - Ka ʻEpisetole Mua A Paulo Ka Lunaʻōlelo I Ko Korineto
-  - osis:
-      - osis: 2Cor
-        before: *second
+      - ʻO Ka ʻEpisetole Mua A Paulo Ka Lunaʻōlelo I Ko Korineto
+  - osis: 2Cor
     texts:
-      - Ka ʻEpisetole Lua A Paulo Ka Lunaʻōlelo I Ko Korineto
+      - ʻO Ka ʻEpisetole Lua A Paulo Ka Lunaʻōlelo I Ko Korineto
   - osis: Col
     texts:
       - ʻO Ka ʻEpisetole A Paulo Ka Lunaʻōlelo I Ko Kolosa
@@ -191,26 +164,18 @@ books:
   - osis: Phil
     texts:
       - ʻO Ka ʻEpisetole A Paulo Ka Lunaʻōlelo I Ko Pilipi
-  - osis:
-      - osis: 1Thess
-        before: *first
+  - osis: 1Thess
     texts:
-      - Ka ʻEpisetole Mua A Paulo Ka Lunaʻōlelo I Ko Tesalonike
-  - osis:
-      - osis: 2Thess
-        before: *second
+      - ʻO Ka ʻEpisetole Mua A Paulo Ka Lunaʻōlelo I Ko Tesalonike
+  - osis: 2Thess
     texts:
-      - Ka ʻEpisetole Lua A Paulo Ka Lunaʻōlelo I Ko Tesalonike
-  - osis:
-      - osis: 1Tim
-        before: *first
+      - ʻO Ka ʻEpisetole Lua A Paulo Ka Lunaʻōlelo I Ko Tesalonike
+  - osis: 1Tim
     texts:
-      - Ka ʻEpisetole Mua A Paulo Ka Lunaʻōlelo Iā Timoteo
-  - osis:
-      - osis: 2Tim
-        before: *second
+      - ʻO Ka ʻEpisetole Mua A Paulo Ka Lunaʻōlelo Iā Timoteo
+  - osis: 2Tim
     texts:
-      - Ka ʻEpisetole Lua A Paulo Ka Lunaʻōlelo Iā Timoteo
+      - ʻO Ka ʻEpisetole Lua A Paulo Ka Lunaʻōlelo Iā Timoteo
   - osis: Titus
     texts:
       - ʻO Ka ʻEpisetole A Paulo Iā Tito
@@ -223,16 +188,12 @@ books:
   - osis: Jas
     texts:
       - ʻO Ka ʻEpisetole Hoʻolaha A Iakobo
-  - osis:
-      - osis: 1Pet
-        before: *first
+  - osis: 1Pet
     texts:
-      - Ka ʻEpisetole Hoʻolaha Mua A Petero
-  - osis:
-      - osis: 2Pet
-        before: *second
+      - ʻO Ka ʻEpisetole Hoʻolaha Mua A Petero
+  - osis: 2Pet
     texts:
-      - Ka ʻEpisetole Hoʻolaha ʻAlua A Petero
+      - ʻO Ka ʻEpisetole Hoʻolaha ʻAlua A Petero
   - osis: Jude
     texts:
       - ʻO Ka ʻEpisetole Hoʻolaha A Iuda

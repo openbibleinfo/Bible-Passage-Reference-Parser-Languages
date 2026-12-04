@@ -191,8 +191,7 @@ default:
   Phlm:
     long: Filemonni
     short: Flm.
-  PrAzar:
-    long: Asariab ǀgores tsî ǃnona ǂkhamkhoegu di ǁnaetsanas
+  SgThree:
     short: 3ǂKh.ǁNae.
   PrMan:
     long: Manaseb ǀGores

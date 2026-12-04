@@ -4,7 +4,7 @@ default:
     short: 1Ɓk
   1John:
     long: 1 Ŝaŋ
-    short: 1Ŝa
+    short: 1Ŝa
   1Pet:
     long: 1 Piyer
     short: 1Py
@@ -19,7 +19,7 @@ default:
     short: 2Ɓk
   2John:
     long: 2 Ŝaŋ
-    short: 2Ŝa
+    short: 2Ŝa
   2Pet:
     long: 2 Piyer
     short: 2Py
@@ -31,7 +31,7 @@ default:
     short: 2Tm
   3John:
     long: 3 Ŝaŋ
-    short: 3Ŝa
+    short: 3Ŝa
   Acts:
     long: Ɓandixa
     short: Ɓan
@@ -46,16 +46,16 @@ default:
     short: Ɓgt
   Gen:
     long: Añanar
-    short: Añr
+    short: Añr
   Heb:
     long: Ɓëŝëwif
-    short: Ɓŝf
+    short: Ɓŝf
   Jas:
     long: Ŝak
     short: Ŝak
   John:
     long: Ŝaŋ
-    short: Ŝaŋ
+    short: Ŝaŋ
   Jude:
     long: Yud
     short: Yud
@@ -69,7 +69,7 @@ default:
     long: Maco
     short: Mac
   Phil:
-    long: Ɓëfilip
+    long: Ɓëfilip
     short: Ɓfp
   Phlm:
     long: Filemoŋ

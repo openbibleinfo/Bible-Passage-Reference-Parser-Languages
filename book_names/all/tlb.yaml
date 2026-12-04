@@ -45,44 +45,26 @@
 - osis: 1Sam
   texts:
     - O Samuel Madodihiraka
-    - O. Samuel Madodihiraka
-- osis: 1Sam
-  texts:
     - 1Sam.
 - osis: 2Sam
   texts:
     - O Samuel Mahinotoka
-    - O. Samuel Mahinotoka
-- osis: 2Sam
-  texts:
     - 2Sam.
 - osis: 1Kgs
   texts:
     - O Kokoano Madodihiraka
-    - O. Kokoano Madodihiraka
-- osis: 1Kgs
-  texts:
     - 1Kok.
 - osis: 2Kgs
   texts:
     - O Kokoano Mahinotoka
-    - O. Kokoano Mahinotoka
-- osis: 2Kgs
-  texts:
     - 2Kok.
 - osis: 1Chr
   texts:
     - O Tawarikh Madodihiraka
-    - O. Tawarikh Madodihiraka
-- osis: 1Chr
-  texts:
     - 1Taw.
 - osis: 2Chr
   texts:
     - O Tawarikh Mahinotoka
-    - O. Tawarikh Mahinotoka
-- osis: 2Chr
-  texts:
     - 2Taw.
 - osis: Ezra
   texts:
@@ -191,16 +173,10 @@
 - osis: 1John
   texts:
     - O Yohanis Madodihiraka
-    - O. Yohanis Madodihiraka
-- osis: 1John
-  texts:
     - 1Yoh.
 - osis: 2John
   texts:
     - O Yohanis Mahinotoka
-    - O. Yohanis Mahinotoka
-- osis: 2John
-  texts:
     - 2Yoh.
 - osis: 3John
   texts:
@@ -221,16 +197,10 @@
 - osis: 1Cor
   texts:
     - O Korintus Madodihiraka
-    - O. Korintus Madodihiraka
-- osis: 1Cor
-  texts:
     - 1Kor.
 - osis: 2Cor
   texts:
     - O Korintus Mahinotoka
-    - O. Korintus Mahinotoka
-- osis: 2Cor
-  texts:
     - 2Kor.
 - osis: Col
   texts:
@@ -251,30 +221,18 @@
 - osis: 1Thess
   texts:
     - O Tesalonika Madodihiraka
-    - O. Tesalonika Madodihiraka
-- osis: 1Thess
-  texts:
     - 1Tes.
 - osis: 2Thess
   texts:
     - O Tesalonika Mahinotoka
-    - O. Tesalonika Mahinotoka
-- osis: 2Thess
-  texts:
     - 2Tes.
 - osis: 1Tim
   texts:
     - O Timotius Madodihiraka
-    - O. Timotius Madodihiraka
-- osis: 1Tim
-  texts:
     - 1Tim.
 - osis: 2Tim
   texts:
     - O Timotius Mahinotoka
-    - O. Timotius Mahinotoka
-- osis: 2Tim
-  texts:
     - 2Tim.
 - osis: Titus
   texts:
@@ -295,16 +253,10 @@
 - osis: 1Pet
   texts:
     - O Petrus Madodihiraka
-    - O. Petrus Madodihiraka
-- osis: 1Pet
-  texts:
     - 1Pet.
 - osis: 2Pet
   texts:
     - O Petrus Mahinotoka
-    - O. Petrus Mahinotoka
-- osis: 2Pet
-  texts:
     - 2Pet.
 - osis: Jude
   texts:

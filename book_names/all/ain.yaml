@@ -90,7 +90,6 @@
 - osis: Phil
   texts:
     - Piripoi
-    - Piri
 - osis: 1Thess
   texts:
     - 1 Tessaronike
@@ -134,7 +133,6 @@
 - osis: Phlm
   texts:
     - Pirimon
-    - Piri
 - osis: Heb
   texts:
     - Hebraios
@@ -167,3 +165,8 @@
   texts:
     - Youdas
     - Yoad
+- osis:
+    - Phil
+    - Phlm
+  texts:
+    - Piri

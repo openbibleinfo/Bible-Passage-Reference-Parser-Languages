@@ -1,94 +1,94 @@
 default:
   1Chr:
-    long: Le̍k-tāi-chì Siōng-koàn
-    short: 1 Tāi
+    long: Le̍k-tāi-chì Siōng-koàn
+    short: 1 Tāi
   1Cor:
-    long: Ko-lîm-to Chiân-su
-    short: 1 Lîm
+    long: Ko-lîm-to Chiân-su
+    short: 1 Lîm
   1John:
-    long: Iok-hān It-su
+    long: Iok-hān It-su
     short: 1 Iok
   1Kgs:
-    long: Lia̍t-ông-kì Siōng-koàn
-    short: 1 Ông
+    long: Lia̍t-ông-kì Siōng-koàn
+    short: 1 Ông
   1Pet:
-    long: Pí-tek Chiân-su
-    short: 1 Pí
+    long: Pí-tek Chiân-su
+    short: 1 Pí
   1Sam:
-    long: Sat-bó-ní-kì Siōng-koàn
+    long: Sat-bó-ní-kì Siōng-koàn
     short: 1 Sat
   1Thess:
-    long: Thiap-sat-lô-nî-ka Chiân-su
+    long: Thiap-sat-lô-nî-ka Chiân-su
     short: 1 Thiap
   1Tim:
-    long: Thê-mô͘-thài Chiân-su
-    short: 1 Thê
+    long: Thê-mô͘-thài Chiân-su
+    short: 1 Thê
   2Chr:
-    long: Le̍k-tāi-chì Hā-koàn
-    short: 2 Tāi
+    long: Le̍k-tāi-chì Hā-koàn
+    short: 2 Tāi
   2Cor:
-    long: Ko-lîm-to Hō͘-su
-    short: 2 Lîm
+    long: Ko-lîm-to Hō͘-su
+    short: 2 Lîm
   2John:
-    long: Iok-hān Jī-su
+    long: Iok-hān Jī-su
     short: 2 Iok
   2Kgs:
-    long: Lia̍t-ông-kì Hā-koàn
-    short: 2 Ông
+    long: Lia̍t-ông-kì Hā-koàn
+    short: 2 Ông
   2Pet:
-    long: Pí-tek Hō͘-su
-    short: 2 Pí
+    long: Pí-tek Hō͘-su
+    short: 2 Pí
   2Sam:
-    long: Sat-bó-ní-kì Hā-koàn
+    long: Sat-bó-ní-kì Hā-koàn
     short: 2 Sat
   2Thess:
-    long: Thiap-sat-lô-nî-ka Hō͘-su
+    long: Thiap-sat-lô-nî-ka Hō͘-su
     short: 2 Thiap
   2Tim:
-    long: Thê-mô͘-thài Hō͘-su
-    short: 2 Thê
+    long: Thê-mô͘-thài Hō͘-su
+    short: 2 Thê
   3John:
-    long: Iok-hān Sam-su
+    long: Iok-hān Sam-su
     short: 3 Iok
   Acts:
-    long: Sù-tô͘ Hēng-toān
-    short: Tô͘
+    long: Sù-tô͘ Hēng-toān
+    short: Tô͘
   Amos:
-    long: A-mô͘-sū-su
-    short: Mô͘
+    long: A-mô͘-sū-su
+    short: Mô͘
   Col:
-    long: Ko-lô-se-su
+    long: Ko-lô-se-su
     short: Se
   Dan:
-    long: Tān-í-lí-su
-    short: Tān
+    long: Tān-í-lí-su
+    short: Tān
   Deut:
-    long: Sin-bēng-kì
+    long: Sin-bēng-kì
     short: Sin
   Eccl:
-    long: Thoân-tō-su
-    short: Thoân
+    long: Thoân-tō-su
+    short: Thoân
   Eph:
-    long: Í-hut-só͘-su
+    long: Í-hut-só͘-su
     short: Hut
   Esth:
-    long: Í-su-thiap-kì
+    long: Í-su-thiap-kì
     short: Su&3
   Exod:
-    long: Chhut-ai-ki̍p-kì
+    long: Chhut-ai-ki̍p-kì
     short: Chhut
   Ezek:
-    long: Í-se-kiat-su
+    long: Í-se-kiat-su
     short: Kiat
   Ezra:
-    long: Í-su-la-kì
+    long: Í-su-la-kì
     short: La
   Gal:
-    long: Ka-lia̍p-thài-su
+    long: Ka-lia̍p-thài-su
     short: Ka
   Gen:
-    long: Chhòng-sè-kì
-    short: Chhòng
+    long: Chhòng-sè-kì
+    short: Chhòng
   Hab:
     long: Hap-pa-kok-su
     short: Hap
@@ -96,106 +96,106 @@ default:
     long: Hap-kai-su
     short: Kai
   Heb:
-    long: Hi-pek-lâi-su
-    short: Lâi
+    long: Hi-pek-lâi-su
+    short: Lâi
   Hos:
-    long: Hô-se-a-su
-    short: Hô
+    long: Hô-se-a-su
+    short: Hô
   Isa:
-    long: Í-sài-a-su
-    short: Sài
+    long: Í-sài-a-su
+    short: Sài
   Jas:
-    long: Ngá-kok-su
-    short: Ngá
+    long: Ngá-kok-su
+    short: Ngá
   Jer:
-    long: Iâ-lī-bí-su
-    short: Iâ
+    long: Iâ-lī-bí-su
+    short: Iâ
   Job:
-    long: Iok-pek-kì
+    long: Iok-pek-kì
     short: Pek
   Joel:
-    long: Iok-ní-su
-    short: Ní
+    long: Iok-ní-su
+    short: Ní
   John:
-    long: Iok-hān Hok-im
+    long: Iok-hān Hok-im
     short: Iok
   Jonah:
-    long: Iok-ná-su
-    short: Ná
+    long: Iok-ná-su
+    short: Ná
   Josh:
-    long: Iok-su-a-kì
+    long: Iok-su-a-kì
     short: Su
   Jude:
-    long: Iû-tāi-su
-    short: Iû
+    long: Iû-tāi-su
+    short: Iû
   Judg:
-    long: Sū-su-kì
-    short: Sū
+    long: Sū-su-kì
+    short: Sū
   Lam:
     long: Ai-ko
     short: Ai
   Lev:
-    long: Lī-bī-kì
-    short: Lī
+    long: Lī-bī-kì
+    short: Lī
   Luke:
-    long: Lō͘-ka Hok-im
-    short: Lō͘
+    long: Lō͘-ka Hok-im
+    short: Lō͘
   Mal:
-    long: Má-la-ki-su
-    short: Má
+    long: Má-la-ki-su
+    short: Má
   Mark:
-    long: Má-khó Hok-im
-    short: Khó
+    long: Má-khó Hok-im
+    short: Khó
   Matt:
-    long: Má-thài Hok-im
-    short: Thài
+    long: Má-thài Hok-im
+    short: Thài
   Mic:
-    long: Bí-ka-su
-    short: Bí
+    long: Bí-ka-su
+    short: Bí
   Nah:
-    long: Ná-hông-su
-    short: Hông
+    long: Ná-hông-su
+    short: Hông
   Neh:
-    long: Nî-hi-bí-kì
-    short: Nî
+    long: Nî-hi-bí-kì
+    short: Nî
   Num:
-    long: Bîn-sò͘-kì
-    short: Bîn
+    long: Bîn-sò͘-kì
+    short: Bîn
   Obad:
-    long: Gô-pa-tí-a-su
-    short: Gô
+    long: Gô-pa-tí-a-su
+    short: Gô
   Phil:
-    long: Hui-li̍p-pí-su
+    long: Hui-li̍p-pí-su
     short: Hui
   Phlm:
-    long: Hui-lī-bûn-su
-    short: Bûn
+    long: Hui-lī-bûn-su
+    short: Bûn
   Prov:
-    long: Chim-giân
+    long: Chim-giân
     short: Chim
   Ps:
     long: Si-phian
     short: Si
   Rev:
-    long: Khé-sī-lio̍k
-    short: Khé
+    long: Khé-sī-lio̍k
+    short: Khé
   Rom:
-    long: Lô-má-su
-    short: Lô
+    long: Lô-má-su
+    short: Lô
   Ruth:
-    long: Lō͘-tek-kì
+    long: Lō͘-tek-kì
     short: Tek
   Song:
-    long: Ngá-ko
+    long: Ngá-ko
     short: Ko
   Titus:
-    long: Thê-to-su
+    long: Thê-to-su
     short: To
   Zech:
-    long: Sat-ka-lī-a-su
+    long: Sat-ka-lī-a-su
     short: A
   Zeph:
-    long: Se-hoan-ngá-su
+    long: Se-hoan-ngá-su
     short: Hoan
 translations:
   ttvh:

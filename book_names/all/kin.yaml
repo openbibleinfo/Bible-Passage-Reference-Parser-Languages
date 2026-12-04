@@ -83,96 +83,62 @@
     - Iz
 - osis: 1Sam
   texts:
-    - 1 mbere cya Samweli
-    - 1 Samweli
-    - 1 Sam
-    - 1. mbere cya Samweli
-    - 1. Samweli
-    - 1. Sam
     - Icya mbere cya Samweli
-    - Icya Samweli
-    - Icya Sam
-    - Icya. mbere cya Samweli
-    - Icya. Samweli
-    - Icya. Sam
 - osis: 2Sam
   texts:
-    - 2 kabiri cya Samweli
+    - Icya kabiri cya Samweli
+- osis: 1Sam
+  texts:
+    - 1 Samweli
+    - 1 Sam
+    - 1. Samweli
+    - 1. Sam
+- osis: 2Sam
+  texts:
     - 2 Samweli
     - 2 Sam
-    - 2. kabiri cya Samweli
     - 2. Samweli
     - 2. Sam
-    - Icya kabiri cya Samweli
-    - Icya Samweli
-    - Icya Sam
-    - Icya. kabiri cya Samweli
-    - Icya. Samweli
-    - Icya. Sam
 - osis: 1Kgs
   texts:
-    - 1 mbere cy'Abami
     - 1 Abami
     - 1 Bami
-    - 1. mbere cy'Abami
     - 1. Abami
     - 1. Bami
-    - Icya mbere cy'Abami
-    - Icya Abami
-    - Icya Bami
-    - Icya. mbere cy'Abami
-    - Icya. Abami
-    - Icya. Bami
 - osis: 2Kgs
   texts:
-    - 2 kabiri cy'Abami
     - 2 Abami
     - 2 Bami
-    - 2. kabiri cy'Abami
     - 2. Abami
     - 2. Bami
+- osis: 1Kgs
+  texts:
+    - Icya mbere cy'Abami
+- osis: 2Kgs
+  texts:
     - Icya kabiri cy'Abami
-    - Icya Abami
-    - Icya Bami
-    - Icya. kabiri cy'Abami
-    - Icya. Abami
-    - Icya. Bami
 - osis: 1Chr
   texts:
-    - 1 mbere cy'Amateka
     - 1 Amateka
     - 1 Matek
     - 1 Ngoma
-    - 1. mbere cy'Amateka
     - 1. Amateka
     - 1. Matek
     - 1. Ngoma
-    - Icya mbere cy'Amateka
-    - Icya Amateka
-    - Icya Matek
-    - Icya Ngoma
-    - Icya. mbere cy'Amateka
-    - Icya. Amateka
-    - Icya. Matek
-    - Icya. Ngoma
 - osis: 2Chr
   texts:
-    - 2 kabiri cy'Amateka
     - 2 Amateka
     - 2 Matek
     - 2 Ngoma
-    - 2. kabiri cy'Amateka
     - 2. Amateka
     - 2. Matek
     - 2. Ngoma
+- osis: 1Chr
+  texts:
+    - Icya mbere cy'Amateka
+- osis: 2Chr
+  texts:
     - Icya kabiri cy'Amateka
-    - Icya Amateka
-    - Icya Matek
-    - Icya Ngoma
-    - Icya. kabiri cy'Amateka
-    - Icya. Amateka
-    - Icya. Matek
-    - Icya. Ngoma
 - osis: Ezra
   texts:
     - Ezira
@@ -306,14 +272,6 @@
     - 1. Yohani
     - 1. Yoh
     - 1. Yh
-    - Icya Yohana
-    - Icya Yohani
-    - Icya Yoh
-    - Icya Yh
-    - Icya. Yohana
-    - Icya. Yohani
-    - Icya. Yoh
-    - Icya. Yh
 - osis: 2John
   texts:
     - 2 Yohana
@@ -324,14 +282,6 @@
     - 2. Yohani
     - 2. Yoh
     - 2. Yh
-    - Icya Yohana
-    - Icya Yohani
-    - Icya Yoh
-    - Icya Yh
-    - Icya. Yohana
-    - Icya. Yohani
-    - Icya. Yoh
-    - Icya. Yh
 - osis: John
   texts:
     - Yohana
@@ -357,12 +307,6 @@
     - 1. Abanyakorinti
     - 1. Abakorinto
     - 1. Kor
-    - Icya Abanyakorinti
-    - Icya Abakorinto
-    - Icya Kor
-    - Icya. Abanyakorinti
-    - Icya. Abakorinto
-    - Icya. Kor
 - osis: 2Cor
   texts:
     - 2 Abanyakorinti
@@ -371,12 +315,6 @@
     - 2. Abanyakorinti
     - 2. Abakorinto
     - 2. Kor
-    - Icya Abanyakorinti
-    - Icya Abakorinto
-    - Icya Kor
-    - Icya. Abanyakorinti
-    - Icya. Abakorinto
-    - Icya. Kor
 - osis: 1Cor
   texts:
     - Abanyakorinti, iya 1
@@ -413,12 +351,6 @@
     - 1. Abanyatesaloniki
     - 1. Abatesalonike
     - 1. Tes
-    - Icya Abanyatesaloniki
-    - Icya Abatesalonike
-    - Icya Tes
-    - Icya. Abanyatesaloniki
-    - Icya. Abatesalonike
-    - Icya. Tes
 - osis: 2Thess
   texts:
     - 2 Abanyatesaloniki
@@ -427,12 +359,6 @@
     - 2. Abanyatesaloniki
     - 2. Abatesalonike
     - 2. Tes
-    - Icya Abanyatesaloniki
-    - Icya Abatesalonike
-    - Icya Tes
-    - Icya. Abanyatesaloniki
-    - Icya. Abatesalonike
-    - Icya. Tes
 - osis: 1Thess
   texts:
     - Abanyatesaloniki, iya 1
@@ -445,20 +371,12 @@
     - 1 Tim
     - 1. Timoteyo
     - 1. Tim
-    - Icya Timoteyo
-    - Icya Tim
-    - Icya. Timoteyo
-    - Icya. Tim
 - osis: 2Tim
   texts:
     - 2 Timoteyo
     - 2 Tim
     - 2. Timoteyo
     - 2. Tim
-    - Icya Timoteyo
-    - Icya Tim
-    - Icya. Timoteyo
-    - Icya. Tim
 - osis: 1Tim
   texts:
     - Timote, iya 1
@@ -489,20 +407,12 @@
     - 1 Pet
     - 1. Petero
     - 1. Pet
-    - Icya Petero
-    - Icya Pet
-    - Icya. Petero
-    - Icya. Pet
 - osis: 2Pet
   texts:
     - 2 Petero
     - 2 Pet
     - 2. Petero
     - 2. Pet
-    - Icya Petero
-    - Icya Pet
-    - Icya. Petero
-    - Icya. Pet
 - osis: 1Pet
   texts:
     - Petero, iya 1
@@ -530,32 +440,22 @@
     - lbSus
 - osis: 1Macc
   texts:
-    - 1 mbere cy'Abamakabe
     - 1 Abamakabe
     - 1 Mak
-    - 1. mbere cy'Abamakabe
     - 1. Abamakabe
     - 1. Mak
-    - Icya mbere cy'Abamakabe
-    - Icya Abamakabe
-    - Icya Mak
-    - Icya. mbere cy'Abamakabe
-    - Icya. Abamakabe
-    - Icya. Mak
 - osis: 2Macc
   texts:
-    - 2 kabiri cy'Abamakabe
     - 2 Abamakabe
     - 2 Mak
-    - 2. kabiri cy'Abamakabe
     - 2. Abamakabe
     - 2. Mak
+- osis: 1Macc
+  texts:
+    - Icya mbere cy'Abamakabe
+- osis: 2Macc
+  texts:
     - Icya kabiri cy'Abamakabe
-    - Icya Abamakabe
-    - Icya Mak
-    - Icya. kabiri cy'Abamakabe
-    - Icya. Abamakabe
-    - Icya. Mak
 - osis: AddDan
   texts:
     - Ibyongewe ku gitabo cya Daniyeli

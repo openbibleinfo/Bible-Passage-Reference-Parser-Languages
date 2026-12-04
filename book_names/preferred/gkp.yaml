@@ -1,6 +1,6 @@
 default:
   1Chr:
-    long: Tɔɔɓɛlaa kɛmɛ̨nį dɔlɔɔ
+    long: Tɔɔɓɛlaa kɛmɛ̨nį dɔlɔɔ
     short: 1Tɔkh
   1Cor:
     long: Korɛntə dɔlɔɔ
@@ -27,7 +27,7 @@ default:
     long: Timote dɔlɔɔ
     short: 1Tim
   2Chr:
-    long: Tɔɔɓɛlaa kɛmɛ̨nį veelɛ
+    long: Tɔɔɓɛlaa kɛmɛ̨nį veelɛ
     short: 2tTɔkh
   2Cor:
     long: Korɛntə veelɛ
@@ -78,7 +78,7 @@ default:
     long: Dɔ́n ɛɓɛ́
     short: Dgth
   Eccl:
-    long: Kilimąą mun
+    long: Kilimąą mun
     short: Kili
   Eph:
     long: Efɛsə
@@ -147,7 +147,7 @@ default:
     long: udə
     short: udə
   Judg:
-    long: Nwun mąąɓo
+    long: Nwun mąąɓo
     short: Nwmh
   Lam:
     long: Woolaa
@@ -195,10 +195,10 @@ default:
     long: Hanwon
     short: Hanw
   Ps:
-    long: Mąątɛ̨nɛ̨
-    short: Mąątɛ̨
+    long: Mąątɛ̨nɛ̨
+    short: Mąątɛ̨
   Rev:
-    long: Kulɔ ponoŋą hɛɓɛ́
+    long: Kulɔ ponoŋą hɛɓɛ́
     short: Kulpo
   Rom:
     long: Romə

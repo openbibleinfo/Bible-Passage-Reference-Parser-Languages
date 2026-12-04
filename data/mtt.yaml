@@ -2,11 +2,9 @@ variables:
   first: &first
     - "1"
     - I
-    - Munra
   second: &second
     - "2"
     - II
-    - Munra
 books:
   - osis: Exod
     texts:
@@ -60,15 +58,16 @@ books:
   - osis:
       - osis: 1Cor
         before: *first
-    texts:
-      - ta Korinth I
-      - Kor
-  - osis:
       - osis: 2Cor
         before: *second
     texts:
-      - ta Korinth II
       - Kor
+  - osis: 1Cor
+    texts:
+      - Munra ta Korinth I
+  - osis: 2Cor
+    texts:
+      - Munra ta Korinth II
   - osis: Col
     texts:
       - Munra ta Kolose
@@ -88,15 +87,16 @@ books:
   - osis:
       - osis: 1Thess
         before: *first
-    texts:
-      - ta Thesalonika I
-      - Thess
-  - osis:
       - osis: 2Thess
         before: *second
     texts:
-      - ta Thesalonika II
       - Thess
+  - osis: 1Thess
+    texts:
+      - Munra ta Thesalonika I
+  - osis: 2Thess
+    texts:
+      - Munra ta Thesalonika II
   - osis:
       - osis: 1Tim
         before: *first

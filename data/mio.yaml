@@ -1,10 +1,8 @@
 variables:
   first: &first
     - "1"
-    - Tutu
   second: &second
     - "2"
-    - Tutu
 books:
   - osis: Rev
     texts:
@@ -22,6 +20,12 @@ books:
     texts:
       - Tutu Luca
       - Lc.
+  - osis: 1John
+    texts:
+      - Tutu I Juaan
+  - osis: 2John
+    texts:
+      - Tutu II Juaan
   - osis: 3John
     texts:
       - Tutu III Juaan
@@ -29,14 +33,9 @@ books:
   - osis:
       - osis: 1John
         before: *first
-    texts:
-      - I Juaan
-      - Jn.
-  - osis:
       - osis: 2John
         before: *second
     texts:
-      - II Juaan
       - Jn.
   - osis: John
     texts:
@@ -53,15 +52,16 @@ books:
   - osis:
       - osis: 1Cor
         before: *first
-    texts:
-      - I Corintio
-      - Co.
-  - osis:
       - osis: 2Cor
         before: *second
     texts:
-      - II Corintio
       - Co.
+  - osis: 1Cor
+    texts:
+      - Tutu I Corintio
+  - osis: 2Cor
+    texts:
+      - Tutu II Corintio
   - osis: Col
     texts:
       - Tutu Colosense
@@ -81,27 +81,29 @@ books:
   - osis:
       - osis: 1Thess
         before: *first
-    texts:
-      - I Tesalonicense
-      - Ts.
-  - osis:
       - osis: 2Thess
         before: *second
     texts:
-      - II Tesalonicense
       - Ts.
+  - osis: 1Thess
+    texts:
+      - Tutu I Tesalonicense
+  - osis: 2Thess
+    texts:
+      - Tutu II Tesalonicense
   - osis:
       - osis: 1Tim
         before: *first
-    texts:
-      - I Timoteo
-      - Ti.
-  - osis:
       - osis: 2Tim
         before: *second
     texts:
-      - II Timoteo
       - Ti.
+  - osis: 1Tim
+    texts:
+      - Tutu I Timoteo
+  - osis: 2Tim
+    texts:
+      - Tutu II Timoteo
   - osis: Titus
     texts:
       - Tutu Tito
@@ -121,15 +123,16 @@ books:
   - osis:
       - osis: 1Pet
         before: *first
-    texts:
-      - I Pedro
-      - P.
-  - osis:
       - osis: 2Pet
         before: *second
     texts:
-      - II Pedro
       - P.
+  - osis: 1Pet
+    texts:
+      - Tutu I Pedro
+  - osis: 2Pet
+    texts:
+      - Tutu II Pedro
   - osis: Jude
     texts:
       - Tutu Juda

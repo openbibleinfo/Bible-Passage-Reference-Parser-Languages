@@ -684,7 +684,6 @@
     - Авак
     - Hab
     - Авк
-    - Ав
 - osis: Zeph
   texts:
     - Книга на пророк Софония
@@ -1364,12 +1363,12 @@
     - 1 Мак
     - 1Macc
 - osis:
-    - Hab
-    - Obad
-  texts:
-    - Ав
-- osis:
     - Ezek
     - Ezra
   texts:
     - Ез
+- osis:
+    - Hab
+    - Obad
+  texts:
+    - Ав

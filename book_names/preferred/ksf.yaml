@@ -9,7 +9,7 @@ default:
     long: 1 Pyɛɛri
     short: 1 Py.
   1Thess:
-    long: TÈSÀLÒNÌSYƐŊ
+    long: 1 Tèsàlònìsyɛŋ
     short: Te.
   1Tim:
     long: 1 Timote
@@ -24,7 +24,7 @@ default:
     long: 2 Pyɛɛri
     short: 2 Py.
   2Thess:
-    long: 2 TÈSÀLÒNÌSYƐŊ
+    long: 2 Tèsàlònìsyɛŋ
     short: 2 Te.
   2Tim:
     long: 2 Timote
@@ -33,16 +33,16 @@ default:
     long: 3 Zyaŋ
     short: 3 Zy.
   Acts:
-    long: MƐ̀KÌKÌÌ MƐ ƁƐKƐ̀NÌ-FÌTOM
+    long: Mɛ̀kìkìì Mɛ Ɓɛkɛ̀nì-fìtom
     short: Mkk.
   Col:
-    long: KÒLÒSYƐŊ
+    long: Kòlòsyɛŋ
     short: Ko.
   Eph:
-    long: EFÈZYƐŊ
+    long: Efèzyɛŋ
     short: Ef.
   Gal:
-    long: GÀLAT
+    long: Gàlat
     short: Ga.
   Heb:
     long: Ebireegh
@@ -66,16 +66,16 @@ default:
     long: Matyoo
     short: Mt.
   Phil:
-    long: FÌLÌPYƐŊ
+    long: Fìlìpyɛŋ
     short: Fi.
   Phlm:
     long: Filemɔŋ
     short: Fil.
   Rev:
-    long: ÀPÒKÀLIƁSƐ̀
+    long: Àpòkàliɓsɛ̀
     short: A.
   Rom:
-    long: RÒMƐŊ
+    long: Ròmɛŋ
     short: Ro.
   Titus:
     long: Tit

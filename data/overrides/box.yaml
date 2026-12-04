@@ -1,0 +1,7 @@
+# Hand-maintained changes applied on top of data/box.yaml when it is built.
+# That file is generated, so manual changes go here, not there.
+# The source gives 1, 2 and 3 John the same abbreviation. The import of the source names drops a name shared by numbered books; this test pins that.
+tests:
+  - it: should not accept a name shared by numbered books
+    text: Zã. 1:1
+    osis: ""

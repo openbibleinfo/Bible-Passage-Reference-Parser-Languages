@@ -27,9 +27,6 @@
   texts:
     - Lamentaciones
     - Lm
-- osis: EpJer
-  texts:
-    - Baruc
 - osis: Rev
   texts:
     - Apocalipsis
@@ -100,7 +97,6 @@
     - Neh
 - osis: Esth
   texts:
-    - Ester
     - Est
 - osis: Job
   texts:
@@ -327,9 +323,6 @@
 - osis: Tob
   texts:
     - Tobit
-- osis: Bar
-  texts:
-    - Baruc
 - osis: Sus
   texts:
     - Susana
@@ -354,6 +347,13 @@
   texts:
     - Daniel
     - Dn
-- osis: EsthGr
+- osis:
+    - EpJer
+    - Bar
+  texts:
+    - Baruc
+- osis:
+    - Esth
+    - EsthGr
   texts:
     - Ester

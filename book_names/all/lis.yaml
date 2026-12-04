@@ -17,7 +17,6 @@
 - osis: Lam
   texts:
     - a CyH jE To L
-    - Cy
 - osis: Rev
   texts:
     - mo gL du To L
@@ -141,7 +140,6 @@
 - osis: Mic
   texts:
     - "Mi-kd: To L"
-    - Kd
 - osis: Nah
   texts:
     - ne-yu-mD To L
@@ -157,11 +155,9 @@
 - osis: Hag
   texts:
     - h-kD To L
-    - kD
 - osis: Zech
   texts:
     - s-cy-li-y To L
-    - cy
 - osis: Mal
   texts:
     - MA-lD-kd To L
@@ -173,7 +169,6 @@
 - osis: Mark
   texts:
     - m-Ko To L
-    - Ko
 - osis: Luke
   texts:
     - lu-K To L
@@ -223,7 +218,6 @@
 - osis: Col
   texts:
     - ko-lo-xi To L
-    - Ko
 - osis: Gal
   texts:
     - g-l-Ti-y To L
@@ -291,8 +285,29 @@
 - osis: Joel
   texts:
     - yo-L To L
-    - L
 - osis: Titus
   texts:
     - Ti-to To L
+- osis: Joel
+  texts:
+    - L
+- osis: Titus
+  texts:
     - To
+- osis:
+    - Lam
+    - Zech
+  texts:
+    - Cy
+    - cy
+- osis:
+    - Mic
+    - Hag
+  texts:
+    - Kd
+    - kD
+- osis:
+    - Mark
+    - Col
+  texts:
+    - Ko

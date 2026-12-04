@@ -191,9 +191,9 @@ default:
   Phlm:
     long: Filemon
     short: Fm
-  PrAzar:
+  SgThree:
     long: Tripela Yangpela Man
-    short: TYM
+    short: Tym
   Prov:
     long: Gutpela Sindaun
     short: Snd

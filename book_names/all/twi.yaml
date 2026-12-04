@@ -331,7 +331,6 @@
 - osis: Jude
   texts:
     - Yuda
-    - Yud
 - osis: Tob
   texts:
     - Tobit
@@ -339,7 +338,6 @@
 - osis: Jdt
   texts:
     - Yudit
-    - Yud
 - osis: Bar
   texts:
     - Baruk
@@ -380,3 +378,8 @@
     - Ɛster
     - Est
     - Ɛst
+- osis:
+    - Jude
+    - Jdt
+  texts:
+    - Yud

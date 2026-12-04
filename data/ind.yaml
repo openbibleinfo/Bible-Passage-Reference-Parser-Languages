@@ -662,3 +662,7 @@ translations:
   - AMD
   - TSI
   - TB
+tests:
+  - it: should not read a verse number as the start of the next book's name
+    text: Kej 1:1 Ezra 2:2
+    osis: Gen.1.1,Ezra.2.2

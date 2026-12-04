@@ -51,27 +51,19 @@
     - Isaias
 - osis: 1Sam
   texts:
-    - 1 Erregueac
     - 1 Samuel
-    - 1. Erregueac
     - 1. Samuel
 - osis: 2Sam
   texts:
-    - 2 Erregueac
     - 2 Samuel
-    - 2. Erregueac
     - 2. Samuel
 - osis: 1Kgs
   texts:
-    - 1 Erregueac
     - 1 Erregeak
-    - 1. Erregueac
     - 1. Erregeak
 - osis: 2Kgs
   texts:
-    - 2 Erregueac
     - 2 Erregeak
-    - 2. Erregueac
     - 2. Erregeak
 - osis: 1Chr
   texts:
@@ -286,3 +278,15 @@
   texts:
     - Esther
     - Ester
+- osis:
+    - 1Sam
+    - 1Kgs
+  texts:
+    - 1 Erregueac
+    - 1. Erregueac
+- osis:
+    - 2Sam
+    - 2Kgs
+  texts:
+    - 2 Erregueac
+    - 2. Erregueac

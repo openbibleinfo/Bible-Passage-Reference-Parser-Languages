@@ -45,44 +45,26 @@
 - osis: 1Sam
   texts:
     - Soera Zamoeëli I.
-    - Soera. Zamoeëli I.
-- osis: 1Sam
-  texts:
     - Sam. I.
 - osis: 2Sam
   texts:
     - Soera Zamoeëli II.
-    - Soera. Zamoeëli II.
-- osis: 2Sam
-  texts:
     - Sam. II.
 - osis: 1Kgs
   texts:
     - Soera Razo I.
-    - Soera. Razo I.
-- osis: 1Kgs
-  texts:
     - Raz. I.
 - osis: 2Kgs
   texts:
     - Soera Razo II.
-    - Soera. Razo II.
-- osis: 2Kgs
-  texts:
     - Raz. II.
 - osis: 1Chr
   texts:
     - Soera Ngaʼõtõ I.
-    - Soera. Ngaʼõtõ I.
-- osis: 1Chr
-  texts:
     - Ngaʼõt. I.
 - osis: 2Chr
   texts:
     - Soera Ngaʼõtõ II.
-    - Soera. Ngaʼõtõ II.
-- osis: 2Chr
-  texts:
     - Ngaʼõt. II.
 - osis: Ezra
   texts:

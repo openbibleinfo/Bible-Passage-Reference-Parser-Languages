@@ -194,9 +194,9 @@ default:
   Phlm:
     long: Pilemone
     short: Pilemone
-  PrAzar:
-    long: TANIELE 2
-    short: TANIELE 2
+  AddDan:
+    long: Taniele 2
+    short: Taniele 2
   PrMan:
     long: Nunginungiha Iana O Manase
     short: Nunginungiha Iana O Manase

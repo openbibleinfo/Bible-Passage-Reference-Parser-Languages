@@ -714,3 +714,10 @@ books:
 translations:
   - RUSV
   - SZ
+tests:
+  - it: should not read a verse number as the start of the next book's name
+    text: Быт 1:1 Езд 2:2
+    osis: Gen.1.1,Ezra.2.2
+  - it: should not read a verse number as the start of the next book's name
+    text: Езд 1:1 Езд 2:2
+    osis: Ezra.1.1,Ezra.2.2

@@ -191,9 +191,9 @@ default:
   Phlm:
     long: Filemona
     short: Filem
-  PrAzar:
+  DanGr:
     long: Daniyele gr
-    short: Dangr
+    short: DanGr
   Prov:
     long: Nsumuinu
     short: Nsu.

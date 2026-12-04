@@ -33,7 +33,6 @@
 - osis: Wis
   texts:
     - Salomo ƒe Nunya
-    - Nya
 - osis: Lam
   texts:
     - Konyifahawo
@@ -162,7 +161,6 @@
     - Nyagblɔla Salomo
     - Nyagblɔla
     - Nyagb
-    - Nya
     - Nyg
 - osis: Song
   texts:
@@ -463,3 +461,8 @@
   texts:
     - Ester
     - Est
+- osis:
+    - Wis
+    - Eccl
+  texts:
+    - Nya

@@ -184,7 +184,6 @@ books:
       - Luk
   - osis: 3John
     texts:
-      - 2 Jon
       - 3 Jn
   - osis:
       - osis: 1John
@@ -241,9 +240,6 @@ books:
         before: *first
     texts:
       - Ti
-  - osis: 1Tim
-    texts:
-      - 2 Timoti
   - osis:
       - osis: 2Tim
         before: *second

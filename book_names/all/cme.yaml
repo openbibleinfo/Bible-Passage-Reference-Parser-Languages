@@ -61,7 +61,6 @@
 - osis: Phil
   texts:
     - Filiputaamba sɛbɛ
-    - Fil.
 - osis: 1Thess
   texts:
     - Tesaloniketaamba sɛbɛdĩɛlãŋo
@@ -85,7 +84,6 @@
 - osis: Phlm
   texts:
     - Filemɔ sɛbɛ
-    - Fil.
 - osis: Heb
   texts:
     - Ebire
@@ -106,3 +104,8 @@
   texts:
     - Yud.
     - Yuda
+- osis:
+    - Phil
+    - Phlm
+  texts:
+    - Fil.

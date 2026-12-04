@@ -1,13 +1,11 @@
 default:
-  1John:
+  John:
     long: Yowani
+    short: Yn.
   Acts:
     long: Lïtuwë
   Jas:
     long: Yemisi
-  John:
-    long: Yowani
-    short: Yn.
   Mark:
     long: Marako
     short: Mk.

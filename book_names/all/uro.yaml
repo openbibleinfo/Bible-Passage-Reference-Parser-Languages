@@ -14,30 +14,24 @@
   texts:
     - Ma Luk
     - Luk
+- osis: 1John
+  texts:
+    - Ma Jon 1
+- osis: 2John
+  texts:
+    - Ma Jon 2
 - osis: 3John
   texts:
     - Ma Jon 3
     - 3 Jo
 - osis: 1John
   texts:
-    - 1 Jon 1
     - 1 Jo
-    - 1. Jon 1
     - 1. Jo
-    - Ma Jon 1
-    - Ma Jo
-    - Ma. Jon 1
-    - Ma. Jo
 - osis: 2John
   texts:
-    - 2 Jon 2
     - 2 Jo
-    - 2. Jon 2
     - 2. Jo
-    - Ma Jon 2
-    - Ma Jo
-    - Ma. Jon 2
-    - Ma. Jo
 - osis: John
   texts:
     - Ma Jon
@@ -52,24 +46,18 @@
     - Rom
 - osis: 1Cor
   texts:
-    - 1 Koringäna 1
     - 1 Ko
-    - 1. Koringäna 1
     - 1. Ko
-    - Ma Koringäna 1
-    - Ma Ko
-    - Ma. Koringäna 1
-    - Ma. Ko
 - osis: 2Cor
   texts:
-    - 2 Koringäna 2
     - 2 Ko
-    - 2. Koringäna 2
     - 2. Ko
+- osis: 1Cor
+  texts:
+    - Ma Koringäna 1
+- osis: 2Cor
+  texts:
     - Ma Koringäna 2
-    - Ma Ko
-    - Ma. Koringäna 2
-    - Ma. Ko
 - osis: Col
   texts:
     - Ma Kolosiqäna
@@ -88,44 +76,32 @@
     - Flp
 - osis: 1Thess
   texts:
-    - 1 Tesalonaikaqäna 1
     - 1 Te
-    - 1. Tesalonaikaqäna 1
     - 1. Te
-    - Ma Tesalonaikaqäna 1
-    - Ma Te
-    - Ma. Tesalonaikaqäna 1
-    - Ma. Te
 - osis: 2Thess
   texts:
-    - 2 Tesalonaikaqäna 2
     - 2 Te
-    - 2. Tesalonaikaqäna 2
     - 2. Te
+- osis: 1Thess
+  texts:
+    - Ma Tesalonaikaqäna 1
+- osis: 2Thess
+  texts:
     - Ma Tesalonaikaqäna 2
-    - Ma Te
-    - Ma. Tesalonaikaqäna 2
-    - Ma. Te
 - osis: 1Tim
   texts:
-    - 1 Timoti 1
     - 1 Ti
-    - 1. Timoti 1
     - 1. Ti
-    - Ma Timoti 1
-    - Ma Ti
-    - Ma. Timoti 1
-    - Ma. Ti
 - osis: 2Tim
   texts:
-    - 2 Timoti 2
     - 2 Ti
-    - 2. Timoti 2
     - 2. Ti
+- osis: 1Tim
+  texts:
+    - Ma Timoti 1
+- osis: 2Tim
+  texts:
     - Ma Timoti 2
-    - Ma Ti
-    - Ma. Timoti 2
-    - Ma. Ti
 - osis: Titus
   texts:
     - Ma Taitus
@@ -144,24 +120,18 @@
     - Jem
 - osis: 1Pet
   texts:
-    - 1 Pita 1
     - 1 Pi
-    - 1. Pita 1
     - 1. Pi
-    - Ma Pita 1
-    - Ma Pi
-    - Ma. Pita 1
-    - Ma. Pi
 - osis: 2Pet
   texts:
-    - 2 Pita 2
     - 2 Pi
-    - 2. Pita 2
     - 2. Pi
+- osis: 1Pet
+  texts:
+    - Ma Pita 1
+- osis: 2Pet
+  texts:
     - Ma Pita 2
-    - Ma Pi
-    - Ma. Pita 2
-    - Ma. Pi
 - osis: Jude
   texts:
     - Ma Jut

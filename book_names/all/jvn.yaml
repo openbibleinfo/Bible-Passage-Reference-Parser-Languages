@@ -136,7 +136,6 @@
 - osis: Joel
   texts:
     - Yoèl
-    - Yo
 - osis: Amos
   texts:
     - Amos
@@ -218,7 +217,6 @@
   texts:
     - Yohanes
     - Yoh
-    - Yo
 - osis: Acts
   texts:
     - Para Rasul
@@ -342,3 +340,8 @@
   texts:
     - Yudas
     - Yud
+- osis:
+    - Joel
+    - John
+  texts:
+    - Yo

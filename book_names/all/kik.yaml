@@ -440,11 +440,14 @@
     - 2Mak
 - osis: EsthGr
   texts:
-    - Ibuku Rĩa Esiteri
     - EsG
 - osis: Esth
   texts:
-    - Ibuku Rĩa Esiteri
     - Esiteri
     - Esit
     - Esi
+- osis:
+    - EsthGr
+    - Esth
+  texts:
+    - Ibuku Rĩa Esiteri

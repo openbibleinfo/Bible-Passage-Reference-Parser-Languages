@@ -55,82 +55,54 @@
     - ‘Ais
 - osis: 1Sam
   texts:
-    - 1 1 Sāmiuela
     - 1 Samuela
     - 1 Sām
-    - 1. 1 Sāmiuela
     - 1. Samuela
     - 1. Sām
-    - Ko 1 Sāmiuela
-    - Ko Samuela
-    - Ko Sām
-    - Ko. 1 Sāmiuela
-    - Ko. Samuela
-    - Ko. Sām
 - osis: 2Sam
   texts:
-    - 2 2 Sāmiuela
     - 2 Samuela
     - 2 Sām
-    - 2. 2 Sāmiuela
     - 2. Samuela
     - 2. Sām
-    - II 2 Sāmiuela
     - II Samuela
     - II Sām
-    - II. 2 Sāmiuela
     - II. Samuela
     - II. Sām
+- osis: 1Sam
+  texts:
+    - Ko 1 Sāmiuela
+- osis: 2Sam
+  texts:
     - Ko 2 Sāmiuela
-    - Ko Samuela
-    - Ko Sām
-    - Ko. 2 Sāmiuela
-    - Ko. Samuela
-    - Ko. Sām
+- osis: 1Kgs
+  texts:
+    - Ko 1 Tu‘i
+- osis: 2Kgs
+  texts:
+    - Ko 2 Tu‘i
 - osis: 1Kgs
   texts:
     - 1 Koe Gaahi Tu‘i
-    - 1 1 Tu‘i
     - 1 Tu‘i
     - 1. Koe Gaahi Tu‘i
-    - 1. 1 Tu‘i
     - 1. Tu‘i
-    - Ko Koe Gaahi Tu‘i
-    - Ko 1 Tu‘i
-    - Ko Tu‘i
-    - Ko. Koe Gaahi Tu‘i
-    - Ko. 1 Tu‘i
-    - Ko. Tu‘i
 - osis: 2Kgs
   texts:
     - 2 Koe Gaahi Tu‘i
-    - 2 2 Tu‘i
     - 2 Tu‘i
     - 2. Koe Gaahi Tu‘i
-    - 2. 2 Tu‘i
     - 2. Tu‘i
     - II Koe Gaahi Tu‘i
-    - II 2 Tu‘i
     - II Tu‘i
     - II. Koe Gaahi Tu‘i
-    - II. 2 Tu‘i
     - II. Tu‘i
-    - Ko Koe Gaahi Tu‘i
-    - Ko 2 Tu‘i
-    - Ko Tu‘i
-    - Ko. Koe Gaahi Tu‘i
-    - Ko. 2 Tu‘i
-    - Ko. Tu‘i
 - osis: 1Chr
   texts:
     - 1 Koe Tohi Fakamatala Mea Hokohoko
     - 1 Kal
     - 1. Koe Tohi Fakamatala Mea Hokohoko
     - 1. Kal
-    - Ko Koe Tohi Fakamatala Mea Hokohoko
-    - Ko Kal
-    - Ko. Koe Tohi Fakamatala Mea Hokohoko
-    - Ko. Kal
 - osis: 2Chr
   texts:
     - 2 Koe Tohi Fakamatala Mea Hokohoko
@@ -141,10 +113,6 @@
     - II Kal
     - II. Koe Tohi Fakamatala Mea Hokohoko
     - II. Kal
-    - Ko Koe Tohi Fakamatala Mea Hokohoko
-    - Ko Kal
-    - Ko. Koe Tohi Fakamatala Mea Hokohoko
-    - Ko. Kal
 - osis: Ezra
   texts:
     - Koe Tohi A Esela
@@ -292,8 +260,6 @@
   texts:
     - 1 Sione
     - 1. Sione
-    - Ko Sione
-    - Ko. Sione
 - osis: 2John
   texts:
     - 2 Sione
@@ -304,10 +270,6 @@
     - II Jone
     - II. Sione
     - II. Jone
-    - Ko Sione
-    - Ko Jone
-    - Ko. Sione
-    - Ko. Jone
 - osis: John
   texts:
     - Sione
@@ -337,12 +299,6 @@
     - 1. Kolinito
     - 1. Kolinitō
     - 1. Kol
-    - Ko Kolinito
-    - Ko Kolinitō
-    - Ko Kol
-    - Ko. Kolinito
-    - Ko. Kolinitō
-    - Ko. Kol
 - osis: 2Cor
   texts:
     - 2 Kolinito
@@ -357,12 +313,6 @@
     - II. Kolinito
     - II. Kolinitō
     - II. Kol
-    - Ko Kolinito
-    - Ko Kolinitō
-    - Ko Kol
-    - Ko. Kolinito
-    - Ko. Kolinitō
-    - Ko. Kol
 - osis: Col
   texts:
     - Kolose
@@ -394,12 +344,6 @@
     - 1. Tesalonaika
     - 1. Tesalonika
     - 1. Tes
-    - Ko Tesalonaika
-    - Ko Tesalonika
-    - Ko Tes
-    - Ko. Tesalonaika
-    - Ko. Tesalonika
-    - Ko. Tes
 - osis: 1Thess
   texts:
     - Tesalonaiká 1
@@ -422,12 +366,6 @@
     - II. Tesalonaiká
     - II. Tesalonika
     - II. Tes
-    - Ko Tesalonaiká
-    - Ko Tesalonika
-    - Ko Tes
-    - Ko. Tesalonaiká
-    - Ko. Tesalonika
-    - Ko. Tes
 - osis: 1Tim
   texts:
     - 1 Timote
@@ -436,12 +374,6 @@
     - 1. Timote
     - 1. Tīmote
     - 1. Tīm
-    - Ko Timote
-    - Ko Tīmote
-    - Ko Tīm
-    - Ko. Timote
-    - Ko. Tīmote
-    - Ko. Tīm
 - osis: 2Tim
   texts:
     - 2 Timote
@@ -456,12 +388,6 @@
     - II. Timote
     - II. Tīmote
     - II. Tīm
-    - Ko Timote
-    - Ko Tīmote
-    - Ko Tīm
-    - Ko. Timote
-    - Ko. Tīmote
-    - Ko. Tīm
 - osis: 1Tim
   texts:
     - Tīmoté 1
@@ -504,10 +430,6 @@
     - II Pit
     - II. Pita
     - II. Pit
-    - Ko Pita
-    - Ko Pit
-    - Ko. Pita
-    - Ko. Pit
 - osis: 2Pet
   texts:
     - A Bita
@@ -520,12 +442,6 @@
     - 1. Bita
     - 1. Pita
     - 1. Pit
-    - Ko Bita
-    - Ko Pita
-    - Ko Pit
-    - Ko. Bita
-    - Ko. Pita
-    - Ko. Pit
 - osis: Jude
   texts:
     - Siuta

@@ -26,16 +26,10 @@
     - Luk
 - osis: 1John
   texts:
-    - Leta 1 leta prom Zon
-    - Leta. 1 leta prom Zon
     - Namba 1 leta prom Zon
-    - Namba. 1 leta prom Zon
 - osis: 2John
   texts:
-    - Leta 2 leta prom Zon
-    - Leta. 2 leta prom Zon
     - Namba 2 leta prom Zon
-    - Namba. 2 leta prom Zon
 - osis: 3John
   texts:
     - Namba 3 leta prom Zon
@@ -52,24 +46,12 @@
     - Leta po Sos blo Rom
 - osis: 1Cor
   texts:
-    - Leta 1 leta po Sos blo Korint
-    - Leta 1 po Korint
-    - Leta. 1 leta po Sos blo Korint
-    - Leta. 1 po Korint
     - Namba 1 leta po Sos blo Korint
-    - Namba 1 po Korint
-    - Namba. 1 leta po Sos blo Korint
-    - Namba. 1 po Korint
+    - Leta 1 po Korint
 - osis: 2Cor
   texts:
-    - Leta 2 leta po Sos blo Korint
-    - Leta 2 po Korint
-    - Leta. 2 leta po Sos blo Korint
-    - Leta. 2 po Korint
     - Namba 2 leta po Sos blo Korint
-    - Namba 2 po Korint
-    - Namba. 2 leta po Sos blo Korint
-    - Namba. 2 po Korint
+    - Leta 2 po Korint
 - osis: Col
   texts:
     - Leta po Sos blo Kolosi
@@ -85,28 +67,16 @@
     - Leta po Sos blo Pilipi
 - osis: 1Thess
   texts:
-    - Leta 1 leta po Sos blo Tesalonika
-    - Leta. 1 leta po Sos blo Tesalonika
     - Namba 1 leta po Sos blo Tesalonika
-    - Namba. 1 leta po Sos blo Tesalonika
 - osis: 2Thess
   texts:
-    - Leta 2 leta po Sos blo Tesalonika
-    - Leta. 2 leta po Sos blo Tesalonika
     - Namba 2 leta po Sos blo Tesalonika
-    - Namba. 2 leta po Sos blo Tesalonika
 - osis: 1Tim
   texts:
-    - Leta 1 leta po Timoti
-    - Leta. 1 leta po Timoti
     - Namba 1 leta po Timoti
-    - Namba. 1 leta po Timoti
 - osis: 2Tim
   texts:
-    - Leta 2 leta po Timoti
-    - Leta. 2 leta po Timoti
     - Namba 2 leta po Timoti
-    - Namba. 2 leta po Timoti
 - osis: Titus
   texts:
     - Leta po Taitas
@@ -121,24 +91,12 @@
     - Leta prom Zemes
 - osis: 1Pet
   texts:
-    - Leta 1 leta prom Pita
-    - Leta 1 prom Pita
-    - Leta. 1 leta prom Pita
-    - Leta. 1 prom Pita
     - Namba 1 leta prom Pita
-    - Namba 1 prom Pita
-    - Namba. 1 leta prom Pita
-    - Namba. 1 prom Pita
+    - Leta 1 prom Pita
 - osis: 2Pet
   texts:
-    - Leta 2 leta prom Pita
-    - Leta 2 prom Pita
-    - Leta. 2 leta prom Pita
-    - Leta. 2 prom Pita
     - Namba 2 leta prom Pita
-    - Namba 2 prom Pita
-    - Namba. 2 leta prom Pita
-    - Namba. 2 prom Pita
+    - Leta 2 prom Pita
 - osis: Jude
   texts:
     - Leta prom Zud

@@ -18,15 +18,12 @@ books:
   - osis: 1John
     texts:
       - Zãn nín-yání
-      - Zã.
   - osis: 2John
     texts:
       - Zãn ɲun níi
-      - Zã.
   - osis: 3John
     texts:
       - Zãn tĩn níi
-      - Zã.
   - osis: John
     texts:
       - Zãn.
@@ -98,11 +95,9 @@ books:
   - osis: 1Pet
     texts:
       - Piɛre nín-yání
-      - Piɛ.
   - osis: 2Pet
     texts:
       - Piɛre ɲun níi
-      - Piɛ.
   - osis: Jude
     texts:
       - Zud.

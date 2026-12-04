@@ -156,7 +156,6 @@
 - osis: Zech
   texts:
     - Zakarya
-    - Zak
 - osis: Mal
   texts:
     - Malakiya
@@ -302,7 +301,6 @@
   texts:
     - Yakob
     - Yak
-    - Zak
 - osis: 1Pet
   texts:
     - 1 Piyer
@@ -361,3 +359,8 @@
   texts:
     - Ester
     - Est
+- osis:
+    - Zech
+    - Jas
+  texts:
+    - Zak

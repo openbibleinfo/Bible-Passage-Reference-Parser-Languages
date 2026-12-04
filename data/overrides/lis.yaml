@@ -1,0 +1,39 @@
+# Hand-maintained changes applied on top of data/lis.yaml when it is built.
+# That file is generated, so manual changes go here, not there.
+# Each of these two books has a short name that is a word in the other's full name ("To" in "yo-L To L", "L" in "Ti-to To L"). Within one entry per book, whichever book came first took that word out of the other's full name, and the reference was reported as starting at the leftover "L". Split so both full names are tried before either short name.
+remove_books:
+  - Joel
+  - Titus
+books:
+  - osis: Joel
+    texts:
+      - yo-L To L
+  - osis: Titus
+    texts:
+      - Ti-to To L
+  - osis: Joel
+    texts:
+      - L
+  - osis: Titus
+    texts:
+      - To
+options:
+  # Hyphens join the syllables of a word, so a book name can't start right after a letter and a hyphen ("su" inside "Ko-lô-se-su"). A book can still follow a number and a hyphen, as in a range.
+  before_every_book:
+    regexp: '(?<!\p{L}-)'
+  # For the same reason a book name can't end right before a hyphen and a letter ("yo", John, inside "yo-L To L", Joel).
+  after_every_book:
+    regexp: '(?!-\p{L})'
+tests:
+  - it: should match a full name before a short name inside it
+    text: yo-L To L 1:1
+    osis: Joel.1.1
+    indices: [[0, 13]]
+  - it: should match a full name before a short name inside it
+    text: Ti-to To L 1:1
+    osis: Titus.1.1
+    indices: [[0, 14]]
+  - it: should match a full name before a short name inside it
+    text: yo-v To L 1:1
+    osis: John.1.1
+    indices: [[0, 13]]

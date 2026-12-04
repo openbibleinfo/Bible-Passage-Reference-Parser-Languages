@@ -3,8 +3,8 @@ default:
     long: 1 Iwhe e meru l'oge ndu eze
     short: 1 Iwhe.
   1Cor:
-    long: 1 Kọ́rintu
-    short: 1 Kọ́r.
+    long: 1 Kọ́rintu
+    short: 1 Kọ́r.
   1John:
     long: 1 Jọnu
     short: 1 Jọn.
@@ -27,8 +27,8 @@ default:
     long: 2 Iwhe e meru l'oge ndu eze
     short: 2 Iwhe.
   2Cor:
-    long: 2 Kọ́rintu
-    short: 2 Kọ́r.
+    long: 2 Kọ́rintu
+    short: 2 Kọ́r.
   2John:
     long: 2 Jọnu
     short: 2 Jọn.
@@ -159,8 +159,8 @@ default:
     long: Nehemaya
     short: Neh.
   Num:
-    long: Ọ́gú
-    short: Ọ́gú
+    long: Ọ́gú
+    short: Ọ́gú
   Obad:
     long: Obedaya
     short: Obe.

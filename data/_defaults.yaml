@@ -51,7 +51,6 @@ options:
         - "'"
         - "’"
         - "΄"
-        - "ʹ"
   replace_characters_with:
     regexp: '\s'
     replacement: "\\s*"
@@ -61,7 +60,12 @@ options:
     regexp: ""
   before_book_allowed_characters:
     regexp: '[^\p{L}]'
+  # Characters allowed immediately before a whole passage (the book and any "chapter N of" lead-in). Languages written without spaces between words can loosen this to allow letters.
+  before_passage_allowed_characters:
+    regexp: '[^\x1e\x1f\p{L}\p{N}]'
   after_book_allowed_characters:
     regexp: '[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’''\*=~\-–—]'
+  # Extra characters, beyond ":" and ".", allowed between a chapter and a verse. CJK languages use this for the full-width colon (U+FF1A).
+  extra_chapter_verse_separators: ""
   join_before: " "
   join_after: " "

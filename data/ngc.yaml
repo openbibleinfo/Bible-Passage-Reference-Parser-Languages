@@ -79,9 +79,6 @@ books:
   - osis: Jas
     texts:
       - Yakobo
-  - osis: 2Pet
-    texts:
-      - 1 Pɛtɛlo
   - osis:
       - osis: 1Pet
         before: *first

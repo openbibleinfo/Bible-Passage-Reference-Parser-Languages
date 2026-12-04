@@ -112,7 +112,6 @@
   texts:
     - Esita(Hebrew)
     - Esi(Heb)
-    - Esita
     - Esi
 - osis: Job
   texts:
@@ -360,5 +359,9 @@
     - 2Mak
 - osis: EsthGr
   texts:
-    - Esita
     - Esit
+- osis:
+    - Esth
+    - EsthGr
+  texts:
+    - Esita

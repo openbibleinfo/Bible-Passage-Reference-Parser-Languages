@@ -75,8 +75,8 @@ default:
     long: Ester
     short: Est.
   Exod:
-    long: IḶUAIAN
-    short: Iḷn.
+    long: Iḷuaian
+    short: Iḷn.
   Ezek:
     long: Yehezkiel
     short: Yeh.
@@ -87,8 +87,8 @@ default:
     long: Galatia
     short: Gal.
   Gen:
-    long: KINOBAḺIAN
-    short: Kḻn.
+    long: Kinobaḻian
+    short: Kḻn.
   Hab:
     long: Habakuk
     short: Hab.
@@ -132,7 +132,7 @@ default:
     long: Hakim Mita
     short: Hak.
   Lam:
-    long: OMBAḶ
+    long: Ombaḷ
     short: Omb.
   Lev:
     long: Imamat
@@ -186,7 +186,7 @@ default:
     long: Rut
     short: Rut
   Song:
-    long: DONDONG MOḶANTUD
+    long: Dondong Moḷantud
     short: Ddg.
   Titus:
     long: Titus

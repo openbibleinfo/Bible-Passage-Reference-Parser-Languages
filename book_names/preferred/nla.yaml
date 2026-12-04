@@ -1,82 +1,82 @@
 default:
   1Cor:
-    long: 1 Korêŋtə
+    long: 1 Korêŋtə
     short: 1Ko
   1John:
-    long: 1 Jâŋ
+    long: 1 Jâŋ
     short: 1Jŋ
   1Pet:
-    long: 1 Pyêh
+    long: 1 Pyêh
     short: 1Py
   1Thess:
-    long: 1 Tesalonîkə
+    long: 1 Tesalonîkə
     short: 1Te
   1Tim:
-    long: 1 Timotêi
+    long: 1 Timotêi
     short: 1Ti
   2Cor:
-    long: 2 Korêŋtə
+    long: 2 Korêŋtə
     short: 2Ko
   2John:
-    long: 2 Jâŋ
+    long: 2 Jâŋ
     short: 2Jŋ
   2Pet:
-    long: 2 Pyêh
+    long: 2 Pyêh
     short: 2Py
   2Thess:
-    long: 2 Tesalonîkə
+    long: 2 Tesalonîkə
     short: 2Te
   2Tim:
-    long: 2 Timotêi
+    long: 2 Timotêi
     short: 2Ti
   3John:
-    long: 3 Jâŋ
+    long: 3 Jâŋ
     short: 3Jŋ
   Acts:
     long: Məfaʼ Pəghaŋə-ntə̂u
     short: Mpt
   Col:
-    long: Kolósʉ
+    long: Kolósʉ
     short: Kol
   Eph:
-    long: Efêzə
+    long: Efêzə
     short: Efz
   Gal:
-    long: Galâtə
+    long: Galâtə
     short: Gal
   Heb:
     long: Hebələ̂
     short: Heb
   Jas:
-    long: Jâghʼ
-    short: Jâg
+    long: Jâghʼ
+    short: Jâg
   John:
-    long: Jâŋ
-    short: Jâŋ
+    long: Jâŋ
+    short: Jâŋ
   Jude:
-    long: Jwîdə
+    long: Jwîdə
     short: Jwd
   Luke:
-    long: Lúʼkáasʉ
+    long: Lúʼkáasʉ
     short: Lks
   Mark:
-    long: Máakúsʉ
+    long: Máakúsʉ
     short: Mks
   Matt:
-    long: Matyê
+    long: Matyê
     short: Mat
   Phil:
-    long: Filîpə
+    long: Filîpə
     short: Fil
   Phlm:
-    long: Filemôŋ
+    long: Filemôŋ
     short: Flm
   Rev:
-    long: Mənjwo Jâŋ
+    long: Mənjwo Jâŋ
     short: Mjw
   Rom:
-    long: Lóma
-    short: Lóm
+    long: Lóma
+    short: Lóm
   Titus:
-    long: Tîtə
-    short: Tît
+    long: Tîtə
+    short: Tît

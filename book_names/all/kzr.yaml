@@ -41,16 +41,10 @@
 - osis: 1Cor
   texts:
     - Mbete 1 Kɔrenteri
-    - Mbete. 1 Kɔrenteri
-- osis: 1Cor
-  texts:
     - 1Kɔ
 - osis: 2Cor
   texts:
     - Mbete 2 Kɔrenteri
-    - Mbete. 2 Kɔrenteri
-- osis: 2Cor
-  texts:
     - 2Kɔ
 - osis: Col
   texts:
@@ -71,30 +65,18 @@
 - osis: 1Thess
   texts:
     - Mbete 1 Tesaloniri
-    - Mbete. 1 Tesaloniri
-- osis: 1Thess
-  texts:
     - 1Ts
 - osis: 2Thess
   texts:
     - Mbete 2 Tesaloniri
-    - Mbete. 2 Tesaloniri
-- osis: 2Thess
-  texts:
     - 2Ts
 - osis: 1Tim
   texts:
     - Mbete 1 Timote
-    - Mbete. 1 Timote
-- osis: 1Tim
-  texts:
     - 1Ti
 - osis: 2Tim
   texts:
     - Mbete 2 Timote
-    - Mbete. 2 Timote
-- osis: 2Tim
-  texts:
     - 2Ti
 - osis: Titus
   texts:
@@ -115,16 +97,10 @@
 - osis: 1Pet
   texts:
     - Mbete 1 Piyer
-    - Mbete. 1 Piyer
-- osis: 1Pet
-  texts:
     - 1Pr
 - osis: 2Pet
   texts:
     - Mbete 2 Piyer
-    - Mbete. 2 Piyer
-- osis: 2Pet
-  texts:
     - 2Pr
 - osis: Jude
   texts:

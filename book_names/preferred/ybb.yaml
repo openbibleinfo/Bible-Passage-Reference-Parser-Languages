@@ -3,7 +3,7 @@ default:
     long: 1 Kɔlɛŋte
     short: 1Kl
   1John:
-    long: 1 Jáaŋ
+    long: 1 Jáaŋ
     short: 1Jŋ
   1Pet:
     long: 1 Piɛ
@@ -18,7 +18,7 @@ default:
     long: 2 Kɔlɛŋte
     short: 2Kl
   2John:
-    long: 2 Jáaŋ
+    long: 2 Jáaŋ
     short: 2Jŋ
   2Pet:
     long: 2 Piɛ
@@ -30,10 +30,10 @@ default:
     long: 2 Timotɛ
     short: 2Tm
   3John:
-    long: 3 Jáaŋ
+    long: 3 Jáaŋ
     short: 3Jŋ
   Acts:
-    long: Mefaʼ Meziŋ-ntō
+    long: Mefaʼ Meziŋ-ntō
     short: MeM
   Col:
     long: Kɔlɔs
@@ -48,35 +48,35 @@ default:
     long: Eble
     short: Ebl
   Jas:
-    long: Jáak
-    short: Ják
+    long: Jáak
+    short: Ják
   John:
-    long: Jáaŋ
-    short: Jáŋ
+    long: Jáaŋ
+    short: Jáŋ
   Jude:
     long: Zwide
     short: Zde
   Luke:
-    long: Lúkási
-    short: Lúk
+    long: Lúkási
+    short: Lúk
   Mark:
-    long: Málkúsi
+    long: Málkúsi
     short: Mlk
   Matt:
-    long: Matío
+    long: Matío
     short: Mat
   Phil:
-    long: Fílíip
+    long: Fílíip
     short: Flp
   Phlm:
     long: Filemɔŋ
     short: Flm
   Rev:
-    long: Menjʉɔ te lí
+    long: Menjʉɔ te lí
     short: Mtl
   Rom:
     long: Lomɛŋ
-    short: Lóm
+    short: Lóm
   Titus:
-    long: Tíit
-    short: Tít
+    long: Tíit
+    short: Tít

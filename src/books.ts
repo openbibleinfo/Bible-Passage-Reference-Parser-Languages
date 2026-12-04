@@ -257,3 +257,70 @@ function expandTrailingDotVariants(values: string[], mode: "optional" | "as_is")
 	}
 	return [...out];
 }
+
+// The same name can legitimately belong to more than one book ("Fil" for both Philippians and Philemon). The parser supports that ambiguity through entries with several OSIS values, so move each shared name out of its single-book entries and into a combined entry that lists the books in the order they first appear.
+export function combineAmbiguousNames(books: ProcessedBook[]): ProcessedBook[] {
+	const toOsisList = (book: ProcessedBook): string[] => (Array.isArray(book.osis) ? book.osis : [book.osis]);
+	const nameKey = (spec: TextSpec): string => spec.text.normalize("NFC").toLowerCase();
+	const owners = new Map<string, Set<number>>();
+	for (const [index, book] of books.entries()) {
+		for (const spec of book.texts) {
+			const key = nameKey(spec);
+			const row = owners.get(key);
+			if (row) row.add(index);
+			else owners.set(key, new Set([index]));
+		}
+	}
+	const combined = new Map<string, ProcessedBook>();
+	const removed = new Map<number, Set<string>>();
+	let nextSourceId = books.reduce((max, book) => Math.max(max, book.sourceId), -1) + 1;
+	for (const [key, indexSet] of owners) {
+		const indexes = [...indexSet].sort((a, b) => a - b);
+		const osisList: string[] = [];
+		for (const index of indexes) {
+			for (const osis of toOsisList(books[index])) {
+				if (!osisList.includes(osis)) osisList.push(osis);
+			}
+		}
+		// Not ambiguous unless the entries disagree about which books the name means.
+		if (indexes.every((index) => toOsisList(books[index]).join("|") === osisList.join("|"))) continue;
+		for (const index of indexes) {
+			const row = removed.get(index);
+			if (row) row.add(key);
+			else removed.set(index, new Set([key]));
+		}
+		// Keep every spelling (they can differ in case) so that each one stays a known name for its book.
+		const specs: TextSpec[] = [];
+		for (const index of indexes) {
+			for (const candidate of books[index].texts) {
+				if (nameKey(candidate) === key && !specs.some((spec) => spec.text === candidate.text)) specs.push(candidate);
+			}
+		}
+		const bucketKey = osisList.join("|");
+		const bucket = combined.get(bucketKey);
+		if (bucket) {
+			bucket.texts.push(...specs);
+		} else {
+			combined.set(bucketKey, {
+				osis: osisList,
+				texts: specs,
+				groupKey: "",
+				sourceId: nextSourceId,
+				hasBefore: indexes.some((index) => books[index].hasBefore)
+			});
+			nextSourceId += 1;
+		}
+	}
+	if (combined.size === 0) return books;
+	const out: ProcessedBook[] = [];
+	for (const [index, book] of books.entries()) {
+		const drop = removed.get(index);
+		if (!drop) {
+			out.push(book);
+			continue;
+		}
+		const texts = book.texts.filter((spec) => !drop.has(nameKey(spec)));
+		if (texts.length > 0) out.push({ ...book, texts });
+	}
+	return [...out, ...combined.values()];
+}

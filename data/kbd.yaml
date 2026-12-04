@@ -1,10 +1,8 @@
 variables:
   first: &first
     - "1"
-    - Апостол
   second: &second
     - "2"
-    - Апостол
 books:
   - osis: Gen
     texts:
@@ -49,6 +47,12 @@ books:
       - Лукас
       - Лука
       - Лк.
+  - osis: 1John
+    texts:
+      - Апостол Иуан и япэ тхылъ
+  - osis: 2John
+    texts:
+      - Апостол Иуан и етӀуанэ тхылъ
   - osis: 3John
     texts:
       - Апостол Петр и ещанэ тхылъ
@@ -56,14 +60,9 @@ books:
   - osis:
       - osis: 1John
         before: *first
-    texts:
-      - Иуан и япэ тхылъ
-      - Ин.
-  - osis:
       - osis: 2John
         before: *second
     texts:
-      - Иуан и етӀуанэ тхылъ
       - Ин.
   - osis: John
     texts:
@@ -116,15 +115,16 @@ books:
   - osis:
       - osis: 1Tim
         before: *first
-    texts:
-      - Паул Тимофей хуитха япэ тхылъ
-      - Тим.
-  - osis:
       - osis: 2Tim
         before: *second
     texts:
-      - Паул Тимофей хуитха етӀуанэ тхылъ
       - Тим.
+  - osis: 1Tim
+    texts:
+      - Апостол Паул Тимофей хуитха япэ тхылъ
+  - osis: 2Tim
+    texts:
+      - Апостол Паул Тимофей хуитха етӀуанэ тхылъ
   - osis: Titus
     texts:
       - Апостол Паул Тит хуитха тхылъ

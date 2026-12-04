@@ -81,8 +81,11 @@ default:
     long: Ecclesiastes
     short: Ec.
   EpJer:
-    long: Jeremias
+    long: Say Sulat ni Jeremias
     short: Jere.
+  Jer:
+    long: Jeremias
+    short: Jer.
   Eph:
     long: Saray Taga Efeso
     short: Ef.
@@ -128,9 +131,6 @@ default:
   Jdt:
     long: Judit
     short: Jud.
-  Jer:
-    long: Jeremias
-    short: Jer.
   Job:
     long: Job
     short: Job
@@ -191,7 +191,7 @@ default:
   Phlm:
     long: Filemon
     short: Fil.
-  PrAzar:
+  SgThree:
     long: Kanta da ray Taloran Lalakin Tobun-balo
     short: Kan. Ta Tob.
   Prov:
@@ -250,7 +250,6 @@ translations:
     Col:
       long: Saray Taga Colosas
     EpJer:
-      long: Say Sulat ni Jeremias
       short: Sul. nen Jer.
     EsthGr:
       long: Ester (Grigo)
@@ -278,14 +277,10 @@ translations:
     Song:
       short: Kan. nen S.
   pnpv:
-    1Kgs:
-      long: Saray Arari
     1Macc:
       long: Say Ononan Libro na Saray Macabeo
     1Thess:
       long: 1 Tesalonica
-    2Kgs:
-      long: Saray Arari
     2Macc:
       long: Say Kumadwan Libro na Saray Macabeo
     2Thess:
@@ -303,8 +298,6 @@ translations:
       short: Judit
     Jude:
       short: Jud.
-    PrAzar:
-      long: SAY PIKAKASI NEN AZARIAS TAN SAY KANTA DA RAY TALORAN LALAKIN TOBUN-BALO
     Prov:
       long: Saray Probirbio
     Rev:

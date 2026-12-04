@@ -6,7 +6,7 @@ default:
     long: 1 كُرُنْتُس
     short: 1كرن
   1John:
-    long: 1 يُوحَنَّا
+    long: 1 يُوحَنَّا
     short: 1يحن
   1Kgs:
     long: 1 مُلوك
@@ -30,7 +30,7 @@ default:
     long: 2 كُرُنْتُس
     short: 2كرن
   2John:
-    long: 2 يُوحَنَّا
+    long: 2 يُوحَنَّا
     short: 2يحن
   2Kgs:
     long: 2 مُلوك
@@ -48,7 +48,7 @@ default:
     long: 2 تِمُوتَاوُس
     short: 2تم
   3John:
-    long: 3 يُوحَنَّا
+    long: 3 يُوحَنَّا
     short: 3يحن
   Acts:
     long: أعمال الرُسُل
@@ -93,10 +93,10 @@ default:
     long: حَبَقُوق
     short: حبق
   Hag:
-    long: حَقَّاي
+    long: حَقَّاي
     short: حقق
   Heb:
-    long: عِبْرَانِيِّين
+    long: عِبْرَانِيِّين
     short: عبر
   Hos:
     long: هُوشَع
@@ -111,13 +111,13 @@ default:
     long: إرْمِيا
     short: إرمي
   Job:
-    long: أيُّوب
+    long: أيُّوب
     short: أيب
   Joel:
     long: يُوِيل
     short: يول
   John:
-    long: يُوحَنَّا
+    long: يُوحَنَّا
     short: يحن
   Jonah:
     long: يُونُس
@@ -135,7 +135,7 @@ default:
     long: مَراثِي إرْمِيا
     short: مرث إرمي
   Lev:
-    long: لاوِيِّين
+    long: لاوِيِّين
     short: لاو
   Luke:
     long: لُوقا
@@ -147,7 +147,7 @@ default:
     long: مَرْخُوس
     short: مرخس
   Matt:
-    long: مَتَّى
+    long: مَتَّى
     short: متت
   Mic:
     long: مِيخا
@@ -165,7 +165,7 @@ default:
     long: عُبَدْيا
     short: عبد
   Phil:
-    long: فِلِبِّي
+    long: فِلِبِّي
     short: فلب
   Phlm:
     long: فِلِمُون
@@ -192,7 +192,7 @@ default:
     long: تِيطُس
     short: تطس
   Zech:
-    long: زَكَرِيَّا
+    long: زَكَرِيَّا
     short: زكر
   Zeph:
     long: صَفَنْيا

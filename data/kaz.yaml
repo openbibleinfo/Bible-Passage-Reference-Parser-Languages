@@ -1,8 +1,3 @@
-variables:
-  first: &first
-    - Патшалықтар
-  second: &second
-    - Патшалықтар
 books:
   - osis: Gen
     texts:
@@ -48,44 +43,28 @@ books:
       - Иш
   - osis: 1Sam
     texts:
+      - Патшалықтар 1-ж.
       - Пат1
   - osis: 2Sam
     texts:
+      - Патшалықтар 2-ж.
       - Пат2
-  - osis:
-      - osis: 1Kgs
-        before: *first
-    texts:
-      - 3-ж.
   - osis: 1Kgs
     texts:
+      - Патшалықтар 3-ж.
       - Пат3
-  - osis:
-      - osis: 2Kgs
-        before: *second
-    texts:
-      - 4-ж.
   - osis: 2Kgs
     texts:
+      - Патшалықтар 4-ж.
       - Пат4
   - osis: 1Chr
     texts:
       - Шежірелер 1-ж.
       - Шеж1
-  - osis:
-      - osis: 1Sam
-        before: *first
-    texts:
-      - 1-ж.
   - osis: 2Chr
     texts:
       - Шежірелер 2-ж.
       - Шеж2
-  - osis:
-      - osis: 2Sam
-        before: *second
-    texts:
-      - 2-ж.
   - osis: Ezra
     texts:
       - Езра

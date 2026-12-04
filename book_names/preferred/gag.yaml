@@ -1,24 +1,24 @@
 default:
   1Cor:
-    long: 1 Korіnflіlerä
+    long: 1 Korinflilerä
   1John:
     long: 1 İoanın
   1Pet:
-    long: 1 Petrіnіn
+    long: 1 Petrinin
   1Thess:
-    long: 1 Salonіklіlerä
+    long: 1 Saloniklilerä
   1Tim:
-    long: 1 Tіmofeyä
+    long: 1 Timofeyä
   2Cor:
-    long: 2 Korіnflіlerä
+    long: 2 Korinflilerä
   2John:
     long: 2 İoanın
   2Pet:
-    long: 2 Petrіnіn
+    long: 2 Petrinin
   2Thess:
-    long: 2 Salonіklіlerä
+    long: 2 Saloniklilerä
   2Tim:
-    long: 2 Tіmofeyä
+    long: 2 Timofeyä
   3John:
     long: 3 İoanın
   Acts:
@@ -26,9 +26,9 @@ default:
   Col:
     long: Koloslulara
   Eph:
-    long: Efeslіlerä
+    long: Efeslilerä
   Gal:
-    long: Galatіyalılara
+    long: Galatiyalılara
   Heb:
     long: Çıfıtlara
   Jas:
@@ -44,15 +44,15 @@ default:
   Matt:
     long: Matfey
   Phil:
-    long: Fіlіplіlerä
+    long: Filiplilerä
   Phlm:
-    long: Fіlіmona
+    long: Filimona
   Rev:
-    long: Apokalіpsіs
+    long: Apokalipsis
   Rom:
     long: Romalılara
   Titus:
-    long: Tіta
+    long: Tita
 translations:
   gagntc:
     1Cor:

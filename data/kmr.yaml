@@ -1,10 +1,8 @@
 variables:
   first: &first
     - "1"
-    - ناما
   second: &second
     - "2"
-    - ناما
 books:
   - osis: Gen
     texts:
@@ -235,6 +233,8 @@ books:
   - osis:
       - osis: 1Cor
         before: *first
+      - osis: 2Cor
+        before: *second
     texts:
       - كورنتۆس
   - osis: 1Cor
@@ -244,14 +244,9 @@ books:
       - Korintʼî I
       - Корьнтʼи I
       - Kor I,
-  - osis:
-      - osis: 2Cor
-        before: *second
-    texts:
-      - دویه بُ قُرنتیا
-      - كورنتۆس
   - osis: 2Cor
     texts:
+      - ناما دویه بُ قُرنتیا
       - Korîntî II,
       - Korintʼî II
       - Корьнтʼи II
@@ -288,23 +283,20 @@ books:
   - osis:
       - osis: 1Thess
         before: *first
+      - osis: 2Thess
+        before: *second
     texts:
-      - اَوِلی بُ تسالونیکیا
       - سالونیكی
   - osis: 1Thess
     texts:
+      - ناما اَوِلی بُ تسالونیکیا
       - Tʼêsalonîkî I
       - Тʼесалоники I
       - Selanîkî I,
       - Sel I,
-  - osis:
-      - osis: 2Thess
-        before: *second
-    texts:
-      - دویه بُ تسالونیکیا
-      - سالونیكی
   - osis: 2Thess
     texts:
+      - ناما دویه بُ تسالونیکیا
       - Tʼêsalonîkî II
       - Тʼесалоники II
       - Selanîkî II,
@@ -312,23 +304,20 @@ books:
   - osis:
       - osis: 1Tim
         before: *first
+      - osis: 2Tim
+        before: *second
     texts:
-      - اَوِلی بُ تیموتائوس
       - تیمۆتاوس
   - osis: 1Tim
     texts:
+      - ناما اَوِلی بُ تیموتائوس
       - Tîmotêyos I,
       - Tîmotʼêyo I
       - Тимотʼейо I
       - Tîm I,
-  - osis:
-      - osis: 2Tim
-        before: *second
-    texts:
-      - دویه بُ تیموتائوس
-      - تیمۆتاوس
   - osis: 2Tim
     texts:
+      - ناما دویه بُ تیموتائوس
       - Tîmotêyos II,
       - Tîmotʼêyo II
       - Тимотʼейо II
@@ -365,23 +354,20 @@ books:
   - osis:
       - osis: 1Pet
         before: *first
+      - osis: 2Pet
+        before: *second
     texts:
-      - پِطرُس یا اَوِلی
       - پەترۆس
   - osis: 1Pet
     texts:
+      - ناما پِطرُس یا اَوِلی
       - Petrûs I,
       - Petrûs I
       - Пәтрус I
       - Pet I,
-  - osis:
-      - osis: 2Pet
-        before: *second
-    texts:
-      - پِطرُس یا دویه
-      - پەترۆس
   - osis: 2Pet
     texts:
+      - ناما پِطرُس یا دویه
       - Petrûs II,
       - Petrûs II
       - Пәтрус II

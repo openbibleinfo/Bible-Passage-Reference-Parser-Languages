@@ -75,14 +75,10 @@
   texts:
     - 1 Sam
     - 1. Sam
-    - Tɔɔɓɛlaa Sam
-    - Tɔɔɓɛlaa. Sam
 - osis: 2Sam
   texts:
     - 2 Sam
     - 2. Sam
-    - Tɔɔɓɛlaa Sam
-    - Tɔɔɓɛlaa. Sam
 - osis: 1Sam
   texts:
     - Samia Maa-ŋuŋ
@@ -95,38 +91,38 @@
     - 2Sam
 - osis: 1Kgs
   texts:
+    - 1 Kâloŋ
+    - 1. Kâloŋ
+- osis: 2Kgs
+  texts:
+    - 2 Kâloŋ
+    - 2. Kâloŋ
+- osis: 1Kgs
+  texts:
     - Kâloŋ-ŋa Maa-ŋuŋ
+    - Tɔɔɓɛlaa dɔlɔɔ
     - 1Tɔɔh
 - osis: 2Kgs
   texts:
     - Kâloŋ-ŋa Veerɛi
+    - Tɔɔɓɛlaa veelɛ
     - 2Tɔɔh
 - osis: 1Chr
   texts:
-    - 1 kɛmɛ̨nį dɔlɔɔ
     - 1 Kɔlɔ
-    - 1. kɛmɛ̨nį dɔlɔɔ
     - 1. Kɔlɔ
-    - Tɔɔɓɛlaa kɛmɛ̨nį dɔlɔɔ
-    - Tɔɔɓɛlaa Kɔlɔ
-    - Tɔɔɓɛlaa. kɛmɛ̨nį dɔlɔɔ
-    - Tɔɔɓɛlaa. Kɔlɔ
+- osis: 2Chr
+  texts:
+    - 2 Kɔlɔ
+    - 2. Kɔlɔ
 - osis: 1Chr
   texts:
+    - Tɔɔɓɛlaa kɛmɛ̨nį dɔlɔɔ
     - Kɔlɔnikɔ Maa-ŋuŋ
     - 1Tɔkh
 - osis: 2Chr
   texts:
-    - 2 kɛmɛ̨nį veelɛ
-    - 2 Kɔlɔ
-    - 2. kɛmɛ̨nį veelɛ
-    - 2. Kɔlɔ
     - Tɔɔɓɛlaa kɛmɛ̨nį veelɛ
-    - Tɔɔɓɛlaa Kɔlɔ
-    - Tɔɔɓɛlaa. kɛmɛ̨nį veelɛ
-    - Tɔɔɓɛlaa. Kɔlɔ
-- osis: 2Chr
-  texts:
     - Kɔlɔnikɔ Veerɛi
     - 2tTɔkh
 - osis: Ezra
@@ -287,14 +283,10 @@
   texts:
     - 1 Zɔ̂ŋ
     - 1. Zɔ̂ŋ
-    - Tɔɔɓɛlaa Zɔ̂ŋ
-    - Tɔɔɓɛlaa. Zɔ̂ŋ
 - osis: 2John
   texts:
     - 2 Zɔ̂ŋ
     - 2. Zɔ̂ŋ
-    - Tɔɔɓɛlaa Zɔ̂ŋ
-    - Tɔɔɓɛlaa. Zɔ̂ŋ
 - osis: John
   texts:
     - Ɉaan
@@ -314,14 +306,10 @@
   texts:
     - 1 Kɔle
     - 1. Kɔle
-    - Tɔɔɓɛlaa Kɔle
-    - Tɔɔɓɛlaa. Kɔle
 - osis: 2Cor
   texts:
     - 2 Kɔle
     - 2. Kɔle
-    - Tɔɔɓɛlaa Kɔle
-    - Tɔɔɓɛlaa. Kɔle
 - osis: 1Cor
   texts:
     - Kɔleŋtiɛŋ Maa-ŋuŋ
@@ -360,14 +348,10 @@
   texts:
     - 1 Tɛsɛ
     - 1. Tɛsɛ
-    - Tɔɔɓɛlaa Tɛsɛ
-    - Tɔɔɓɛlaa. Tɛsɛ
 - osis: 2Thess
   texts:
     - 2 Tɛsɛ
     - 2. Tɛsɛ
-    - Tɔɔɓɛlaa Tɛsɛ
-    - Tɔɔɓɛlaa. Tɛsɛ
 - osis: 1Thess
   texts:
     - Tɛsɛlôniɛŋ Maa-ŋuŋ
@@ -382,14 +366,10 @@
   texts:
     - 1 Tem
     - 1. Tem
-    - Tɔɔɓɛlaa Tem
-    - Tɔɔɓɛlaa. Tem
 - osis: 2Tim
   texts:
     - 2 Tem
     - 2. Tem
-    - Tɔɔɓɛlaa Tem
-    - Tɔɔɓɛlaa. Tem
 - osis: 1Tim
   texts:
     - Temete Maa-ŋuŋ
@@ -425,43 +405,19 @@
     - Pitɛ Maa-ŋuŋ
     - Piɛrə dɔlɔɔ
     - 1Piɛ
-- osis: 1Kgs
-  texts:
-    - 1 dɔlɔɔ
-    - 1 Kâloŋ
-    - 1. dɔlɔɔ
-    - 1. Kâloŋ
-    - Tɔɔɓɛlaa dɔlɔɔ
-    - Tɔɔɓɛlaa Kâloŋ
-    - Tɔɔɓɛlaa. dɔlɔɔ
-    - Tɔɔɓɛlaa. Kâloŋ
 - osis: 2Pet
   texts:
     - Piɛrə veelɛ
     - Pitɛ Veerɛi
     - 2Piɛ
-- osis: 2Kgs
-  texts:
-    - 2 Kâloŋ
-    - 2 veelɛ
-    - 2. Kâloŋ
-    - 2. veelɛ
-    - Tɔɔɓɛlaa Kâloŋ
-    - Tɔɔɓɛlaa veelɛ
-    - Tɔɔɓɛlaa. Kâloŋ
-    - Tɔɔɓɛlaa. veelɛ
 - osis: 1Pet
   texts:
     - 1 Pitɛ
     - 1. Pitɛ
-    - Tɔɔɓɛlaa Pitɛ
-    - Tɔɔɓɛlaa. Pitɛ
 - osis: 2Pet
   texts:
     - 2 Pitɛ
     - 2. Pitɛ
-    - Tɔɔɓɛlaa Pitɛ
-    - Tɔɔɓɛlaa. Pitɛ
 - osis: Jude
   texts:
     - udə
@@ -485,14 +441,10 @@
   texts:
     - 1 Makabe
     - 1. Makabe
-    - Tɔɔɓɛlaa Makabe
-    - Tɔɔɓɛlaa. Makabe
 - osis: 2Macc
   texts:
     - 2 Makabe
     - 2. Makabe
-    - Tɔɔɓɛlaa Makabe
-    - Tɔɔɓɛlaa. Makabe
 - osis: 1Macc
   texts:
     - 1Maka

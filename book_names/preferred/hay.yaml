@@ -191,9 +191,8 @@ default:
   Phlm:
     long: Filemoni
     short: Film
-  PrAzar:
+  SgThree:
     long: Abasigazi bashatu
-    short: N'o
   Prov:
     long: Emigani
     short: Emi

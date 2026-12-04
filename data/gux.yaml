@@ -1,10 +1,8 @@
 variables:
   first: &first
     - "1"
-    - Bi
   second: &second
     - "2"
-    - Bi
 books:
   - osis: Gen
     texts:
@@ -72,40 +70,34 @@ books:
       - Samueli
   - osis: 1Kgs
     texts:
+      - Bi Badiba Tikpiali
       - 1Bad
   - osis: 2Kgs
     texts:
+      - Bi Badiba Tilieli
       - 2Bad
+  - osis: 1Chr
+    texts:
+      - Bi Badiba Jama Tikpiali
+      - 1Baj
+  - osis: 2Chr
+    texts:
+      - Bi Badiba Jama Tilieli
+      - 2Baj
   - osis:
       - osis: 1Chr
         before: *first
-    texts:
-      - Badiba Jama Tikpiali
-      - Bi Badiba Jama
-  - osis: 1Chr
-    texts:
-      - 1Baj
-  - osis:
       - osis: 2Chr
         before: *second
     texts:
-      - Badiba Jama Tilieli
       - Bi Badiba Jama
   - osis:
       - osis: 1Kgs
         before: *first
-    texts:
-      - Badiba Tikpiali
-      - Bi Badiba
-  - osis:
       - osis: 2Kgs
         before: *second
     texts:
-      - Badiba Tilieli
       - Bi Badiba
-  - osis: 2Chr
-    texts:
-      - 2Baj
   - osis: Ezra
     texts:
       - Esidilasi

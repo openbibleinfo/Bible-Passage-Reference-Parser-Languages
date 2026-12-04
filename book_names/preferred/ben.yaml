@@ -3,7 +3,7 @@ default:
     long: ১ বংশাবলি
     short: ১ বংশা
   1Cor:
-    long: ১ করিন্থীয়
+    long: ১ করিন্থীয়
     short: ১ করি
   1John:
     long: 1 যোহন
@@ -18,16 +18,16 @@ default:
     long: 1 শমূয়েল
     short: 1 শমূয়েল
   1Thess:
-    long: ১ থিষলনীকীয়
+    long: 1 থিষলনীকীয়
     short: 1থিষ
   1Tim:
-    long: ১ তীমথিয়
+    long: ১ তীমথিয়
     short: 1 তীম
   2Chr:
     long: ২ বংশাবলি
     short: ২ বংশা
   2Cor:
-    long: ২ করিন্থীয়
+    long: ২ করিন্থীয়
     short: 2করি
   2John:
     long: ২ যোহন
@@ -42,10 +42,10 @@ default:
     long: 2 শমূয়েল
     short: 2 শমূয়েল
   2Thess:
-    long: ২ থিষলনীকীয়
+    long: 2 থিষলনীকীয়
     short: 2থিষ
   2Tim:
-    long: ২ তীমথিয়
+    long: ২ তীমথিয়
     short: 2 তীম
   3John:
     long: ৩ যোহন
@@ -57,7 +57,7 @@ default:
     long: আমোষ
     short: আমোষ
   Col:
-    long: কলসীয়
+    long: কলসীয়
     short: কল
   Dan:
     long: দানিয়েল
@@ -69,7 +69,7 @@ default:
     long: উপদেশক
     short: উপ
   Eph:
-    long: ইফিষীয়
+    long: ইফিষীয়
     short: ইফি
   Esth:
     long: ইষ্টের
@@ -84,7 +84,7 @@ default:
     long: ইষ্রা
     short: ইষ্রা
   Gal:
-    long: গালাতীয়
+    long: গালাতীয়
     short: গালা
   Gen:
     long: আদিপুস্তক
@@ -94,9 +94,9 @@ default:
     short: হব
   Hag:
     long: হগয়
-    short: হগ
+    short: হগয়
   Heb:
-    long: ইবরানী
+    long: ইব্রীয়
     short: ইব্রী
   Hos:
     long: হোশেয়
@@ -114,7 +114,7 @@ default:
     long: ইয়োব
     short: ইয়োব
   Joel:
-    long: যোয়েল
+    long: যোয়েল
     short: যোয়েল
   John:
     long: যোহন
@@ -123,7 +123,7 @@ default:
     long: যোনা
     short: যোনা
   Josh:
-    long: ইউসা
+    long: যিহোশূয়
     short: যিহো
   Jude:
     long: যিহূদা
@@ -136,7 +136,7 @@ default:
     short: বিলাপ
   Lev:
     long: লেবীয় পুস্তক
-    short: লেবী
+    short: লেবীয়
   Luke:
     long: লূক
     short: লূক
@@ -162,10 +162,10 @@ default:
     long: গণনা পুস্তক
     short: গণনা
   Obad:
-    long: ওবদিয়
+    long: ওবদিয়
     short: ওব
   Phil:
-    long: ফিলিপীয়
+    long: ফিলিপীয়
     short: ফিলি
   Phlm:
     long: ফিলীমন
@@ -180,7 +180,7 @@ default:
     long: প্রকাশিত বাক্য
     short: প্রকা
   Rom:
-    long: রোমীয়
+    long: রোমীয়
     short: রোমীয়
   Ruth:
     long: রূত
@@ -195,7 +195,7 @@ default:
     long: সখরিয়
     short: সখ
   Zeph:
-    long: সফনিয়
+    long: সফনিয়
     short: সফ
 translations:
   irvben:
@@ -214,8 +214,6 @@ translations:
       short: 1পিত
     1Sam:
       short: 1শমূ
-    1Thess:
-      long: 1 থিষলনীকীয়
     1Tim:
       long: 1 তীমথিয়
       short: 1তীম
@@ -234,8 +232,6 @@ translations:
       short: 2পিত
     2Sam:
       short: 2শমূ
-    2Thess:
-      long: 2 থিষলনীকীয়
     2Tim:
       long: 2 তীমথিয়
       short: 2তীম
@@ -246,34 +242,25 @@ translations:
       long: প্রেরিতদের কার্য্য
     Amos:
       short: আমো
-    Col:
-      long: কলসীয়
     Deut:
       short: দ্বিতীয়
-    Eph:
-      long: ইফিষীয়
     Esth:
       short: ইষ্ট
     Ezek:
       long: যিহিস্কেল
-    Gal:
-      long: গালাতীয়
     Hab:
       long: হবককূক
       short: হবক
-    Heb:
-      long: ইব্রীয়
+    Hag:
+      short: হগ
     Jas:
       short: যাকো
     Job:
       short: ইয়ো
     Joel:
-      long: যোয়েল
       short: যোয়ে
     John:
       short: যোহন
-    Josh:
-      long: যিহোশূয়
     Jude:
       short: যিহূ
     Judg:
@@ -283,6 +270,7 @@ translations:
       short: বিলা
     Lev:
       long: লেবীয়
+      short: লেবী
     Luke:
       long: লুক
       short: লুক
@@ -291,17 +279,10 @@ translations:
     Num:
       long: গণনা
       short: গণ
-    Obad:
-      long: ওবদিয়
-    Phil:
-      long: ফিলিপীয়
     Rev:
       short: প্রকাশ
     Rom:
-      long: রোমীয়
       short: রোম
-    Zeph:
-      long: সফনিয়
   bcv:
     1Chr:
       long: 1 বংশাবলি
@@ -318,8 +299,6 @@ translations:
       short: 1পিত
     1Sam:
       short: 1শমূ
-    1Thess:
-      long: 1 থিষলনীকীয়
     1Tim:
       long: 1 তিমথি
       short: 1তিম
@@ -338,8 +317,6 @@ translations:
       short: 2পিত
     2Sam:
       short: 2শমূ
-    2Thess:
-      long: 2 থিষলনীকীয়
     2Tim:
       long: 2 তিমথি
       short: 2তিম
@@ -350,54 +327,40 @@ translations:
       short: প্রেরি
     Amos:
       short: আমো
-    Col:
-      long: কলসীয়
     Deut:
       short: দ্বিতী
-    Eph:
-      long: ইফিষীয়
     Esth:
       short: ইষ্টে
     Exod:
       long: যাত্রা পুস্তক
-    Gal:
-      long: গালাতীয়
     Gen:
       long: আদি পুস্তক
-    Heb:
-      long: ইব্রীয়
+    Hag:
+      short: হগ
     Jas:
       short: যাকো
     Job:
       short: ইয়ো
     Joel:
-      long: যোয়েল
       short: যোয়ে
-    Josh:
-      long: যিহোশূয়
     Jude:
       short: যিহূ
     Judg:
       short: বিচা
     Lam:
       short: বিলা
+    Lev:
+      short: লেবী
     Nah:
       short: নহূ
     Num:
       short: গণ
-    Obad:
-      long: ওবদিয়
-    Phil:
-      long: ফিলিপীয়
     Ps:
       long: গীত
     Rom:
-      long: রোমীয়
       short: রোমী
     Song:
       short: পর
-    Zeph:
-      long: সফনিয়
   bengali-bsi:
     1Chr:
       long: 1 বংশাবলি।
@@ -474,7 +437,6 @@ translations:
       short: হবক্‌কুক
     Hag:
       long: হগয় ভাববাদীর পুস্তক।
-      short: হগয়
     Heb:
       long: ইব্রীয়।
     Hos:
@@ -509,7 +471,6 @@ translations:
       long: যিরমিয়ের বিলাপ।
     Lev:
       long: লেবীয় পুন্তক।
-      short: লেবীয়
     Luke:
       long: লুক।
     Mal:
@@ -633,7 +594,6 @@ translations:
       short: হবক‌্কূক
     Hag:
       long: হগয় ভাববাদীর পুস্তক
-      short: হগয়
     Heb:
       long: ইব্রীয়দের প্রতি পত্র
       short: ইব্রীয়
@@ -667,8 +627,6 @@ translations:
       short: বিচারকর্ত্তৃগণের বিবরণ
     Lam:
       long: যিরমিয়র বিলাপ
-    Lev:
-      short: লেবীয়
     Luke:
       long: লূকলিখিত সুসমাচার
     Mal:
@@ -725,7 +683,9 @@ translations:
     1Kgs:
       long: ১ বাদশাহ্‌নামা
     1Sam:
-      long: ১ শামুয়েল
+      long: ১ শামুয়েল
+    1Thess:
+      long: ১ থিষলনীকীয়
     2Chr:
       long: ২ খান্দাননামা
     2John:
@@ -733,43 +693,45 @@ translations:
     2Kgs:
       long: ২ বাদশাহ্‌নামা
     2Sam:
-      long: ২ শামুয়েল
+      long: ২ শামুয়েল
+    2Thess:
+      long: ২ থিষলনীকীয়
     3John:
       long: ৩ ইউহোন্না
     Amos:
       long: আমোস
     Dan:
-      long: দানিয়াল
-    Deut:
-      long: দ্বিতীয় বিবরণ
+      long: দানিয়াল
     Eccl:
-      long: হেদায়েতকারী
+      long: হেদায়েতকারী
     Exod:
       long: হিজরত
     Ezek:
       long: ইহিস্কেল
     Ezra:
-      long: উযায়ের
+      long: উযায়ের
     Gen:
-      long: পয়দায়েশ
+      long: পয়দায়েশ
     Hab:
       long: হাবাক্কুক
-    Hag:
-      long: হগয়
+    Heb:
+      long: ইবরানী
     Hos:
-      long: হোসিয়া
+      long: হোসিয়া
     Isa:
-      long: ইশাইয়া
+      long: ইশাইয়া
     Jas:
-      long: ইয়াকুব
+      long: ইয়াকুব
     Jer:
-      long: ইয়ারমিয়া
+      long: ইয়ারমিয়া
     Job:
-      long: আইয়ুব
+      long: আইয়ুব
     John:
       long: ইউহোন্না
     Jonah:
       long: ইউনুস
+    Josh:
+      long: ইউসা
     Jude:
       long: এহুদা
     Judg:
@@ -777,13 +739,13 @@ translations:
     Lam:
       long: মাতম
     Lev:
-      long: লেবীয়
+      long: লেবীয়
     Mic:
       long: মিকাহ্‌
     Nah:
       long: নাহূম
     Neh:
-      long: নহিমিয়া
+      long: নহিমিয়া
     Num:
       long: শুমারী
     Prov:
@@ -793,9 +755,9 @@ translations:
     Rev:
       long: প্রকাশিত কালাম
     Song:
-      long: সোলায়মানের শীর
+      long: সোলায়মানের শীর
     Zech:
-      long: জাকারিয়া
+      long: জাকারিয়া
   bacib:
     1Chr:
       long: ১ খান্দাননামা
@@ -807,12 +769,13 @@ translations:
       long: ১ বাদশাহ্‌নামা
       short: ১ বাদশাহ্‌
     1Sam:
-      long: ১ শামুয়েল
+      long: ১ শামুয়েল
       short: ১ শামু
     1Thess:
-      short: ১ থিষলনীকীয়
+      long: ১ থিষলনীকীয়
+      short: ১ থিষলনীকীয়
     1Tim:
-      short: ১ তীমথিয়
+      short: ১ তীমথিয়
     2Chr:
       long: ২ খান্দাননামা
       short: ২ খান্দান‌
@@ -825,12 +788,13 @@ translations:
       long: ২ বাদশাহ্‌নামা
       short: ২ বাদশাহ্‌
     2Sam:
-      long: ২ শামুয়েল
+      long: ২ শামুয়েল
       short: ২ শামু
     2Thess:
-      short: ২ থিষলনীকীয়
+      long: ২ থিষলনীকীয়
+      short: ২ থিষলনীকীয়
     2Tim:
-      short: ২ তীমথিয়
+      short: ২ তীমথিয়
     3John:
       long: ৩ ইউহোন্না
       short: ৩ ইউ
@@ -838,16 +802,14 @@ translations:
       long: আমোজ
       short: আমোস
     Col:
-      short: কলসীয়
+      short: কলসীয়
     Dan:
-      long: দানিয়াল
-    Deut:
-      long: দ্বিতীয় বিবরণ
+      long: দানিয়াল
     Eccl:
-      long: হেদায়েতকারী
-      short: হেদায়েতকারী
+      long: হেদায়েতকারী
+      short: হেদায়েতকারী
     Eph:
-      short: ইফিষীয়
+      short: ইফিষীয়
     Exod:
       long: হিজরত
       short: হিজ
@@ -855,38 +817,34 @@ translations:
       long: ইহিস্কেল
       short: ইহি
     Ezra:
-      long: উযায়ের
-      short: উযায়ের
+      long: উযায়ের
+      short: উযায়ের
     Gal:
-      short: গালাতীয়
+      short: গালাতীয়
     Gen:
-      long: পয়দায়েশ
-      short: পয়দা
+      long: পয়দায়েশ
+      short: পয়দা
     Hab:
       long: হাবাক্কুক
       short: হাবাক্কুক
-    Hag:
-      long: হগয়
-      short: হগয়
     Heb:
+      long: ইবরানী
       short: ইবরানী
     Hos:
-      long: হোসিয়া
-      short: হোসিয়া
+      long: হোসিয়া
+      short: হোসিয়া
     Isa:
-      long: ইশাইয়া
+      long: ইশাইয়া
       short: ইশা
     Jas:
-      long: ইয়াকুব
-      short: ইয়াকুব
+      long: ইয়াকুব
+      short: ইয়াকুব
     Jer:
-      long: ইয়ারমিয়া
-      short: ইয়ার
+      long: ইয়ারমিয়া
+      short: ইয়ার
     Job:
       long: আইউব
-      short: আইয়ুব
-    Joel:
-      short: যোয়েল
+      short: আইয়ুব
     John:
       long: ইউহোন্না
       short: ইউ
@@ -894,6 +852,7 @@ translations:
       long: ইউনুস
       short: ইউনুস
     Josh:
+      long: ইউসা
       short: ইউসা
     Jude:
       long: এহুদা
@@ -905,8 +864,7 @@ translations:
       long: মাতম
       short: মাতম
     Lev:
-      long: লেবীয়
-      short: লেবীয়
+      long: লেবীয়
     Mal:
       short: মালাখি
     Mic:
@@ -916,14 +874,14 @@ translations:
       long: নাহূম
       short: নাহূম
     Neh:
-      long: নহিমিয়া
+      long: নহিমিয়া
     Num:
       long: শুমারী
       short: শুমারী
     Obad:
-      short: ওবদিয়
+      short: ওবদিয়
     Phil:
-      short: ফিলিপীয়
+      short: ফিলিপীয়
     Phlm:
       short: ফিলীমন
     Prov:
@@ -935,19 +893,15 @@ translations:
     Rev:
       long: প্রকাশিত কালাম
       short: প্রকাশিত কালাম
-    Rom:
-      short: রোমীয়
     Song:
-      long: সোলায়মান
-      short: সোলায়মান
+      long: সোলায়মান
+      short: সোলায়মান
     Zech:
-      long: জাকারিয়া
+      long: জাকারিয়া
       short: জাকা
     Zeph:
-      short: সফনিয়
+      short: সফনিয়
   bengalcl-bsi:
-    1Cor:
-      long: ১ করিন্থীয়
     1John:
       short: ১ যোহন
     1Kgs:
@@ -962,7 +916,6 @@ translations:
       long: ১ তিমথির
       short: ১ তিম
     2Cor:
-      long: ২ করিন্থীয়
       short: ২ করি
     2John:
       short: ২ যোহন
@@ -982,19 +935,13 @@ translations:
     Amos:
       long: আমোস
       short: আমোস
-    Col:
-      long: কলসীয়
     Deut:
       short: দ্বি.বি.
     Eph:
       long: ইফিসীয়
-    Gal:
-      long: গালাতীয়
     Hab:
       long: হবক্‌কুক
       short: হবক্
-    Hag:
-      short: হগয়
     Heb:
       long: হিব্রু
       short: হিব্রু
@@ -1002,8 +949,6 @@ translations:
       short: হোশেয়
     Job:
       long: ইয়োবে
-    Joel:
-      long: যোয়েল
     John:
       short: যোহন
     Josh:
@@ -1015,8 +960,6 @@ translations:
       long: বিচারপতি ও জননায়কদের বিবরণ
     Lam:
       long: বিলাপ গীতি
-    Lev:
-      short: লেবীয়
     Luke:
       long: লুক
       short: লুক
@@ -1025,63 +968,27 @@ translations:
       short: নহুম
     Neh:
       long: নহিমিয়ে
-    Obad:
-      long: ওবদিয়
-    Phil:
-      long: ফিলিপীয়
     Phlm:
       long: ফিলীমনের
       short: ফিলীমন
-    Rom:
-      long: রোমীয়
     Ruth:
       long: রূথের কাহিনী
       short: রূথ
     Titus:
       long: তীতের
-    Zeph:
-      long: সফনিয়
   sbcl:
     1John:
       long: ১ যোহন
     1Sam:
-      long: ১ শমূয়েল
-    1Thess:
-      long: 1 থিষলনীকীয়
+      long: ১ শমূয়েল
     2Sam:
-      long: ২ শমূয়েল
-    2Thess:
-      long: 2 থিষলনীকীয়
+      long: ২ শমূয়েল
     2Tim:
-      long: 2 তীমথিয়
+      long: 2 তীমথিয়
     Acts:
       long: প্রেরিত্‌
-    Dan:
-      long: দানিয়েল
-    Deut:
-      long: দ্বিতীয় বিবরণ
-    Hag:
-      long: হগয়
-    Heb:
-      long: ইব্রীয়
-    Hos:
-      long: হোশেয়
-    Isa:
-      long: যিশাইয়
-    Jer:
-      long: যিরমিয়
-    Job:
-      long: ইয়োব
-    Josh:
-      long: যিহোশূয়
-    Lev:
-      long: লেবীয় পুস্তক
-    Neh:
-      long: নহিমিয়
     Num:
       long: গণনাপুস্তক
-    Zech:
-      long: সখরিয়
   rovu:
     1John:
       long: ১ যোহন
@@ -1089,9 +996,10 @@ translations:
     1Kgs:
       short: ১ রাজা
     1Sam:
-      long: ১ শমূয়েল
+      long: ১ শমূয়েল
       short: ১ শমূ
     1Thess:
+      long: ১ থিষলনীকীয়
       short: ১ থিষ
     1Tim:
       short: ১ তীম
@@ -1102,9 +1010,10 @@ translations:
     2Kgs:
       short: ২ রাজা
     2Sam:
-      long: ২ শমূয়েল
+      long: ২ শমূয়েল
       short: ২ শমূ
     2Thess:
+      long: ২ থিষলনীকীয়
       short: ২ থিষ
     2Tim:
       short: ২ তীম
@@ -1113,10 +1022,7 @@ translations:
     Acts:
       long: প্রেরিত্‌
       short: প্রেরিত্‌
-    Dan:
-      long: দানিয়েল
     Deut:
-      long: দ্বিতীয় বিবরণ
       short: "দ্বি:বি:"
     Eccl:
       long: উপ
@@ -1124,25 +1030,12 @@ translations:
       long: হবক্‌
       short: হবক্‌
     Hag:
-      long: হগয় ভাববাদীর পুস্তক
-    Heb:
-      long: ইব্রীয়
-    Hos:
-      long: হোশেয়
-    Isa:
-      long: যিশাইয়
-    Jer:
-      long: যিরমিয়
-    Job:
-      long: ইয়োব
-    Josh:
-      long: যিহোশূয়
+      long: হগয় ভাববাদীর পুস্তক
+      short: হগ
     Lev:
-      long: লেবীয় পুস্তক
+      short: লেবী
     Mal:
       short: মালাখি
-    Neh:
-      long: নহিমিয়
     Prov:
       long: হিতোপ
     Ps:
@@ -1151,8 +1044,6 @@ translations:
       short: প্রকাশিত
     Ruth:
       long: রূতের বিবরণ
-    Zech:
-      long: সখরিয়
   ben1921r:
     Luke:
       long: Luk

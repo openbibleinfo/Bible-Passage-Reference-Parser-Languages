@@ -51,7 +51,7 @@ default:
     long: 3 Ian
     short: 3 Иан
   Acts:
-    long: Apostolengiri Butý
+    long: Apostolengiri Butý
     short: Буты́
   Amos:
     long: Amoso
@@ -60,10 +60,10 @@ default:
     long: Kolosianenge
     short: Колос
   Dan:
-    long: Danijéljo
+    long: Danijéljo
     short: Дание́лё
   Deut:
-    long: Javír Zakóno
+    long: Javír Zakóno
     short: Яви́р Зако́но
   Eccl:
     long: Ekliesiastos
@@ -81,13 +81,13 @@ default:
     long: Jezekiljo
     short: Езэкилё
   Ezra:
-    long: Jézdra
+    long: Jézdra
     short: Е́здра
   Gal:
     long: Galatenge
     short: Галат
   Gen:
-    long: Džiibén
+    long: Džiibén
     short: Джиибэ́н
   Hab:
     long: Avakumo
@@ -96,7 +96,7 @@ default:
     long: Agiejo
     short: Агеё
   Heb:
-    long: Judénge
+    long: Judénge
     short: Юдэ́нгэ
   Hos:
     long: Osija
@@ -108,28 +108,28 @@ default:
     long: Jakov
     short: Яков
   Jer:
-    long: Jeriemiéjo
+    long: Jeriemiéjo
     short: Ереме́ё
   Job:
-    long: Ióvo
+    long: Ióvo
     short: Ио́во
   Joel:
     long: Ioil
     short: Иоил
   John:
-    long: Iáno
+    long: Iáno
     short: Иа́но
   Jonah:
     long: Jona
     short: Ёна
   Josh:
-    long: Isúso
+    long: Isúso
     short: Ису́со
   Jude:
     long: Juda
     short: Юда
   Judg:
-    long: Sendar'jengiri Lylvarí
+    long: Sendar'jengiri Lylvarí
     short: Лылвари́
   Lam:
     long: Roiben
@@ -156,7 +156,7 @@ default:
     long: Naumo
     short: Наумо
   Neh:
-    long: Nijemíia
+    long: Nijemíia
     short: Ниеми́я
   Num:
     long: Čysly
@@ -177,7 +177,7 @@ default:
     long: Psalmy
     short: Псалм
   Rev:
-    long: Sykadyipén
+    long: Sykadyipén
     short: Сыкад
   Rom:
     long: Rimlianenge
@@ -186,13 +186,13 @@ default:
     long: Ruta
     short: Рута
   Song:
-    long: Giliengiri Gilý
+    long: Giliengiri Gilý
     short: Гил
   Titus:
     long: Titoske
     short: Тито
   Zech:
-    long: Zahárija
+    long: Zahárija
     short: Заха́рия
   Zeph:
     long: Sofonija

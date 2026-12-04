@@ -1,21 +1,21 @@
 default:
   1Cor:
-    long: Korɛntsika reè jɔ̀naà
+    long: Korɛntsika reè jɔ̀naà
     short: Kor1
   1John:
-    long: ﻿Yùxanà jɔ̀naà
+    long: Yùxanà jɔ̀naà
     short: Yux1
   1Pet:
-    long: ﻿Piyɛrì jɔ̀naà
+    long: Piyɛrì jɔ̀naà
     short: Piy1
   1Thess:
-    long: Tesalonikika reè jɔ̀naà
+    long: Tesalonikika reè jɔ̀naà
     short: Tes1
   1Tim:
     long: Tsìmotè jɔ̀naà
     short: Tsim1
   2Cor:
-    long: Korɛntsika reè fiiraa
+    long: Korɛntsika reè fiiraa
     short: Kor2
   2John:
     long: Yùxanà fiiraa
@@ -30,53 +30,53 @@ default:
     long: Tsìmotè fiiraa
     short: Tsim2
   3John:
-    long: ﻿Yùxanà zhììgìraa
+    long: Yùxanà zhììgìraa
     short: Yux3
   Acts:
-    long: Kɛɛradzin neè faadziɛ
+    long: Kɛɛradzin neè faadziɛ
     short: Kɛf
   Col:
-    long: Kolosika reè
+    long: Kolosika reè
     short: Kol
   Eph:
-    long: Efɛsika reè
+    long: Efɛsika reè
     short: Efɛ
   Gal:
-    long: Galatsika reè
+    long: Galatsika reè
     short: Gal
   Heb:
-    long: Dzyèèsìbee mòdzin neè
+    long: Dzyèèsìbee mòdzin neè
     short: Sɛdz
   Jas:
-    long: Yàkubà
+    long: Yàkubà
     short: Yak
   John:
-    long: Yùxanà
+    long: Yùxanà
     short: Yux
   Jude:
-    long: Yudè
+    long: Yudè
     short: Yud
   Luke:
-    long: Lukì
+    long: Lukì
     short: Luk
   Mark:
-    long: Marikì
+    long: Marikì
     short: Mar
   Matt:
-    long: Matsiyù
+    long: Matsiyù
     short: Mat
   Phil:
-    long: Filipika reè
+    long: Filipika reè
     short: Fip
   Phlm:
     long: Filemɔ̀n
     short: Fil
   Rev:
-    long: Goo kpàdèuma rèè
+    long: Goo kpàdèuma rèè
     short: Gokp
   Rom:
-    long: Ɔ̀rɔ̀mùnka reè
+    long: Ɔ̀rɔ̀mùnka reè
     short: Ɔrɔ
   Titus:
-    long: Tsitè
+    long: Tsitè
     short: Tsit

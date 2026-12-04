@@ -8,6 +8,7 @@ books:
     texts:
       - Nau Ntơm
       - នាវ​នតើម
+      - នាវនតើម
       - Ntơm
       - Nnt
       - នន
@@ -31,6 +32,7 @@ books:
     texts:
       - Nau Tâm Mpơl
       - នាវ​តឹម​មពើល
+      - នាវតឹមមពើល
       - Mpơl
       - Ntm
       - នតម
@@ -190,18 +192,21 @@ books:
     texts:
       - Yôhan Rơh 1
       - យោហាន​រើស ១
+      - យោហានរើស ១
       - 1Yô
       - ១យហ
   - osis: 2John
     texts:
       - Yôhan Rơh 2
       - យោហាន​រើស ២
+      - យោហានរើស ២
       - 2Yô
       - ២យហ
   - osis: 3John
     texts:
       - Yôhan Rơh 3
       - យោហាន​រើស ៣
+      - យោហានរើស ៣
       - III Yôhan
       - III Yôh
       - 3Yô
@@ -225,6 +230,7 @@ books:
       - Kan Kôranh Oh Mon
       - Kôranh Oh Mon
       - កោរាញ​អ៝ស​ម៝ន
+      - កោរាញអ៝សម៝ន
       - Kan
       - Kar
       - ការ
@@ -245,12 +251,14 @@ books:
     texts:
       - Kôrĭntô Rơh 1
       - កោរិនតោ​រើស ១
+      - កោរិនតោរើស ១
       - 1Kô
       - ១កោ
   - osis: 2Cor
     texts:
       - Kôrĭntô Rơh 2
       - កោរិនតោ​រើស ២
+      - កោរិនតោរើស ២
       - 2Kô
       - ២កោ
   - osis: Col
@@ -283,12 +291,14 @@ books:
     texts:
       - Têsalônik Rơh 1
       - តេឆាលោនិក​រើស ១
+      - តេឆាលោនិករើស ១
       - 1Tê
       - ១តេ
   - osis: 2Thess
     texts:
       - Têsalônik Rơh 2
       - តេឆាលោនិក​រើស ២
+      - តេឆាលោនិករើស ២
       - 2Tê
       - ២តេ
   - osis:
@@ -303,12 +313,14 @@ books:
     texts:
       - Timôthê Rơh 1
       - តីមោថេ​រើស ១
+      - តីមោថេរើស ១
       - 1Ti
       - ១តម
   - osis: 2Tim
     texts:
       - Timôthê Rơh 2
       - តីមោថេ​រើស ២
+      - តីមោថេរើស ២
       - 2Ti
       - ២តម
   - osis:
@@ -348,12 +360,14 @@ books:
     texts:
       - ពេត្រោស​រើស ១
       - Pêtrôs Rơh 1
+      - ពេត្រោសរើស ១
       - 1Pê
       - ១ពេ
   - osis: 2Pet
     texts:
       - ពេត្រោស​រើស ២
       - Pêtrôs Rơh 2
+      - ពេត្រោសរើស ២
       - 2Pê
       - ២ពេ
   - osis:

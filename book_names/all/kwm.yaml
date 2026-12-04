@@ -68,7 +68,6 @@
 - osis: Phil
   texts:
     - Kaafilippi
-    - Fil
 - osis: 1Thess
   texts:
     - 1 Kaatessaloniki
@@ -103,7 +102,6 @@
 - osis: Phlm
   texts:
     - Filemon
-    - Fil
 - osis: Heb
   texts:
     - Kaahebrei
@@ -129,3 +127,8 @@
 - osis: Jude
   texts:
     - Judas
+- osis:
+    - Phil
+    - Phlm
+  texts:
+    - Fil

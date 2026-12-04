@@ -33,6 +33,7 @@ function parseRow(row: TranslationRow): { text: string; osis?: string; system?: 
 export function parseTranslationRows(rows: TranslationRow[] = []): ParsedTranslations {
 	const texts: string[] = [];
 	const aliases: TranslationAliases = {};
+	const seen = new Set<string>();
 
 	for (const row of rows) {
 		const parsed = parseRow(row);
@@ -40,6 +41,10 @@ export function parseTranslationRows(rows: TranslationRow[] = []): ParsedTransla
 		const text = parsed.text;
 		const osis = (parsed.osis || "").trim();
 		const system = (parsed.system || "").trim();
+
+		// First occurrence wins: hand-edited rows precede generated rows.
+		if (seen.has(text.toLowerCase())) continue;
+		seen.add(text.toLowerCase());
 
 		texts.push(text);
 
@@ -62,4 +67,14 @@ export function parseTranslationSystemsYaml(source: string): Record<string, any>
 	const trimmed = source.trim();
 	if (!trimmed) return {};
 	return parseYaml(trimmed) ?? {};
+}
+
+// Parse a translation-systems file written as a JavaScript object literal.
+export function parseTranslationSystemsLiteral(source: string): Record<string, any> {
+	const trimmed = source.trim();
+	if (!trimmed) return {};
+	const wrapped = `return (${trimmed});`;
+	// eslint-disable-next-line no-new-func
+	const fn = new Function(wrapped);
+	return fn() ?? {};
 }

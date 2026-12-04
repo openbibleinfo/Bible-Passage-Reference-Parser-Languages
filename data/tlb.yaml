@@ -1,8 +1,3 @@
-variables:
-  first: &first
-    - O
-  second: &second
-    - O
 books:
   - osis: Gen
     texts:
@@ -48,53 +43,29 @@ books:
     texts:
       - O Yesaya
       - Yes.
-  - osis:
-      - osis: 1Sam
-        before: *first
-    texts:
-      - Samuel Madodihiraka
   - osis: 1Sam
     texts:
+      - O Samuel Madodihiraka
       - 1Sam.
-  - osis:
-      - osis: 2Sam
-        before: *second
-    texts:
-      - Samuel Mahinotoka
   - osis: 2Sam
     texts:
+      - O Samuel Mahinotoka
       - 2Sam.
-  - osis:
-      - osis: 1Kgs
-        before: *first
-    texts:
-      - Kokoano Madodihiraka
   - osis: 1Kgs
     texts:
+      - O Kokoano Madodihiraka
       - 1Kok.
-  - osis:
-      - osis: 2Kgs
-        before: *second
-    texts:
-      - Kokoano Mahinotoka
   - osis: 2Kgs
     texts:
+      - O Kokoano Mahinotoka
       - 2Kok.
-  - osis:
-      - osis: 1Chr
-        before: *first
-    texts:
-      - Tawarikh Madodihiraka
   - osis: 1Chr
     texts:
+      - O Tawarikh Madodihiraka
       - 1Taw.
-  - osis:
-      - osis: 2Chr
-        before: *second
-    texts:
-      - Tawarikh Mahinotoka
   - osis: 2Chr
     texts:
+      - O Tawarikh Mahinotoka
       - 2Taw.
   - osis: Ezra
     texts:
@@ -200,21 +171,13 @@ books:
     texts:
       - O Lukas
       - Luk.
-  - osis:
-      - osis: 1John
-        before: *first
-    texts:
-      - Yohanis Madodihiraka
   - osis: 1John
     texts:
+      - O Yohanis Madodihiraka
       - 1Yoh.
-  - osis:
-      - osis: 2John
-        before: *second
-    texts:
-      - Yohanis Mahinotoka
   - osis: 2John
     texts:
+      - O Yohanis Mahinotoka
       - 2Yoh.
   - osis: 3John
     texts:
@@ -232,21 +195,13 @@ books:
     texts:
       - O Roma
       - Rm.
-  - osis:
-      - osis: 1Cor
-        before: *first
-    texts:
-      - Korintus Madodihiraka
   - osis: 1Cor
     texts:
+      - O Korintus Madodihiraka
       - 1Kor.
-  - osis:
-      - osis: 2Cor
-        before: *second
-    texts:
-      - Korintus Mahinotoka
   - osis: 2Cor
     texts:
+      - O Korintus Mahinotoka
       - 2Kor.
   - osis: Col
     texts:
@@ -264,37 +219,21 @@ books:
     texts:
       - O Pilipi
       - Plp.
-  - osis:
-      - osis: 1Thess
-        before: *first
-    texts:
-      - Tesalonika Madodihiraka
   - osis: 1Thess
     texts:
+      - O Tesalonika Madodihiraka
       - 1Tes.
-  - osis:
-      - osis: 2Thess
-        before: *second
-    texts:
-      - Tesalonika Mahinotoka
   - osis: 2Thess
     texts:
+      - O Tesalonika Mahinotoka
       - 2Tes.
-  - osis:
-      - osis: 1Tim
-        before: *first
-    texts:
-      - Timotius Madodihiraka
   - osis: 1Tim
     texts:
+      - O Timotius Madodihiraka
       - 1Tim.
-  - osis:
-      - osis: 2Tim
-        before: *second
-    texts:
-      - Timotius Mahinotoka
   - osis: 2Tim
     texts:
+      - O Timotius Mahinotoka
       - 2Tim.
   - osis: Titus
     texts:
@@ -312,21 +251,13 @@ books:
     texts:
       - O Yakobus
       - Yak.
-  - osis:
-      - osis: 1Pet
-        before: *first
-    texts:
-      - Petrus Madodihiraka
   - osis: 1Pet
     texts:
+      - O Petrus Madodihiraka
       - 1Pet.
-  - osis:
-      - osis: 2Pet
-        before: *second
-    texts:
-      - Petrus Mahinotoka
   - osis: 2Pet
     texts:
+      - O Petrus Mahinotoka
       - 2Pet.
   - osis: Jude
     texts:

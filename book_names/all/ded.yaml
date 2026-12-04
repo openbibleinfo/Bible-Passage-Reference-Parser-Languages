@@ -156,7 +156,6 @@
 - osis: Phil
   texts:
     - Firipi
-    - Fir
     - Frp
 - osis: 1Thess
   texts:
@@ -197,7 +196,6 @@
 - osis: Phlm
   texts:
     - Firemong
-    - Fir
     - Frm
 - osis: Heb
   texts:
@@ -225,3 +223,8 @@
   texts:
     - Yuda
     - Yud
+- osis:
+    - Phil
+    - Phlm
+  texts:
+    - Fir

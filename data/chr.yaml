@@ -1,8 +1,3 @@
-variables:
-  first: &first
-    - Ꮙꮃ
-  second: &second
-    - Ꮙꮃ
 books:
   - osis: Rev
     texts:
@@ -52,26 +47,18 @@ books:
   - osis: Phil
     texts:
       - Ꮙꮃ Ꮘꮅꭹᏹ Ꭰꮑꭿ Ꮷꮼꮺꮃꮑꮈꭿ
-  - osis:
-      - osis: 1Thess
-        before: *first
+  - osis: 1Thess
     texts:
-      - Ꮥꮟꮆꮒꭶ Ꭰꮑꭿ Ꭲꭼᏹᏹ Ꮷꮼꮺꮃꮑꮈꭿ
-  - osis:
-      - osis: 2Thess
-        before: *second
+      - Ꮙꮃ Ꮥꮟꮆꮒꭶ Ꭰꮑꭿ Ꭲꭼᏹᏹ Ꮷꮼꮺꮃꮑꮈꭿ
+  - osis: 2Thess
     texts:
-      - Ꮥꮟꮆꮒꭶ Ꭰꮑꭿ Ꮤꮅꮑ Ꮷꮼꮺꮃꮑꮈꭿ
-  - osis:
-      - osis: 1Tim
-        before: *first
+      - Ꮙꮃ Ꮥꮟꮆꮒꭶ Ꭰꮑꭿ Ꮤꮅꮑ Ꮷꮼꮺꮃꮑꮈꭿ
+  - osis: 1Tim
     texts:
-      - Ꮷꮼꮺꮃꮕꭿ Ꭲꭼᏹᏹ Ꮧꮉꮧ Ꮷꮼꮺꮃꮑꮈꭿ
-  - osis:
-      - osis: 2Tim
-        before: *second
+      - Ꮙꮃ Ꮷꮼꮺꮃꮕꭿ Ꭲꭼᏹᏹ Ꮧꮉꮧ Ꮷꮼꮺꮃꮑꮈꭿ
+  - osis: 2Tim
     texts:
-      - Ꮷꮼꮺꮃꮕꭿ Ꮤꮅꮑ Ꮧꮉꮧ Ꮷꮼꮺꮃꮑꮈꭿ
+      - Ꮙꮃ Ꮷꮼꮺꮃꮕꭿ Ꮤꮅꮑ Ꮧꮉꮧ Ꮷꮼꮺꮃꮑꮈꭿ
   - osis: Titus
     texts:
       - Ꮙꮃ Ꮣꮣꮟ Ꭴꮼꮺꮃꮑꮈꭿ

@@ -689,3 +689,12 @@ books:
       - AddDan
 translations:
   - JLB
+options:
+  extra_chapter_verse_separators: ：
+tests:
+  - it: should handle a full-width colon between chapter and verse
+    text: マタイによる福音書 25：31
+    osis: Matt.25.31
+  - it: should handle a full-width colon between chapter and verse
+    text: マタイによる福音書 25:31
+    osis: Matt.25.31

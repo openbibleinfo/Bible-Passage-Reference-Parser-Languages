@@ -1,11 +1,6 @@
 variables:
   first: &first
     - "1"
-    - Pa
-    - په
-  second: &second
-    - Pa
-    - په
 books:
   - osis: Gen
     texts:
@@ -90,42 +85,36 @@ books:
       - په پیلیپیان پولُسئے کاگد
       - Pilipián
       - پیلیپیان
-  - osis:
-      - osis: 2Thess
-        before: *second
+  - osis: 1Thess
     texts:
-      - Tesálunikián Pulosay domi kágad
-      - تِسالونیکیان پولُسئے دومی کاگد
+      - Pa Tesálunikián Pulosay awali kágad
+      - په تِسالونیکیان پولُسئے ائولی کاگد
   - osis: 2Thess
     texts:
+      - Pa Tesálunikián Pulosay domi kágad
+      - په تِسالونیکیان پولُسئے دومی کاگد
       - 2 Tesálunikián
       - 2 تِسالونیکیان
   - osis:
       - osis: 1Thess
         before: *first
     texts:
-      - Tesálunikián Pulosay awali kágad
-      - تِسالونیکیان پولُسئے ائولی کاگد
       - Tesálunikián
       - تِسالونیکیان
   - osis:
       - osis: 1Tim
         before: *first
     texts:
-      - Timutáusá Pulosay awali kágad
-      - تیموتاووسا پولُسئے ائولی کاگد
       - Timutáus
   - osis: 1Tim
     texts:
+      - Pa Timutáusá Pulosay awali kágad
+      - په تیموتاووسا پولُسئے ائولی کاگد
       - 1تیموتاووس
-  - osis:
-      - osis: 2Tim
-        before: *second
-    texts:
-      - Timutáusá Pulosay domi kágad
-      - تیموتاووسا پولُسئے دومی کاگد
   - osis: 2Tim
     texts:
+      - Pa Timutáusá Pulosay domi kágad
+      - په تیموتاووسا پولُسئے دومی کاگد
       - 2تیموتاووس
       - 2Timutáus
   - osis: Titus

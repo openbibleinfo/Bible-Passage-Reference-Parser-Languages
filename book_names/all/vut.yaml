@@ -35,7 +35,6 @@
 - osis: John
   texts:
     - Jâŋ
-    - Jâ
 - osis: Acts
   texts:
     - Ə́rɨ́b nùb tómé yi ə́llé
@@ -47,43 +46,31 @@
 - osis: 1Cor
   texts:
     - 1 Nùb Kòréèntə̀
-    - 1 Nù
     - 1. Nùb Kòréèntə̀
-    - 1. Nù
 - osis: 2Cor
   texts:
     - 2 Nùb Kòréèntə̀
-    - 2 Nù
     - 2. Nùb Kòréèntə̀
-    - 2. Nù
 - osis: Col
   texts:
     - Nùb Kòlóòs
-    - Nù
 - osis: Gal
   texts:
     - Nùb Gàlàtíì
-    - Nù
 - osis: Eph
   texts:
     - Nùb Èféès
-    - Nù
 - osis: Phil
   texts:
     - Nùb Fìlíìb
-    - Nù
 - osis: 1Thess
   texts:
     - 1 Nùb Tèsàlòníìk
-    - 1 Nù
     - 1. Nùb Tèsàlòníìk
-    - 1. Nù
 - osis: 2Thess
   texts:
     - 2 Nùb Tèsàlòníìk
-    - 2 Nù
     - 2. Nùb Tèsàlòníìk
-    - 2. Nù
 - osis: 1Tim
   texts:
     - 1 Tìmòtê
@@ -111,7 +98,6 @@
 - osis: Jas
   texts:
     - Jâk
-    - Jâ
 - osis: 1Pet
   texts:
     - 1 Píyéèr
@@ -128,3 +114,20 @@
   texts:
     - Jûdə̀
     - Jû
+- osis:
+    - John
+    - Jas
+  texts:
+    - Jâ
+- osis:
+    - 1Cor
+    - 1Thess
+  texts:
+    - 1 Nù
+    - 1. Nù
+- osis:
+    - 2Cor
+    - 2Thess
+  texts:
+    - 2 Nù
+    - 2. Nù

@@ -34,39 +34,21 @@
 - osis: 1Sam
   texts:
     - Ka Buke Mua A Samuʻela
-    - Ka. Buke Mua A Samuʻela
-    - ʻO Buke Mua A Samuʻela
-    - ʻO. Buke Mua A Samuʻela
 - osis: 2Sam
   texts:
     - Ka Buke ʻAlua A Samuʻela
-    - Ka. Buke ʻAlua A Samuʻela
-    - ʻO Buke ʻAlua A Samuʻela
-    - ʻO. Buke ʻAlua A Samuʻela
 - osis: 1Kgs
   texts:
     - Ka Buke Mua No Nā Aliʻi
-    - Ka. Buke Mua No Nā Aliʻi
-    - ʻO Buke Mua No Nā Aliʻi
-    - ʻO. Buke Mua No Nā Aliʻi
 - osis: 2Kgs
   texts:
     - Ka Buke ʻAlua No Nā Aliʻi
-    - Ka. Buke ʻAlua No Nā Aliʻi
-    - ʻO Buke ʻAlua No Nā Aliʻi
-    - ʻO. Buke ʻAlua No Nā Aliʻi
 - osis: 1Chr
   texts:
     - Ka Buke Mua O Ka ʻOihana Aliʻi
-    - Ka. Buke Mua O Ka ʻOihana Aliʻi
-    - ʻO Buke Mua O Ka ʻOihana Aliʻi
-    - ʻO. Buke Mua O Ka ʻOihana Aliʻi
 - osis: 2Chr
   texts:
     - Ka Buke ʻAlua O Ka ʻOihana Aliʻi
-    - Ka. Buke ʻAlua O Ka ʻOihana Aliʻi
-    - ʻO Buke ʻAlua O Ka ʻOihana Aliʻi
-    - ʻO. Buke ʻAlua O Ka ʻOihana Aliʻi
 - osis: Ezra
   texts:
     - Ka Buke A ʻEzera
@@ -147,16 +129,10 @@
     - Ka ʻEuanelio I Kākau ʻIa Ai E Luka
 - osis: 1John
   texts:
-    - Ka Ka ʻEpisetole Hoʻolaha Mua A Ioane
-    - Ka. Ka ʻEpisetole Hoʻolaha Mua A Ioane
     - ʻO Ka ʻEpisetole Hoʻolaha Mua A Ioane
-    - ʻO. Ka ʻEpisetole Hoʻolaha Mua A Ioane
 - osis: 2John
   texts:
-    - Ka Ka ʻEpisetole Lua A Ioane
-    - Ka. Ka ʻEpisetole Lua A Ioane
     - ʻO Ka ʻEpisetole Lua A Ioane
-    - ʻO. Ka ʻEpisetole Lua A Ioane
 - osis: 3John
   texts:
     - ʻO Ka ʻEpisetole Kolu A Ioane
@@ -171,16 +147,10 @@
     - ʻO Ka ʻEpisetole A Paulo Ka Lunaʻōlelo I Ko Roma
 - osis: 1Cor
   texts:
-    - Ka Ka ʻEpisetole Mua A Paulo Ka Lunaʻōlelo I Ko Korineto
-    - Ka. Ka ʻEpisetole Mua A Paulo Ka Lunaʻōlelo I Ko Korineto
     - ʻO Ka ʻEpisetole Mua A Paulo Ka Lunaʻōlelo I Ko Korineto
-    - ʻO. Ka ʻEpisetole Mua A Paulo Ka Lunaʻōlelo I Ko Korineto
 - osis: 2Cor
   texts:
-    - Ka Ka ʻEpisetole Lua A Paulo Ka Lunaʻōlelo I Ko Korineto
-    - Ka. Ka ʻEpisetole Lua A Paulo Ka Lunaʻōlelo I Ko Korineto
     - ʻO Ka ʻEpisetole Lua A Paulo Ka Lunaʻōlelo I Ko Korineto
-    - ʻO. Ka ʻEpisetole Lua A Paulo Ka Lunaʻōlelo I Ko Korineto
 - osis: Col
   texts:
     - ʻO Ka ʻEpisetole A Paulo Ka Lunaʻōlelo I Ko Kolosa
@@ -195,28 +165,16 @@
     - ʻO Ka ʻEpisetole A Paulo Ka Lunaʻōlelo I Ko Pilipi
 - osis: 1Thess
   texts:
-    - Ka Ka ʻEpisetole Mua A Paulo Ka Lunaʻōlelo I Ko Tesalonike
-    - Ka. Ka ʻEpisetole Mua A Paulo Ka Lunaʻōlelo I Ko Tesalonike
     - ʻO Ka ʻEpisetole Mua A Paulo Ka Lunaʻōlelo I Ko Tesalonike
-    - ʻO. Ka ʻEpisetole Mua A Paulo Ka Lunaʻōlelo I Ko Tesalonike
 - osis: 2Thess
   texts:
-    - Ka Ka ʻEpisetole Lua A Paulo Ka Lunaʻōlelo I Ko Tesalonike
-    - Ka. Ka ʻEpisetole Lua A Paulo Ka Lunaʻōlelo I Ko Tesalonike
     - ʻO Ka ʻEpisetole Lua A Paulo Ka Lunaʻōlelo I Ko Tesalonike
-    - ʻO. Ka ʻEpisetole Lua A Paulo Ka Lunaʻōlelo I Ko Tesalonike
 - osis: 1Tim
   texts:
-    - Ka Ka ʻEpisetole Mua A Paulo Ka Lunaʻōlelo Iā Timoteo
-    - Ka. Ka ʻEpisetole Mua A Paulo Ka Lunaʻōlelo Iā Timoteo
     - ʻO Ka ʻEpisetole Mua A Paulo Ka Lunaʻōlelo Iā Timoteo
-    - ʻO. Ka ʻEpisetole Mua A Paulo Ka Lunaʻōlelo Iā Timoteo
 - osis: 2Tim
   texts:
-    - Ka Ka ʻEpisetole Lua A Paulo Ka Lunaʻōlelo Iā Timoteo
-    - Ka. Ka ʻEpisetole Lua A Paulo Ka Lunaʻōlelo Iā Timoteo
     - ʻO Ka ʻEpisetole Lua A Paulo Ka Lunaʻōlelo Iā Timoteo
-    - ʻO. Ka ʻEpisetole Lua A Paulo Ka Lunaʻōlelo Iā Timoteo
 - osis: Titus
   texts:
     - ʻO Ka ʻEpisetole A Paulo Iā Tito
@@ -231,16 +189,10 @@
     - ʻO Ka ʻEpisetole Hoʻolaha A Iakobo
 - osis: 1Pet
   texts:
-    - Ka Ka ʻEpisetole Hoʻolaha Mua A Petero
-    - Ka. Ka ʻEpisetole Hoʻolaha Mua A Petero
     - ʻO Ka ʻEpisetole Hoʻolaha Mua A Petero
-    - ʻO. Ka ʻEpisetole Hoʻolaha Mua A Petero
 - osis: 2Pet
   texts:
-    - Ka Ka ʻEpisetole Hoʻolaha ʻAlua A Petero
-    - Ka. Ka ʻEpisetole Hoʻolaha ʻAlua A Petero
     - ʻO Ka ʻEpisetole Hoʻolaha ʻAlua A Petero
-    - ʻO. Ka ʻEpisetole Hoʻolaha ʻAlua A Petero
 - osis: Jude
   texts:
     - ʻO Ka ʻEpisetole Hoʻolaha A Iuda

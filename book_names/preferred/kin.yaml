@@ -191,7 +191,7 @@ default:
   Phlm:
     long: Filemoni
     short: Filem
-  PrAzar:
+  AddDan:
     long: Ibyongewe ku gitabo cya Daniyeli
     short: lbYon
   Prov:

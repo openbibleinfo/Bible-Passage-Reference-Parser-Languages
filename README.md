@@ -7,6 +7,7 @@ This repository contains the YAML to Javascript build pipeline for [Bible Passag
 ## Structure
 - `data/_defaults.yaml`: shared defaults for variables/options.
 - `data/*.yaml`: per-language data (ISO 639-3 codes like `eng`, `zho`).
+- `data/overrides/*.yaml`: optional hand-maintained changes applied on top of a language file when it is built.
 - `translation_systems/*.yaml`: versification systems and translation aliases.
 - `src/`: TypeScript source for building language output.
 - `bin/compile.sh`: bundles TypeScript CLI tools in `src/` to `bin/*.js`.
@@ -118,6 +119,8 @@ Common options (see `data/_defaults.yaml` for full list):
   ```
 - `replace_characters_with`: `{ regexp, replacement }` (default converts spaces to `\s*`)
 - `before_book_allowed_characters`, `after_book_allowed_characters`: regex character classes used to enforce valid boundaries before/after a matched book name.
+- `before_passage_allowed_characters`: regex character class allowed immediately before a whole passage. The default excludes letters and numbers; languages written without spaces between words (see zho.yaml) can loosen it so that a reference can directly follow another word.
+- `extra_chapter_verse_separators`: string of extra characters, beyond `:` and `.`, allowed between a chapter and a verse (default: none). CJK languages use it for the full-width colon. The characters are also added to `after_book_allowed_characters`.
 - `before_every_book`, `after_every_book`: regex patterns inserted immediately before/after every book match. Use these to add language-specific required prefixes/suffixes around **all** books (rare). These are applied in addition to the before/after allowed character boundaries.
 - `join_before`, `join_after`: default join strings used when expanding `before`/`after` book patterns (for example the default space between an ordinal and the book name). Override to control whether the joiner is a space, empty string, punctuation, etc.
 
@@ -200,7 +203,36 @@ tests:
     text: "Rdz   1:1"
     osis: "Gen.1.1"
 ```
-`bin/build_spec.js` will emit these into `test/<lang>.spec.js`. Entries with `it` get their own `it(<label>)` block; entries without `it` are grouped under `it("should handle custom tests")`.
+`bin/build_spec.js` will emit these into `test/<lang>.spec.js`. Entries with `it` get their own `it(<label>)` block; entries without `it` are grouped under `it("should handle custom tests")`. An entry can also give `indices`, a list with the `[start, end]` position of each reference the text should produce (for example `indices: [[0, 8]]`).
+
+The spec for each language also tests the tokens in `variables` (`to`, `and`, `chapter`, `verse`, `title`, `ff`, `next`) with fixed sample sentences. A sample the built language doesn't pass is left out when the token comes from `data/_defaults.yaml`, since those tokens are English. When the language's own file declares the token, its samples are always written, so a build that breaks the token fails the spec. A token that is also a book abbreviation in another case (Italian `ecc` / `Ecc`) is tested with `case_sensitive: "books"`.
+
+Every book name is tested twice: that `<name> 1:1` gives the right OSIS, and that the position reported for it covers the whole text. The second test catches a name that is only partly matched, which can still give the right OSIS.
+
+### overrides (`data/overrides/<lang>.yaml`)
+
+Most `data/<lang>.yaml` files are generated from external book-name data and are replaced wholesale when that data is refreshed, so they shouldn't be edited by hand. Manual changes to such a language go in `data/overrides/<lang>.yaml`, which the build applies on top of the language file:
+
+```yaml
+# Drop every entry for these books from the language file (the value must match the entry's `osis` exactly).
+remove_books:
+  - Ps151
+# Extra book entries, added after the language file's own.
+books:
+  - osis: Gen
+    texts:
+      - "Gn"
+# Merged over the language file's `options` and `variables`, key by key.
+options:
+  before_every_book:
+    regexp: '(?<!\p{L}-)'
+# Extra tests, in the same format as `tests` above.
+tests:
+  - text: "Gn 1:1"
+    osis: "Gen.1.1"
+```
+
+All keys are optional; any other key is an error, as is a `remove_books` entry that matches nothing. The hand-written language files (the ones in the mapping table below) don't need overrides: edit them directly.
 
 ## Notes
 
@@ -277,6 +309,8 @@ Mappings used by tooling and for compatibility with the older abbreviations used
 3. Improve English translation representation.
 
 ## Changelog
+
+December 4, 2026 (0.2.0). Fixed language regressions from version 3 of the parser: "and following" in German, Polish, and Czech; a verse number being read as the start of the next book's name; positions for Chinese references in title marks; Greek verse letters; and Czech and Slovak names for Greek Esther. Cleaned up imported book names in 83 languages (zero-width spaces, lookalike letters from the wrong alphabet, and names shared by numbered books). Book names are NFC only. Tests now check the reported position of every book name, always test the tokens a language declares, and run against version 4 of the parser. Added `data/overrides/` for manual changes to generated language files.
 
 February 7, 2026. Add a loader function to handle file renaming for the "con" language so that this repo works on Windows.
 

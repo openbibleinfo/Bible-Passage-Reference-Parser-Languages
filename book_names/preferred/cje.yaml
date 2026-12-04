@@ -1,45 +1,45 @@
 default:
   1Cor:
-    long: I Kôrintô
-    short: I Kô
+    long: I Kôrintô
+    short: I Kô
   1John:
-    long: I Jăng
+    long: I Jăng
     short: I Jng
   1Pet:
     long: I Pier
     short: I Pi
   1Thess:
-    long: I Tesalônika
+    long: I Tesalônika
     short: I Te
   1Tim:
-    long: I Timôthe
+    long: I Timôthe
     short: I Ti
   2Cor:
-    long: II Kôrintô
-    short: II Kô
+    long: II Kôrintô
+    short: II Kô
   2John:
-    long: II Jăng
+    long: II Jăng
     short: II Jng
   2Pet:
     long: II Pier
     short: II Pi
   2Thess:
-    long: II Tesalônika
+    long: II Tesalônika
     short: II Te
   2Tim:
-    long: II Timôthe
+    long: II Timôthe
     short: II Ti
   3John:
-    long: III Jăng
+    long: III Jăng
     short: III Jng
   Acts:
-    long: Bruă Du Mơnih Tơdi-Tơdài
-    short: Bruă
+    long: Bruă Du Mơnih Tơdi-Tơdài
+    short: Bruă
   Col:
-    long: Kôlôse
-    short: Kôl
+    long: Kôlôse
+    short: Kôl
   Eph:
-    long: Ephêsô
+    long: Ephêsô
     short: Eph
   Gal:
     long: Galati
@@ -51,7 +51,7 @@ default:
     long: Jakơ
     short: Ja
   John:
-    long: Jăng
+    long: Jăng
     short: Jng
   Jude:
     long: Juđe
@@ -69,14 +69,14 @@ default:
     long: Philip
     short: Phil
   Phlm:
-    long: Philêmôn
+    long: Philêmôn
     short: Phlm
   Rev:
-    long: Bơ-àr Pơh Tơbiă Brơi Thơu
+    long: Bơ-àr Pơh Tơbiă Brơi Thơu
     short: Pơh
   Rom:
-    long: Rôma
-    short: Rôm
+    long: Rôma
+    short: Rôm
   Titus:
-    long: Tĭt
-    short: Tĭt
+    long: Tĭt
+    short: Tĭt

@@ -71,8 +71,8 @@ default:
   Dan:
     long: Daniel
     short: Dan
-  DanGr:
-    long: BEL NA SASABONSAM
+  Bel:
+    long: Bel Na Sasabonsam
     short: Bel
   Deut:
     long: Deuteronomi

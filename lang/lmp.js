@@ -3,11 +3,11 @@ var bcv_regexps = class {
     this.books = [];
     this.languages = ["lmp"];
     this.translations = [/LNT\b/gi];
-    this.first = /(?:Ñwaè\x27\.?\s*|Nwae\x27\.?\s*|Ñwae\x27\.?\s*|Nwaè\x27\.?\s*|Ñwaè’\.?\s*|Nwae’\.?\s*|Ñwae’\.?\s*|Nwaè’\.?\s*)/;
-    this.second = /(?:Ñwaè\x27\.?\s*|Nwae\x27\.?\s*|Ñwae\x27\.?\s*|Nwaè\x27\.?\s*|Ñwaè’\.?\s*|Nwae’\.?\s*|Ñwae’\.?\s*|Nwaè’\.?\s*)/;
+    this.first = /1\.?\s*/;
+    this.second = /2\.?\s*/;
     this.third = /3\.?\s*/;
-    this.range_and = /(?:[&\u2013\u2014-]|\x26\.?\s*|(?:\x2d\.?\s*|–\.?\s*|—\.?\s*))/;
-    this.range_only = /(?:[\u2013\u2014-]|(?:\x2d\.?\s*|–\.?\s*|—\.?\s*))/;
+    this.range_and = /(?:[&\u2013\u2014-]|&\.?\s*|(?:-\.?\s*|–\.?\s*|—\.?\s*))/;
+    this.range_only = /(?:[\u2013\u2014-]|(?:-\.?\s*|–\.?\s*|—\.?\s*))/;
     this.match_end_split = /\d\W*(?:title)|\d\W*(?:ff)(?:[\s*]*\.)?|\d[\s*]*(?:(?:[a-e](?!\w)))|\x1e(?:[\s*]*[)\]\uff09])?|[\d\x1f]/gi;
     this.control = /[\x1e\x1f]/g;
     this.escaped_passage = /(?:^|[^\x1e\x1f\p{L}\p{N}])((?:(?:ch(?:apters?|a?pts?\.?|a?p?s?\.?)?\s*\d+\s*(?:[\u2013\u2014\-]|through|thru|to)\s*\d+\s*(?:from|of|in)(?:\s+the\s+book\s+of)?\s*)|(?:ch(?:apters?|a?pts?\.?|a?p?s?\.?)?\s*\d+\s*(?:from|of|in)(?:\s+the\s+book\s+of)?\s*)|(?:\d+(?:th|nd|st)\s*ch(?:apter|a?pt\.?|a?p?\.?)?\s*(?:from|of|in)(?:\s+the\s+book\s+of)?\s*))?\x1f(\d+)(?:\/\d+)?\x1f(?:\/\d+\x1f|[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’'\*=~\-–—]|title\.?\s*(?![a-z])|(?:(?:chapter\.?\s*)|(?:verse\.?\s*)|(?:ff\.?\s*)|(?:&\.?\s*)|(?:[\-–—]\.?\s*))|(?:[a-e]\.?\s*(?!\w))(?!\w)|$)+)/giu;
@@ -44,12 +44,12 @@ var bcv_regexps = class {
           {
             osis: ["1John"],
             testament: "n",
-            regexp: /(?:^|(?<=[^\p{L}\p{N}])(?<!\d:(?=\d)))([NÑ]wa[eè]['’](?:\.\s*Jo[aâ]n\s*Ce\s*Entomb[iï][iì]|\s*Jo[aâ]n\s*Ce\s*Entomb[iï][iì]))(?:(?=[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’'\*=~\-–—])|$)/giu
+            regexp: /(?:^|(?<=[^\p{L}\p{N}])(?<!\d:(?=\d)))([NÑ]wa[eè]['’]\s*Jo[aâ]n\s*Ce\s*Entomb[iï][iì])(?:(?=[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’'\*=~\-–—])|$)/giu
           },
           {
             osis: ["2John"],
             testament: "n",
-            regexp: /(?:^|(?<=[^\p{L}\p{N}])(?<!\d:(?=\d)))([NÑ]wa[eè]['’](?:\.\s*Jo[aâ]n\s*Ce\s*Embenj[iï][iì]|\s*Jo[aâ]n\s*Ce\s*Embenj[iï][iì]))(?:(?=[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’'\*=~\-–—])|$)/giu
+            regexp: /(?:^|(?<=[^\p{L}\p{N}])(?<!\d:(?=\d)))([NÑ]wa[eè]['’]\s*Jo[aâ]n\s*Ce\s*Embenj[iï][iì])(?:(?=[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’'\*=~\-–—])|$)/giu
           },
           {
             osis: ["3John"],
@@ -74,12 +74,12 @@ var bcv_regexps = class {
           {
             osis: ["1Cor"],
             testament: "n",
-            regexp: /(?:^|(?<=[^\p{L}\p{N}])(?<!\d:(?=\d)))([NÑ]wa[eè]['’](?:\.\s*Be[aâ]e\s*Kore[eè]n\s*Ce\s*Entomb[iï][iì]|\s*Be[aâ]e\s*Kore[eè]n\s*Ce\s*Entomb[iï][iì]))(?:(?=[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’'\*=~\-–—])|$)/giu
+            regexp: /(?:^|(?<=[^\p{L}\p{N}])(?<!\d:(?=\d)))([NÑ]wa[eè]['’]\s*Be[aâ]e\s*Kore[eè]n\s*Ce\s*Entomb[iï][iì])(?:(?=[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’'\*=~\-–—])|$)/giu
           },
           {
             osis: ["2Cor"],
             testament: "n",
-            regexp: /(?:^|(?<=[^\p{L}\p{N}])(?<!\d:(?=\d)))([NÑ]wa[eè]['’](?:\.\s*Be[aâ]e\s*Kore[eè]n\s*Ce\s*Embenj[iï][iì]|\s*Be[aâ]e\s*Kore[eè]n\s*Ce\s*Embenj[iï][iì]))(?:(?=[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’'\*=~\-–—])|$)/giu
+            regexp: /(?:^|(?<=[^\p{L}\p{N}])(?<!\d:(?=\d)))([NÑ]wa[eè]['’]\s*Be[aâ]e\s*Kore[eè]n\s*Ce\s*Embenj[iï][iì])(?:(?=[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’'\*=~\-–—])|$)/giu
           },
           {
             osis: ["Col"],
@@ -104,22 +104,22 @@ var bcv_regexps = class {
           {
             osis: ["1Thess"],
             testament: "n",
-            regexp: /(?:^|(?<=[^\p{L}\p{N}])(?<!\d:(?=\d)))([NÑ]wa[eè]['’](?:\.\s*T[aá][eè]sa[eè]lonika[eè]\s*Ce\s*Entomb[iï][iì]|\s*T[aá][eè]sa[eè]lonika[eè]\s*Ce\s*Entomb[iï][iì]))(?:(?=[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’'\*=~\-–—])|$)/giu
+            regexp: /(?:^|(?<=[^\p{L}\p{N}])(?<!\d:(?=\d)))([NÑ]wa[eè]['’]\s*T[aá][eè]sa[eè]lonika[eè]\s*Ce\s*Entomb[iï][iì])(?:(?=[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’'\*=~\-–—])|$)/giu
           },
           {
             osis: ["2Thess"],
             testament: "n",
-            regexp: /(?:^|(?<=[^\p{L}\p{N}])(?<!\d:(?=\d)))([NÑ]wa[eè]['’](?:\.\s*T[aá][eè]sa[eè]lonika[eè]\s*Ce\s*Embenj[iï][iì]|\s*T[aá][eè]sa[eè]lonika[eè]\s*Ce\s*Embenj[iï][iì]))(?:(?=[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’'\*=~\-–—])|$)/giu
+            regexp: /(?:^|(?<=[^\p{L}\p{N}])(?<!\d:(?=\d)))([NÑ]wa[eè]['’]\s*T[aá][eè]sa[eè]lonika[eè]\s*Ce\s*Embenj[iï][iì])(?:(?=[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’'\*=~\-–—])|$)/giu
           },
           {
             osis: ["1Tim"],
             testament: "n",
-            regexp: /(?:^|(?<=[^\p{L}\p{N}])(?<!\d:(?=\d)))([NÑ]wa[eè]['’](?:\.\s*Timot[iï][iì]\s*Ce\s*Entomb[iï][iì]|\s*Timot[iï][iì]\s*Ce\s*Entomb[iï][iì]))(?:(?=[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’'\*=~\-–—])|$)/giu
+            regexp: /(?:^|(?<=[^\p{L}\p{N}])(?<!\d:(?=\d)))([NÑ]wa[eè]['’]\s*Timot[iï][iì]\s*Ce\s*Entomb[iï][iì])(?:(?=[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’'\*=~\-–—])|$)/giu
           },
           {
             osis: ["2Tim"],
             testament: "n",
-            regexp: /(?:^|(?<=[^\p{L}\p{N}])(?<!\d:(?=\d)))([NÑ]wa[eè]['’](?:\.\s*Timot[iï][iì]\s*Ce\s*Embenj[iï][iì]|\s*Timot[iï][iì]\s*Ce\s*Embenj[iï][iì]))(?:(?=[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’'\*=~\-–—])|$)/giu
+            regexp: /(?:^|(?<=[^\p{L}\p{N}])(?<!\d:(?=\d)))([NÑ]wa[eè]['’]\s*Timot[iï][iì]\s*Ce\s*Embenj[iï][iì])(?:(?=[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’'\*=~\-–—])|$)/giu
           },
           {
             osis: ["Titus"],
@@ -144,12 +144,12 @@ var bcv_regexps = class {
           {
             osis: ["1Pet"],
             testament: "n",
-            regexp: /(?:^|(?<=[^\p{L}\p{N}])(?<!\d:(?=\d)))([NÑ]wa[eè]['’](?:\.\s*Pita[eè]\s*Ce\s*Ento[eè]mb[iï][iì]|\s*Pita[eè]\s*Ce\s*Ento[eè]mb[iï][iì]))(?:(?=[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’'\*=~\-–—])|$)/giu
+            regexp: /(?:^|(?<=[^\p{L}\p{N}])(?<!\d:(?=\d)))([NÑ]wa[eè]['’]\s*Pita[eè]\s*Ce\s*Ento[eè]mb[iï][iì])(?:(?=[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’'\*=~\-–—])|$)/giu
           },
           {
             osis: ["2Pet"],
             testament: "n",
-            regexp: /(?:^|(?<=[^\p{L}\p{N}])(?<!\d:(?=\d)))([NÑ]wa[eè]['’](?:\.\s*Pita[eè]\s*Ce\s*Embenj[iï][iì]|\s*Pita[eè]\s*Ce\s*Embenj[iï][iì]))(?:(?=[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’'\*=~\-–—])|$)/giu
+            regexp: /(?:^|(?<=[^\p{L}\p{N}])(?<!\d:(?=\d)))([NÑ]wa[eè]['’]\s*Pita[eè]\s*Ce\s*Embenj[iï][iì])(?:(?=[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’'\*=~\-–—])|$)/giu
           },
           {
             osis: ["Jude"],

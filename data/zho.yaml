@@ -1,10 +1,15 @@
 options:
+  # An opening title mark is part of the reference unless a Latin letter or a number comes right before it (NIV《创世记》1:1). Leaving the mark out in that case puts it between the letter and the reference, which keeps `before_passage_allowed_characters` from rejecting the reference.
   before_every_book:
-    regexp: 《?
+    regexp: (?:(?<![A-Za-z\p{N}])《)?
   after_every_book:
     regexp: 》?
   before_book_allowed_characters:
     regexp: "[^\\x1f]"
+  # Chinese has no spaces between words, so a reference can directly follow another character (见马太福音9:17).
+  before_passage_allowed_characters:
+    regexp: "[^\\x1e\\x1fA-Za-z\\p{N}]"
+  extra_chapter_verse_separators: ：
 variables:
   first:
     - 第一
@@ -24,6 +29,7 @@ variables:
   to:
     - ～
     - "~"
+    - －
 ordinals:
   - before:
       - 第
@@ -36,6 +42,7 @@ books:
     texts:
       - Gen
       - 创世记
+      - 创世纪
       - 創世紀
       - 創世記
       - 创
@@ -380,6 +387,8 @@ books:
       - 若望一書
       - 約壹
       - 约壹
+      - 約一
+      - 约一
   - osis: 2John
     texts:
       - 2John
@@ -392,6 +401,8 @@ books:
       - 約貳
       - 約贰
       - 约贰
+      - 約二
+      - 约二
   - osis: 3John
     texts:
       - 3John
@@ -626,3 +637,71 @@ translations:
   - CUV
   - CNV
   - CUVMP
+tests:
+  - it: should find references that directly follow a Chinese character
+    text: 见马太福音9:17
+    osis: Matt.9.17
+  - it: should find references that directly follow a Chinese character
+    text: 参林后5:19
+    osis: 2Cor.5.19
+  - it: should find references that directly follow a Chinese character
+    text: 耶稣在马太福音5:3说
+    osis: Matt.5.3
+  - it: should find references that directly follow a Chinese character
+    text: 见约一4:19
+    osis: 1John.4.19
+  - it: should not find references that directly follow a Latin letter
+    text: abc马太福音9:17
+    osis: ""
+  - it: should handle a full-width colon between chapter and verse
+    text: 马太福音25：31
+    osis: Matt.25.31
+  - it: should handle a full-width colon between chapter and verse
+    text: 太5：3，6：9
+    osis: Matt.5.3,Matt.6.9
+  - it: should handle a full-width colon between chapter and verse
+    text: 他说：5个
+    osis: ""
+  - it: should handle a full-width hyphen as a range
+    text: 马太福音25：31－46
+    osis: Matt.25.31-Matt.25.46
+  - it: should handle numbered John abbreviations
+    text: 约一4:19
+    osis: 1John.4.19
+  - it: should handle numbered John abbreviations
+    text: 约二1:1
+    osis: 2John.1.1
+  - it: should handle numbered John abbreviations
+    text: 约三1:4
+    osis: 3John.1.4
+  - it: should handle numbered John abbreviations
+    text: 约3:16
+    osis: John.3.16
+  - it: should handle the common misspelling of Genesis
+    text: 创世纪1:1
+    osis: Gen.1.1
+  # Known false positives: these aren't Bible references, but a single-character abbreviation followed by a number is indistinguishable from one. They're here to document the tradeoff of allowing references directly after a Chinese character.
+  - it: should match known false positives (single-character abbreviations in ordinary words)
+    text: 大约3:16
+    osis: John.3.16
+  - it: should match known false positives (single-character abbreviations in ordinary words)
+    text: 他来3次
+    osis: Heb.3
+  - it: should match known false positives (single-character abbreviations in ordinary words)
+    text: 加5元
+    osis: Gal.5
+  - it: should match known false positives (single-character abbreviations in ordinary words)
+    text: 有多1个
+    osis: Titus.1
+  - it: should report positions that include title marks
+    text: 《创世记》1:1
+    osis: Gen.1.1
+    indices: [[0, 8]]
+  - it: should report positions that include title marks
+    text: 见《创世记》1:1
+    osis: Gen.1.1
+    indices: [[1, 9]]
+  - it: should match a title mark right after Latin text
+    text: NIV《创世记》1:1
+    osis: Gen.1.1
+    indices: [[4, 11]]

@@ -47,60 +47,36 @@
     - 1 Sam.
     - 1. Samuel
     - 1. Sam.
-    - Men Samuel
-    - Men Sam.
-    - Men. Samuel
-    - Men. Sam.
 - osis: 2Sam
   texts:
     - 2 Samuel
     - 2 Sam.
     - 2. Samuel
     - 2. Sam.
-    - Men Samuel
-    - Men Sam.
-    - Men. Samuel
-    - Men. Sam.
 - osis: 1Kgs
   texts:
     - 1 Nanmwarki Kan
     - 1 Nan.
     - 1. Nanmwarki Kan
     - 1. Nan.
-    - Men Nanmwarki Kan
-    - Men Nan.
-    - Men. Nanmwarki Kan
-    - Men. Nan.
 - osis: 2Kgs
   texts:
     - 2 Nanmwarki Kan
     - 2 Nan.
     - 2. Nanmwarki Kan
     - 2. Nan.
-    - Men Nanmwarki Kan
-    - Men Nan.
-    - Men. Nanmwarki Kan
-    - Men. Nan.
 - osis: 1Chr
   texts:
     - 1 Kronikel
     - 1 Kron.
     - 1. Kronikel
     - 1. Kron.
-    - Men Kronikel
-    - Men Kron.
-    - Men. Kronikel
-    - Men. Kron.
 - osis: 2Chr
   texts:
     - 2 Kronikel
     - 2 Kron.
     - 2. Kronikel
     - 2. Kron.
-    - Men Kronikel
-    - Men Kron.
-    - Men. Kronikel
-    - Men. Kron.
 - osis: Ezra
   texts:
     - Esra
@@ -222,20 +198,12 @@
     - 1 Ioa
     - 1. Sohn
     - 1. Ioa
-    - Men Sohn
-    - Men Ioa
-    - Men. Sohn
-    - Men. Ioa
 - osis: 2John
   texts:
     - 2 Sohn
     - 2 Ioa
     - 2. Sohn
     - 2. Ioa
-    - Men Sohn
-    - Men Ioa
-    - Men. Sohn
-    - Men. Ioa
 - osis: John
   texts:
     - Ioanes
@@ -253,40 +221,26 @@
     - Rom
 - osis: 1Cor
   texts:
-    - 1 Korint I
+    - Men Korint I
+- osis: 2Cor
+  texts:
+    - Men Korint II
+- osis: 1Cor
+  texts:
     - 1 Korint
     - 1 Kor.
     - 1 Kor
-    - 1. Korint I
     - 1. Korint
     - 1. Kor.
     - 1. Kor
-    - Men Korint I
-    - Men Korint
-    - Men Kor.
-    - Men Kor
-    - Men. Korint I
-    - Men. Korint
-    - Men. Kor.
-    - Men. Kor
 - osis: 2Cor
   texts:
-    - 2 Korint II
     - 2 Korint
     - 2 Kor.
     - 2 Kor
-    - 2. Korint II
     - 2. Korint
     - 2. Kor.
     - 2. Kor
-    - Men Korint II
-    - Men Korint
-    - Men Kor.
-    - Men Kor
-    - Men. Korint II
-    - Men. Korint
-    - Men. Kor.
-    - Men. Kor
 - osis: Col
   texts:
     - Men Kolose
@@ -313,40 +267,26 @@
     - Pil.
 - osis: 1Thess
   texts:
-    - 1 Tesalonik I
     - 1 Deselonika
     - 1 Des.
     - 1 Tes
-    - 1. Tesalonik I
     - 1. Deselonika
     - 1. Des.
     - 1. Tes
-    - Men Tesalonik I
-    - Men Deselonika
-    - Men Des.
-    - Men Tes
-    - Men. Tesalonik I
-    - Men. Deselonika
-    - Men. Des.
-    - Men. Tes
 - osis: 2Thess
   texts:
-    - 2 Tesalonik II
     - 2 Deselonika
     - 2 Des.
     - 2 Tes
-    - 2. Tesalonik II
     - 2. Deselonika
     - 2. Des.
     - 2. Tes
+- osis: 1Thess
+  texts:
+    - Men Tesalonik I
+- osis: 2Thess
+  texts:
     - Men Tesalonik II
-    - Men Deselonika
-    - Men Des.
-    - Men Tes
-    - Men. Tesalonik II
-    - Men. Deselonika
-    - Men. Des.
-    - Men. Tes
 - osis: 1Tim
   texts:
     - 1 Timoty
@@ -355,12 +295,6 @@
     - 1. Timoty
     - 1. Tim.
     - 1. Tim
-    - Men Timoty
-    - Men Tim.
-    - Men Tim
-    - Men. Timoty
-    - Men. Tim.
-    - Men. Tim
 - osis: 2Tim
   texts:
     - 2 Timoty
@@ -369,12 +303,6 @@
     - 2. Timoty
     - 2. Tim.
     - 2. Tim
-    - Men Timoty
-    - Men Tim.
-    - Men Tim
-    - Men. Timoty
-    - Men. Tim.
-    - Men. Tim
 - osis: 1Tim
   texts:
     - Timoteus I
@@ -409,12 +337,6 @@
     - 1. Piter
     - 1. Pit.
     - 1. Pet
-    - Men Piter
-    - Men Pit.
-    - Men Pet
-    - Men. Piter
-    - Men. Pit.
-    - Men. Pet
 - osis: 2Pet
   texts:
     - 2 Piter
@@ -423,12 +345,6 @@
     - 2. Piter
     - 2. Pit.
     - 2. Pet
-    - Men Piter
-    - Men Pit.
-    - Men Pet
-    - Men. Piter
-    - Men. Pit.
-    - Men. Pet
 - osis: 1Pet
   texts:
     - Petrus I

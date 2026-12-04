@@ -6,10 +6,10 @@ default:
     long: 1 Jɔ̌n
     short: 1 Jn
   1Pet:
-    long: 1 Píta
+    long: 1 Píta
     short: 1 Pi
   1Thess:
-    long: 1 Nkwɔ Tɛsalónika
+    long: 1 Nkwɔ Tɛsalónika
     short: 1 Tɛs
   1Tim:
     long: 1 Timɔti
@@ -21,10 +21,10 @@ default:
     long: 2 Jɔ̌n
     short: 2 Jn
   2Pet:
-    long: 2 Píta
+    long: 2 Píta
     short: 2 Pi
   2Thess:
-    long: 2 Nkwɔ Tɛsalónika
+    long: 2 Nkwɔ Tɛsalónika
     short: 2 Tɛs
   2Tim:
     long: 2 Timɔti
@@ -33,7 +33,7 @@ default:
     long: 3 Jɔ̌n
     short: 3 Jn
   Acts:
-    long: Ɛkáti Bɛtɨk Bǒnto
+    long: Ɛkáti Bɛtɨk Bǒnto
     short: Bk
   Col:
     long: Nkwɔ Kɔlɔse
@@ -42,7 +42,7 @@ default:
     long: Nkwɔ Ɛfɛsɔs
     short: Ɛfɛs
   Gal:
-    long: Nkwɔ Galéshia
+    long: Nkwɔ Galéshia
     short: Gal
   Heb:
     long: Hibru
@@ -57,16 +57,16 @@ default:
     long: Jud
     short: Jud
   Luke:
-    long: Lúkas
+    long: Lúkas
     short: Lk
   Mark:
-    long: Mák
+    long: Mák
     short: Mk
   Matt:
-    long: Mátio
+    long: Mátio
     short: Mt
   Phil:
-    long: Nkwɔ Fílipi
+    long: Nkwɔ Fílipi
     short: Fil
   Phlm:
     long: Filɛmɔn
@@ -78,5 +78,5 @@ default:
     long: Nkwɔ Rom
     short: Rom
   Titus:
-    long: Táytɔs
+    long: Táytɔs
     short: Tat

@@ -287,7 +287,6 @@
     - Sun Filipenses
     - Filipenses
     - Fil.
-    - Fil
     - Flp
 - osis: 1Thess
   texts:
@@ -333,7 +332,6 @@
     - Filemon
     - Filemón
     - Flm.
-    - Fil
     - Flm
 - osis: Heb
   texts:
@@ -414,3 +412,8 @@
   texts:
     - Ester
     - Est
+- osis:
+    - Phil
+    - Phlm
+  texts:
+    - Fil

@@ -14,30 +14,24 @@
   texts:
     - San Lujc
     - Lc
+- osis: 1John
+  texts:
+    - Guiꞌch yaloj bacaa San Juan
+- osis: 2John
+  texts:
+    - Guiꞌch barojp bacaa San Juan
 - osis: 3John
   texts:
     - Guiꞌch bayon bacaa San Juan
     - 3 Jn
 - osis: 1John
   texts:
-    - 1 yaloj bacaa San Juan
     - 1 Jn
-    - 1. yaloj bacaa San Juan
     - 1. Jn
-    - Guiꞌch yaloj bacaa San Juan
-    - Guiꞌch Jn
-    - Guiꞌch. yaloj bacaa San Juan
-    - Guiꞌch. Jn
 - osis: 2John
   texts:
-    - 2 barojp bacaa San Juan
     - 2 Jn
-    - 2. barojp bacaa San Juan
     - 2. Jn
-    - Guiꞌch barojp bacaa San Juan
-    - Guiꞌch Jn
-    - Guiꞌch. barojp bacaa San Juan
-    - Guiꞌch. Jn
 - osis: John
   texts:
     - San Juan
@@ -52,24 +46,18 @@
     - Ro
 - osis: 1Cor
   texts:
-    - 1 yaloj par ree bén Corinto
     - 1 Co
-    - 1. yaloj par ree bén Corinto
     - 1. Co
-    - Guiꞌch yaloj par ree bén Corinto
-    - Guiꞌch Co
-    - Guiꞌch. yaloj par ree bén Corinto
-    - Guiꞌch. Co
 - osis: 2Cor
   texts:
-    - 2 barojp par ree bén Corinto
     - 2 Co
-    - 2. barojp par ree bén Corinto
     - 2. Co
+- osis: 1Cor
+  texts:
+    - Guiꞌch yaloj par ree bén Corinto
+- osis: 2Cor
+  texts:
     - Guiꞌch barojp par ree bén Corinto
-    - Guiꞌch Co
-    - Guiꞌch. barojp par ree bén Corinto
-    - Guiꞌch. Co
 - osis: Col
   texts:
     - Guiꞌch par ree bén Colosas
@@ -88,44 +76,32 @@
     - Flp
 - osis: 1Thess
   texts:
-    - 1 yaloj par ree bén Tesalónica
     - 1 Ts
-    - 1. yaloj par ree bén Tesalónica
     - 1. Ts
-    - Guiꞌch yaloj par ree bén Tesalónica
-    - Guiꞌch Ts
-    - Guiꞌch. yaloj par ree bén Tesalónica
-    - Guiꞌch. Ts
 - osis: 2Thess
   texts:
-    - 2 barojp par ree bén Tesalónica
     - 2 Ts
-    - 2. barojp par ree bén Tesalónica
     - 2. Ts
+- osis: 1Thess
+  texts:
+    - Guiꞌch yaloj par ree bén Tesalónica
+- osis: 2Thess
+  texts:
     - Guiꞌch barojp par ree bén Tesalónica
-    - Guiꞌch Ts
-    - Guiꞌch. barojp par ree bén Tesalónica
-    - Guiꞌch. Ts
 - osis: 1Tim
   texts:
-    - 1 yaloj par Timoteo
     - 1 Ti
-    - 1. yaloj par Timoteo
     - 1. Ti
-    - Guiꞌch yaloj par Timoteo
-    - Guiꞌch Ti
-    - Guiꞌch. yaloj par Timoteo
-    - Guiꞌch. Ti
 - osis: 2Tim
   texts:
-    - 2 barojp par Timoteo
     - 2 Ti
-    - 2. barojp par Timoteo
     - 2. Ti
+- osis: 1Tim
+  texts:
+    - Guiꞌch yaloj par Timoteo
+- osis: 2Tim
+  texts:
     - Guiꞌch barojp par Timoteo
-    - Guiꞌch Ti
-    - Guiꞌch. barojp par Timoteo
-    - Guiꞌch. Ti
 - osis: Titus
   texts:
     - Guiꞌch par Tito
@@ -144,24 +120,18 @@
     - Stg
 - osis: 1Pet
   texts:
-    - 1 yaloj bacaa San Pedr
     - 1 Pe
-    - 1. yaloj bacaa San Pedr
     - 1. Pe
-    - Guiꞌch yaloj bacaa San Pedr
-    - Guiꞌch Pe
-    - Guiꞌch. yaloj bacaa San Pedr
-    - Guiꞌch. Pe
 - osis: 2Pet
   texts:
-    - 2 barojp bacaa San Pedr
     - 2 Pe
-    - 2. barojp bacaa San Pedr
     - 2. Pe
+- osis: 1Pet
+  texts:
+    - Guiꞌch yaloj bacaa San Pedr
+- osis: 2Pet
+  texts:
     - Guiꞌch barojp bacaa San Pedr
-    - Guiꞌch Pe
-    - Guiꞌch. barojp bacaa San Pedr
-    - Guiꞌch. Pe
 - osis: Jude
   texts:
     - Guiꞌch bacaa San Judas

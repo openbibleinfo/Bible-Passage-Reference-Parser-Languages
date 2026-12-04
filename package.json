@@ -1,6 +1,6 @@
 {
   "name": "bible-passage-reference-parser-languages",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Language data files for bible-passage-reference-parser.",
   "type": "module",
   "main": "./loader.js",
@@ -31,9 +31,9 @@
   "devDependencies": {
     "@types/node": "^24.3.0",
     "@pemistahl/grex": "^1.0.2",
-    "bible-passage-reference-parser": "^3.1.0",
+    "bible-passage-reference-parser": "^4.0.0",
     "esbuild": "^0.25.8",
-    "jasmine": "^5.9.0",
+    "jasmine": "^6.3.0",
     "typescript": "^5.9.2",
     "yaml": "^2.8.0"
   },

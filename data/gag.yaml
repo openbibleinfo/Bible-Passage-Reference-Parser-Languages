@@ -8,7 +8,7 @@ variables:
 books:
   - osis: Rev
     texts:
-      - Apokalіpsіs
+      - Apokalipsis
       - Апокалипсис
   - osis: Matt
     texts:
@@ -50,7 +50,7 @@ books:
       - osis: 2Cor
         before: *second
     texts:
-      - Korіnflіlerä
+      - Korinflilerä
       - Коринфлилерӓ
   - osis: Col
     texts:
@@ -58,15 +58,15 @@ books:
       - Колослулара
   - osis: Gal
     texts:
-      - Galatіyalılara
+      - Galatiyalılara
       - Галатийалылара
   - osis: Eph
     texts:
-      - Efeslіlerä
+      - Efeslilerä
       - Ефеслилерӓ
   - osis: Phil
     texts:
-      - Fіlіplіlerä
+      - Filiplilerä
       - Филиплилерӓ
   - osis:
       - osis: 1Thess
@@ -74,7 +74,7 @@ books:
       - osis: 2Thess
         before: *second
     texts:
-      - Salonіklіlerä
+      - Saloniklilerä
       - Салониклилерӓ
   - osis:
       - osis: 1Tim
@@ -82,15 +82,15 @@ books:
       - osis: 2Tim
         before: *second
     texts:
-      - Tіmofeyä
+      - Timofeyä
       - Тимофейӓ
   - osis: Titus
     texts:
-      - Tіta
+      - Tita
       - Тита
   - osis: Phlm
     texts:
-      - Fіlіmona
+      - Filimona
       - Филимона
   - osis: Heb
     texts:
@@ -106,7 +106,7 @@ books:
       - osis: 2Pet
         before: *second
     texts:
-      - Petrіnіn
+      - Petrinin
       - Петринин
   - osis: Jude
     texts:

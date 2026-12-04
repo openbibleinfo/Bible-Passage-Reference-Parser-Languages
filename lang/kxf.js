@@ -6,13 +6,13 @@ var bcv_regexps = class {
     this.first = /1\.?\s*/;
     this.second = /2\.?\s*/;
     this.third = /3\.?\s*/;
-    this.range_and = /(?:[&\u2013\u2014-]|\x26\.?\s*|(?:\x2d\.?\s*|–\.?\s*|—\.?\s*))/;
-    this.range_only = /(?:[\u2013\u2014-]|(?:\x2d\.?\s*|–\.?\s*|—\.?\s*))/;
+    this.range_and = /(?:[&\u2013\u2014-]|&\.?\s*|(?:-\.?\s*|–\.?\s*|—\.?\s*))/;
+    this.range_only = /(?:[\u2013\u2014-]|(?:-\.?\s*|–\.?\s*|—\.?\s*))/;
     this.match_end_split = /\d\W*(?:title)|\d\W*(?:ff)(?:[\s*]*\.)?|\d[\s*]*(?:(?:[a-e](?!\w)))|\x1e(?:[\s*]*[)\]\uff09])?|[\d\x1f]/gi;
     this.control = /[\x1e\x1f]/g;
     this.escaped_passage = /(?:^|[^\x1e\x1f\p{L}\p{N}])((?:(?:ch(?:apters?|a?pts?\.?|a?p?s?\.?)?\s*\d+\s*(?:[\u2013\u2014\-]|through|thru|to)\s*\d+\s*(?:from|of|in)(?:\s+the\s+book\s+of)?\s*)|(?:ch(?:apters?|a?pts?\.?|a?p?s?\.?)?\s*\d+\s*(?:from|of|in)(?:\s+the\s+book\s+of)?\s*)|(?:\d+(?:th|nd|st)\s*ch(?:apter|a?pt\.?|a?p?\.?)?\s*(?:from|of|in)(?:\s+the\s+book\s+of)?\s*))?\x1f(\d+)(?:\/\d+)?\x1f(?:\/\d+\x1f|[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’'\*=~\-–—]|title\.?\s*(?![a-z])|(?:(?:chapter\.?\s*)|(?:verse\.?\s*)|(?:ff\.?\s*)|(?:&\.?\s*)|(?:[\-–—]\.?\s*))|(?:[a-e]\.?\s*(?!\w))(?!\w)|$)+)/giu;
-    this.pre_book = /(?:^|(?<=[^\p{L}]))/gu;
-    this.pre_number_book = /(?:^|(?<=[^\p{L}\p{N}])(?<!\d:(?=\d)))/gu;
+    this.pre_book = /(?:^|(?<=[^\p{L}\p{M}]))/gu;
+    this.pre_number_book = /(?:^|(?<=[^\p{L}\p{M}\p{N}])(?<!\d:(?=\d)))/gu;
     this.post_book = /(?:(?=[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’'\*=~\-–—])|$)/gu;
     this.all_books = [
           {
@@ -24,148 +24,148 @@ var bcv_regexps = class {
           {
             osis: ["Gen"],
             testament: "o",
-            regexp: /(?:^|(?<=[^\p{L}]))(M[oǒ]ht[uû]l[uû](?:̌h[aǎ]ht[uû]sa|h[aǎ]ht[uû]sa))(?:(?=[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’'\*=~\-–—])|$)/giu
+            regexp: /(?:^|(?<=[^\p{L}\p{M}]))(M[oǒ]ht[uû]l(?:(?:û̌|[uǔ])h[aǎ]ht[uû]sa|ûh[aǎ]ht[uû]sa))(?:(?=[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’'\*=~\-–—])|$)/giu
           },
           {
             osis: ["Rev"],
             testament: "n",
-            regexp: /(?:^|(?<=[^\p{L}]))(Ta(?:̤d[uǔ]l[eè](?:̌?l[uṳ](?:̌ht[oò]̌?|ht[oò]̌?)|̌n[aǎ]|n[aǎ])|d[uǔ]l[eè](?:̌?l[uṳ](?:̌ht[oò]̌?|ht[oò]̌?)|̌n[aǎ]|n[aǎ])))(?:(?=[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’'\*=~\-–—])|$)/giu
+            regexp: /(?:^|(?<=[^\p{L}\p{M}]))(Ta(?:̤d[uǔ]l(?:(?:è̌|[eě])(?:l(?:ṳ(?:̌ht(?:ò̌|ò|[oǒ])|ht(?:ò̌|ò|[oǒ]))|[uǔ]ht(?:ò̌|ò|[oǒ]))|n[aǎ])|è(?:l(?:ṳ(?:̌ht(?:ò̌|ò|[oǒ])|ht(?:ò̌|ò|[oǒ]))|[uǔ]ht(?:ò̌|ò|[oǒ]))|n[aǎ]))|d[uǔ]l(?:(?:è̌|[eě])(?:l(?:ṳ(?:̌ht(?:ò̌|ò|[oǒ])|ht(?:ò̌|ò|[oǒ]))|[uǔ]ht(?:ò̌|ò|[oǒ]))|n[aǎ])|è(?:l(?:ṳ(?:̌ht(?:ò̌|ò|[oǒ])|ht(?:ò̌|ò|[oǒ]))|[uǔ]ht(?:ò̌|ò|[oǒ]))|n[aǎ]))))(?:(?=[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’'\*=~\-–—])|$)/giu
           },
           {
             osis: ["Ps"],
             testament: "oa",
             testament_books: { Ps: "oa" },
-            regexp: /(?:^|(?<=[^\p{L}]))((?:Ht(?:[uû](?:̌s[oò](?:̌ht[oò]̌|ht[oò]̌)|s[oò](?:̌ht[oò]̌|ht[oò]̌))|[uû](?:̌s[oò](?:̌ht[oò]|ht[oò])|s[oò](?:̌ht[oò]|ht[oò])))|Ta(?:̤ht[uû](?:̌s[oò](?:̌[iǐ]|[iǐ])|s[oò](?:̌[iǐ]|[iǐ]))|ht[uû](?:̌s[oò](?:̌[iǐ]|[iǐ])|s[oò](?:̌[iǐ]|[iǐ])))))(?:(?=[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’'\*=~\-–—])|$)/giu
+            regexp: /(?:^|(?<=[^\p{L}\p{M}]))((?:Ht(?:(?:(?:û̌|[uǔ])s(?:(?:ò̌|[oǒ])ht(?:ò̌|[oǒ])|òht(?:ò̌|[oǒ]))|ûs(?:(?:ò̌|[oǒ])ht(?:ò̌|[oǒ])|òht(?:ò̌|[oǒ])))|(?:(?:û̌|[uǔ])s(?:(?:ò̌|[oǒ])|ò)htò|ûs(?:(?:ò̌|[oǒ])|ò)htò))|Ta(?:̤ht(?:(?:û̌|[uǔ])s(?:(?:ò̌|[oǒ])[iǐ]|ò[iǐ])|ûs(?:(?:ò̌|[oǒ])[iǐ]|ò[iǐ]))|ht(?:(?:û̌|[uǔ])s(?:(?:ò̌|[oǒ])[iǐ]|ò[iǐ])|ûs(?:(?:ò̌|[oǒ])[iǐ]|ò[iǐ])))))(?:(?=[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’'\*=~\-–—])|$)/giu
           },
           {
             osis: ["Matt"],
             testament: "n",
-            regexp: /(?:^|(?<=[^\p{L}]))(Mat(?:e[ǒ]|è̌|ěo|[eè]))(?:(?=[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’'\*=~\-–—])|$)/giu
+            regexp: /(?:^|(?<=[^\p{L}\p{M}]))(Mat(?:è̌?|[eě]o?))(?:(?=[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’'\*=~\-–—])|$)/giu
           },
           {
             osis: ["Mark"],
             testament: "n",
-            regexp: /(?:^|(?<=[^\p{L}]))(M(?:a(?:̤riko|(?:riko|k[uǔ]))|ǎ̤?riko))(?:(?=[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’'\*=~\-–—])|$)/giu
+            regexp: /(?:^|(?<=[^\p{L}\p{M}]))(M(?:a(?:̤riko|(?:riko|k[uǔ]))|ǎ̤?riko))(?:(?=[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’'\*=~\-–—])|$)/giu
           },
           {
             osis: ["Luke"],
             testament: "n",
-            regexp: /(?:^|(?<=[^\p{L}]))(L[uǔ]ka)(?:(?=[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’'\*=~\-–—])|$)/giu
+            regexp: /(?:^|(?<=[^\p{L}\p{M}]))(L[uǔ]ka)(?:(?=[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’'\*=~\-–—])|$)/giu
           },
           {
             osis: ["1John"],
             testament: "n",
-            regexp: /(?:^|(?<=[^\p{L}\p{N}])(?<!\d:(?=\d)))((?:Jow[aǎ](?:̤ni(?:̤\s*aw[iǐ]l[oǒ]\s*tab[aǎ]|\s*aw[iǐ]l[oǒ]\s*tab[aǎ])|ni(?:̤\s*aw[iǐ]l[oǒ]\s*tab[aǎ]|\s*aw[iǐ]l[oǒ]\s*tab[aǎ]))|Y[uṳ](?:̂ha\s*aw[iǐ]l[oǒ]\s*t[oô]|ha\s*aw[iǐ]l[oǒ]\s*t[oô])b[aǎ]))(?:(?=[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’'\*=~\-–—])|$)/giu
+            regexp: /(?:^|(?<=[^\p{L}\p{M}\p{N}])(?<!\d:(?=\d)))((?:Jow[aǎ](?:̤ni(?:̤\s*aw[iǐ]l[oǒ]\s*tab[aǎ]|\s*aw[iǐ]l[oǒ]\s*tab[aǎ])|ni(?:̤\s*aw[iǐ]l[oǒ]\s*tab[aǎ]|\s*aw[iǐ]l[oǒ]\s*tab[aǎ]))|Y(?:ṳ(?:̂ha\s*aw[iǐ]l[oǒ]\s*t[oô]|ha\s*aw[iǐ]l[oǒ]\s*t[oô])|[uû]ha\s*aw[iǐ]l[oǒ]\s*t[oô])b[aǎ]))(?:(?=[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’'\*=~\-–—])|$)/giu
           },
           {
             osis: ["2John"],
             testament: "n",
-            regexp: /(?:^|(?<=[^\p{L}\p{N}])(?<!\d:(?=\d)))((?:Jow[aǎ](?:̤ni(?:̤\s*gin[iǐ](?:̤b[aǎ]\s*tab[aǎ]|b[aǎ]\s*tab[aǎ])|\s*gin[iǐ](?:̤b[aǎ]\s*tab[aǎ]|b[aǎ]\s*tab[aǎ]))|ni(?:̤\s*gin[iǐ](?:̤b[aǎ]\s*tab[aǎ]|b[aǎ]\s*tab[aǎ])|\s*gin[iǐ](?:̤b[aǎ]\s*tab[aǎ]|b[aǎ]\s*tab[aǎ])))|Y[uṳ](?:̂ha\s*gin[iǐ](?:̤b[aǎ]\s*t[oô]|b[aǎ]\s*t[oô])|ha\s*gin[iǐ](?:̤b[aǎ]\s*t[oô]|b[aǎ]\s*t[oô]))b[aǎ]))(?:(?=[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’'\*=~\-–—])|$)/giu
+            regexp: /(?:^|(?<=[^\p{L}\p{M}\p{N}])(?<!\d:(?=\d)))((?:Jow[aǎ](?:̤ni(?:̤\s*gin[iǐ](?:̤b[aǎ]\s*tab[aǎ]|b[aǎ]\s*tab[aǎ])|\s*gin[iǐ](?:̤b[aǎ]\s*tab[aǎ]|b[aǎ]\s*tab[aǎ]))|ni(?:̤\s*gin[iǐ](?:̤b[aǎ]\s*tab[aǎ]|b[aǎ]\s*tab[aǎ])|\s*gin[iǐ](?:̤b[aǎ]\s*tab[aǎ]|b[aǎ]\s*tab[aǎ])))|Y(?:ṳ(?:̂ha\s*gin[iǐ](?:̤b[aǎ]\s*t[oô]|b[aǎ]\s*t[oô])|ha\s*gin[iǐ](?:̤b[aǎ]\s*t[oô]|b[aǎ]\s*t[oô]))|[uû]ha\s*gin[iǐ](?:̤b[aǎ]\s*t[oô]|b[aǎ]\s*t[oô]))b[aǎ]))(?:(?=[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’'\*=~\-–—])|$)/giu
           },
           {
             osis: ["3John"],
             testament: "n",
-            regexp: /(?:^|(?<=[^\p{L}\p{N}])(?<!\d:(?=\d)))((?:Jow[aǎ](?:̤ni(?:̤\s*sub[aǎ]\s*tab[aǎ]|\s*sub[aǎ]\s*tab[aǎ])|ni(?:̤\s*sub[aǎ]\s*tab[aǎ]|\s*sub[aǎ]\s*tab[aǎ]))|Y[uṳ](?:̂ha\s*sub[aǎ]\s*t[oô]|ha\s*sub[aǎ]\s*t[oô])b[aǎ]))(?:(?=[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’'\*=~\-–—])|$)/giu
+            regexp: /(?:^|(?<=[^\p{L}\p{M}\p{N}])(?<!\d:(?=\d)))((?:Jow[aǎ](?:̤ni(?:̤\s*sub[aǎ]\s*tab[aǎ]|\s*sub[aǎ]\s*tab[aǎ])|ni(?:̤\s*sub[aǎ]\s*tab[aǎ]|\s*sub[aǎ]\s*tab[aǎ]))|Y(?:ṳ(?:̂ha\s*sub[aǎ]\s*t[oô]|ha\s*sub[aǎ]\s*t[oô])|[uû]ha\s*sub[aǎ]\s*t[oô])b[aǎ]))(?:(?=[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’'\*=~\-–—])|$)/giu
           },
           {
             osis: ["John"],
             testament: "n",
-            regexp: /(?:^|(?<=[^\p{L}]))((?:Jow[aǎ](?:̤ni̤?|ni̤?)|Y[uṳ]̂?ha))(?:(?=[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’'\*=~\-–—])|$)/giu
+            regexp: /(?:^|(?<=[^\p{L}\p{M}]))((?:Jow[aǎ](?:̤ni̤?|ni̤?)|Y(?:ṳ̂?ha|[uû]ha)))(?:(?=[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’'\*=~\-–—])|$)/giu
           },
           {
             osis: ["Acts"],
             testament: "n",
-            regexp: /(?:^|(?<=[^\p{L}]))(Pwa(?:̤noph[uû](?:̌?\s*to[oǒ]|̌)?|noph[uû](?:̌?\s*to[oǒ]|̌)?))(?:(?=[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’'\*=~\-–—])|$)/giu
+            regexp: /(?:^|(?<=[^\p{L}\p{M}]))(Pwa(?:̤noph(?:(?:û̌|[uǔ])(?:\s*to[oǒ])?|û(?:\s*to[oǒ])?)|noph(?:(?:û̌|[uǔ])(?:\s*to[oǒ])?|û(?:\s*to[oǒ])?)))(?:(?=[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’'\*=~\-–—])|$)/giu
           },
           {
             osis: ["Rom"],
             testament: "n",
-            regexp: /(?:^|(?<=[^\p{L}]))(R(?:[oò](?:̌m[aǎ]ph[uû]̌?|m[aǎ]ph[uû]̌?)|[uṳ](?:̂?̌|̂?)me̤|[uṳ](?:̂?̌|̂?)me))(?:(?=[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’'\*=~\-–—])|$)/giu
+            regexp: /(?:^|(?<=[^\p{L}\p{M}]))(R(?:(?:ò̌|[oǒ])m[aǎ]ph(?:û̌|û|[uǔ])|òm[aǎ]ph(?:û̌|û|[uǔ])|ṳ(?:̂?̌|̂?)me̤|ṳ(?:̂?̌|̂?)me|(?:(?:û̌|[uǔ])|û)me̤|(?:(?:û̌|[uǔ])|û)me))(?:(?=[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’'\*=~\-–—])|$)/giu
           },
           {
             osis: ["1Cor"],
             testament: "n",
-            regexp: /(?:^|(?<=[^\p{L}\p{N}])(?<!\d:(?=\d)))(K(?:orǐtiaph[uû](?:̌\s*aw[iǐ]l[oǒ]\s*tab[aǎ]|\s*aw[iǐ]l[oǒ]\s*tab[aǎ])|orî(?:̌tiaph[uû](?:̌\s*aw[iǐ]l[oǒ]\s*tab[aǎ]|\s*aw[iǐ]l[oǒ]\s*tab[aǎ])|tiaph[uû](?:̌\s*aw[iǐ]l[oǒ]\s*tab[aǎ]|\s*aw[iǐ]l[oǒ]\s*tab[aǎ]))|òr[iî](?:̌tiaph[uû](?:̌\s*aw[iǐ]l[oǒ]\s*tab[aǎ]|\s*aw[iǐ]l[oǒ]\s*tab[aǎ])|tiaph[uû](?:̌\s*aw[iǐ]l[oǒ]\s*tab[aǎ]|\s*aw[iǐ]l[oǒ]\s*tab[aǎ]))|oritiaph[uû](?:̌\s*aw[iǐ]l[oǒ]\s*tab[aǎ]|\s*aw[iǐ]l[oǒ]\s*tab[aǎ])|(?:oritu\s*aw[iǐ]l[oǒ]\s*t[oô]|ôritu\s*aw[iǐ]l[oǒ]\s*t[oô])b[aǎ]))(?:(?=[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’'\*=~\-–—])|$)/giu
+            regexp: /(?:^|(?<=[^\p{L}\p{M}\p{N}])(?<!\d:(?=\d)))(K(?:or(?:î̌|ǐ)tiaph(?:(?:û̌|[uǔ])\s*aw[iǐ]l[oǒ]\s*tab[aǎ]|û\s*aw[iǐ]l[oǒ]\s*tab[aǎ])|òr(?:(?:î̌|[iǐ])tiaph(?:(?:û̌|[uǔ])\s*aw[iǐ]l[oǒ]\s*tab[aǎ]|û\s*aw[iǐ]l[oǒ]\s*tab[aǎ])|îtiaph(?:(?:û̌|[uǔ])\s*aw[iǐ]l[oǒ]\s*tab[aǎ]|û\s*aw[iǐ]l[oǒ]\s*tab[aǎ]))|oritiaph(?:(?:û̌|[uǔ])\s*aw[iǐ]l[oǒ]\s*tab[aǎ]|û\s*aw[iǐ]l[oǒ]\s*tab[aǎ])|orîtiaph(?:(?:û̌|[uǔ])\s*aw[iǐ]l[oǒ]\s*tab[aǎ]|û\s*aw[iǐ]l[oǒ]\s*tab[aǎ])|(?:oritu\s*aw[iǐ]l[oǒ]\s*t[oô]|ôritu\s*aw[iǐ]l[oǒ]\s*t[oô])b[aǎ]))(?:(?=[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’'\*=~\-–—])|$)/giu
           },
           {
             osis: ["2Cor"],
             testament: "n",
-            regexp: /(?:^|(?<=[^\p{L}\p{N}])(?<!\d:(?=\d)))(K(?:òrî̌tiaphû̌\s*ginǐ̤bǎ\s*tabǎ|orit(?:iaphu\s*giniba\s*taba|u\s*gin[iǐ](?:̤b[aǎ]\s*t[oô]b[aǎ]|b[aǎ]\s*t[oô]b[aǎ]))|ôritu\s*gin[iǐ](?:̤b[aǎ]\s*t[oô]b[aǎ]|b[aǎ]\s*t[oô]b[aǎ])))(?:(?=[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’'\*=~\-–—])|$)/giu
+            regexp: /(?:^|(?<=[^\p{L}\p{M}\p{N}])(?<!\d:(?=\d)))(K(?:òrî̌tiaphû̌\s*ginǐ̤bǎ\s*tabǎ|orit(?:iaphu\s*giniba\s*taba|u\s*gin[iǐ](?:̤b[aǎ]\s*t[oô]b[aǎ]|b[aǎ]\s*t[oô]b[aǎ]))|ôritu\s*gin[iǐ](?:̤b[aǎ]\s*t[oô]b[aǎ]|b[aǎ]\s*t[oô]b[aǎ])))(?:(?=[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’'\*=~\-–—])|$)/giu
           },
           {
             osis: ["Col"],
             testament: "n",
-            regexp: /(?:^|(?<=[^\p{L}]))(K[oò]l[oò](?:̌shiaph[uû]̌?|shiaph[uû]̌?|t[eè]̌?))(?:(?=[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’'\*=~\-–—])|$)/giu
+            regexp: /(?:^|(?<=[^\p{L}\p{M}]))(K[oò]l(?:(?:ò̌|ǒ)shiaph(?:û̌|û|[uǔ])|[oò]shiaph(?:û̌|û|[uǔ])|[oò]tè̌|[oò]tè|ot[eě]|òt[eě]))(?:(?=[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’'\*=~\-–—])|$)/giu
           },
           {
             osis: ["Gal"],
             testament: "n",
-            regexp: /(?:^|(?<=[^\p{L}]))(Galat[iǐ](?:aph[uû]̌?)?)(?:(?=[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’'\*=~\-–—])|$)/giu
+            regexp: /(?:^|(?<=[^\p{L}\p{M}]))(Galat[iǐ](?:aph(?:û̌|û|[uǔ]))?)(?:(?=[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’'\*=~\-–—])|$)/giu
           },
           {
             osis: ["Eph"],
             testament: "n",
-            regexp: /(?:^|(?<=[^\p{L}]))((?:Eph(?:(?:(?:e(?:̌shiaph[uû]̌|s(?:hiaph[uû]̌|u))|è(?:̌shiaph[uû]̌|shiaph[uû]̌))|(?:e(?:̌shiaph[uû]|shiaph[uû])|è(?:̌shiaph[uû]|shiaph[uû])))|ěsu)|Ěph[eě]su))(?:(?=[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’'\*=~\-–—])|$)/giu
+            regexp: /(?:^|(?<=[^\p{L}\p{M}]))((?:Eph(?:(?:è(?:̌shiaph(?:û̌|[uǔ])|shiaph(?:û̌|[uǔ]))|[eě]shiaph(?:û̌|[uǔ])|[eě]su)|(?:è̌?shiaphû|[eě]shiaphû))|Ěph[eě]su))(?:(?=[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’'\*=~\-–—])|$)/giu
           },
           {
             osis: ["Phil"],
             testament: "n",
-            regexp: /(?:^|(?<=[^\p{L}]))(Ph[iǐ]l[iǐ]p(?:iaph[uû]̌|i(?:aph[uû])?|ǐ))(?:(?=[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’'\*=~\-–—])|$)/giu
+            regexp: /(?:^|(?<=[^\p{L}\p{M}]))(Ph[iǐ]l[iǐ]p(?:iaph(?:û̌|[uǔ])|i(?:aphû)?|ǐ))(?:(?=[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’'\*=~\-–—])|$)/giu
           },
           {
             osis: ["1Thess"],
             testament: "n",
-            regexp: /(?:^|(?<=[^\p{L}\p{N}])(?<!\d:(?=\d)))(T(?:è̌shalò̌niaphû̌\s*awǐlǒ\s*tabǎ|eshaloniaphu\s*awilo\s*taba|[iî]sal[oò]n[iǐ]\s*aw[iǐ]l[oǒ]\s*t[oô]b[aǎ]))(?:(?=[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’'\*=~\-–—])|$)/giu
+            regexp: /(?:^|(?<=[^\p{L}\p{M}\p{N}])(?<!\d:(?=\d)))(T(?:è̌shalò̌niaphû̌\s*awǐlǒ\s*tabǎ|eshaloniaphu\s*awilo\s*taba|[iî]sal[oò]n[iǐ]\s*aw[iǐ]l[oǒ]\s*t[oô]b[aǎ]))(?:(?=[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’'\*=~\-–—])|$)/giu
           },
           {
             osis: ["2Thess"],
             testament: "n",
-            regexp: /(?:^|(?<=[^\p{L}\p{N}])(?<!\d:(?=\d)))(T(?:è̌shalò̌niaphû̌\s*ginǐ̤bǎ\s*tabǎ|eshaloniaphu\s*giniba\s*taba|[iî]sal[oò]n[iǐ]\s*gin[iǐ](?:̤b[aǎ]\s*t[oô]b[aǎ]|b[aǎ]\s*t[oô]b[aǎ])))(?:(?=[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’'\*=~\-–—])|$)/giu
+            regexp: /(?:^|(?<=[^\p{L}\p{M}\p{N}])(?<!\d:(?=\d)))(T(?:è̌shalò̌niaphû̌\s*ginǐ̤bǎ\s*tabǎ|eshaloniaphu\s*giniba\s*taba|[iî]sal[oò]n[iǐ]\s*gin[iǐ](?:̤b[aǎ]\s*t[oô]b[aǎ]|b[aǎ]\s*t[oô]b[aǎ])))(?:(?=[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’'\*=~\-–—])|$)/giu
           },
           {
             osis: ["1Tim"],
             testament: "n",
-            regexp: /(?:^|(?<=[^\p{L}\p{N}])(?<!\d:(?=\d)))(T(?:im(?:o(?:̤(?:̌te\s*aw[iǐ]l[oǒ]\s*ta|te\s*aw[iǐ]l[oǒ]\s*ta)|(?:̌te\s*aw[iǐ]l[oǒ]\s*ta|te\s*aw[iǐ]l[oǒ]\s*t[aoô]))|ò(?:̤(?:̌te\s*aw[iǐ]l[oǒ]\s*ta|te\s*aw[iǐ]l[oǒ]\s*ta)|̌te\s*aw[iǐ]l[oǒ]\s*ta|te\s*aw[iǐ]l[oǒ]\s*ta))b[aǎ]|imôte\s*aw[iǐ]l[oǒ]\s*t[oô]b[aǎ]|îm[oô]te\s*aw[iǐ]l[oǒ]\s*t[oô]b[aǎ]))(?:(?=[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’'\*=~\-–—])|$)/giu
+            regexp: /(?:^|(?<=[^\p{L}\p{M}\p{N}])(?<!\d:(?=\d)))(T(?:im(?:(?:ò̤?̌|o̤)te\s*aw[iǐ]l[oǒ]\s*ta|ò̤?te\s*aw[iǐ]l[oǒ]\s*ta|ǒ(?:̤te\s*aw[iǐ]l[oǒ]\s*ta|te\s*aw[iǐ]l[oǒ]\s*ta)|ote\s*aw[iǐ]l[oǒ]\s*t[aoô])b[aǎ]|imôte\s*aw[iǐ]l[oǒ]\s*t[oô]b[aǎ]|îm[oô]te\s*aw[iǐ]l[oǒ]\s*t[oô]b[aǎ]))(?:(?=[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’'\*=~\-–—])|$)/giu
           },
           {
             osis: ["2Tim"],
             testament: "n",
-            regexp: /(?:^|(?<=[^\p{L}\p{N}])(?<!\d:(?=\d)))(T(?:im(?:o(?:̤(?:̌te\s*gin[iǐ](?:̤b[aǎ]\s*ta|b[aǎ]\s*ta)|te\s*gin[iǐ](?:̤b[aǎ]\s*ta|b[aǎ]\s*ta))|(?:̌te\s*gin[iǐ](?:̤b[aǎ]\s*ta|b[aǎ]\s*ta)|te\s*gin[iǐ](?:̤b[aǎ]\s*t[aoô]|b[aǎ]\s*t[aoô])))|ò(?:̤(?:̌te\s*gin[iǐ](?:̤b[aǎ]\s*ta|b[aǎ]\s*ta)|te\s*gin[iǐ](?:̤b[aǎ]\s*ta|b[aǎ]\s*ta))|̌te\s*gin[iǐ](?:̤b[aǎ]\s*ta|b[aǎ]\s*ta)|te\s*gin[iǐ](?:̤b[aǎ]\s*ta|b[aǎ]\s*ta)))b[aǎ]|imôte\s*gin[iǐ](?:̤b[aǎ]\s*t[oô]b[aǎ]|b[aǎ]\s*t[oô]b[aǎ])|îm[oô]te\s*gin[iǐ](?:̤b[aǎ]\s*t[oô]b[aǎ]|b[aǎ]\s*t[oô]b[aǎ])))(?:(?=[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’'\*=~\-–—])|$)/giu
+            regexp: /(?:^|(?<=[^\p{L}\p{M}\p{N}])(?<!\d:(?=\d)))(T(?:im(?:(?:ò̤?̌|o̤)te\s*gin[iǐ](?:̤b[aǎ]\s*ta|b[aǎ]\s*ta)|ò̤?te\s*gin[iǐ](?:̤b[aǎ]\s*ta|b[aǎ]\s*ta)|ǒ(?:̤te\s*gin[iǐ](?:̤b[aǎ]\s*ta|b[aǎ]\s*ta)|te\s*gin[iǐ](?:̤b[aǎ]\s*ta|b[aǎ]\s*ta))|ote\s*gin[iǐ](?:̤b[aǎ]\s*t[aoô]|b[aǎ]\s*t[aoô]))b[aǎ]|imôte\s*gin[iǐ](?:̤b[aǎ]\s*t[oô]b[aǎ]|b[aǎ]\s*t[oô]b[aǎ])|îm[oô]te\s*gin[iǐ](?:̤b[aǎ]\s*t[oô]b[aǎ]|b[aǎ]\s*t[oô]b[aǎ])))(?:(?=[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’'\*=~\-–—])|$)/giu
           },
           {
             osis: ["Titus"],
             testament: "n",
-            regexp: /(?:^|(?<=[^\p{L}]))(T[iǐ]t[uǔ])(?:(?=[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’'\*=~\-–—])|$)/giu
+            regexp: /(?:^|(?<=[^\p{L}\p{M}]))(T[iǐ]t[uǔ])(?:(?=[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’'\*=~\-–—])|$)/giu
           },
           {
             osis: ["Phlm"],
             testament: "n",
-            regexp: /(?:^|(?<=[^\p{L}]))(Ph(?:il[iǐ]m[uṳ]̂?|ǐl[iǐ]m[uṳ]̂?|ilemo))(?:(?=[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’'\*=~\-–—])|$)/giu
+            regexp: /(?:^|(?<=[^\p{L}\p{M}]))(Ph(?:il[iǐ]m(?:ṳ̂?|[uû])|ǐl[iǐ]m(?:ṳ̂?|[uû])|ilemo))(?:(?=[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’'\*=~\-–—])|$)/giu
           },
           {
             osis: ["Heb"],
             testament: "n",
-            regexp: /(?:^|(?<=[^\p{L}]))((?:Ebreph[uû]̌?|Hebr[uǔ]))(?:(?=[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’'\*=~\-–—])|$)/giu
+            regexp: /(?:^|(?<=[^\p{L}\p{M}]))((?:Ebreph(?:û̌|û|[uǔ])|Hebr[uǔ]))(?:(?=[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’'\*=~\-–—])|$)/giu
           },
           {
             osis: ["Jas"],
             testament: "n",
-            regexp: /(?:^|(?<=[^\p{L}]))((?:J[aǎ]gomo̤?|Ya(?:̤k[uû]|k[uû])))(?:(?=[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’'\*=~\-–—])|$)/giu
+            regexp: /(?:^|(?<=[^\p{L}\p{M}]))((?:J[aǎ]gomo̤?|Ya(?:̤k[uû]|k[uû])))(?:(?=[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’'\*=~\-–—])|$)/giu
           },
           {
             osis: ["1Pet"],
             testament: "n",
-            regexp: /(?:^|(?<=[^\p{L}\p{N}])(?<!\d:(?=\d)))(Pet(?:ar[uǔ]\s*aw[iǐ]l[oǒ]\s*t[oô]b[aǎ]|ru\s*aw[iǐ]l[oǒ]\s*tab[aǎ]))(?:(?=[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’'\*=~\-–—])|$)/giu
+            regexp: /(?:^|(?<=[^\p{L}\p{M}\p{N}])(?<!\d:(?=\d)))(Pet(?:ar[uǔ]\s*aw[iǐ]l[oǒ]\s*t[oô]b[aǎ]|ru\s*aw[iǐ]l[oǒ]\s*tab[aǎ]))(?:(?=[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’'\*=~\-–—])|$)/giu
           },
           {
             osis: ["2Pet"],
             testament: "n",
-            regexp: /(?:^|(?<=[^\p{L}\p{N}])(?<!\d:(?=\d)))(Pet(?:ar[uǔ]\s*gin[iǐ](?:̤b[aǎ]\s*t[oô]b[aǎ]|b[aǎ]\s*t[oô]b[aǎ])|ru\s*gin[iǐ](?:̤b[aǎ]\s*ta|b[aǎ]\s*ta)b[aǎ]))(?:(?=[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’'\*=~\-–—])|$)/giu
+            regexp: /(?:^|(?<=[^\p{L}\p{M}\p{N}])(?<!\d:(?=\d)))(Pet(?:ar[uǔ]\s*gin[iǐ](?:̤b[aǎ]\s*t[oô]b[aǎ]|b[aǎ]\s*t[oô]b[aǎ])|ru\s*gin[iǐ](?:̤b[aǎ]\s*ta|b[aǎ]\s*ta)b[aǎ]))(?:(?=[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’'\*=~\-–—])|$)/giu
           },
           {
             osis: ["Jude"],
             testament: "n",
-            regexp: /(?:^|(?<=[^\p{L}]))(Y(?:[uṳ]̌?da|ǔda))(?:(?=[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’'\*=~\-–—])|$)/giu
+            regexp: /(?:^|(?<=[^\p{L}\p{M}]))(Y(?:ṳ̌?da|[uǔ]da))(?:(?=[\d\s\.?:,;\x1e\x1f&\(\)（）\[\]\/"’'\*=~\-–—])|$)/giu
           }
         ];
   }

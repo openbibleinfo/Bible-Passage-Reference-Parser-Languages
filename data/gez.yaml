@@ -1,10 +1,3 @@
-variables:
-  first: &first
-    - መልእክተ
-    - ኀበ
-  second: &second
-    - መልእክተ
-    - ኀበ
 books:
   - osis: Rev
     texts:
@@ -22,21 +15,13 @@ books:
     texts:
       - ወንጌል ዘሉቃስ
       - ሉቃ.
-  - osis:
-      - osis: 1John
-        before: *first
-    texts:
-      - ዮሐንስ ሐዋርያ 1
   - osis: 1John
     texts:
+      - መልእክተ ዮሐንስ ሐዋርያ 1
       - 1ዮሐ.
-  - osis:
-      - osis: 2John
-        before: *second
-    texts:
-      - ዮሐንስ 2
   - osis: 2John
     texts:
+      - መልእክተ ዮሐንስ 2
       - 2ዮሐ.
   - osis: 3John
     texts:
@@ -54,21 +39,13 @@ books:
     texts:
       - ኀበ ሰብአ ሮሜ
       - ሮሜ
-  - osis:
-      - osis: 1Cor
-        before: *first
-    texts:
-      - ሰብአ ቆሮንቶስ 1
   - osis: 1Cor
     texts:
+      - ኀበ ሰብአ ቆሮንቶስ 1
       - 1ቆሮ.
-  - osis:
-      - osis: 2Cor
-        before: *second
-    texts:
-      - ሰብአ ቆሮንቶስ 2
   - osis: 2Cor
     texts:
+      - ኀበ ሰብአ ቆሮንቶስ 2
       - 2ቆሮ.
   - osis: Col
     texts:
@@ -86,37 +63,21 @@ books:
     texts:
       - ኀበ ሰብአ ፊልጵስዩስ
       - ፊልጵ.
-  - osis:
-      - osis: 1Thess
-        before: *first
-    texts:
-      - ሰብአ ተሰሎንቄ 1
   - osis: 1Thess
     texts:
+      - ኀበ ሰብአ ተሰሎንቄ 1
       - 1ተሰ.
-  - osis:
-      - osis: 2Thess
-        before: *second
-    texts:
-      - ሰብአ ተሰሎንቄ 2
   - osis: 2Thess
     texts:
+      - ኀበ ሰብአ ተሰሎንቄ 2
       - 2ተሰ.
-  - osis:
-      - osis: 1Tim
-        before: *first
-    texts:
-      - ጢሞቴዎስ 1
   - osis: 1Tim
     texts:
+      - ኀበ ጢሞቴዎስ 1
       - 1ጢሞ.
-  - osis:
-      - osis: 2Tim
-        before: *second
-    texts:
-      - ጢሞቴዎስ 2
   - osis: 2Tim
     texts:
+      - ኀበ ጢሞቴዎስ 2
       - 2ጢሞ.
   - osis: Titus
     texts:
@@ -134,21 +95,13 @@ books:
     texts:
       - መልእክተ ያዕቆብ ሐዋርያ
       - ያዕ.
-  - osis:
-      - osis: 1Pet
-        before: *first
-    texts:
-      - ጴጥሮስ 1
   - osis: 1Pet
     texts:
+      - መልእክተ ጴጥሮስ 1
       - 1ጴጥ.
-  - osis:
-      - osis: 2Pet
-        before: *second
-    texts:
-      - ጴጥሮስ 2
   - osis: 2Pet
     texts:
+      - መልእክተ ጴጥሮስ 2
       - 2ጴጥ.
   - osis: Jude
     texts:

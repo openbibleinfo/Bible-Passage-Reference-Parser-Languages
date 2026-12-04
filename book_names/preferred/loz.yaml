@@ -79,8 +79,9 @@ default:
   Eccl:
     long: Mubuleli
     short: Mub
-  EpJer:
+  Jer:
     long: Jeremia
+    short: Jer
   Eph:
     long: Baefese
     short: Baef
@@ -126,9 +127,6 @@ default:
   Jdt:
     long: Judisi
     short: Judi
-  Jer:
-    long: Jeremia
-    short: Jer
   Job:
     long: Jobo
     short: Job
@@ -189,8 +187,6 @@ default:
   Phlm:
     long: Filemoni
     short: Fil
-  PrAzar:
-    long: DANIELE
   Prov:
     long: Mashitanguti
     short: Mash

@@ -100,10 +100,6 @@
   texts:
     - Nehemia
     - Neh
-- osis: Esth
-  texts:
-    - Ester
-    - Est
 - osis: Job
   texts:
     - Ayub
@@ -371,7 +367,9 @@
   texts:
     - Daniel
     - Dan
-- osis: EsthGr
+- osis:
+    - Esth
+    - EsthGr
   texts:
     - Ester
     - Est

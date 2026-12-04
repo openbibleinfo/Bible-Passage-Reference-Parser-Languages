@@ -1,0 +1,6 @@
+# Hand-maintained changes applied on top of data/nan.yaml when it is built.
+# That file is generated, so manual changes go here, not there.
+options:
+  # Hyphens join the syllables of a word, so a book name can't start right after a letter and a hyphen ("su" inside "Ko-lô-se-su"). A book can still follow a number and a hyphen, as in a range.
+  before_every_book:
+    regexp: '(?<!\p{L}-)'

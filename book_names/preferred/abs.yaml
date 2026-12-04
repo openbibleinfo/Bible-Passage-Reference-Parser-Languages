@@ -72,7 +72,7 @@ default:
     long: Filemon
     short: Filémon
   Rev:
-    long: "Apokalipsis Joannes, ija itu: Kanjataän rahasija (ataw Wahhju Jahhja.)"
+    long: Yohanis Dapa Tanda
     short: Apokalipsis
   Rom:
     long: Kapada awrang Rawma
@@ -131,7 +131,6 @@ translations:
     Phlm:
       short: Flm
     Rev:
-      long: Yohanis Dapa Tanda
       short: Ydt
     Rom:
       long: Roma

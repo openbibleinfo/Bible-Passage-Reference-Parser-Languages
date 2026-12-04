@@ -679,7 +679,6 @@
   texts:
     - Philippiens
     - Phil
-    - Ph
 - osis: Col
   texts:
     - Colossiens
@@ -1037,4 +1036,8 @@
     - Phlm
   texts:
     - Phl
+- osis:
+    - Phil
+    - Phlm
+  texts:
     - Ph

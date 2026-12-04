@@ -1,14 +1,8 @@
 variables:
   first: &first
     - "1"
-    - Ergaa
-    - Gara
-    - Kitaaba
   second: &second
     - "2"
-    - Ergaa
-    - Gara
-    - Kitaaba
 books:
   - osis: Gen
     texts:
@@ -92,62 +86,50 @@ books:
   - osis:
       - osis: 1Sam
         before: *first
+      - osis: 2Sam
+        before: *second
     texts:
-      - Saamu'eelii ka 1ffaa
       - Samueli
       - Sam
   - osis: 1Sam
     texts:
+      - Kitaaba Saamu'eelii ka 1ffaa
       - Sam. 1ffaa
-  - osis:
-      - osis: 2Sam
-        before: *second
-    texts:
-      - Saamu'eelii ka 2ffaa
-      - Samueli
-      - Sam
   - osis: 2Sam
     texts:
+      - Kitaaba Saamu'eelii ka 2ffaa
       - Sam. 2ffaa
   - osis:
       - osis: 1Kgs
         before: *first
+      - osis: 2Kgs
+        before: *second
     texts:
-      - Moototaa ka 1ffaa
       - Hayyoota
       - Hay
   - osis: 1Kgs
     texts:
+      - Kitaaba Moototaa ka 1ffaa
       - Mot. 1ffaa
-  - osis:
-      - osis: 2Kgs
-        before: *second
-    texts:
-      - Mootota ka 2ffaa
-      - Hayyoota
-      - Hay
   - osis: 2Kgs
     texts:
+      - Kitaaba Mootota ka 2ffaa
       - Mot. 2ffaa
   - osis:
       - osis: 1Chr
         before: *first
+      - osis: 2Chr
+        before: *second
     texts:
-      - Seena'aa ka 1ffaa
       - Odu duri
       - Od-dur
   - osis: 1Chr
     texts:
+      - Kitaaba Seena'aa ka 1ffaa
       - Sen. 1ffaa
-  - osis:
-      - osis: 2Chr
-        before: *second
-    texts:
-      - Seena'aa ka 2ffaa
-      - Odu duri
-      - Od-dur
   - osis: 2Chr
     texts:
+      - Kitaaba Seena'aa ka 2ffaa
       - Sen. 2ffaa
   - osis: Ezra
     texts:
@@ -314,6 +296,7 @@ books:
       - Luq
   - osis: 1John
     texts:
+      - Ergaa Yohaannisii Ka 1ffaa
       - Yohaannisii Ka 1ffaa
       - 1Yohaannis
       - Yoh. 1ffaa
@@ -321,6 +304,7 @@ books:
       - 1Yoh
   - osis: 2John
     texts:
+      - Ergaa Yohaannisii Ka 2ffaa
       - Yohaannisii Ka 2ffaa
       - 2Yohaannis
       - Yoh. 2ffaa
@@ -341,17 +325,9 @@ books:
   - osis:
       - osis: 1John
         before: *first
-    texts:
-      - Yohaannisii Ka 1ffaa
-      - Ergaa Yohaannisii
-      - Ergaa Yohaannis
-      - Yohona
-      - Yoh
-  - osis:
       - osis: 2John
         before: *second
     texts:
-      - Yohaannisii Ka 2ffaa
       - Ergaa Yohaannisii
       - Ergaa Yohaannis
       - Yohona
@@ -387,38 +363,32 @@ books:
       - Rumi
       - Rom
       - Rum
-  - osis:
-      - osis: 1Cor
-        before: *first
-    texts:
-      - Phaawuloos Gara worra Qorontoosii Erge ka 1ffaa
-      - Worra Qorontoosii 1ffaa
-      - Gara Worra Qorontoosii
-      - Worra Qorontoosii
-      - Korintho
-      - Kor
   - osis: 1Cor
     texts:
+      - Ergaa Phaawuloos Gara worra Qorontoosii Erge ka 1ffaa
+      - Gara Worra Qorontoosii 1ffaa
       - 1Qorontoos
       - Qor. 1ffaa
       - 1Qor.
       - 1Qor
-  - osis:
-      - osis: 2Cor
-        before: *second
-    texts:
-      - Phaawuloos Gara Worra Qorontoosii Erge Ka 2ffaa
-      - Worra Qorontoosii 2ffaa
-      - Gara Worra Qorontoosii
-      - Worra Qorontoosii
-      - Korintho
-      - Kor
   - osis: 2Cor
     texts:
+      - Ergaa Phaawuloos Gara Worra Qorontoosii Erge Ka 2ffaa
+      - Gara Worra Qorontoosii 2ffaa
       - 2Qorontoos
       - Qor. 2ffaa
       - 2Qor.
       - 2Qor
+  - osis:
+      - osis: 1Cor
+        before: *first
+      - osis: 2Cor
+        before: *second
+    texts:
+      - Gara Worra Qorontoosii
+      - Worra Qorontoosii
+      - Korintho
+      - Kor
   - osis: Col
     texts:
       - Ergaa Phaawuloos Gara Worra Qolaasiyaasii Erge
@@ -466,31 +436,25 @@ books:
   - osis:
       - osis: 1Thess
         before: *first
+      - osis: 2Thess
+        before: *second
     texts:
-      - Phaawuloos Gara Worra Tasolonqe'ee Erge ka 1ffaa
-      - Worra Tasolonqe'ee 1ffaa
       - Gara Worra Tasaloonqee
       - Worra Tasalonqe'ee
       - Thesalonike
       - Thes
   - osis: 1Thess
     texts:
+      - Ergaa Phaawuloos Gara Worra Tasolonqe'ee Erge ka 1ffaa
+      - Gara Worra Tasolonqe'ee 1ffaa
       - 1Tasaloonqe
       - Tas. 1ffaa
       - 1Tas.
       - 1Tas
-  - osis:
-      - osis: 2Thess
-        before: *second
-    texts:
-      - Phaawuloos Gara Worra Tasolonqe'ee Erge ka 2ffaa
-      - Worra Tasolonqe'ee 2ffaa
-      - Gara Worra Tasaloonqee
-      - Worra Tasalonqe'ee
-      - Thesalonike
-      - Thes
   - osis: 2Thess
     texts:
+      - Ergaa Phaawuloos Gara Worra Tasolonqe'ee Erge ka 2ffaa
+      - Gara Worra Tasolonqe'ee 2ffaa
       - 2Tasaloonqe
       - Tas. 2ffaa
       - 2Tas.
@@ -498,31 +462,25 @@ books:
   - osis:
       - osis: 1Tim
         before: *first
+      - osis: 2Tim
+        before: *second
     texts:
-      - Phaawuloos Gara Ximootewoosii Erge ka 1ffaa
-      - Ximootewoosii 1ffaa
       - Gara Ximotewoosii
       - Ximootewoos
       - Timotheo
       - Tim
   - osis: 1Tim
     texts:
+      - Ergaa Phaawuloos Gara Ximootewoosii Erge ka 1ffaa
+      - Gara Ximootewoosii 1ffaa
       - 1Ximootewoos
       - Xim. 1ffaa
       - 1Xim.
       - 1Xim
-  - osis:
-      - osis: 2Tim
-        before: *second
-    texts:
-      - Phaawuloos Gara Ximootewoosii Erge ka 2ffaa
-      - Ximootewoosii 2ffaa
-      - Gara Ximotewoosii
-      - Ximootewoos
-      - Timotheo
-      - Tim
   - osis: 2Tim
     texts:
+      - Ergaa Phaawuloos Gara Ximootewoosii Erge ka 2ffaa
+      - Gara Ximootewoosii 2ffaa
       - 2Ximootewoos
       - Xim. 2ffaa
       - 2Xim.
@@ -571,40 +529,34 @@ books:
       - Yaq.
       - Yak
       - Yaq
-  - osis:
-      - osis: 1Pet
-        before: *first
-    texts:
-      - Pheexroosii Ka 1ffaa
-      - Ergaa Pheexroosii
-      - Ergaa Phexiros
-      - Petro
-      - Pet
   - osis: 1Pet
     texts:
+      - Ergaa Pheexroosii Ka 1ffaa
       - Pheexroosii Ka 1ffaa
       - Phex. 1ffaa
       - 1Phexros
       - 1Phex.
       - 1Phex
       - 1Phe
-  - osis:
-      - osis: 2Pet
-        before: *second
-    texts:
-      - Pheexroosii Ka 2ffaa
-      - Ergaa Pheexroosii
-      - Ergaa Phexiros
-      - Petro
-      - Pet
   - osis: 2Pet
     texts:
+      - Ergaa Pheexroosii Ka 2ffaa
       - Pheexroosii Ka 2ffaa
       - Phex. 2ffaa
       - 2Phexros
       - 2Phex.
       - 2Phex
       - 2Phe
+  - osis:
+      - osis: 1Pet
+        before: *first
+      - osis: 2Pet
+        before: *second
+    texts:
+      - Ergaa Pheexroosii
+      - Ergaa Phexiros
+      - Petro
+      - Pet
   - osis: Jude
     texts:
       - Ergaa Yihuudaan Erge

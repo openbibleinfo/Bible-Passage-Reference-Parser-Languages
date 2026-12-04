@@ -529,7 +529,6 @@
     - Ḃfil.
     - Filip
     - Fil.
-    - Fil
 - osis: 1Thess
   texts:
     - 1 Chum na dTesaloníceach
@@ -687,7 +686,6 @@
     - Filéam
     - Ṗilém.
     - Phil
-    - Fil
     - Flm
 - osis: Heb
   texts:
@@ -818,6 +816,8 @@
   texts:
     - Eistir (Gr)
     - Eis (Gr)
-- osis: Ps151
+- osis:
+    - Phil
+    - Phlm
   texts:
-    - Focloir
+    - Fil

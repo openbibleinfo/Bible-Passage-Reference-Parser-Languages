@@ -1,0 +1,7 @@
+# Hand-maintained changes applied on top of data/mam.yaml when it is built.
+# That file is generated, so manual changes go here, not there.
+# The source lists "1 Crónicas" under 2 Chronicles as well. The import of the source names keeps a numbered name with the book its number belongs to; this test pins that.
+tests:
+  - it: should keep a numbered name with its own book
+    text: 1 Crónicas 1:1
+    osis: 1Chr.1.1

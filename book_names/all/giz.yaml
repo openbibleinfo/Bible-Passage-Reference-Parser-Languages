@@ -173,7 +173,6 @@
 - osis: Zech
   texts:
     - Zakari
-    - Zak
 - osis: Mal
   texts:
     - Malasi
@@ -287,7 +286,6 @@
     - Heb
 - osis: Jas
   texts:
-    - Zak
     - Zk
 - osis: 1Pet
   texts:
@@ -336,3 +334,8 @@
 - osis: EsthGr
   texts:
     - Est G
+- osis:
+    - Zech
+    - Jas
+  texts:
+    - Zak

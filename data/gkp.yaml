@@ -1,10 +1,8 @@
 variables:
   first: &first
     - "1"
-    - Tɔɔɓɛlaa
   second: &second
     - "2"
-    - Tɔɔɓɛlaa
 books:
   - osis: Gen
     texts:
@@ -96,32 +94,38 @@ books:
       - Samuɛlə veelɛ
       - Samia Veerɛi
       - 2Sam
+  - osis:
+      - osis: 1Kgs
+        before: *first
+      - osis: 2Kgs
+        before: *second
+    texts:
+      - Kâloŋ
   - osis: 1Kgs
     texts:
       - Kâloŋ-ŋa Maa-ŋuŋ
+      - Tɔɔɓɛlaa dɔlɔɔ
       - 1Tɔɔh
   - osis: 2Kgs
     texts:
       - Kâloŋ-ŋa Veerɛi
+      - Tɔɔɓɛlaa veelɛ
       - 2Tɔɔh
   - osis:
       - osis: 1Chr
         before: *first
-    texts:
-      - kɛmɛ̨nį dɔlɔɔ
-      - Kɔlɔ
-  - osis: 1Chr
-    texts:
-      - Kɔlɔnikɔ Maa-ŋuŋ
-      - 1Tɔkh
-  - osis:
       - osis: 2Chr
         before: *second
     texts:
-      - kɛmɛ̨nį veelɛ
       - Kɔlɔ
+  - osis: 1Chr
+    texts:
+      - Tɔɔɓɛlaa kɛmɛ̨nį dɔlɔɔ
+      - Kɔlɔnikɔ Maa-ŋuŋ
+      - 1Tɔkh
   - osis: 2Chr
     texts:
+      - Tɔɔɓɛlaa kɛmɛ̨nį veelɛ
       - Kɔlɔnikɔ Veerɛi
       - 2tTɔkh
   - osis: Ezra
@@ -400,23 +404,11 @@ books:
       - Pitɛ Maa-ŋuŋ
       - Piɛrə dɔlɔɔ
       - 1Piɛ
-  - osis:
-      - osis: 1Kgs
-        before: *first
-    texts:
-      - dɔlɔɔ
-      - Kâloŋ
   - osis: 2Pet
     texts:
       - Piɛrə veelɛ
       - Pitɛ Veerɛi
       - 2Piɛ
-  - osis:
-      - osis: 2Kgs
-        before: *second
-    texts:
-      - Kâloŋ
-      - veelɛ
   - osis:
       - osis: 1Pet
         before: *first

@@ -1,6 +1,6 @@
 default:
   1Cor:
-    long: 1 Kɔrinto­fɔm
+    long: 1 Kɔrintofɔm
   1John:
     long: 1 Yohane
   1Pet:
@@ -10,7 +10,7 @@ default:
   1Tim:
     long: 1 Timoti
   2Cor:
-    long: 2 Kɔrinto­fɔm
+    long: 2 Kɔrintofɔm
   2John:
     long: 2 Yohane
   2Pet:
@@ -26,11 +26,11 @@ default:
   Col:
     long: Kolosiyafɔm
   Eph:
-    long: Ɛfɛso­fɔm
+    long: Ɛfɛsofɔm
   Gal:
     long: Galaatiyafɔm
   Heb:
-    long: Hiburu­fɔm
+    long: Hiburufɔm
   Jas:
     long: Yakobo
   John:
@@ -48,7 +48,7 @@ default:
   Phlm:
     long: Filemon
   Rev:
-    long: Sa­yikeree­wa
+    long: Sayikereewa
   Rom:
     long: Romafɔm
   Titus:

@@ -10,12 +10,16 @@
     - Zwrtq i-yipq
     - ທສວດ ອີ​ຢິ໊ບ
     - ธ้วด อี​ยิบ
+    - ທສວດ ອີຢິ໊ບ
+    - ธ้วด อียิบ
 - osis: Lev
   texts:
     - le-wi
     - เล​วี
     - ເລ​ວີ
     - Lewi
+    - เลวี
+    - ເລວີ
 - osis: Num
   texts:
     - saauq myenb
@@ -46,6 +50,8 @@
     - Yo^su^waa
     - โย​ซู​วา
     - ໂຢ​ຊູ​ວາ
+    - โยซูวา
+    - ໂຢຊູວາ
 - osis: Judg
   texts:
     - Domh Jien
@@ -58,32 +64,44 @@
     - Lu^te
     - ลู​เท
     - ລູ​ເທ
+    - ลูเท
+    - ລູເທ
 - osis: Isa
   texts:
     - i-saa-yaa
     - I^saa^yaa
     - อิ​สะ​ยา
     - ອິ​ສະ​ຢາ
+    - อิสะยา
+    - ອິສະຢາ
 - osis: 1Sam
   texts:
     - 1 saa-mu-en
     - 1 Saa^mu^en
     - 1 ซา​มู​เอน
     - 1 ຊາ​ມູ​ເອນ
+    - 1 ซามูเอน
+    - 1 ຊາມູເອນ
     - 1. saa-mu-en
     - 1. Saa^mu^en
     - 1. ซา​มู​เอน
     - 1. ຊາ​ມູ​ເອນ
+    - 1. ซามูเอน
+    - 1. ຊາມູເອນ
 - osis: 2Sam
   texts:
     - 2 saa-mu-en
     - 2 Saa^mu^en
     - 2 ซา​มู​เอน
     - 2 ຊາ​ມູ​ເອນ
+    - 2 ซามูเอน
+    - 2 ຊາມູເອນ
     - 2. saa-mu-en
     - 2. Saa^mu^en
     - 2. ซา​มู​เอน
     - 2. ຊາ​ມູ​ເອນ
+    - 2. ซามูเอน
+    - 2. ຊາມູເອນ
 - osis: 1Kgs
   texts:
     - 1 Hungh Douh
@@ -130,18 +148,24 @@
     - E^saa^laa
     - เอ​สะ​ลา
     - ເອ​ສະ​ລາ
+    - เอสะลา
+    - ເອສະລາ
 - osis: Neh
   texts:
     - ne-haa-mi
     - Ne^haa^mi
     - เน​หะ​มี
     - ເນ​ຫະ​ມີ
+    - เนหะมี
+    - ເນຫະມີ
 - osis: Esth
   texts:
     - เอ​เซ​เท
     - ເອ​ເຊ​ເທ
     - e-se-Te
     - E^se^te
+    - เอเซเท
+    - ເອເຊເທ
 - osis: Job
   texts:
     - yopq
@@ -172,150 +196,202 @@
     - ຊາ​ໂລ​ມອນ ເຍີຍ ດສູງ
     - saa-lo-mxn Eei Ruv
     - ซา​โล​มอน เญย ฑูง
+    - ຊາໂລມອນ ເຍີຍ ດສູງ
+    - ซาโลมอน เญย ฑูง
 - osis: Jer
   texts:
     - ye-le-mi
     - Ye^le^mi
     - เย​เล​มี
     - ເຢ​ເລ​ມີ
+    - เยเลมี
+    - ເຢເລມີ
 - osis: Ezek
   texts:
     - e-sej-Ken
     - เอ​เส​เคน
     - ເອ​ເສ​ເຄນ
     - E^se^ken
+    - เอเสเคน
+    - ເອເສເຄນ
 - osis: Dan
   texts:
     - Ndaa^ni^en
     - Daa-ni-en
     - ดา​นี​เอน
     - ດາ​ນີ​ເອນ
+    - ดานีเอน
+    - ດານີເອນ
 - osis: Hos
   texts:
     - ho-se-yaa
     - Ho^se^yaa
     - โฮ​เซ​ยา
     - ໂຮ​ເຊ​ຢາ
+    - โฮเซยา
+    - ໂຮເຊຢາ
 - osis: Joel
   texts:
     - โย​เอน
     - ໂຢ​ເອນ
     - yo-en
     - Yo^en
+    - โยเอน
+    - ໂຢເອນ
 - osis: Amos
   texts:
     - aa-motq
     - อา​โม้ด
     - Aamotv
+    - อาโม้ด
     - ອາ​ມົດ
+    - ອາມົດ
 - osis: Obad
   texts:
     - O^mbaa^ndi
     - o-Baa-Di
     - โอ​บา​ดี
     - ໂອ​ບາ​ດີ
+    - โอบาดี
+    - ໂອບາດີ
 - osis: Jonah
   texts:
     - yo-naa
     - Yonaa
     - โย​นา
     - ໂຢ​ນາ
+    - โยนา
+    - ໂຢນາ
 - osis: Mic
   texts:
     - mi-Kaa
     - Mikaa
     - มี​คา
     - ມີ​ຄາ
+    - มีคา
+    - ມີຄາ
 - osis: Nah
   texts:
     - naa-hum
     - Naa^hum
     - นา​ฮูม
     - ນາ​ຮູມ
+    - นาฮูม
+    - ນາຮູມ
 - osis: Hab
   texts:
     - Haa^mbaa^gukc
     - haa-Baa-kukg
     - ฮา​บา​กุก
     - ຮາ​ບາ​ກຸກ
+    - ฮาบากุก
+    - ຮາບາກຸກ
 - osis: Zeph
   texts:
     - sej-fan-yaa
     - Se^fan^yaa
     - เส​ฟัน​ยา
     - ເສ​ຟັນ​ຢາ
+    - เสฟันยา
+    - ເສຟັນຢາ
 - osis: Hag
   texts:
     - hakq-kai
     - Hakv^gai
     - ฮัก​ไก
     - ຮັກ​ໄກ
+    - ฮักไก
+    - ຮັກໄກ
 - osis: Zech
   texts:
     - sej-Kaa-li-yaa
     - Se^kaa^li^yaa
     - เส​คา​ลิ​ยา
     - ເສ​ຄາ​ລິ​ຢາ
+    - เสคาลิยา
+    - ເສຄາລິຢາ
 - osis: Mal
   texts:
     - maa-laa-Ki
     - Maa^laa^ki
     - มา​ลา​คี
     - ມາ​ລາ​ຄີ
+    - มาลาคี
+    - ມາລາຄີ
 - osis: Matt
   texts:
     - matq-Taai
     - Matv^taai
     - มัด​ทาย
     - ມັດ​ທາຍ
+    - มัดทาย
+    - ມັດທາຍ
 - osis: Mark
   texts:
     - maa-Ko
     - Maako
     - มา​โค
     - ມາ​ໂຄ
+    - มาโค
+    - ມາໂຄ
 - osis: Luke
   texts:
     - lu-kaa
     - Lugaa
     - ลู​กา
     - ລູ​ກາ
+    - ลูกา
+    - ລູກາ
 - osis: 1John
   texts:
     - 1 yo-han
     - 1 Yo^han
     - 1 โย​ฮัน
     - 1 ໂຢ​ຮັນ
+    - 1 โยฮัน
+    - 1 ໂຢຮັນ
     - 1. yo-han
     - 1. Yo^han
     - 1. โย​ฮัน
     - 1. ໂຢ​ຮັນ
+    - 1. โยฮัน
+    - 1. ໂຢຮັນ
 - osis: 2John
   texts:
     - 2 yo-han
     - 2 Yo^han
     - 2 โย​ฮัน
     - 2 ໂຢ​ຮັນ
+    - 2 โยฮัน
+    - 2 ໂຢຮັນ
     - 2. yo-han
     - 2. Yo^han
     - 2. โย​ฮัน
     - 2. ໂຢ​ຮັນ
+    - 2. โยฮัน
+    - 2. ໂຢຮັນ
 - osis: 3John
   texts:
     - 3 yo-han
     - 3 Yo^han
     - 3 โย​ฮัน
     - 3 ໂຢ​ຮັນ
+    - 3 โยฮัน
+    - 3 ໂຢຮັນ
     - 3. yo-han
     - 3. Yo^han
     - 3. โย​ฮัน
     - 3. ໂຢ​ຮັນ
+    - 3. โยฮัน
+    - 3. ໂຢຮັນ
 - osis: John
   texts:
     - yo-han
     - Yo^han
     - โย​ฮัน
     - ໂຢ​ຮັນ
+    - โยฮัน
+    - ໂຢຮັນ
 - osis: Acts
   texts:
     - Gong-Zoh
@@ -328,137 +404,189 @@
     - Lomaa
     - โล​มา
     - ໂລ​ມາ
+    - โลมา
+    - ໂລມາ
 - osis: 1Cor
   texts:
     - 1 Ko-lin-To
     - 1 Ko^lin^to
     - 1 โค​ลิน​โท
     - 1 ໂຄ​ລິນ​ໂທ
+    - 1 โคลินโท
+    - 1 ໂຄລິນໂທ
     - 1. Ko-lin-To
     - 1. Ko^lin^to
     - 1. โค​ลิน​โท
     - 1. ໂຄ​ລິນ​ໂທ
+    - 1. โคลินโท
+    - 1. ໂຄລິນໂທ
 - osis: 2Cor
   texts:
     - 2 Ko-lin-To
     - 2 Ko^lin^to
     - 2 โค​ลิน​โท
     - 2 ໂຄ​ລິນ​ໂທ
+    - 2 โคลินโท
+    - 2 ໂຄລິນໂທ
     - 2. Ko-lin-To
     - 2. Ko^lin^to
     - 2. โค​ลิน​โท
     - 2. ໂຄ​ລິນ​ໂທ
+    - 2. โคลินโท
+    - 2. ໂຄລິນໂທ
 - osis: Col
   texts:
     - Ko-lo-sij
     - Ko^lo^si
     - โค​โล​สี
     - ໂຄ​ໂລ​ສີ
+    - โคโลสี
+    - ໂຄໂລສີ
 - osis: Gal
   texts:
     - Gaa^laa^tie
     - kaa-laa-Tia
     - กา​ลา​เทีย
     - ກາ​ລາ​ເທຍ
+    - กาลาเทีย
+    - ກາລາເທຍ
 - osis: Eph
   texts:
     - เอ​เฟ​โซ
     - ເອ​ເຟ​ໂຊ
     - e-fe-so
     - E^fe^so
+    - เอเฟโซ
+    - ເອເຟໂຊ
 - osis: Phil
   texts:
     - fi-lipq-Pxi
     - Fi^lipv^poi
     - ฟี​ลิบ​พอย
     - ຟີ​ລິບ​ພອຍ
+    - ฟีลิบพอย
+    - ຟີລິບພອຍ
 - osis: 1Thess
   texts:
     - 1 Te-saa-lo-ni-kaa
     - 1 Te^saa^lo^ni^gaa
     - 1 เท​สะ​โล​นิ​กา
     - 1 ເທ​ສະ​ໂລ​ນິ​ກາ
+    - 1 เทสะโลนิกา
+    - 1 ເທສະໂລນິກາ
     - 1. Te-saa-lo-ni-kaa
     - 1. Te^saa^lo^ni^gaa
     - 1. เท​สะ​โล​นิ​กา
     - 1. ເທ​ສະ​ໂລ​ນິ​ກາ
+    - 1. เทสะโลนิกา
+    - 1. ເທສະໂລນິກາ
 - osis: 2Thess
   texts:
     - 2 Te-saa-lo-ni-kaa
     - 2 Te^saa^lo^ni^gaa
     - 2 เท​สะ​โล​นิ​กา
     - 2 ເທ​ສະ​ໂລ​ນິ​ກາ
+    - 2 เทสะโลนิกา
+    - 2 ເທສະໂລນິກາ
     - 2. Te-saa-lo-ni-kaa
     - 2. Te^saa^lo^ni^gaa
     - 2. เท​สะ​โล​นิ​กา
     - 2. ເທ​ສະ​ໂລ​ນິ​ກາ
+    - 2. เทสะโลนิกา
+    - 2. ເທສະໂລນິກາ
 - osis: 1Tim
   texts:
     - 1 Ti-mo-Tai
     - 1 Ti^mo^tai
     - 1 ทิ​โม​ไท
     - 1 ທິ​ໂມ​ໄທ
+    - 1 ทิโมไท
+    - 1 ທິໂມໄທ
     - 1. Ti-mo-Tai
     - 1. Ti^mo^tai
     - 1. ทิ​โม​ไท
     - 1. ທິ​ໂມ​ໄທ
+    - 1. ทิโมไท
+    - 1. ທິໂມໄທ
 - osis: 2Tim
   texts:
     - 2 Ti-mo-Tai
     - 2 Ti^mo^tai
     - 2 ทิ​โม​ไท
     - 2 ທິ​ໂມ​ໄທ
+    - 2 ทิโมไท
+    - 2 ທິໂມໄທ
     - 2. Ti-mo-Tai
     - 2. Ti^mo^tai
     - 2. ทิ​โม​ไท
     - 2. ທິ​ໂມ​ໄທ
+    - 2. ทิโมไท
+    - 2. ທິໂມໄທ
 - osis: Titus
   texts:
     - Ti-tatg
     - Tidatc
     - ทิ​ตัด
     - ທິ​ຕັດ
+    - ทิตัด
+    - ທິຕັດ
 - osis: Phlm
   texts:
     - fi-le-mon
     - Fi^le^mon
     - ฟี​เล​โมน
     - ຟີ​ເລ​ມົນ
+    - ฟีเลโมน
+    - ຟີເລມົນ
 - osis: Heb
   texts:
     - hipq-lu
     - Hipv^lu
     - ฮิบ​ลู
     - ຮິບ​ລູ
+    - ฮิบลู
+    - ຮິບລູ
 - osis: Jas
   texts:
     - yaa-kxpg
     - Yaagorpc
     - ยา​กอบ
     - ຢາ​ກອບ
+    - ยากอบ
+    - ຢາກອບ
 - osis: 1Pet
   texts:
     - 1 pi-te
     - 1 ปี​เต
     - 1 ປີ​ເຕ
     - 1 Bide
+    - 1 ปีเต
+    - 1 ປີເຕ
     - 1. pi-te
     - 1. ปี​เต
     - 1. ປີ​ເຕ
     - 1. Bide
+    - 1. ปีเต
+    - 1. ປີເຕ
 - osis: 2Pet
   texts:
     - 2 pi-te
     - 2 ปี​เต
     - 2 ປີ​ເຕ
     - 2 Bide
+    - 2 ปีเต
+    - 2 ປີເຕ
     - 2. pi-te
     - 2. ปี​เต
     - 2. ປີ​ເຕ
     - 2. Bide
+    - 2. ปีเต
+    - 2. ປີເຕ
 - osis: Jude
   texts:
     - Yiu^ndaa
     - yiu-Daa
     - ยิว​ดา
     - ຢິວ​ດາ
+    - ยิวดา
+    - ຢິວດາ

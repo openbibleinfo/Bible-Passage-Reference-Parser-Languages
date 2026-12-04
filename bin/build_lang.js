@@ -95,8 +95,81 @@ async function doesFileExist(path) {
 }
 
 // src/yaml_files.ts
+import { readFile as readFile2 } from "fs/promises";
+import YAML2 from "yaml";
+
+// src/overrides.ts
 import { readFile } from "fs/promises";
 import YAML from "yaml";
+var ALLOWED_KEYS = /* @__PURE__ */ new Set(["remove_books", "books", "variables", "options", "tests"]);
+function isRecord(value) {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+function osisKey(osis) {
+  return typeof osis === "string" ? osis : JSON.stringify(osis);
+}
+function applyLanguageOverrides(data, overrides, source = "overrides") {
+  if (overrides === null || overrides === void 0) return;
+  if (!isRecord(overrides)) {
+    throw new Error(`${source}: expected a mapping at the top level`);
+  }
+  for (const key of Object.keys(overrides)) {
+    if (!ALLOWED_KEYS.has(key)) {
+      throw new Error(`${source}: unknown key "${key}" (allowed: ${[...ALLOWED_KEYS].join(", ")})`);
+    }
+  }
+  for (const key of ["remove_books", "books", "tests"]) {
+    if (overrides[key] !== void 0 && !Array.isArray(overrides[key])) {
+      throw new Error(`${source}: "${key}" must be a list`);
+    }
+  }
+  for (const key of ["variables", "options"]) {
+    if (overrides[key] !== void 0 && !isRecord(overrides[key])) {
+      throw new Error(`${source}: "${key}" must be a mapping`);
+    }
+  }
+  if (Array.isArray(overrides.remove_books)) {
+    const remove = new Set(overrides.remove_books.map(osisKey));
+    const books = Array.isArray(data.books) ? data.books : [];
+    const found = /* @__PURE__ */ new Set();
+    data.books = books.filter((book) => {
+      if (!isRecord(book)) return true;
+      const key = osisKey(book.osis);
+      if (!remove.has(key)) return true;
+      found.add(key);
+      return false;
+    });
+    for (const key of remove) {
+      if (!found.has(key)) {
+        throw new Error(`${source}: remove_books lists "${key}", which has no entry to remove`);
+      }
+    }
+  }
+  if (Array.isArray(overrides.books)) {
+    data.books = [...Array.isArray(data.books) ? data.books : [], ...overrides.books];
+  }
+  if (Array.isArray(overrides.tests)) {
+    data.tests = [...Array.isArray(data.tests) ? data.tests : [], ...overrides.tests];
+  }
+  if (isRecord(overrides.variables)) {
+    data.variables = { ...isRecord(data.variables) ? data.variables : {}, ...overrides.variables };
+  }
+  if (isRecord(overrides.options)) {
+    data.options = { ...isRecord(data.options) ? data.options : {}, ...overrides.options };
+  }
+}
+async function applyLanguageOverridesFile(data, langDir2, fileBase) {
+  const overridesPath = `${langDir2}/overrides/${fileBase}.yaml`;
+  let content;
+  try {
+    content = await readFile(overridesPath, "utf8");
+  } catch {
+    return;
+  }
+  applyLanguageOverrides(data, YAML.parse(content), overridesPath);
+}
+
+// src/yaml_files.ts
 function dedupeArrayItems(items) {
   const seen = /* @__PURE__ */ new Set();
   const out = [];
@@ -149,7 +222,7 @@ async function getYamlData(langs2, langDir2, config = {}) {
   const isCross = Boolean(config.cross);
   try {
     const defaultContent = await getFileContent(`${langDir2}/_defaults.yaml`);
-    const defaultData = YAML.parse(defaultContent);
+    const defaultData = YAML2.parse(defaultContent);
     if (defaultData.variables) {
       result.variables = { ...defaultData.variables };
     }
@@ -162,8 +235,9 @@ async function getYamlData(langs2, langDir2, config = {}) {
   for (let i = 0; i < langs2.length; i++) {
     const lang = langs2[i];
     const fileContent = await getFileContent(`${langDir2}/${langCodeToFileBase(lang)}.yaml`);
-    const parsed = YAML.parse(fileContent);
+    const parsed = YAML2.parse(fileContent);
     const data = parsed && typeof parsed === "object" ? parsed : {};
+    await applyLanguageOverridesFile(data, langDir2, langCodeToFileBase(lang));
     if (i === 0) {
       if (data.variables) {
         result.variables = { ...result.variables, ...data.variables };
@@ -176,6 +250,14 @@ async function getYamlData(langs2, langDir2, config = {}) {
       }
       if (data.translations) {
         result.translations = data.translations;
+      }
+      try {
+        const genContent = await getFileContent(`${langDir2}/gen/${langCodeToFileBase(lang)}-translations.yaml`);
+        const genData = YAML2.parse(genContent);
+        if (genData?.translations) {
+          result.translations = [...result.translations ?? [], ...genData.translations];
+        }
+      } catch {
       }
     } else if (isCross) {
       if (data.variables) {
@@ -203,7 +285,7 @@ async function getYamlData(langs2, langDir2, config = {}) {
 }
 async function getFileContent(path) {
   try {
-    const content = await readFile(path, "utf8");
+    const content = await readFile2(path, "utf8");
     return content;
   } catch {
     throw new Error(`Error reading ${path}`);
@@ -211,14 +293,14 @@ async function getFileContent(path) {
 }
 
 // src/books.ts
-function isRecord(value) {
+function isRecord2(value) {
   return Boolean(value) && typeof value === "object";
 }
 function normalizeBookTextItem(item) {
   if (typeof item === "string" || typeof item === "number") {
     return { text: String(item) };
   }
-  if (isRecord(item) && "text" in item) {
+  if (isRecord2(item) && "text" in item) {
     const text = String(item.text);
     const keys = Object.keys(item);
     const extraKeys = keys.filter((k) => k !== "text" && k !== "normalize");
@@ -250,7 +332,7 @@ function addTextSpec(map, spec) {
   if (!map.has(key)) map.set(key, spec);
 }
 function normalizeBookEntry(raw) {
-  if (!isRecord(raw)) return null;
+  if (!isRecord2(raw)) return null;
   const rawTexts = raw.texts ?? raw.names;
   if (rawTexts == null) {
     throw new Error("Book entry missing texts");
@@ -356,7 +438,7 @@ function mergeBooks(yamlData2) {
   const trailingDotsMode2 = yamlData2.options?.trailing_dots_in_variables ?? "as_is";
   let sourceId = 0;
   for (const bookEntryRaw of yamlData2.books) {
-    if (isRecord(bookEntryRaw) && bookEntryRaw.start_language) {
+    if (isRecord2(bookEntryRaw) && bookEntryRaw.start_language) {
       continue;
     }
     const book = normalizeBookEntry(bookEntryRaw);
@@ -402,6 +484,69 @@ function expandTrailingDotVariants(values, mode) {
   }
   return [...out];
 }
+function combineAmbiguousNames(books) {
+  const toOsisList = (book) => Array.isArray(book.osis) ? book.osis : [book.osis];
+  const nameKey = (spec) => spec.text.normalize("NFC").toLowerCase();
+  const owners = /* @__PURE__ */ new Map();
+  for (const [index, book] of books.entries()) {
+    for (const spec of book.texts) {
+      const key = nameKey(spec);
+      const row = owners.get(key);
+      if (row) row.add(index);
+      else owners.set(key, /* @__PURE__ */ new Set([index]));
+    }
+  }
+  const combined = /* @__PURE__ */ new Map();
+  const removed = /* @__PURE__ */ new Map();
+  let nextSourceId = books.reduce((max, book) => Math.max(max, book.sourceId), -1) + 1;
+  for (const [key, indexSet] of owners) {
+    const indexes = [...indexSet].sort((a, b) => a - b);
+    const osisList = [];
+    for (const index of indexes) {
+      for (const osis of toOsisList(books[index])) {
+        if (!osisList.includes(osis)) osisList.push(osis);
+      }
+    }
+    if (indexes.every((index) => toOsisList(books[index]).join("|") === osisList.join("|"))) continue;
+    for (const index of indexes) {
+      const row = removed.get(index);
+      if (row) row.add(key);
+      else removed.set(index, /* @__PURE__ */ new Set([key]));
+    }
+    const specs = [];
+    for (const index of indexes) {
+      for (const candidate of books[index].texts) {
+        if (nameKey(candidate) === key && !specs.some((spec) => spec.text === candidate.text)) specs.push(candidate);
+      }
+    }
+    const bucketKey = osisList.join("|");
+    const bucket = combined.get(bucketKey);
+    if (bucket) {
+      bucket.texts.push(...specs);
+    } else {
+      combined.set(bucketKey, {
+        osis: osisList,
+        texts: specs,
+        groupKey: "",
+        sourceId: nextSourceId,
+        hasBefore: indexes.some((index) => books[index].hasBefore)
+      });
+      nextSourceId += 1;
+    }
+  }
+  if (combined.size === 0) return books;
+  const out = [];
+  for (const [index, book] of books.entries()) {
+    const drop = removed.get(index);
+    if (!drop) {
+      out.push(book);
+      continue;
+    }
+    const texts = book.texts.filter((spec) => !drop.has(nameKey(spec)));
+    if (texts.length > 0) out.push({ ...book, texts });
+  }
+  return [...out, ...combined.values()];
+}
 
 // src/regexps.ts
 import { createRequire } from "node:module";
@@ -417,19 +562,25 @@ function expandNormalizedStrings(strings, normalize) {
     out.add(str);
     const nfd = str.normalize("NFD");
     const stripped = nfd.replace(/\p{M}+/gu, "");
-    out.add(stripped);
+    out.add(recompose(stripped));
     out.add(nfd.normalize("NFC"));
     for (const variant of expandAccentVariants(str)) {
-      out.add(variant);
+      out.add(recompose(variant));
     }
   }
   return [...out];
+}
+function recompose(str) {
+  for (const ch of str) {
+    if (ch.normalize("NFC") !== ch) return str;
+  }
+  return str.normalize("NFC");
 }
 function expandAccentVariants(str, maxVariants = 256) {
   const choices = [];
   for (const ch of str) {
     const nfd = ch.normalize("NFD");
-    const base = nfd.replace(/\p{M}+/gu, "");
+    const base = recompose(nfd.replace(/\p{M}+/gu, ""));
     if (base !== ch) {
       choices.push([ch, base]);
     } else {
@@ -678,35 +829,52 @@ function buildBookRegexps(processedBooks2, options = {}, normalize = "combining_
   const bookRegexps2 = [];
   const expandCharacters2 = normalizeExpandCharacters(options);
   const orderedBooks = reorderNumberedBooks(processedBooks2);
+  const markSensitiveNames = normalize === "none" ? /* @__PURE__ */ new Set() : findMarkSensitiveNames(orderedBooks);
+  const builtNames = [];
+  const allNamesByOsis = /* @__PURE__ */ new Map();
   for (const book of orderedBooks) {
+    const osisKey2 = Array.isArray(book.osis) ? book.osis.join(",") : book.osis;
+    for (const spec of book.texts) {
+      const key = spec.text.normalize("NFC").toLowerCase();
+      if (!allNamesByOsis.has(key)) allNamesByOsis.set(key, osisKey2);
+    }
+  }
+  const extraCvSeparators = typeof options.extra_chapter_verse_separators === "string" ? options.extra_chapter_verse_separators.replace(/[\\\]\[^-]/g, "\\$&") : "";
+  const notChapterVerse = `(?![\\s*]*[:.${extraCvSeparators}][\\s*]*\\d)`;
+  const isChapterLikeName = (text) => {
+    const match = /^(.*[^\s\d.])[\s.]*\d+$/u.exec(text);
+    if (!match) return false;
+    return allNamesByOsis.has(match[1].normalize("NFC").toLowerCase());
+  };
+  const strictSpaces = replaceSpacesWith2 ? {
+    regexp: replaceSpacesWith2.regexp,
+    replacement: replaceSpacesWith2.replacement.replace("\\s*", "\\s+")
+  } : null;
+  const expand = (names) => {
+    if (Object.keys(expandCharacters2).length === 0) return names;
+    return expandCharacterVariants(names, expandCharacters2);
+  };
+  const buildNamesPattern = (specs) => {
     const normalNames = [];
     const noNormalizeNames = [];
-    for (const spec of book.texts) {
+    const markSensitive = [];
+    for (const spec of specs) {
       if (spec.normalize === "none") {
         noNormalizeNames.push(spec.text);
+      } else if (markSensitiveNames.has(spec.text)) {
+        markSensitive.push(spec.text);
       } else {
         normalNames.push(spec.text);
       }
     }
-    const expand = (names) => {
-      if (Object.keys(expandCharacters2).length === 0) return names;
-      return expandCharacterVariants(names, expandCharacters2);
-    };
     const expandedNormal = expand(normalNames);
     const expandedNoNormalize = expand(noNormalizeNames);
-    const namesArray = [...expandedNormal, ...expandedNoNormalize];
-    const strictSpaces = replaceSpacesWith2 ? {
-      regexp: replaceSpacesWith2.regexp,
-      replacement: replaceSpacesWith2.replacement.replace("\\s*", "\\s+")
-    } : null;
-    if (namesArray.length === 0) {
-      const osisDisplay = Array.isArray(book.osis) ? book.osis.join(", ") : book.osis;
-      console.warn(`Skipping book ${osisDisplay}: no texts found`);
-      continue;
-    }
-    let patternString = "";
+    const expandedMarkSensitive = expand(markSensitive);
+    const names = [...expandedNormal, ...expandedNoNormalize, ...expandedMarkSensitive];
+    if (names.length === 0) return { names, pattern: "" };
+    let pattern = "";
     if (strictLiterals) {
-      patternString = buildLiteralAlternation(namesArray, replaceSpacesWith2);
+      pattern = buildLiteralAlternation(names, replaceSpacesWith2);
     } else {
       const parts = [];
       if (expandedNoNormalize.length > 0) {
@@ -715,16 +883,36 @@ function buildBookRegexps(processedBooks2, options = {}, normalize = "combining_
       if (expandedNormal.length > 0) {
         parts.push(buildBookPattern(expandedNormal, options, normalize, replaceSpacesWith2));
       }
+      if (expandedMarkSensitive.length > 0) {
+        parts.push(buildBookPattern(expandedMarkSensitive, options, "none", replaceSpacesWith2));
+      }
       if (parts.length === 1) {
-        patternString = parts[0];
+        pattern = parts[0];
       } else {
-        patternString = `(?:${parts.join("|")})`;
+        pattern = `(?:${parts.join("|")})`;
       }
-      const shadowed = findShadowedNames(namesArray, patternString, options.after_book_allowed_characters?.regexp);
-      if (shadowed.length > 0 && shadowed.length < namesArray.length) {
+      const shadowed = findShadowedNames(names, pattern, options.after_book_allowed_characters?.regexp);
+      if (shadowed.length > 0 && shadowed.length < names.length) {
         const literal = buildLiteralAlternation(shadowed, replaceSpacesWith2);
-        patternString = `(?:${literal}|${patternString})`;
+        pattern = `(?:${literal}|${pattern})`;
       }
+    }
+    return { names, pattern };
+  };
+  for (const book of orderedBooks) {
+    const chapterLikeSpecs = book.texts.filter((spec) => isChapterLikeName(spec.text));
+    const regular = buildNamesPattern(chapterLikeSpecs.length > 0 ? book.texts.filter((spec) => !chapterLikeSpecs.includes(spec)) : book.texts);
+    const chapterLike = buildNamesPattern(chapterLikeSpecs);
+    const namesArray = [...chapterLike.names, ...regular.names];
+    if (namesArray.length === 0) {
+      const osisDisplay = Array.isArray(book.osis) ? book.osis.join(", ") : book.osis;
+      console.warn(`Skipping book ${osisDisplay}: no texts found`);
+      continue;
+    }
+    let patternString = regular.pattern;
+    if (chapterLike.pattern) {
+      const guarded = `${chapterLike.pattern}${notChapterVerse}`;
+      patternString = regular.pattern ? `(?:${guarded}|${regular.pattern})` : `(?:${guarded})`;
     }
     const osisArray = Array.isArray(book.osis) ? book.osis : [book.osis];
     const testaments = /* @__PURE__ */ new Set();
@@ -740,8 +928,9 @@ function buildBookRegexps(processedBooks2, options = {}, normalize = "combining_
     const beforeEveryBook = options.before_every_book.regexp;
     const afterEveryBook = options.after_every_book.regexp;
     const isNumberedOsis = osisArray.some((osis) => /^\d/.test(osis));
-    const preBookPattern = buildPreBookPattern(beforeChars, isNumberedOsis);
-    const regexPattern = `${preBookPattern}${beforeEveryBook}(${patternString})${afterEveryBook}(?:(?=${afterChars})|$)`;
+    const hasNumberLedName = namesArray.some((name) => /^\p{N}/u.test(name));
+    const preBookPattern = buildPreBookPattern(beforeChars, isNumberedOsis || hasNumberLedName);
+    const regexPattern = `${preBookPattern}(${beforeEveryBook}${patternString}${afterEveryBook})(?:(?=${afterChars})|$)`;
     const regexp = new RegExp(regexPattern, "giu");
     const regexpObject = {
       osis: osisArray,
@@ -752,8 +941,103 @@ function buildBookRegexps(processedBooks2, options = {}, normalize = "combining_
       regexpObject.testament_books = testamentBooks;
     }
     bookRegexps2.push(regexpObject);
+    builtNames.push(namesArray);
   }
-  return bookRegexps2;
+  return strictLiterals ? bookRegexps2 : repairBookOrder(bookRegexps2, builtNames);
+}
+function findMarkSensitiveNames(books) {
+  const stripMarks = (text) => text.normalize("NFD").replace(/\p{M}+/gu, "").toLowerCase();
+  const byStripped = /* @__PURE__ */ new Map();
+  for (const book of books) {
+    const osisKey2 = Array.isArray(book.osis) ? book.osis.join(",") : book.osis;
+    for (const spec of book.texts) {
+      const stripped = stripMarks(spec.text);
+      const existing = byStripped.get(stripped);
+      if (existing) {
+        existing.push({ osisKey: osisKey2, text: spec.text });
+      } else {
+        byStripped.set(stripped, [{ osisKey: osisKey2, text: spec.text }]);
+      }
+    }
+  }
+  const out = /* @__PURE__ */ new Set();
+  for (const entries of byStripped.values()) {
+    if (new Set(entries.map((entry) => entry.osisKey)).size < 2) continue;
+    if (new Set(entries.map((entry) => entry.text.normalize("NFC").toLowerCase())).size < 2) continue;
+    for (const entry of entries) out.add(entry.text);
+  }
+  return out;
+}
+function repairBookOrder(bookRegexps2, builtNames) {
+  let order = bookRegexps2.map((book, index) => ({ book, names: builtNames[index], osisKey: book.osis.join(",") }));
+  const matchLength = (entry, sample, nameLength) => {
+    entry.book.regexp.lastIndex = 0;
+    const match = entry.book.regexp.exec(sample);
+    entry.book.regexp.lastIndex = 0;
+    if (!match) return null;
+    return match.index === 0 && match[0].length === nameLength ? "full" : "partial";
+  };
+  const findStolen = (entries) => {
+    const stolen2 = [];
+    for (const [index, entry] of entries.entries()) {
+      for (const name of entry.names) {
+        const sample = `${name} 1:1`;
+        for (let i = 0; i < entries.length; i++) {
+          const result = matchLength(entries[i], sample, name.length);
+          if (result == null) continue;
+          if (result === "full" && entries[i].osisKey === entry.osisKey) break;
+          if (i < index) {
+            stolen2.push({ rightful: index, thief: i });
+          } else {
+            const rightful = entries.findIndex((candidate, j) => j > i && candidate.osisKey === entry.osisKey && matchLength(candidate, sample, name.length) === "full");
+            if (rightful > i) stolen2.push({ rightful, thief: i });
+            else stolen2.push({ rightful: -1, thief: i });
+          }
+          break;
+        }
+      }
+    }
+    return stolen2;
+  };
+  const initial = order;
+  let stolen = findStolen(order);
+  const initialCount = stolen.length;
+  const signature = (entries) => entries.map((entry) => initial.indexOf(entry)).join(",");
+  const seen = /* @__PURE__ */ new Set([signature(order)]);
+  let sidewaysInARow = 0;
+  for (let pass = 0; stolen.length > 0 && pass < 200 && sidewaysInARow < 12; pass++) {
+    let best = null;
+    const pairs = /* @__PURE__ */ new Set();
+    for (const { rightful, thief } of stolen) {
+      if (rightful < 0 || rightful <= thief) continue;
+      const pair = `${rightful}:${thief}`;
+      if (pairs.has(pair)) continue;
+      pairs.add(pair);
+      const moveUp = order.slice();
+      moveUp.splice(thief, 0, ...moveUp.splice(rightful, 1));
+      const moveDown = order.slice();
+      moveDown.splice(rightful, 0, ...moveDown.splice(thief, 1));
+      for (const candidate of [moveUp, moveDown]) {
+        const candidateSignature = signature(candidate);
+        if (seen.has(candidateSignature)) continue;
+        const candidateStolen = findStolen(candidate);
+        if (candidateStolen.length > stolen.length) {
+          seen.add(candidateSignature);
+          continue;
+        }
+        if (!best || candidateStolen.length < best.stolen.length) {
+          best = { order: candidate, stolen: candidateStolen };
+        }
+      }
+    }
+    if (!best) break;
+    sidewaysInARow = best.stolen.length < stolen.length ? 0 : sidewaysInARow + 1;
+    seen.add(signature(best.order));
+    order = best.order;
+    stolen = best.stolen;
+  }
+  if (stolen.length >= initialCount) return bookRegexps2;
+  return order.map((entry) => entry.book);
 }
 function expandCharacterVariants(names, expandCharacters2) {
   const out = /* @__PURE__ */ new Set();
@@ -1024,12 +1308,15 @@ function parseRow(row) {
 function parseTranslationRows(rows = []) {
   const texts = [];
   const aliases = {};
+  const seen = /* @__PURE__ */ new Set();
   for (const row of rows) {
     const parsed = parseRow(row);
     if (!parsed) continue;
     const text = parsed.text;
     const osis = (parsed.osis || "").trim();
     const system = (parsed.system || "").trim();
+    if (seen.has(text.toLowerCase())) continue;
+    seen.add(text.toLowerCase());
     texts.push(text);
     if (osis || system) {
       const key = text.toLowerCase();
@@ -1049,12 +1336,19 @@ function parseTranslationSystemsYaml(source) {
   if (!trimmed) return {};
   return parseYaml(trimmed) ?? {};
 }
+function parseTranslationSystemsLiteral(source) {
+  const trimmed = source.trim();
+  if (!trimmed) return {};
+  const wrapped = `return (${trimmed});`;
+  const fn = new Function(wrapped);
+  return fn() ?? {};
+}
 
 // src/build_lang.ts
-import { mkdir, readFile as readFile2, writeFile } from "node:fs/promises";
+import { mkdir, readFile as readFile3, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
-import YAML2 from "yaml";
+import YAML3 from "yaml";
 var __filename = fileURLToPath(import.meta.url);
 var __dirname = dirname(__filename);
 var langDir = resolve(__dirname, "../data");
@@ -1064,11 +1358,19 @@ var langOutputDir = resolve(__dirname, "../lang");
 var buildArgs = await getLanguageArgs(langDir);
 var langs = buildArgs.langs;
 var yamlData = await getYamlData(langs, langDir, { cross: buildArgs.cross });
-function isRecord2(value) {
+function isRecord3(value) {
   return Boolean(value) && typeof value === "object";
 }
-var rawOptions = isRecord2(yamlData.options) ? yamlData.options : {};
-var rawVariables = isRecord2(yamlData.variables) ? yamlData.variables : {};
+var rawOptions = isRecord3(yamlData.options) ? yamlData.options : {};
+var extraCvSeparatorsClass = (typeof rawOptions.extra_chapter_verse_separators === "string" ? rawOptions.extra_chapter_verse_separators : "").replace(/[\\\]\[^-]/g, "\\$&");
+if (extraCvSeparatorsClass) {
+  const afterBook = rawOptions.after_book_allowed_characters;
+  if (!isRecord3(afterBook) || typeof afterBook.regexp !== "string" || !/^\[(?!\^)/.test(afterBook.regexp)) {
+    throw new Error("extra_chapter_verse_separators requires after_book_allowed_characters to be a non-negated character class");
+  }
+  afterBook.regexp = `[${extraCvSeparatorsClass}${afterBook.regexp.slice(1)}`;
+}
+var rawVariables = isRecord3(yamlData.variables) ? yamlData.variables : {};
 var translationRows = Array.isArray(yamlData.translations) ? yamlData.translations : [];
 var normalizeMode = rawOptions.normalize ?? "combining_characters";
 var trailingDotsMode = rawOptions.trailing_dots_in_variables ?? "as_is";
@@ -1078,7 +1380,7 @@ var getVariable = (name) => {
 };
 var getOptionRegexp = (name) => {
   const value = rawOptions[name];
-  if (isRecord2(value) && typeof value.regexp === "string") return value.regexp;
+  if (isRecord3(value) && typeof value.regexp === "string") return value.regexp;
   throw new Error(`Missing required option regexp: ${name}`);
 };
 var replaceSpacesWith = (() => {
@@ -1086,14 +1388,14 @@ var replaceSpacesWith = (() => {
   if (!value) return null;
   if (Array.isArray(value)) {
     const first = value[0];
-    const regexp = isRecord2(first) ? first.regexp : first;
+    const regexp = isRecord3(first) ? first.regexp : first;
     const replacement = value[1];
     if (typeof regexp === "string" && typeof replacement === "string") {
       return { regexp, replacement };
     }
     return null;
   }
-  if (isRecord2(value)) {
+  if (isRecord3(value)) {
     const regexp = value.regexp;
     const replacement = value.replacement;
     if (typeof regexp === "string" && typeof replacement === "string") {
@@ -1119,6 +1421,10 @@ function buildPreNumberBook(beforeChars) {
   const expanded = expandNegatedCharClass2(beforeChars, needsLookbehind);
   const lookbehind = needsLookbehind ? `(?<!\\d:(?=\\d))` : "";
   return new RegExp(`(?:^|(?<=${expanded})${lookbehind})`, "gu");
+}
+function unicodeAwareRegExp(source, flags = "") {
+  const needsUnicode = /\\[pP]\{/.test(source) && !/[uv]/.test(flags);
+  return new RegExp(source, needsUnicode ? `${flags}u` : flags);
 }
 function buildPostBook(afterChars) {
   return new RegExp(`(?:(?=${afterChars})|$)`, "gu");
@@ -1363,7 +1669,14 @@ function collapseCrossLanguageBooks(books) {
   return out;
 }
 var mergedBooks = mergeBooks(yamlData);
-var processedBooks = buildArgs.cross && buildArgs.mergeMode === "smart" ? collapseCrossLanguageBooks(mergedBooks) : mergedBooks;
+var processedBooks = buildArgs.cross && buildArgs.mergeMode === "smart" ? collapseCrossLanguageBooks(mergedBooks) : buildArgs.cross ? mergedBooks : combineAmbiguousNames(mergedBooks);
+var beforeBookOption = rawOptions.before_book_allowed_characters;
+if (!buildArgs.cross && isRecord3(beforeBookOption) && typeof beforeBookOption.regexp === "string" && /^\[\^[^\]]*\\p\{L\}[^\]]*\]$/.test(beforeBookOption.regexp) && !beforeBookOption.regexp.includes("\\p{M}") && processedBooks.some((book) => book.texts.some((spec) => /\p{M}/u.test(spec.text.normalize("NFC"))))) {
+  beforeBookOption.regexp = `${beforeBookOption.regexp.slice(0, -1)}\\p{M}]`;
+}
+if (!buildArgs.cross && isRecord3(beforeBookOption) && typeof beforeBookOption.regexp === "string" && /^\[\^[^\]]*\\p\{L\}[^\]]*\]$/.test(beforeBookOption.regexp) && !beforeBookOption.regexp.includes("\\u200c") && processedBooks.some((book) => book.texts.some((spec) => /[\u200c\u200d]/u.test(spec.text)))) {
+  beforeBookOption.regexp = `${beforeBookOption.regexp.slice(0, -1)}\\u200c\\u200d]`;
+}
 var bookRegexps = buildBookRegexps(
   processedBooks,
   rawOptions,
@@ -1373,11 +1686,11 @@ var bookRegexps = buildBookRegexps(
 );
 var { texts: translationTexts } = parseTranslationRows(translationRows);
 var translationPattern = buildTranslationPattern(translationTexts, normalizeMode, replaceSpacesWith);
-var translationsRegexps = translationPattern ? [new RegExp(`${translationPattern}\\b`, "gi")] : [];
+var translationsRegexps = translationPattern ? [unicodeAwareRegExp(`${translationPattern}\\b`, "gi")] : [];
 async function loadTranslationSystems() {
   const systems = {};
   const defaultPath = resolve(translationsDir, "default.yaml");
-  const defaultSource = await readFile2(defaultPath, "utf8");
+  const defaultSource = await readFile3(defaultPath, "utf8");
   const defaultObj = parseTranslationSystemsYaml(defaultSource);
   if (defaultObj?.default) {
     systems.default = defaultObj.default;
@@ -1396,11 +1709,22 @@ async function loadTranslationSystems() {
       if (system) neededSystems.add(system);
     }
   }
+  const languageSystems = {};
+  const languageSystemsDir = resolve(__dirname, "../translations");
+  for (const lang of langs) {
+    for (const path of [resolve(languageSystemsDir, "gen", `${lang}.js`), resolve(languageSystemsDir, `${lang}.js`)]) {
+      try {
+        Object.assign(languageSystems, parseTranslationSystemsLiteral(await readFile3(path, "utf8")));
+      } catch {
+      }
+    }
+  }
   for (const system of neededSystems) {
     if (system === "default" || system === "current") continue;
+    if (system in languageSystems) continue;
     const systemPath = resolve(translationsDir, `${system}.yaml`);
     try {
-      const systemSource = await readFile2(systemPath, "utf8");
+      const systemSource = await readFile3(systemPath, "utf8");
       const systemObj = parseTranslationSystemsYaml(systemSource);
       if (!systemObj || typeof systemObj !== "object" || !(system in systemObj)) {
         throw new Error(`Missing translation system "${system}" in ${systemPath}`);
@@ -1413,6 +1737,7 @@ async function loadTranslationSystems() {
       throw err;
     }
   }
+  Object.assign(systems, languageSystems);
   return systems;
 }
 var translationSystems = await loadTranslationSystems();
@@ -1497,13 +1822,13 @@ function buildOrdinalPsalmsRegexp() {
   const ordinalSpecs = [];
   let defaultAfter = [];
   for (const item of ordinals) {
-    if (!isRecord2(item)) continue;
+    if (!isRecord3(item)) continue;
     const textsRaw = item.texts;
     if (Array.isArray(textsRaw)) {
       texts = textsRaw.map((text) => String(text));
     }
     const between = item.between;
-    if (isRecord2(between) && typeof between.regexp === "string") {
+    if (isRecord3(between) && typeof between.regexp === "string") {
       betweenRegexp = between.regexp;
     }
     const afterRaw = item.after;
@@ -1599,7 +1924,7 @@ function buildPassageComponentsPattern() {
   return `(?:${parts.join("|")})`;
 }
 function buildEscapedPassagePattern() {
-  const prePassageAllowed = "[^\\x1e\\x1f\\p{L}\\p{N}]";
+  const prePassageAllowed = getOptionRegexp("before_passage_allowed_characters");
   const validCharacters = getOptionRegexp("after_book_allowed_characters");
   const title = buildVariablePattern(
     expandVariableCharacters(getVariable("title")),
@@ -1675,18 +2000,18 @@ var toPatternRegexp = decodeAsciiHex(buildVariablePattern(
 var regexClass = {
   languages: langs,
   translations: translationsRegexps,
-  first: new RegExp(`${firstPattern}`),
-  second: new RegExp(`${secondPattern}`),
-  third: new RegExp(`${thirdPattern}`),
-  range_and: new RegExp(
+  first: unicodeAwareRegExp(`${firstPattern}`),
+  second: unicodeAwareRegExp(`${secondPattern}`),
+  third: unicodeAwareRegExp(`${thirdPattern}`),
+  range_and: unicodeAwareRegExp(
     `(?:[&\\u2013\\u2014-]|${andPattern}|${toPatternRegexp})`
   ),
-  range_only: new RegExp(
+  range_only: unicodeAwareRegExp(
     `(?:[\\u2013\\u2014-]|${toPatternRegexp})`
   ),
-  match_end_split: new RegExp(decodeAsciiHex(buildMatchEndSplitPattern()), "gi"),
+  match_end_split: unicodeAwareRegExp(decodeAsciiHex(buildMatchEndSplitPattern()), "gi"),
   control: /[\x1e\x1f]/g,
-  escaped_passage: new RegExp(buildEscapedPassagePattern(), "giu"),
+  escaped_passage: unicodeAwareRegExp(buildEscapedPassagePattern(), "giu"),
   pre_book: buildPreBook(getOptionRegexp("before_book_allowed_characters")),
   pre_number_book: buildPreNumberBook(getOptionRegexp("before_book_allowed_characters")),
   post_book: buildPostBook(getOptionRegexp("after_book_allowed_characters")),
@@ -1792,30 +2117,30 @@ var abPatternRaw = decodeAsciiHex(
   ) || "[a-e]"
 );
 var grammarOptions = {
-  ab: new RegExp(`^(?:${abPatternRaw})(?!\\p{L})`, "iu"),
-  and: new RegExp(`^(?:${andPatternWithAmp})`, "i"),
-  c_explicit: new RegExp(`^[\\s*]*(?:${chapterPattern})[\\s*]*`, "i"),
+  ab: unicodeAwareRegExp(`^(?:${abPatternRaw})(?!\\p{L})`, "iu"),
+  and: unicodeAwareRegExp(`^(?:${andPatternWithAmp})`, "i"),
+  c_explicit: unicodeAwareRegExp(`^[\\s*]*(?:${chapterPattern})[\\s*]*`, "i"),
   c_sep_eu: /^\x1f\x1f\x1f/i,
   c_sep_us: /^\x1f\x1f\x1f/i,
   cv_sep_weak: /^(?:[\s*]*["'][\s*]*|[\s*])+/i,
   cv_sep_eu: /^[\s*]*,+[\s*]*/i,
-  cv_sep_us: /^[\s*]*(?::+|\.(?!\s*\.\s*\.))[\s*]*/i,
-  ff: new RegExp(`^[\\s*]*(?:${ffPattern})(?![\\p{L}\\p{N}])(?:\\.(?!\\s*\\.))?`, "iu"),
+  cv_sep_us: extraCvSeparatorsClass ? unicodeAwareRegExp(`^[\\s*]*(?:[:${extraCvSeparatorsClass}]+|\\.(?!\\s*\\.\\s*\\.))[\\s*]*`, "i") : /^[\s*]*(?::+|\.(?!\s*\.\s*\.))[\s*]*/i,
+  ff: unicodeAwareRegExp(`^[\\s*]*(?:${ffPattern})(?![\\p{L}\\p{N}])(?:\\.(?!\\s*\\.))?`, "iu"),
   in_book_of: /^[\s*]*(?:from|of|in)[\s*]*(?:the[\s*]*book[\s*]*of[\s*]*)?/i,
-  next: new RegExp(`^(?:${nextPatternGrammar})`, "i"),
+  next: unicodeAwareRegExp(`^(?:${nextPatternGrammar})`, "i"),
   ordinal: /^(?:th|st|nd|rd)/i,
-  range: new RegExp(`^[\\s*]*(?:[\\-–—]|${toPattern})+[\\s*]*`, "i"),
-  sequence_eu: new RegExp(
+  range: unicodeAwareRegExp(`^[\\s*]*(?:[\\-–—]|${toPattern})+[\\s*]*`, "i"),
+  sequence_eu: unicodeAwareRegExp(
     `^(?:[;/:&\\-–—~\\s*]|\\.(?!\\s*\\.\\s*\\.)${andPatternBase ? `|${andPatternBase}` : ""})+`,
     "i"
   ),
-  sequence_us: new RegExp(
+  sequence_us: unicodeAwareRegExp(
     `^(?:[,;/:&\\-–—~\\s*]|\\.(?!\\s*\\.\\s*\\.)${andPatternBase ? `|${andPatternBase}` : ""})+`,
     "i"
   ),
   space: /^[\s*]+/,
-  title: new RegExp(`^[\\s*]*(?:${titlePattern})(?!\\p{L})[\\s*]*`, "iu"),
-  v_explicit: new RegExp(`^[\\s*]*(?:${versePattern})[\\s*]*(?!\\p{L})`, "iu")
+  title: unicodeAwareRegExp(`^[\\s*]*(?:${titlePattern})(?!\\p{L})[\\s*]*`, "iu"),
+  v_explicit: unicodeAwareRegExp(`^[\\s*]*(?:${versePattern})[\\s*]*(?!\\p{L})`, "iu")
 };
 function formatValue(value, indentLevel = 0) {
   const indent = "  ".repeat(indentLevel);
@@ -1912,7 +2237,7 @@ var bookVariants = processedBooks.map((book) => {
     texts
   };
 });
-var yamlOutput = YAML2.stringify(bookVariants, { lineWidth: 0 });
+var yamlOutput = YAML3.stringify(bookVariants, { lineWidth: 0 });
 var outputLang = buildArgs.outputLang;
 var outputFileBase = langCodeToFileBase(outputLang);
 var jsOutput = `${regexpsClassOutput}

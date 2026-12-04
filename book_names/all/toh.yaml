@@ -94,10 +94,6 @@
   texts:
     - Nehemiya
     - Neh
-- osis: Esth
-  texts:
-    - Esiteri
-    - Est
 - osis: Job
   texts:
     - Joba
@@ -331,7 +327,9 @@
     - 2 Mak
     - 2. Makabhewu
     - 2. Mak
-- osis: EsthGr
+- osis:
+    - Esth
+    - EsthGr
   texts:
     - Esiteri
     - Est

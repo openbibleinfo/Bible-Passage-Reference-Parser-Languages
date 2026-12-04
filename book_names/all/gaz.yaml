@@ -70,113 +70,64 @@
     - ሩት
 - osis: 1Sam
   texts:
-    - 1 Saamu'el Isa Duraa
     - 1 Saamuʼeel
     - 1 ሳሙኤል
-    - 1. Saamu'el Isa Duraa
     - 1. Saamuʼeel
     - 1. ሳሙኤል
-    - Macaafa Saamu'el Isa Duraa
-    - Macaafa Saamuʼeel
-    - Macaafa ሳሙኤል
-    - Macaafa. Saamu'el Isa Duraa
-    - Macaafa. Saamuʼeel
-    - Macaafa. ሳሙኤል
+- osis: 2Sam
+  texts:
+    - 2 Saamuʼeel
+    - 2 ሳሙኤል
+    - 2. Saamuʼeel
+    - 2. ሳሙኤል
 - osis: 1Sam
   texts:
+    - Macaafa Saamu'el Isa Duraa
     - 1Sam
     - 1Sm
     - 1ሳሙ
 - osis: 2Sam
   texts:
-    - 2 Saamu'el Isa Lammaffaa
-    - 2 Saamuʼeel
-    - 2 ሳሙኤል
-    - 2. Saamu'el Isa Lammaffaa
-    - 2. Saamuʼeel
-    - 2. ሳሙኤል
     - Macaafa Saamu'el Isa Lammaffaa
-    - Macaafa Saamuʼeel
-    - Macaafa ሳሙኤል
-    - Macaafa. Saamu'el Isa Lammaffaa
-    - Macaafa. Saamuʼeel
-    - Macaafa. ሳሙኤል
-- osis: 2Sam
-  texts:
     - 2Sam
     - 2Sm
     - 2ሳሙ
 - osis: 1Kgs
   texts:
-    - 1 Moototaa Isa Duraa
     - 1 Mootota
     - 1 ሞቶተ
-    - 1. Moototaa Isa Duraa
     - 1. Mootota
     - 1. ሞቶተ
-    - Macaafa Moototaa Isa Duraa
-    - Macaafa Mootota
-    - Macaafa ሞቶተ
-    - Macaafa. Moototaa Isa Duraa
-    - Macaafa. Mootota
-    - Macaafa. ሞቶተ
+- osis: 2Kgs
+  texts:
+    - 2 Mootota
+    - 2 ሞቶተ
+    - 2. Mootota
+    - 2. ሞቶተ
 - osis: 1Kgs
   texts:
+    - Macaafa Moototaa Isa Duraa
     - 1Mot
     - 1Mt
     - 1ሞቶ
 - osis: 2Kgs
   texts:
-    - 2 Moototaa Isa Lammaffaa
-    - 2 Mootota
-    - 2 ሞቶተ
-    - 2. Moototaa Isa Lammaffaa
-    - 2. Mootota
-    - 2. ሞቶተ
     - Macaafa Moototaa Isa Lammaffaa
-    - Macaafa Mootota
-    - Macaafa ሞቶተ
-    - Macaafa. Moototaa Isa Lammaffaa
-    - Macaafa. Mootota
-    - Macaafa. ሞቶተ
-- osis: 2Kgs
-  texts:
     - 2Mot
     - 2Mt
     - 2ሞቶ
 - osis: 1Chr
   texts:
-    - 1 Seenaa Baraa Isa Duraa
-    - 1 Seenaa
-    - 1 ሴና
-    - 1. Seenaa Baraa Isa Duraa
-    - 1. Seenaa
-    - 1. ሴና
     - Macaafa Seenaa Baraa Isa Duraa
-    - Macaafa Seenaa
-    - Macaafa ሴና
-    - Macaafa. Seenaa Baraa Isa Duraa
-    - Macaafa. Seenaa
-    - Macaafa. ሴና
-- osis: 1Chr
-  texts:
     - 1Sen
     - 1Sn
     - 1ሴና
 - osis: 2Chr
   texts:
-    - 2 Seenaa Baraa Isa Lammaffaa
-    - 2 Seenaa
-    - 2 ሴና
-    - 2. Seenaa Baraa Isa Lammaffaa
-    - 2. Seenaa
-    - 2. ሴና
     - Macaafa Seenaa Baraa Isa Lammaffaa
-    - Macaafa Seenaa
-    - Macaafa ሴና
-    - Macaafa. Seenaa Baraa Isa Lammaffaa
-    - Macaafa. Seenaa
-    - Macaafa. ሴና
+    - 2Sen
+    - 2Sn
+    - 2ሴና
 - osis: Isa
   texts:
     - Macaafa Isaayaas Raajichaa
@@ -184,11 +135,18 @@
     - እሳያስ
     - Isa
     - እሳ
+- osis: 1Chr
+  texts:
+    - 1 Seenaa
+    - 1 ሴና
+    - 1. Seenaa
+    - 1. ሴና
 - osis: 2Chr
   texts:
-    - 2Sen
-    - 2Sn
-    - 2ሴና
+    - 2 Seenaa
+    - 2 ሴና
+    - 2. Seenaa
+    - 2. ሴና
 - osis: Ezra
   texts:
     - Macaafa Izraa
@@ -401,12 +359,6 @@
     - 1. Ergaa Yohannis
     - 1. Yohannis
     - 1. ዮሀንስ
-    - Macaafa Ergaa Yohannis
-    - Macaafa Yohannis
-    - Macaafa ዮሀንስ
-    - Macaafa. Ergaa Yohannis
-    - Macaafa. Yohannis
-    - Macaafa. ዮሀንስ
 - osis: 2John
   texts:
     - 2 Ergaa Yohannis
@@ -415,12 +367,6 @@
     - 2. Ergaa Yohannis
     - 2. Yohannis
     - 2. ዮሀንስ
-    - Macaafa Ergaa Yohannis
-    - Macaafa Yohannis
-    - Macaafa ዮሀንስ
-    - Macaafa. Ergaa Yohannis
-    - Macaafa. Yohannis
-    - Macaafa. ዮሀንስ
 - osis: John
   texts:
     - Wangeela Yohannis
@@ -449,12 +395,6 @@
     - 1. Gara Warra Qorontos
     - 1. Qorontos
     - 1. ቆሮንቶስ
-    - Macaafa Gara Warra Qorontos
-    - Macaafa Qorontos
-    - Macaafa ቆሮንቶስ
-    - Macaafa. Gara Warra Qorontos
-    - Macaafa. Qorontos
-    - Macaafa. ቆሮንቶስ
 - osis: 2Cor
   texts:
     - 2 Gara Warra Qorontos
@@ -463,12 +403,6 @@
     - 2. Gara Warra Qorontos
     - 2. Qorontos
     - 2. ቆሮንቶስ
-    - Macaafa Gara Warra Qorontos
-    - Macaafa Qorontos
-    - Macaafa ቆሮንቶስ
-    - Macaafa. Gara Warra Qorontos
-    - Macaafa. Qorontos
-    - Macaafa. ቆሮንቶስ
 - osis: 1Cor
   texts:
     - 1Qor
@@ -516,12 +450,6 @@
     - 1. Gara Warra Tasaloniiqee
     - 1. Tasaloniiqee
     - 1. ተሰሎኒቄ
-    - Macaafa Gara Warra Tasaloniiqee
-    - Macaafa Tasaloniiqee
-    - Macaafa ተሰሎኒቄ
-    - Macaafa. Gara Warra Tasaloniiqee
-    - Macaafa. Tasaloniiqee
-    - Macaafa. ተሰሎኒቄ
 - osis: 2Thess
   texts:
     - 2 Gara Warra Tasaloniiqee
@@ -530,12 +458,6 @@
     - 2. Gara Warra Tasaloniiqee
     - 2. Tasaloniiqee
     - 2. ተሰሎኒቄ
-    - Macaafa Gara Warra Tasaloniiqee
-    - Macaafa Tasaloniiqee
-    - Macaafa ተሰሎኒቄ
-    - Macaafa. Gara Warra Tasaloniiqee
-    - Macaafa. Tasaloniiqee
-    - Macaafa. ተሰሎኒቄ
 - osis: 1Thess
   texts:
     - 1Tas
@@ -554,12 +476,6 @@
     - 1. Gara Thimotewos
     - 1. Xiimotewos
     - 1. ጢሞቴዎስ
-    - Macaafa Gara Thimotewos
-    - Macaafa Xiimotewos
-    - Macaafa ጢሞቴዎስ
-    - Macaafa. Gara Thimotewos
-    - Macaafa. Xiimotewos
-    - Macaafa. ጢሞቴዎስ
 - osis: 2Tim
   texts:
     - 2 Gara Thimotewos
@@ -568,12 +484,6 @@
     - 2. Gara Thimotewos
     - 2. Xiimotewos
     - 2. ጢሞቴዎስ
-    - Macaafa Gara Thimotewos
-    - Macaafa Xiimotewos
-    - Macaafa ጢሞቴዎስ
-    - Macaafa. Gara Thimotewos
-    - Macaafa. Xiimotewos
-    - Macaafa. ጢሞቴዎስ
 - osis: 1Tim
   texts:
     - 1Xim
@@ -620,12 +530,6 @@
     - 1. Ergaa Phethros
     - 1. Phexros
     - 1. ጴጥሮስ
-    - Macaafa Ergaa Phethros
-    - Macaafa Phexros
-    - Macaafa ጴጥሮስ
-    - Macaafa. Ergaa Phethros
-    - Macaafa. Phexros
-    - Macaafa. ጴጥሮስ
 - osis: 2Pet
   texts:
     - 2 Ergaa Phethros
@@ -634,12 +538,6 @@
     - 2. Ergaa Phethros
     - 2. Phexros
     - 2. ጴጥሮስ
-    - Macaafa Ergaa Phethros
-    - Macaafa Phexros
-    - Macaafa ጴጥሮስ
-    - Macaafa. Ergaa Phethros
-    - Macaafa. Phexros
-    - Macaafa. ጴጥሮስ
 - osis: 1Pet
   texts:
     - 1Phe

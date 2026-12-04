@@ -1,6 +1,6 @@
 default:
   1Cor:
-    long: 1 Korẽntɩ
+    long: 1 Korintiduma
     short: 1 Kor
   1John:
     long: 1 Yɔn
@@ -15,7 +15,7 @@ default:
     long: 1 Timoti
     short: 1 Tim
   2Cor:
-    long: 2 Korẽntɩ
+    long: 2 Korintiduma
     short: 2 Kor
   2John:
     long: 2 Yɔn
@@ -33,7 +33,7 @@ default:
     long: 3 Yɔn
     short: 3 Yɔn
   Acts:
-    long: Tõoma
+    long: Tuuma
     short: Tuum
   Col:
     long: Kolosiduma
@@ -51,7 +51,7 @@ default:
     long: Azakɩ
     short: Yem
   John:
-    long: Azã
+    long: Azã
     short: Azã
   Jude:
     long: Azudi
@@ -69,7 +69,7 @@ default:
     long: Filipi
     short: Fil
   Phlm:
-    long: Afilmõ
+    long: Afilmõ
     short: Afi
   Rev:
     long: Lilegere
@@ -83,9 +83,10 @@ default:
 translations:
   gurdbl:
     1Cor:
+      long: 1 Korẽntɩ
       short: 1Ko
     1John:
-      long: 1 Zã
+      long: 1 Zã
       short: 1Zã
     1Pet:
       long: 1 Pɩyɛɛrɩ
@@ -93,12 +94,13 @@ translations:
     1Thess:
       short: 1Te
     1Tim:
-      long: 1 Timõtɩ
+      long: 1 Timõtɩ
       short: 1Ti
     2Cor:
+      long: 2 Korẽntɩ
       short: 2Ko
     2John:
-      long: 2 Zã
+      long: 2 Zã
       short: 2Zã
     2Pet:
       long: 2 Pɩyɛɛrɩ
@@ -106,12 +108,13 @@ translations:
     2Thess:
       short: 2Te
     2Tim:
-      long: 2 Timõtɩ
+      long: 2 Timõtɩ
       short: 2Ti
     3John:
-      long: 3 Zã
+      long: 3 Zã
       short: 3Zã
     Acts:
+      long: Tõoma
       short: Tõo
     Col:
       long: Kolɔsɩ
@@ -131,16 +134,10 @@ translations:
     Titus:
       short: Tit
   gbtp2020:
-    1Cor:
-      long: 1 Korintiduma
     1Thess:
       long: 1 Tɛsalonikaduma
-    2Cor:
-      long: 2 Korintiduma
     2Thess:
       long: 2 Tɛsalonikaduma
-    Acts:
-      long: Tuuma
     Eph:
       long: Ɛfisuduma
       short: Ɛfi

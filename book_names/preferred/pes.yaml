@@ -93,8 +93,8 @@ default:
     long: حبقوق
     short: حبقوق
   Hag:
-    long: حَجّای
-    short: حجی
+    long: حَجَّی
+    short: حَجَّی
   Heb:
     long: عبرانیان
     short: عبرانیان
@@ -260,6 +260,7 @@ translations:
       long: اَفِسُسیان
       short: اَفِسُسیان
     Hag:
+      long: حَجّای
       short: حَجّای
     Isa:
       long: اِشعیا
@@ -338,6 +339,7 @@ translations:
       short: عزرا
     Hag:
       long: حجی
+      short: حجی
     Matt:
       long: متی
     Mic:
@@ -404,9 +406,6 @@ translations:
     Hab:
       long: حَبَقوق
       short: حَبَقوق
-    Hag:
-      long: حَجَّی
-      short: حَجَّی
     Isa:
       long: اِشعیا
       short: اِشعیا
@@ -448,6 +447,8 @@ translations:
       long: کارهای رسولان
     Ezra:
       long: عزرا
+    Hag:
+      long: حَجّای
     Job:
       long: ایّوب
     Lam:
@@ -468,9 +469,6 @@ translations:
     Ezek:
       long: حِزِقیال
       short: حِزِقیال
-    Hag:
-      long: حَجَّی
-      short: حَجَّی
     Mark:
       long: مَرقُس
       short: مَرقُس

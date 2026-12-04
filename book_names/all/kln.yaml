@@ -120,7 +120,6 @@
     - Neh
 - osis: Esth
   texts:
-    - Esta
     - Est
 - osis: Job
   texts:
@@ -156,10 +155,6 @@
     - Esekiel
     - Ezekiel
     - Ezk
-- osis: Dan
-  texts:
-    - Daniel
-    - Dan
 - osis: Hos
   texts:
     - Hosea
@@ -390,11 +385,17 @@
 - osis: 2Macc
   texts:
     - 2Mak
-- osis: DanGr
-  texts:
-    - Daniel
-    - Dan
 - osis: EsthGr
   texts:
     - Estag
+- osis:
+    - Esth
+    - EsthGr
+  texts:
     - Esta
+- osis:
+    - Dan
+    - DanGr
+  texts:
+    - Daniel
+    - Dan

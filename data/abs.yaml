@@ -1,12 +1,8 @@
 variables:
   first: &first
     - "1"
-    - Kapada
-    - Surat
   second: &second
     - "2"
-    - Kapada
-    - Surat
 books:
   - osis: Rev
     texts:
@@ -34,9 +30,11 @@ books:
       - Luk
   - osis: 1John
     texts:
+      - Surat Joannes, jang pertama
       - 1Yoh
   - osis: 2John
     texts:
+      - Surat Joannes, jang kaduwa
       - 2Yoh
   - osis: 3John
     texts:
@@ -53,15 +51,9 @@ books:
   - osis:
       - osis: 1John
         before: *first
-    texts:
-      - Joannes, jang pertama
-      - Joannes
-      - Yohanis
-  - osis:
       - osis: 2John
         before: *second
     texts:
-      - Joannes, jang kaduwa
       - Joannes
       - Yohanis
   - osis: Acts
@@ -79,22 +71,18 @@ books:
   - osis:
       - osis: 1Cor
         before: *first
+      - osis: 2Cor
+        before: *second
     texts:
-      - awrang Korinthus, jang pertama
       - Korintus
       - Kor
   - osis: 1Cor
     texts:
+      - Kapada awrang Korinthus, jang pertama
       - 1Kor
-  - osis:
-      - osis: 2Cor
-        before: *second
-    texts:
-      - awrang Korinthus, jang kaduwa
-      - Korintus
-      - Kor
   - osis: 2Cor
     texts:
+      - Kapada awrang Korinthus, jang kaduwa
       - 2Kor
   - osis: Col
     texts:
@@ -122,42 +110,34 @@ books:
   - osis:
       - osis: 1Thess
         before: *first
+      - osis: 2Thess
+        before: *second
     texts:
-      - awrang Thessalonike, jang pertama
       - Tesalonika
       - Thess
   - osis: 1Thess
     texts:
+      - Kapada awrang Thessalonike, jang pertama
       - 1Tes
-  - osis:
-      - osis: 2Thess
-        before: *second
-    texts:
-      - awrang Thessalonike, jang kaduwa
-      - Tesalonika
-      - Thess
   - osis: 2Thess
     texts:
+      - Kapada awrang Thessalonike, jang kaduwa
       - 2Tes
   - osis:
       - osis: 1Tim
         before: *first
+      - osis: 2Tim
+        before: *second
     texts:
-      - Timotheus, jang pertama
       - Timotius
       - Tim
   - osis: 1Tim
     texts:
+      - Kapada Timotheus, jang pertama
       - 1Tim
-  - osis:
-      - osis: 2Tim
-        before: *second
-    texts:
-      - Timotheus, jang kaduwa
-      - Timotius
-      - Tim
   - osis: 2Tim
     texts:
+      - Kapada Timotheus, jang kaduwa
       - 2Tim
   - osis: Titus
     texts:
@@ -184,20 +164,17 @@ books:
   - osis:
       - osis: 1Pet
         before: *first
-    texts:
-      - Petrus, jang pertama
-      - Petrus
-  - osis: 1Pet
-    texts:
-      - 1Ptr
-  - osis:
       - osis: 2Pet
         before: *second
     texts:
-      - Petrus, jang kaduwa
       - Petrus
+  - osis: 1Pet
+    texts:
+      - Surat Petrus, jang pertama
+      - 1Ptr
   - osis: 2Pet
     texts:
+      - Surat Petrus, jang kaduwa
       - 2Ptr
   - osis: Jude
     texts:

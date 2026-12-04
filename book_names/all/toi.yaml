@@ -177,7 +177,6 @@
 - osis: Jonah
   texts:
     - Jona
-    - Jon
 - osis: Mic
   texts:
     - Mika
@@ -261,7 +260,6 @@
     - Johane
     - Joni
     - Joh
-    - Jon
 - osis: Acts
   texts:
     - Incito
@@ -404,3 +402,8 @@
     - Judi
     - Jud
     - Ju
+- osis:
+    - Jonah
+    - John
+  texts:
+    - Jon

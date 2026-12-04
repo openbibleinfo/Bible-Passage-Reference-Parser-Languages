@@ -2,11 +2,9 @@ variables:
   first: &first
     - "1"
     - I
-    - Sv.
   second: &second
     - "2"
     - II
-    - Sv.
 books:
   - osis: Rev
     texts:
@@ -24,6 +22,12 @@ books:
     texts:
       - Evangelijs pēc Lukasa
       - Lk
+  - osis: 1John
+    texts:
+      - Sv. Jōņa I
+  - osis: 2John
+    texts:
+      - Sv. Jōņa II
   - osis: 3John
     texts:
       - Sv. Jōņa III
@@ -31,14 +35,9 @@ books:
   - osis:
       - osis: 1John
         before: *first
-    texts:
-      - Jōņa I
-      - J
-  - osis:
       - osis: 2John
         before: *second
     texts:
-      - Jōņa II
       - J
   - osis: John
     texts:
@@ -111,15 +110,16 @@ books:
   - osis:
       - osis: 1Pet
         before: *first
-    texts:
-      - Pītera I
-      - Pit
-  - osis:
       - osis: 2Pet
         before: *second
     texts:
-      - Pītera II
       - Pit
+  - osis: 1Pet
+    texts:
+      - Sv. Pītera I
+  - osis: 2Pet
+    texts:
+      - Sv. Pītera II
   - osis: Jude
     texts:
       - Sv. Judas

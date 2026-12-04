@@ -3,7 +3,7 @@ default:
     long: ১ বংশধর
     short: ১ বংশ
   1Cor:
-    long: ১ করিন্হীয়
+    long: ১ করিন্হীয়
     short: ১ করিন্হ
   1John:
     long: ১ যোহন
@@ -15,19 +15,19 @@ default:
     long: ১ পিতর
     short: ১ পিতর
   1Sam:
-    long: ১ শমূয়েল
+    long: ১ শমূয়েল
     short: ১ শমূ
   1Thess:
-    long: ১ থিষলনীকীয়
+    long: ১ থিষলনীকীয়
     short: ১ থিষলনী
   1Tim:
-    long: ১ তীমথিয়
+    long: ১ তীমথিয়
     short: ১ তীমথি
   2Chr:
     long: ২ বংশধর
     short: ২ বংশ
   2Cor:
-    long: ২ করিন্হীয়
+    long: ২ করিন্হীয়
     short: ২ করিন্হ
   2John:
     long: ২ যোহন
@@ -39,13 +39,13 @@ default:
     long: ২ পিতর
     short: ২ পিতর
   2Sam:
-    long: ২ শমূয়েল
+    long: ২ শমূয়েল
     short: ২ শমূ
   2Thess:
-    long: ২ থিষলনীকীয়
+    long: ২ থিষলনীকীয়
     short: ২ থিষলনী
   2Tim:
-    long: ২ তীমথিয়
+    long: ২ তীমথিয়
     short: ২ তীমথি
   3John:
     long: ৩ যোহন
@@ -57,10 +57,10 @@ default:
     long: আমোষ
     short: আমো
   Col:
-    long: কলসীয়
+    long: কলসীয়
     short: কল
   Dan:
-    long: দানিয়েল
+    long: দানিয়েল
     short: দানি
   Deut:
     long: দ্বি’লম্বর বিররণ
@@ -69,7 +69,7 @@ default:
     long: উপদেশক
     short: উপদে
   Eph:
-    long: ইফিষীয়
+    long: ইফিষীয়
     short: ইফি
   Esth:
     long: ইষ্টের
@@ -84,7 +84,7 @@ default:
     long: ইষ্রা
     short: ইষ্রা
   Gal:
-    long: গালাতীয়
+    long: গালাতীয়
     short: গালা
   Gen:
     long: পত্থম
@@ -93,29 +93,29 @@ default:
     long: হবক্‌‌‌‌কূক
     short: হব
   Hag:
-    long: হগয়
+    long: হগয়
     short: হগ
   Heb:
-    long: ইব্রীয়
-    short: ইব্রীয়
+    long: ইব্রীয়
+    short: ইব্রীয়
   Hos:
-    long: হোশেয়
+    long: হোশেয়
     short: হোসে
   Isa:
-    long: যিশাইয়
+    long: যিশাইয়
     short: যিশা
   Jas:
     long: যাকোব
     short: যাকোব
   Jer:
-    long: যিরমিয়
+    long: যিরমিয়
     short: যির
   Job:
-    long: ইয়োব
-    short: ইয়োব
+    long: ইয়োব
+    short: ইয়োব
   Joel:
-    long: যোয়েল
-    short: যোয়ে
+    long: যোয়েল
+    short: যোয়ে
   John:
     long: যোহন
     short: যোহন
@@ -123,19 +123,19 @@ default:
     long: যোনা
     short: যোনা
   Josh:
-    long: যিহোশূয়
+    long: যিহোশূয়
     short: যিহোশু
   Jude:
     long: যিহূদা
     short: যিহূা
   Judg:
-    long: বিচের গুরিয়্যেগুন
+    long: বিচের গুরিয়্যেগুন
     short: বিচেরগু
   Lam:
     long: আবিলেচ্
     short: আবি
   Lev:
-    long: লেবীয়
+    long: লেবীয়
     short: লেবী
   Luke:
     long: লূক
@@ -156,16 +156,16 @@ default:
     long: নহূম
     short: নহূ
   Neh:
-    long: নহিমিয়
+    long: নহিমিয়
     short: নহি
   Num:
     long: গণাণা
     short: গণা
   Obad:
-    long: ওবদিয়
+    long: ওবদিয়
     short: ওব
   Phil:
-    long: ফিলিপীয়
+    long: ফিলিপীয়
     short: ফিলি
   Phlm:
     long: ফিলীমন
@@ -177,10 +177,10 @@ default:
     long: গীত
     short: গীত
   Rev:
-    long: ফগদাং পেইয়্যে
+    long: ফগদাং পেইয়্যে
     short: ফগদাং
   Rom:
-    long: রোমীয়
+    long: রোমীয়
     short: রোমী
   Ruth:
     long: রূত
@@ -192,8 +192,8 @@ default:
     long: তীত
     short: তীত
   Zech:
-    long: সখরিয়
+    long: সখরিয়
     short: সখ
   Zeph:
-    long: সফনিয়
+    long: সফনিয়
     short: সফ

@@ -1,8 +1,3 @@
-variables:
-  first: &first
-    - Ñwaè'
-  second: &second
-    - Ñwaè'
 books:
   - osis: Rev
     texts:
@@ -16,16 +11,12 @@ books:
   - osis: Luke
     texts:
       - Ñwaè' Luêk
-  - osis:
-      - osis: 1John
-        before: *first
+  - osis: 1John
     texts:
-      - Joân Ce Entombïì
-  - osis:
-      - osis: 2John
-        before: *second
+      - Ñwaè' Joân Ce Entombïì
+  - osis: 2John
     texts:
-      - Joân Ce Embenjïì
+      - Ñwaè' Joân Ce Embenjïì
   - osis: 3John
     texts:
       - Ñwaè' Joân Ce Elúèsimbuèu
@@ -38,16 +29,12 @@ books:
   - osis: Rom
     texts:
       - Ñwaè' Ruêm
-  - osis:
-      - osis: 1Cor
-        before: *first
+  - osis: 1Cor
     texts:
-      - Beâe Koreèn Ce Entombïì
-  - osis:
-      - osis: 2Cor
-        before: *second
+      - Ñwaè' Beâe Koreèn Ce Entombïì
+  - osis: 2Cor
     texts:
-      - Beâe Koreèn Ce Embenjïì
+      - Ñwaè' Beâe Koreèn Ce Embenjïì
   - osis: Col
     texts:
       - Ñwaè' Koèlosïì
@@ -60,26 +47,18 @@ books:
   - osis: Phil
     texts:
       - Ñwaè' Fileèpaêi
-  - osis:
-      - osis: 1Thess
-        before: *first
+  - osis: 1Thess
     texts:
-      - Táèsaèlonikaè Ce Entombïì
-  - osis:
-      - osis: 2Thess
-        before: *second
+      - Ñwaè' Táèsaèlonikaè Ce Entombïì
+  - osis: 2Thess
     texts:
-      - Táèsaèlonikaè Ce Embenjïì
-  - osis:
-      - osis: 1Tim
-        before: *first
+      - Ñwaè' Táèsaèlonikaè Ce Embenjïì
+  - osis: 1Tim
     texts:
-      - Timotïì Ce Entombïì
-  - osis:
-      - osis: 2Tim
-        before: *second
+      - Ñwaè' Timotïì Ce Entombïì
+  - osis: 2Tim
     texts:
-      - Timotïì Ce Embenjïì
+      - Ñwaè' Timotïì Ce Embenjïì
   - osis: Titus
     texts:
       - Ñwaè' Taitoès
@@ -92,16 +71,12 @@ books:
   - osis: Jas
     texts:
       - Ñwaè' Jáêms
-  - osis:
-      - osis: 1Pet
-        before: *first
+  - osis: 1Pet
     texts:
-      - Pitaè Ce Entoèmbïì
-  - osis:
-      - osis: 2Pet
-        before: *second
+      - Ñwaè' Pitaè Ce Entoèmbïì
+  - osis: 2Pet
     texts:
-      - Pitaè Ce Embenjïì
+      - Ñwaè' Pitaè Ce Embenjïì
   - osis: Jude
     texts:
       - Ñwaè' Juêd

@@ -1,10 +1,8 @@
 variables:
   first: &first
     - "1"
-    - Icya
   second: &second
     - "2"
-    - Icya
 books:
   - osis: Gen
     texts:
@@ -89,50 +87,49 @@ books:
       - Izayi
       - Yes
       - Iz
+  - osis: 1Sam
+    texts:
+      - Icya mbere cya Samweli
+  - osis: 2Sam
+    texts:
+      - Icya kabiri cya Samweli
   - osis:
       - osis: 1Sam
         before: *first
-    texts:
-      - mbere cya Samweli
-      - Samweli
-      - Sam
-  - osis:
       - osis: 2Sam
         before: *second
     texts:
-      - kabiri cya Samweli
       - Samweli
       - Sam
   - osis:
       - osis: 1Kgs
         before: *first
-    texts:
-      - mbere cy'Abami
-      - Abami
-      - Bami
-  - osis:
       - osis: 2Kgs
         before: *second
     texts:
-      - kabiri cy'Abami
       - Abami
       - Bami
+  - osis: 1Kgs
+    texts:
+      - Icya mbere cy'Abami
+  - osis: 2Kgs
+    texts:
+      - Icya kabiri cy'Abami
   - osis:
       - osis: 1Chr
         before: *first
-    texts:
-      - mbere cy'Amateka
-      - Amateka
-      - Matek
-      - Ngoma
-  - osis:
       - osis: 2Chr
         before: *second
     texts:
-      - kabiri cy'Amateka
       - Amateka
       - Matek
       - Ngoma
+  - osis: 1Chr
+    texts:
+      - Icya mbere cy'Amateka
+  - osis: 2Chr
+    texts:
+      - Icya kabiri cy'Amateka
   - osis: Ezra
     texts:
       - Ezira
@@ -398,17 +395,17 @@ books:
   - osis:
       - osis: 1Macc
         before: *first
-    texts:
-      - mbere cy'Abamakabe
-      - Abamakabe
-      - Mak
-  - osis:
       - osis: 2Macc
         before: *second
     texts:
-      - kabiri cy'Abamakabe
       - Abamakabe
       - Mak
+  - osis: 1Macc
+    texts:
+      - Icya mbere cy'Abamakabe
+  - osis: 2Macc
+    texts:
+      - Icya kabiri cy'Abamakabe
   - osis: AddDan
     texts:
       - Ibyongewe ku gitabo cya Daniyeli

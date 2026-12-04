@@ -1,82 +1,82 @@
 default:
   1Cor:
-    long: 1 Kòrĭn
-    short: 1 Kòr
+    long: 1 Kòrĭn
+    short: 1 Kòr
   1John:
-    long: 1 Zowănnī
+    long: 1 Zowănnī
     short: 1 Zo
   1Pet:
     long: 1 Petru
     short: 1 Pe
   1Thess:
-    long: 1 Thèssalò̆nika
-    short: 1 Thèssa
+    long: 1 Thèssalò̆nika
+    short: 1 Thèssa
   1Tim:
-    long: 1 Timò̆theo
-    short: 1 Timò̆
+    long: 1 Timò̆theo
+    short: 1 Timò̆
   2Cor:
-    long: 2 Kòrĭn
-    short: 2 Kòr
+    long: 2 Kòrĭn
+    short: 2 Kòr
   2John:
-    long: 2 Zowănnī
+    long: 2 Zowănnī
     short: 2 Zo
   2Pet:
     long: 2 Petru
     short: 2 Pe
   2Thess:
-    long: 2 Thèssalò̆nika
-    short: 2 Thèssa
+    long: 2 Thèssalò̆nika
+    short: 2 Thèssa
   2Tim:
-    long: 2 Timò̆theo
-    short: 2 Timò̆
+    long: 2 Timò̆theo
+    short: 2 Timò̆
   3John:
-    long: 3 Zowănnī
+    long: 3 Zowănnī
     short: 3 Zo
   Acts:
-    long: Thodŏpho
-    short: Thodŏpho
+    long: Thodŏpho
+    short: Thodŏpho
   Col:
-    long: Kòlò̆ssia
-    short: Kòlò̆
+    long: Kòlò̆ssia
+    short: Kòlò̆
   Eph:
-    long: Ephè̆sus
-    short: Ephè̆
+    long: Ephè̆sus
+    short: Ephè̆
   Gal:
-    long: Galatiăno
+    long: Galatiăno
     short: Gala
   Heb:
-    long: Hebrè̆u
+    long: Hebrè̆u
     short: He
   Jas:
-    long: Zăkomo
-    short: Ză
+    long: Zăkomo
+    short: Ză
   John:
-    long: Zowănnī
+    long: Zowănnī
     short: Zo
   Jude:
-    long: Jŭda
-    short: Jŭ
+    long: Jŭda
+    short: Jŭ
   Luke:
-    long: Lŭka
-    short: Lŭk
+    long: Lŭka
+    short: Lŭk
   Mark:
-    long: Mărko
-    short: Măr
+    long: Mărko
+    short: Măr
   Matt:
-    long: Mattĕo
+    long: Mattĕo
     short: Mat
   Phil:
-    long: Philippiăno
+    long: Philippiăno
     short: Phil
   Phlm:
-    long: Philemòn
+    long: Philemòn
     short: Phile
   Rev:
-    long: Dèd́è̆lî̄
-    short: Dè̆lî̄
+    long: Dèd́è̆lî̄
+    short: Dè̆lî̄
   Rom:
-    long: Rŏma
-    short: Rŏ
+    long: Rŏma
+    short: Rŏ
   Titus:
-    long: Tĭto
-    short: Tĭ
+    long: Tĭto
+    short: Tĭ

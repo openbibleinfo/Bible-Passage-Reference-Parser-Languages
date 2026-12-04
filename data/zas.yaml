@@ -1,10 +1,8 @@
 variables:
   first: &first
     - "1"
-    - Guiꞌch
   second: &second
     - "2"
-    - Guiꞌch
 books:
   - osis: Rev
     texts:
@@ -22,6 +20,12 @@ books:
     texts:
       - San Lujc
       - Lc
+  - osis: 1John
+    texts:
+      - Guiꞌch yaloj bacaa San Juan
+  - osis: 2John
+    texts:
+      - Guiꞌch barojp bacaa San Juan
   - osis: 3John
     texts:
       - Guiꞌch bayon bacaa San Juan
@@ -29,14 +33,9 @@ books:
   - osis:
       - osis: 1John
         before: *first
-    texts:
-      - yaloj bacaa San Juan
-      - Jn
-  - osis:
       - osis: 2John
         before: *second
     texts:
-      - barojp bacaa San Juan
       - Jn
   - osis: John
     texts:
@@ -53,15 +52,16 @@ books:
   - osis:
       - osis: 1Cor
         before: *first
-    texts:
-      - yaloj par ree bén Corinto
-      - Co
-  - osis:
       - osis: 2Cor
         before: *second
     texts:
-      - barojp par ree bén Corinto
       - Co
+  - osis: 1Cor
+    texts:
+      - Guiꞌch yaloj par ree bén Corinto
+  - osis: 2Cor
+    texts:
+      - Guiꞌch barojp par ree bén Corinto
   - osis: Col
     texts:
       - Guiꞌch par ree bén Colosas
@@ -81,27 +81,29 @@ books:
   - osis:
       - osis: 1Thess
         before: *first
-    texts:
-      - yaloj par ree bén Tesalónica
-      - Ts
-  - osis:
       - osis: 2Thess
         before: *second
     texts:
-      - barojp par ree bén Tesalónica
       - Ts
+  - osis: 1Thess
+    texts:
+      - Guiꞌch yaloj par ree bén Tesalónica
+  - osis: 2Thess
+    texts:
+      - Guiꞌch barojp par ree bén Tesalónica
   - osis:
       - osis: 1Tim
         before: *first
-    texts:
-      - yaloj par Timoteo
-      - Ti
-  - osis:
       - osis: 2Tim
         before: *second
     texts:
-      - barojp par Timoteo
       - Ti
+  - osis: 1Tim
+    texts:
+      - Guiꞌch yaloj par Timoteo
+  - osis: 2Tim
+    texts:
+      - Guiꞌch barojp par Timoteo
   - osis: Titus
     texts:
       - Guiꞌch par Tito
@@ -121,15 +123,16 @@ books:
   - osis:
       - osis: 1Pet
         before: *first
-    texts:
-      - yaloj bacaa San Pedr
-      - Pe
-  - osis:
       - osis: 2Pet
         before: *second
     texts:
-      - barojp bacaa San Pedr
       - Pe
+  - osis: 1Pet
+    texts:
+      - Guiꞌch yaloj bacaa San Pedr
+  - osis: 2Pet
+    texts:
+      - Guiꞌch barojp bacaa San Pedr
   - osis: Jude
     texts:
       - Guiꞌch bacaa San Judas
