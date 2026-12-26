@@ -490,6 +490,9 @@ describe("Localized book 2Sam (jpn)", () => {
 		assert.equal(p.parse("Ⅱサムエル 1:1").osis(), "2Sam.1.1");
 		assert.equal(p.parse("サムエル下 1:1").osis(), "2Sam.1.1");
 		assert.equal(p.parse("2Sam 1:1").osis(), "2Sam.1.1");
+		assert.equal(p.parse("サムエル記第二 1:1").osis(), "2Sam.1.1");
+		assert.equal(p.parse("サムエル記 第二 1:1").osis(), "2Sam.1.1");
+		assert.equal(p.parse("第二サムエル 1:1").osis(), "2Sam.1.1");
 	});
 	it("should report the position of the whole reference: 2Sam (jpn)", () => {
 		const samples = [
@@ -501,6 +504,9 @@ describe("Localized book 2Sam (jpn)", () => {
 			"Ⅱサムエル 1:1",
 			"サムエル下 1:1",
 			"2Sam 1:1",
+			"サムエル記第二 1:1",
+			"サムエル記 第二 1:1",
+			"第二サムエル 1:1",
 		];
 		for (const text of samples) {
 			assert.deepEqual(p.parse(text).osis_and_indices().map((found) => found.indices), [[0, text.length]], text);
@@ -522,6 +528,9 @@ describe("Localized book 1Sam (jpn)", () => {
 		assert.equal(p.parse("Ⅰサムエル 1:1").osis(), "1Sam.1.1");
 		assert.equal(p.parse("サムエル上 1:1").osis(), "1Sam.1.1");
 		assert.equal(p.parse("1Sam 1:1").osis(), "1Sam.1.1");
+		assert.equal(p.parse("サムエル記第一 1:1").osis(), "1Sam.1.1");
+		assert.equal(p.parse("サムエル記 第一 1:1").osis(), "1Sam.1.1");
+		assert.equal(p.parse("第一サムエル 1:1").osis(), "1Sam.1.1");
 	});
 	it("should report the position of the whole reference: 1Sam (jpn)", () => {
 		const samples = [
@@ -533,6 +542,9 @@ describe("Localized book 1Sam (jpn)", () => {
 			"Ⅰサムエル 1:1",
 			"サムエル上 1:1",
 			"1Sam 1:1",
+			"サムエル記第一 1:1",
+			"サムエル記 第一 1:1",
+			"第一サムエル 1:1",
 		];
 		for (const text of samples) {
 			assert.deepEqual(p.parse(text).osis_and_indices().map((found) => found.indices), [[0, text.length]], text);
@@ -555,6 +567,10 @@ describe("Localized book 2Kgs (jpn)", () => {
 		assert.equal(p.parse("列王記下 1:1").osis(), "2Kgs.1.1");
 		assert.equal(p.parse("Ⅱ列王 1:1").osis(), "2Kgs.1.1");
 		assert.equal(p.parse("列下 1:1").osis(), "2Kgs.1.1");
+		assert.equal(p.parse("列王記第二 1:1").osis(), "2Kgs.1.1");
+		assert.equal(p.parse("列王記 第二 1:1").osis(), "2Kgs.1.1");
+		assert.equal(p.parse("第二列王記 1:1").osis(), "2Kgs.1.1");
+		assert.equal(p.parse("第二列王 1:1").osis(), "2Kgs.1.1");
 	});
 	it("should report the position of the whole reference: 2Kgs (jpn)", () => {
 		const samples = [
@@ -567,6 +583,10 @@ describe("Localized book 2Kgs (jpn)", () => {
 			"列王記下 1:1",
 			"Ⅱ列王 1:1",
 			"列下 1:1",
+			"列王記第二 1:1",
+			"列王記 第二 1:1",
+			"第二列王記 1:1",
+			"第二列王 1:1",
 		];
 		for (const text of samples) {
 			assert.deepEqual(p.parse(text).osis_and_indices().map((found) => found.indices), [[0, text.length]], text);
@@ -589,6 +609,10 @@ describe("Localized book 1Kgs (jpn)", () => {
 		assert.equal(p.parse("列王記上 1:1").osis(), "1Kgs.1.1");
 		assert.equal(p.parse("Ⅰ列王 1:1").osis(), "1Kgs.1.1");
 		assert.equal(p.parse("列上 1:1").osis(), "1Kgs.1.1");
+		assert.equal(p.parse("列王記第一 1:1").osis(), "1Kgs.1.1");
+		assert.equal(p.parse("列王記 第一 1:1").osis(), "1Kgs.1.1");
+		assert.equal(p.parse("第一列王記 1:1").osis(), "1Kgs.1.1");
+		assert.equal(p.parse("第一列王 1:1").osis(), "1Kgs.1.1");
 	});
 	it("should report the position of the whole reference: 1Kgs (jpn)", () => {
 		const samples = [
@@ -601,6 +625,10 @@ describe("Localized book 1Kgs (jpn)", () => {
 			"列王記上 1:1",
 			"Ⅰ列王 1:1",
 			"列上 1:1",
+			"列王記第一 1:1",
+			"列王記 第一 1:1",
+			"第一列王記 1:1",
+			"第一列王 1:1",
 		];
 		for (const text of samples) {
 			assert.deepEqual(p.parse(text).osis_and_indices().map((found) => found.indices), [[0, text.length]], text);
@@ -623,6 +651,10 @@ describe("Localized book 2Chr (jpn)", () => {
 		assert.equal(p.parse("歴代誌下 1:1").osis(), "2Chr.1.1");
 		assert.equal(p.parse("Ⅱ歴代 1:1").osis(), "2Chr.1.1");
 		assert.equal(p.parse("歴下 1:1").osis(), "2Chr.1.1");
+		assert.equal(p.parse("歴代誌第二 1:1").osis(), "2Chr.1.1");
+		assert.equal(p.parse("歴代誌 第二 1:1").osis(), "2Chr.1.1");
+		assert.equal(p.parse("第二歴代誌 1:1").osis(), "2Chr.1.1");
+		assert.equal(p.parse("第二歴代 1:1").osis(), "2Chr.1.1");
 	});
 	it("should report the position of the whole reference: 2Chr (jpn)", () => {
 		const samples = [
@@ -635,6 +667,10 @@ describe("Localized book 2Chr (jpn)", () => {
 			"歴代誌下 1:1",
 			"Ⅱ歴代 1:1",
 			"歴下 1:1",
+			"歴代誌第二 1:1",
+			"歴代誌 第二 1:1",
+			"第二歴代誌 1:1",
+			"第二歴代 1:1",
 		];
 		for (const text of samples) {
 			assert.deepEqual(p.parse(text).osis_and_indices().map((found) => found.indices), [[0, text.length]], text);
@@ -657,6 +693,10 @@ describe("Localized book 1Chr (jpn)", () => {
 		assert.equal(p.parse("歴代誌上 1:1").osis(), "1Chr.1.1");
 		assert.equal(p.parse("Ⅰ歴代 1:1").osis(), "1Chr.1.1");
 		assert.equal(p.parse("歴上 1:1").osis(), "1Chr.1.1");
+		assert.equal(p.parse("歴代誌第一 1:1").osis(), "1Chr.1.1");
+		assert.equal(p.parse("歴代誌 第一 1:1").osis(), "1Chr.1.1");
+		assert.equal(p.parse("第一歴代誌 1:1").osis(), "1Chr.1.1");
+		assert.equal(p.parse("第一歴代 1:1").osis(), "1Chr.1.1");
 	});
 	it("should report the position of the whole reference: 1Chr (jpn)", () => {
 		const samples = [
@@ -669,6 +709,10 @@ describe("Localized book 1Chr (jpn)", () => {
 			"歴代誌上 1:1",
 			"Ⅰ歴代 1:1",
 			"歴上 1:1",
+			"歴代誌第一 1:1",
+			"歴代誌 第一 1:1",
+			"第一歴代誌 1:1",
+			"第一歴代 1:1",
 		];
 		for (const text of samples) {
 			assert.deepEqual(p.parse(text).osis_and_indices().map((found) => found.indices), [[0, text.length]], text);
@@ -1434,6 +1478,9 @@ describe("Localized book 1John (jpn)", () => {
 		assert.equal(p.parse("一ヨハネ 1:1").osis(), "1John.1.1");
 		assert.equal(p.parse("ヨハネ筆・手紙Ⅰ 1:1").osis(), "1John.1.1");
 		assert.equal(p.parse("1ヨハネ筆・手紙 1:1").osis(), "1John.1.1");
+		assert.equal(p.parse("ヨハネの手紙第一 1:1").osis(), "1John.1.1");
+		assert.equal(p.parse("ヨハネの手紙 第一 1:1").osis(), "1John.1.1");
+		assert.equal(p.parse("第一ヨハネ 1:1").osis(), "1John.1.1");
 	});
 	it("should report the position of the whole reference: 1John (jpn)", () => {
 		const samples = [
@@ -1447,6 +1494,9 @@ describe("Localized book 1John (jpn)", () => {
 			"一ヨハネ 1:1",
 			"ヨハネ筆・手紙Ⅰ 1:1",
 			"1ヨハネ筆・手紙 1:1",
+			"ヨハネの手紙第一 1:1",
+			"ヨハネの手紙 第一 1:1",
+			"第一ヨハネ 1:1",
 		];
 		for (const text of samples) {
 			assert.deepEqual(p.parse(text).osis_and_indices().map((found) => found.indices), [[0, text.length]], text);
@@ -1470,6 +1520,9 @@ describe("Localized book 2John (jpn)", () => {
 		assert.equal(p.parse("二ヨハネ 1:1").osis(), "2John.1.1");
 		assert.equal(p.parse("ヨハネ筆・手紙Ⅱ 1:1").osis(), "2John.1.1");
 		assert.equal(p.parse("2ヨハネ筆・手紙 1:1").osis(), "2John.1.1");
+		assert.equal(p.parse("ヨハネの手紙第二 1:1").osis(), "2John.1.1");
+		assert.equal(p.parse("ヨハネの手紙 第二 1:1").osis(), "2John.1.1");
+		assert.equal(p.parse("第二ヨハネ 1:1").osis(), "2John.1.1");
 	});
 	it("should report the position of the whole reference: 2John (jpn)", () => {
 		const samples = [
@@ -1483,6 +1536,9 @@ describe("Localized book 2John (jpn)", () => {
 			"二ヨハネ 1:1",
 			"ヨハネ筆・手紙Ⅱ 1:1",
 			"2ヨハネ筆・手紙 1:1",
+			"ヨハネの手紙第二 1:1",
+			"ヨハネの手紙 第二 1:1",
+			"第二ヨハネ 1:1",
 		];
 		for (const text of samples) {
 			assert.deepEqual(p.parse(text).osis_and_indices().map((found) => found.indices), [[0, text.length]], text);
@@ -1506,6 +1562,9 @@ describe("Localized book 3John (jpn)", () => {
 		assert.equal(p.parse("三ヨハネ 1:1").osis(), "3John.1.1");
 		assert.equal(p.parse("ヨハネ筆・手紙Ⅲ 1:1").osis(), "3John.1.1");
 		assert.equal(p.parse("3ヨハネ筆・手紙 1:1").osis(), "3John.1.1");
+		assert.equal(p.parse("ヨハネの手紙第三 1:1").osis(), "3John.1.1");
+		assert.equal(p.parse("ヨハネの手紙 第三 1:1").osis(), "3John.1.1");
+		assert.equal(p.parse("第三ヨハネ 1:1").osis(), "3John.1.1");
 	});
 	it("should report the position of the whole reference: 3John (jpn)", () => {
 		const samples = [
@@ -1519,6 +1578,9 @@ describe("Localized book 3John (jpn)", () => {
 			"三ヨハネ 1:1",
 			"ヨハネ筆・手紙Ⅲ 1:1",
 			"3ヨハネ筆・手紙 1:1",
+			"ヨハネの手紙第三 1:1",
+			"ヨハネの手紙 第三 1:1",
+			"第三ヨハネ 1:1",
 		];
 		for (const text of samples) {
 			assert.deepEqual(p.parse(text).osis_and_indices().map((found) => found.indices), [[0, text.length]], text);
@@ -1610,6 +1672,9 @@ describe("Localized book 2Cor (jpn)", () => {
 		assert.equal(p.parse("2Cor 1:1").osis(), "2Cor.1.1");
 		assert.equal(p.parse("コリント教会への手紙Ⅱ 1:1").osis(), "2Cor.1.1");
 		assert.equal(p.parse("2コリント教会への手紙 1:1").osis(), "2Cor.1.1");
+		assert.equal(p.parse("コリント人への手紙第二 1:1").osis(), "2Cor.1.1");
+		assert.equal(p.parse("コリント人への手紙 第二 1:1").osis(), "2Cor.1.1");
+		assert.equal(p.parse("第二コリント 1:1").osis(), "2Cor.1.1");
 	});
 	it("should report the position of the whole reference: 2Cor (jpn)", () => {
 		const samples = [
@@ -1625,6 +1690,9 @@ describe("Localized book 2Cor (jpn)", () => {
 			"2Cor 1:1",
 			"コリント教会への手紙Ⅱ 1:1",
 			"2コリント教会への手紙 1:1",
+			"コリント人への手紙第二 1:1",
+			"コリント人への手紙 第二 1:1",
+			"第二コリント 1:1",
 		];
 		for (const text of samples) {
 			assert.deepEqual(p.parse(text).osis_and_indices().map((found) => found.indices), [[0, text.length]], text);
@@ -1650,6 +1718,9 @@ describe("Localized book 1Cor (jpn)", () => {
 		assert.equal(p.parse("1Cor 1:1").osis(), "1Cor.1.1");
 		assert.equal(p.parse("コリント教会への手紙Ⅰ 1:1").osis(), "1Cor.1.1");
 		assert.equal(p.parse("1コリント教会への手紙 1:1").osis(), "1Cor.1.1");
+		assert.equal(p.parse("コリント人への手紙第一 1:1").osis(), "1Cor.1.1");
+		assert.equal(p.parse("コリント人への手紙 第一 1:1").osis(), "1Cor.1.1");
+		assert.equal(p.parse("第一コリント 1:1").osis(), "1Cor.1.1");
 	});
 	it("should report the position of the whole reference: 1Cor (jpn)", () => {
 		const samples = [
@@ -1665,6 +1736,9 @@ describe("Localized book 1Cor (jpn)", () => {
 			"1Cor 1:1",
 			"コリント教会への手紙Ⅰ 1:1",
 			"1コリント教会への手紙 1:1",
+			"コリント人への手紙第一 1:1",
+			"コリント人への手紙 第一 1:1",
+			"第一コリント 1:1",
 		];
 		for (const text of samples) {
 			assert.deepEqual(p.parse(text).osis_and_indices().map((found) => found.indices), [[0, text.length]], text);
@@ -1830,6 +1904,9 @@ describe("Localized book 2Thess (jpn)", () => {
 		assert.equal(p.parse("2テサロニケ 1:1").osis(), "2Thess.1.1");
 		assert.equal(p.parse("テサロニケ教会への手紙Ⅱ 1:1").osis(), "2Thess.1.1");
 		assert.equal(p.parse("2テサロニケ教会への手紙 1:1").osis(), "2Thess.1.1");
+		assert.equal(p.parse("テサロニケ人への手紙第二 1:1").osis(), "2Thess.1.1");
+		assert.equal(p.parse("テサロニケ人への手紙 第二 1:1").osis(), "2Thess.1.1");
+		assert.equal(p.parse("第二テサロニケ 1:1").osis(), "2Thess.1.1");
 	});
 	it("should report the position of the whole reference: 2Thess (jpn)", () => {
 		const samples = [
@@ -1845,6 +1922,9 @@ describe("Localized book 2Thess (jpn)", () => {
 			"2テサロニケ 1:1",
 			"テサロニケ教会への手紙Ⅱ 1:1",
 			"2テサロニケ教会への手紙 1:1",
+			"テサロニケ人への手紙第二 1:1",
+			"テサロニケ人への手紙 第二 1:1",
+			"第二テサロニケ 1:1",
 		];
 		for (const text of samples) {
 			assert.deepEqual(p.parse(text).osis_and_indices().map((found) => found.indices), [[0, text.length]], text);
@@ -1870,6 +1950,9 @@ describe("Localized book 1Thess (jpn)", () => {
 		assert.equal(p.parse("1テサロニケ 1:1").osis(), "1Thess.1.1");
 		assert.equal(p.parse("テサロニケ教会への手紙Ⅰ 1:1").osis(), "1Thess.1.1");
 		assert.equal(p.parse("1テサロニケ教会への手紙 1:1").osis(), "1Thess.1.1");
+		assert.equal(p.parse("テサロニケ人への手紙第一 1:1").osis(), "1Thess.1.1");
+		assert.equal(p.parse("テサロニケ人への手紙 第一 1:1").osis(), "1Thess.1.1");
+		assert.equal(p.parse("第一テサロニケ 1:1").osis(), "1Thess.1.1");
 	});
 	it("should report the position of the whole reference: 1Thess (jpn)", () => {
 		const samples = [
@@ -1885,6 +1968,9 @@ describe("Localized book 1Thess (jpn)", () => {
 			"1テサロニケ 1:1",
 			"テサロニケ教会への手紙Ⅰ 1:1",
 			"1テサロニケ教会への手紙 1:1",
+			"テサロニケ人への手紙第一 1:1",
+			"テサロニケ人への手紙 第一 1:1",
+			"第一テサロニケ 1:1",
 		];
 		for (const text of samples) {
 			assert.deepEqual(p.parse(text).osis_and_indices().map((found) => found.indices), [[0, text.length]], text);
@@ -1910,6 +1996,9 @@ describe("Localized book 2Tim (jpn)", () => {
 		assert.equal(p.parse("二テモテ 1:1").osis(), "2Tim.1.1");
 		assert.equal(p.parse("テモテへの第二の手紙 1:1").osis(), "2Tim.1.1");
 		assert.equal(p.parse("2テモテへの手紙 1:1").osis(), "2Tim.1.1");
+		assert.equal(p.parse("テモテへの手紙第二 1:1").osis(), "2Tim.1.1");
+		assert.equal(p.parse("テモテへの手紙 第二 1:1").osis(), "2Tim.1.1");
+		assert.equal(p.parse("第二テモテ 1:1").osis(), "2Tim.1.1");
 	});
 	it("should report the position of the whole reference: 2Tim (jpn)", () => {
 		const samples = [
@@ -1925,6 +2014,9 @@ describe("Localized book 2Tim (jpn)", () => {
 			"二テモテ 1:1",
 			"テモテへの第二の手紙 1:1",
 			"2テモテへの手紙 1:1",
+			"テモテへの手紙第二 1:1",
+			"テモテへの手紙 第二 1:1",
+			"第二テモテ 1:1",
 		];
 		for (const text of samples) {
 			assert.deepEqual(p.parse(text).osis_and_indices().map((found) => found.indices), [[0, text.length]], text);
@@ -1950,6 +2042,9 @@ describe("Localized book 1Tim (jpn)", () => {
 		assert.equal(p.parse("一テモテ 1:1").osis(), "1Tim.1.1");
 		assert.equal(p.parse("テモテへの第一の手紙 1:1").osis(), "1Tim.1.1");
 		assert.equal(p.parse("1テモテへの手紙 1:1").osis(), "1Tim.1.1");
+		assert.equal(p.parse("テモテへの手紙第一 1:1").osis(), "1Tim.1.1");
+		assert.equal(p.parse("テモテへの手紙 第一 1:1").osis(), "1Tim.1.1");
+		assert.equal(p.parse("第一テモテ 1:1").osis(), "1Tim.1.1");
 	});
 	it("should report the position of the whole reference: 1Tim (jpn)", () => {
 		const samples = [
@@ -1965,6 +2060,9 @@ describe("Localized book 1Tim (jpn)", () => {
 			"一テモテ 1:1",
 			"テモテへの第一の手紙 1:1",
 			"1テモテへの手紙 1:1",
+			"テモテへの手紙第一 1:1",
+			"テモテへの手紙 第一 1:1",
+			"第一テモテ 1:1",
 		];
 		for (const text of samples) {
 			assert.deepEqual(p.parse(text).osis_and_indices().map((found) => found.indices), [[0, text.length]], text);
@@ -2128,6 +2226,10 @@ describe("Localized book 2Pet (jpn)", () => {
 		assert.equal(p.parse("二ペトロ 1:1").osis(), "2Pet.1.1");
 		assert.equal(p.parse("ペテロ筆・手紙Ⅱ 1:1").osis(), "2Pet.1.1");
 		assert.equal(p.parse("2ペテロ筆・手紙 1:1").osis(), "2Pet.1.1");
+		assert.equal(p.parse("ペテロの手紙第二 1:1").osis(), "2Pet.1.1");
+		assert.equal(p.parse("ペテロの手紙 第二 1:1").osis(), "2Pet.1.1");
+		assert.equal(p.parse("第二ペテロ 1:1").osis(), "2Pet.1.1");
+		assert.equal(p.parse("第二ペトロ 1:1").osis(), "2Pet.1.1");
 	});
 	it("should report the position of the whole reference: 2Pet (jpn)", () => {
 		const samples = [
@@ -2143,6 +2245,10 @@ describe("Localized book 2Pet (jpn)", () => {
 			"二ペトロ 1:1",
 			"ペテロ筆・手紙Ⅱ 1:1",
 			"2ペテロ筆・手紙 1:1",
+			"ペテロの手紙第二 1:1",
+			"ペテロの手紙 第二 1:1",
+			"第二ペテロ 1:1",
+			"第二ペトロ 1:1",
 		];
 		for (const text of samples) {
 			assert.deepEqual(p.parse(text).osis_and_indices().map((found) => found.indices), [[0, text.length]], text);
@@ -2168,6 +2274,10 @@ describe("Localized book 1Pet (jpn)", () => {
 		assert.equal(p.parse("一ペトロ 1:1").osis(), "1Pet.1.1");
 		assert.equal(p.parse("ペテロ筆・手紙Ⅰ 1:1").osis(), "1Pet.1.1");
 		assert.equal(p.parse("1ペテロ筆・手紙 1:1").osis(), "1Pet.1.1");
+		assert.equal(p.parse("ペテロの手紙第一 1:1").osis(), "1Pet.1.1");
+		assert.equal(p.parse("ペテロの手紙 第一 1:1").osis(), "1Pet.1.1");
+		assert.equal(p.parse("第一ペテロ 1:1").osis(), "1Pet.1.1");
+		assert.equal(p.parse("第一ペトロ 1:1").osis(), "1Pet.1.1");
 	});
 	it("should report the position of the whole reference: 1Pet (jpn)", () => {
 		const samples = [
@@ -2183,6 +2293,10 @@ describe("Localized book 1Pet (jpn)", () => {
 			"一ペトロ 1:1",
 			"ペテロ筆・手紙Ⅰ 1:1",
 			"1ペテロ筆・手紙 1:1",
+			"ペテロの手紙第一 1:1",
+			"ペテロの手紙 第一 1:1",
+			"第一ペテロ 1:1",
+			"第一ペトロ 1:1",
 		];
 		for (const text of samples) {
 			assert.deepEqual(p.parse(text).osis_and_indices().map((found) => found.indices), [[0, text.length]], text);
@@ -2541,5 +2655,16 @@ describe("Custom tests (jpn)", () => {
 	it("should handle a full-width colon between chapter and verse", () => {
 		assert.equal(p.parse("マタイによる福音書 25：31").osis(), "Matt.25.31");
 		assert.equal(p.parse("マタイによる福音書 25:31").osis(), "Matt.25.31");
+	});
+	it("should handle a number after the title of a numbered book", () => {
+		assert.equal(p.parse("コリント人への手紙第一13:4").osis(), "1Cor.13.4");
+		assert.equal(p.parse("ヨハネの手紙 第一 4章9節").osis(), "1John.4.9");
+		assert.equal(p.parse("列王記第二 5:1").osis(), "2Kgs.5.1");
+	});
+	it("should handle a number before a short book name", () => {
+		assert.equal(p.parse("第二テモテ3:16").osis(), "2Tim.3.16");
+	});
+	it("should still read the Septuagint names of Samuel and Kings", () => {
+		assert.equal(p.parse("列王記第一巻 3:1、列王記第三巻 5:1").osis(), "1Sam.3.1,1Kgs.5.1");
 	});
 });

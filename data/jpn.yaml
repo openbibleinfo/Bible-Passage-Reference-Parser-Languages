@@ -755,6 +755,40 @@ books:
     texts: ["ユダ筆・手紙"]
   - osis: Rev
     texts: ["ヨハネ筆・黙示録"]
+  - osis: 1Sam
+    texts: ["サムエル記第一", "サムエル記 第一", "第一サムエル"]
+  - osis: 2Sam
+    texts: ["サムエル記第二", "サムエル記 第二", "第二サムエル"]
+  - osis: 1Kgs
+    texts: ["列王記第一", "列王記 第一", "第一列王記", "第一列王"]
+  - osis: 2Kgs
+    texts: ["列王記第二", "列王記 第二", "第二列王記", "第二列王"]
+  - osis: 1Chr
+    texts: ["歴代誌第一", "歴代誌 第一", "第一歴代誌", "第一歴代"]
+  - osis: 2Chr
+    texts: ["歴代誌第二", "歴代誌 第二", "第二歴代誌", "第二歴代"]
+  - osis: 1Cor
+    texts: ["コリント人への手紙第一", "コリント人への手紙 第一", "第一コリント"]
+  - osis: 2Cor
+    texts: ["コリント人への手紙第二", "コリント人への手紙 第二", "第二コリント"]
+  - osis: 1Thess
+    texts: ["テサロニケ人への手紙第一", "テサロニケ人への手紙 第一", "第一テサロニケ"]
+  - osis: 2Thess
+    texts: ["テサロニケ人への手紙第二", "テサロニケ人への手紙 第二", "第二テサロニケ"]
+  - osis: 1Tim
+    texts: ["テモテへの手紙第一", "テモテへの手紙 第一", "第一テモテ"]
+  - osis: 2Tim
+    texts: ["テモテへの手紙第二", "テモテへの手紙 第二", "第二テモテ"]
+  - osis: 1Pet
+    texts: ["ペテロの手紙第一", "ペテロの手紙 第一", "第一ペテロ", "第一ペトロ"]
+  - osis: 2Pet
+    texts: ["ペテロの手紙第二", "ペテロの手紙 第二", "第二ペテロ", "第二ペトロ"]
+  - osis: 1John
+    texts: ["ヨハネの手紙第一", "ヨハネの手紙 第一", "第一ヨハネ"]
+  - osis: 2John
+    texts: ["ヨハネの手紙第二", "ヨハネの手紙 第二", "第二ヨハネ"]
+  - osis: 3John
+    texts: ["ヨハネの手紙第三", "ヨハネの手紙 第三", "第三ヨハネ"]
 translations:
   - JLB
 options:
@@ -767,3 +801,18 @@ tests:
   - it: should handle a full-width colon between chapter and verse
     text: マタイによる福音書 25:31
     osis: Matt.25.31
+  - it: should handle a number after the title of a numbered book
+    text: コリント人への手紙第一13:4
+    osis: 1Cor.13.4
+  - it: should handle a number after the title of a numbered book
+    text: ヨハネの手紙 第一 4章9節
+    osis: 1John.4.9
+  - it: should handle a number after the title of a numbered book
+    text: 列王記第二 5:1
+    osis: 2Kgs.5.1
+  - it: should handle a number before a short book name
+    text: 第二テモテ3:16
+    osis: 2Tim.3.16
+  - it: should still read the Septuagint names of Samuel and Kings
+    text: 列王記第一巻 3:1、列王記第三巻 5:1
+    osis: 1Sam.3.1,1Kgs.5.1
